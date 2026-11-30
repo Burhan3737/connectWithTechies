@@ -1,0 +1,116 @@
+/**
+ * The AI tech pass (spec: "The AI tech pass", "Organiser tech marks").
+ *
+ * After the patch step, every script-collected event that is still undecided
+ * and whose organiser is not marked tech is judged by a `tech-judge` agent
+ * (Sonnet), one shuffled batch of ~150 per agent, each event on its own fields:
+ * "would you meet tech people here?". The agents write decisions; a script
+ * applies them, locking each event (`tech_decision`, `decided_title`, ...) and
+ * adding it to its organiser's tally. Three events judged tech earn the
+ * organiser the tech mark — it is then followed and its events skip every
+ * check. A "not tech" judgement neither counts toward the three nor blocks.
+ * Stand-in organiser IDs (`title:…`) never earn a mark.
+ *
+ *   pending(events, organisers) -> event[]
+ *   batches(events, { size = 150, seed }) -> event[][]
+ *   applyDecisions(events, organisers, decisions, batchIds, { today })
+ *     -> { events, organisers, applied, refused, marked }
+ */
+import { isHandChecked, isDecided } from '../lib/events-file.mjs';
+import { calendarUrlFor, organiserFromId, isStandIn } from '../feeds/lib/organisers.mjs';
+
+export const MARK_AT = 3;
+const TITLES_KEPT = 20;
+
+/** The organiser an event's decision counts for: its feed_organiser_id, else the title stand-in. */
+export const organiserOf = (e) => e.feed_organiser_id || `title:${e.feed_source || ''}:${e.city || ''}:${e.name || ''}`;
+
+/** Script-collected, undecided events whose organiser is not marked tech. */
+export function pending(events, organisers) {
+  const marked = new Set(organisers.filter((o) => o?.tech === true).map((o) => o.id));
+  return events.filter((e) => !isHandChecked(e) && !isDecided(e) && !marked.has(organiserOf(e)));
+}
+
+/** mulberry32: a small seeded generator, so a seed always gives the same shuffle. */
+function rng(seed) {
+  let a = (Number(seed) >>> 0) || 1;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** A number from a string, for a seed taken from a date. */
+export const seedOf = (s) => [...String(s)].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+
+/**
+ * Shuffled across organisers and sources, then cut into batches of at most
+ * `size`, as even as possible. Never grouped by organiser: a run of one
+ * organiser's events anchors the judgement of the next (spec, B1).
+ */
+export function batches(events, { size = 150, seed = 1 } = {}) {
+  const list = [...events];
+  const next = rng(seed);
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(next() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  const n = Math.ceil(list.length / size);
+  const per = Math.ceil(list.length / Math.max(n, 1));
+  const out = [];
+  for (let i = 0; i < list.length; i += per) out.push(list.slice(i, i + per));
+  return out;
+}
+
+/**
+ * One batch's decisions, applied. A decision is refused when its event is not
+ * in this batch, is not in the file, is already decided, or is not true/false.
+ */
+export function applyDecisions(events, organisers, decisions, batchIds, { today }) {
+  const evs = events.map((e) => e);
+  const orgs = organisers.map((o) => ({ ...o, judged: { tech: 0, not_tech: 0, ...(o.judged || {}) }, titles_seen: [...(o.titles_seen || [])] }));
+  const byId = new Map(evs.map((e, i) => [e.feed_id, i]));
+  const orgById = new Map(orgs.map((o) => [o.id, o]));
+  const applied = [], refused = [], marked = [];
+  const done = new Set();
+
+  for (const d of Array.isArray(decisions) ? decisions : []) {
+    const refuse = (why) => refused.push({ feed_id: d?.feed_id, why });
+    if (!batchIds.has(d?.feed_id)) { refuse('not in this batch'); continue; }
+    if (done.has(d.feed_id)) { refuse('decided twice in this batch'); continue; }
+    if (typeof d.tech_decision !== 'boolean') { refuse(`tech_decision must be true or false (got ${JSON.stringify(d.tech_decision)})`); continue; }
+    const i = byId.get(d.feed_id);
+    if (i === undefined) { refuse('no such event in data/events.json'); continue; }
+    const e = evs[i];
+    if (isHandChecked(e)) { refuse('a hand-checked event is not judged by the tech pass'); continue; }
+    if (isDecided(e)) { refuse('already decided'); continue; }
+    done.add(d.feed_id);
+    const verdict = d.tech_decision ? 'tech' : 'not_tech';
+    evs[i] = { ...e, tech_decision: d.tech_decision, decided_title: e.name, decided_on: today,
+      decision_reason: `AI tech pass: ${String(d.reason || '').trim() || (d.tech_decision ? 'tech' : 'not tech')}`, tallied: verdict };
+    applied.push({ feed_id: d.feed_id, name: e.name, tech_decision: d.tech_decision });
+
+    const id = organiserOf(e);
+    let o = orgById.get(id);
+    if (!o) {
+      o = { id, name: e.feed_organiser || '', judged: { tech: 0, not_tech: 0 }, titles_seen: [], added: today };
+      orgs.push(o);
+      orgById.set(id, o);
+    }
+    // Each event counts once: one re-judged after a title change (it carries
+    // `tallied` from its first decision) moves its count instead of adding one.
+    if (e.tallied === 'tech' || e.tallied === 'not_tech') o.judged[e.tallied] = Math.max(0, o.judged[e.tallied] - 1);
+    o.judged[verdict]++;
+    o.titles_seen = [...o.titles_seen, e.name].slice(-TITLES_KEPT);
+    if (o.tech !== true && o.judged.tech >= MARK_AT && !isStandIn(id) && calendarUrlFor(id)) {
+      const made = organiserFromId(id, { name: o.name });
+      for (const k of ['kind', 'platform', 'page', 'description', 'website', 'home']) if (o[k] == null || o[k] === '') o[k] = made[k];
+      Object.assign(o, { tech: true, url: calendarUrlFor(id), reason: `auto: ${o.judged.tech} judged tech, ${today}` });
+      marked.push(id);
+    }
+  }
+  return { events: evs, organisers: orgs, applied, refused, marked };
+}

@@ -1,301 +1,266 @@
 ---
 name: refresh-events
-description: Run the event-data refresh cycle as orchestrator — script-confirm what can be confirmed, dispatch curator agents for the rest, have an auditor check their work once, apply its fixes, re-check only the rows those fixes changed, and stop. Use when the user asks to refresh, re-verify, update or audit the event data, or when `npm run stale` shows a queue worth working.
+description: Run the event-data refresh cycle as orchestrator — step 1's script check (`npm run refresh`), curators on the hand-checked events it flagged plus discovery of new events, the patch step (`npm run apply`), the AI tech pass (`npm run tech:prepare`, one tech-judge agent per batch, `npm run tech:apply`), then the report (`npm run report`), and stop. Use when the user asks to refresh, re-verify or update the event data.
 ---
 
 # Refreshing the event data
 
-You are the **orchestrator**. You dispatch, you read reports, you decide whether to go
-again. You do **not** do the research yourself and you do **not** form your own opinion
-about whether the data is right — that is what the auditor is for, and duplicating it
-just gives you a second opinion you have no way to adjudicate.
+You are the **orchestrator**. You run the scripts, dispatch agents, read what comes back
+and report. You do **not** do the research yourself, and you do not edit
+`data/events.json`: every change reaches it through a script.
 
 Three roles:
 
 | role | what it does | where it lives |
 |---|---|---|
-| **orchestrator** (you) | runs the cycle, applies the audit's fixes | this skill |
-| **curator** | researches and updates: dates, links, new events, retirements | `.claude/agents/curator.md` |
-| **auditor** | independently checks the curator's output, reports discrepancies | `.claude/agents/auditor.md` |
+| **orchestrator** (you) | runs the cycle, dispatches agents, applies their work through the scripts, reports | this skill |
+| **curator** | settles the hand-checked events step 1 flagged; finds new events and organisers | `.claude/agents/curator.md` |
+| **tech-judge** | judges one batch of script-collected events: would you meet tech people here? | `.claude/agents/tech-judge.md` |
 
 ## The cycle
 
 ```
-npm run refresh                script settles ~86% of dated events, no agent
-  ↓                            (+ feeds:discover when its health says it is due)
-read the run's health          failures, drops, organisers it let in
+npm run refresh              step 1, script check: collect, tech check, refresh every
+  ↓                          hand-checked event; writes data/events.json
+  ↓                          (npm run feeds:discover instead, when discovery is due)
+read the run's health        failures, drops, what the tech check kept out
   ↓
-snapshot the queue             so the auditor knows what was dispatched
+dispatch curators            hand-checked events with needs_curator, plus discovery
+  ↓                          briefs; they write fix files, never the events file
+npm run apply                patch step: checks, applies and logs every new fix file
   ↓
-dispatch curator(s)            in parallel, one per chunk
+npm run tech:prepare         AI tech pass: batches of undecided script-collected events
   ↓
-apply their patches, rebuild
+dispatch tech-judges         one per batch, in parallel
   ↓
-dispatch auditor               reads AUDIT.json + spot-checks judgement
+npm run tech:apply           locks each decision, updates organiser tallies and marks
   ↓
-apply its fixes                fix-ready: you write the patch; research: one curator
+npm run report               CHANGES.md + refresh-history.json, then the safety check
   ↓
-re-check the changed rows      one auditor on Sonnet, only the rows the fixes touched
-  ↓
-stop                           report; anything still wrong goes to a person
+stop                         report; publish only when the maintainer asks
 ```
 
-**One audit, one fix stage, one scoped re-check — then stop.** There is no second full
-audit and no loop. Measured on the lean-loop eval (2026-11-11): every second audit found
-0 blocking issues, so it cost ~11% of a run and ~2 min for no change in the data; the
-scoped re-check caught 4 of 4 deliberately planted bad fixes with no false alarms.
+There is no audit stage: it was removed on 2026-11-30. What protects the data now is
+built into the scripts: the patch step refuses invalid fixes and duplicates and requires
+a reason; step 1 refuses to save if a hand-checked event changed without a logged fix;
+the report's safety check fails on a broken shipped record. What nothing catches is a
+curator misreading a page, so read removals and date changes yourself before applying.
 
 ---
 
-## Step 1 — let the script do what it can
+## Step 1 — the script check
 
-**Do not dispatch anyone before this.** Around 86% of dated events confirm without an
-agent, and paying one to read a page and conclude "nothing changed" is the most expensive
-way to learn nothing.
+**Do not dispatch anyone before this.** Step 1 settles most of the work with no agent,
+and paying one to read a page and conclude "nothing changed" is the most expensive way
+to learn nothing.
 
 ```bash
-npm run refresh
+npm run refresh              # node scripts/feeds/run.mjs
 ```
 
-That first re-reads the feed (`scripts/feeds/run.mjs`: every registered organiser plus
-MLH, Devpost, confs.tech, developers.events, Hack Club, Guild.host and Localist — one-off
-events, script-maintained, never dispatched), then
-runs the build (rollover), then `agent/tools/verify-dates.mjs --write`, then the ledger.
-Every run reads Luma's full listing around every discovery city in
-`data/feeds/registry.json`.
+It does two things and writes `data/events.json`, `data/feeds/organisers.json`,
+`data/feeds/last-run.json` and `data/feeds/run-history.json`:
+
+- **Collects script-collected events**: the tech boards (MLH, Devpost, confs.tech,
+  developers.events, Hack Club — kept with no check), Guild.host, Localist, Luma's city
+  search around every city in `data/feeds/cities.json`, and every followed calendar (an
+  organiser marked `tech: true` in `data/feeds/organisers.json`). Each event passes the
+  basic checks (US/Canada, in person, valid upcoming date, a link) and the tech check
+  (`scripts/feeds/lib/relevance.mjs`, the three word lists in
+  `data/feeds/word-lists.json`); anything with no list word anywhere is kept as
+  *undecided*, hidden until the AI tech pass decides it. A new kept Luma event's
+  description is fetched once. Events from boards and marked organisers are decided tech
+  on the spot; a title change on a decided event removes its decision.
+- **Refreshes every hand-checked event**: visits its page; a held date rolls over; a
+  changed page with a new Event JSON-LD date is updated; a page that changed any other
+  way, or could not be read, gets `needs_curator` set with the reason. Its fixes go
+  through the patch step's code and are logged in `data/review/APPLIED.md` as
+  `step1-refresh-<date>`.
+
+Flags: `--dry-run` (writes nothing), `--city=Toronto[,Ottawa]` (only those cities'
+searches and the followed calendars whose home is one of them; for re-reading part of
+the map), `--no-details` (skip the Luma description fetches), `--handchecked-limit=N`
+(refresh only the first N hand-checked events; 0 = none).
+
+**If it exits 1 with "REFUSED TO SAVE"**, a hand-checked event changed or went missing
+other than through a fix applied that run. Nothing was written. That is a bug to report
+to the maintainer, not something to work around.
 
 **Discovery is weekly, and the run tells you when it is due.** `npm run feeds:discover`
-does the feed step plus Meetup and Eventbrite city searches (the only way their new
-organisers are found) and the Bevy chapter sites (GDG, Startup Grind, CNCF…): ~45
-minutes, mostly Eventbrite's enforced pace, plus ~10–15 minutes for Bevy, whose
-robots.txt asks for 2 s between pages. Run it after `npm run refresh` when the run's
-health section says discovery is overdue; the Luma pages refresh just fetched are
-cached for 6 hours, so it does not read them again. Then run
-`node agent/tools/verify-dates.mjs --write && node scripts/ledger.mjs` once more, so the
-ledger reflects the final data.
+is step 1 plus Meetup and Eventbrite city searches and the Bevy chapter sites (GDG,
+Startup Grind, CNCF…): ~45 minutes more, mostly Eventbrite's enforced pace, plus ~10–15
+minutes for Bevy, whose robots.txt asks for 2 s between pages. When the health section
+says discovery is overdue, run it **instead of** `npm run refresh`, not after it.
 
-**Read the run's health before using its output.** The feed ends with a `Health`
-section, judged against `data/feeds/run-history.json` (tracked; every full run appends
-to it): discovery overdue, a source down more than 30% on the last comparable run, and
-how many sources failed. A drop with failures behind it is a partial read — re-run those
-cities with `--city=` before publishing, never publish over it. A drop with nothing failed
-is usually real (fewer events listed); say so in the report. `data/feeds/last-run.json`
-lists the failures.
+**Read the run's health before using its output.** The run ends with a `Health` section,
+judged against `data/feeds/run-history.json` (tracked; every full run appends to it):
+discovery overdue, a source down more than 30% on the last comparable run, and how many
+sources failed. A drop with failures behind it is a partial read: re-run those cities
+with `--city=` before publishing, never publish over it. A drop with nothing failed is
+usually real (fewer events listed); say so in the report. `data/feeds/last-run.json`
+lists `failedSources` and `warnings`.
 
-**Then review what the gate let in and kept out**, from `data/feeds/last-run.json`:
+**Then look at what the tech check did**, from `data/feeds/last-run.json`:
 
-- `newOrganisers` — on a discovery run, often hundreds. Most are plainly ours. Retire
-  the rest with a `data/review/sources-<pass>.json` entry carrying `"tech": false` and a
-  reason, after looking at the events each brought in. Watch for the two ways
-  non-tech organisers get in: a one-word description match ("investor",
-  "engineering", "code") and a two-event track record that happened to read as tech.
-  And watch for **templated networks** — the same rotating titles hosted by unrelated
-  clubs across cities ("AI Store on Autopilot" at a bowling league, a curling crew, a
-  latte-art class). Search `data/raw/feed.json` for the titles to find every host, not
-  just the new ones, and retire them all; the network moves to fresh hosts, so check
-  for it on every discovery run.
-- `samples.dropped` — a sample of what the gate rejected. Mostly right (yoga,
-  potlucks), but look for real tech events in it ("Concord Ruby Early Birds", a build
-  competition with cash prizes) and follow their organisers with a `sources-*.json`
-  entry carrying `"tech": true`. It is a sample of a few hundred, so this is a spot
-  check, not a sweep.
+- `counts` — how each event was kept or dropped (`board`, `organiser`, `title_sure`,
+  `title_hint`, `context`, `undecided`, `dropped_title`, `dropped_context`).
+- `samples.dropped` — a sample of what the check rejected, each with its reason
+  ("hint founders + non-tech yoga"). Mostly right, but look for real tech events in it.
+  Their organiser can be followed with a `data/review/sources-<pass>.json` entry; a word
+  that is on the wrong list is the maintainer's call (`data/feeds/word-lists.json`,
+  reviewed in `docs/relevance/word-lists-review.md`), so list it in your report.
+- `unlocked` — decided events whose title changed; they are undecided again and go to
+  this cycle's AI tech pass.
+- `handchecked` — the refresh counts: confirmed, updated, rolled over, sent to a
+  curator, unreadable, refused.
 
-Retirements and follows take effect on the next feed run. Re-run the feed (from cache,
-minutes) before publishing so they are in the output.
+Organisers are only ever **marked tech** (followed, their events skip every check).
+There is no other mark: an organiser whose events are not tech simply never earns one.
+A mark comes from the AI tech pass's tally (3 events judged tech) or from a curator's
+`sources-*.json` entry; it takes effect on the next step 1 run.
 
-The curated half leaves:
+## Step 2 — curators
 
-- ledger confirmations for everything it settled — those events are done
-- `data/review/PROPOSED-moves.json` — dates the page has changed. **Review these
-  yourself**; the script proposes, it never applies
-- `data/review/NEEDS-AGENT.tsv` — only what it could not settle
+### Hand-checked events step 1 flagged
 
-## Step 2 — snapshot, then dispatch curators
+They are the hand-checked events with a non-empty `needs_curator`. Write them to chunk
+files of ~25 rows (git-ignored), for example:
 
 ```bash
-node scripts/ledger.mjs --limit 60          # trim the queue to the most urgent slice
-node agent/tools/snapshot-dispatch.mjs      # record what is about to be handed over
+node -e "
+const fs=require('fs');
+const ev=JSON.parse(fs.readFileSync('data/events.json','utf8')).events.filter(e=>e.hand_checked===true&&e.needs_curator);
+const cols=['name','city','region','url','next_date','next_date_end','last_date','status','needs_curator'];
+const pass=process.argv[1], size=25;
+for(let i=0;i*size<ev.length;i++){
+  const rows=ev.slice(i*size,(i+1)*size).map(e=>cols.map(c=>String(e[c]??'').replace(/[\t\n]/g,' ')).join('\t'));
+  fs.writeFileSync('data/review/CHUNK-'+pass+'-c'+(i+1)+'.tsv',[cols.join('\t'),...rows].join('\n')+'\n');
+}
+console.log(ev.length+' flagged');" dec04
 ```
 
-The snapshot matters: the queue regenerates after every run, so without it the auditor
-cannot tell "the curator skipped this row" from "the curator was never given it", and
-will report the former.
+Dispatch one `curator` per chunk, in parallel. Tell each its chunk path and a distinct
+pass name. The curator definition carries everything else: do not rewrite its brief
+from memory, that is how hard-won detail gets lost.
 
-Split `data/review/DISPATCHED.tsv` — the snapshot, not `TO-VERIFY.tsv` — into chunks of
-~25 rows. The snapshot also carries the unsettled `NEEDS-AGENT.tsv` rows (shared pages,
-script-blocked dates) that `TO-VERIFY.tsv` does not; chunking the latter left a row
-undispatched in the oct31 cycle (audit 2026-10-31-i1-B1). Dispatch one `curator` per chunk in
-parallel. Tell each its chunk path and a distinct pass name. The curator definition
-carries everything else — do not rewrite its brief from memory, that is how hard-won
-detail gets lost.
+### Discovery: what we do not have
 
-Queue reasons, in the order they are worked:
-
-| reason | meaning |
-|---|---|
-| `never` | a new record nobody has checked |
-| `blocked` | a previous pass could not read the page |
-| `regroup` | a weekly or monthly group showing no next date — **wrong on the page today** |
-| `imminent` | coming up, and the check is stale relative to how close it is |
-| `rolled` | an annual edition ran; the next one is far off |
-| `window` | undated, and its usual month is close enough that dates get announced |
-| `aged` | 90 days for a dated event, 180 for a recurring group |
-
-## Step 2b — look for what we don't have
-
-Steps 1 and 2 only ever re-check what is already held. Nothing in them finds an event we
-have never heard of — Hack Canada 2027 was on no feed and in no record. This step sends
-curators looking, with a **discovery brief** instead of a queue chunk.
+Step 1 only finds what its sources list. Nothing in it finds an event no source carries:
+Hack Canada 2027 was on no feed and in no record. Curators go looking with a
+**discovery brief** instead of a chunk of flagged events.
 
 ```bash
 npm run returning        # weekly: last year's events not yet back -> data/review/RETURNING.tsv
 npm run discover:plan    # every cycle: the cities to search -> data/review/DISCOVER.tsv
 ```
 
-`npm run returning` reads four history datasets over the network (about 5 minutes — a
-live run took 4m42s, most of it Devpost's ended listing paged politely); run it once a
-week, not every cycle. `discover:plan` is local and instant: it picks ~10 cities
-(never-searched feed-registry cities first, then other never-searched ones, then those searched
-longest ago) and lists the event types we hold none of there.
+`npm run returning` reads four history datasets over the network (about 5 minutes —
+most of it Devpost's ended listing paged politely); run it once a week, not every cycle.
+`discover:plan` is local and instant: it picks ~10 cities (never-searched cities from
+`data/feeds/cities.json` first, then other never-searched ones, then those searched
+longest ago) and lists the event types we hold no hand-checked event of there.
 
 **Events and organisers people report** go in `data/review/REPORTED.tsv` (reported_on,
 what, url, note, status, outcome) — whenever someone says "you missed this", add a row
 then, not at the next cycle. Every cycle, hand the `open` rows to one curator as a
 discovery brief. When its `discover-<pass>.json` comes back, set each row's `status` to
-its verdict and `outcome` to the reason. A reason that names a gap in a feed (a platform
-we do not read, titles the gate rejects) is worth fixing in the feed, not just the row.
+its verdict and `outcome` to the reason. A reason that names a gap in step 1 (a platform
+we do not read, titles the tech check rejects) is worth reporting, not just closing.
 
 Chunk `RETURNING.tsv` at ~25 rows and `DISCOVER.tsv` at ~5 cities, and dispatch one
-`curator` per chunk in parallel with the recheck curators, each with its own distinct pass
-name. Say plainly that it is a **discovery brief** and give the chunk path; the curator
-definition says what to do with one. Every row must come back in
-`data/review/discover-<pass>.json`.
+`curator` per chunk in parallel with the others, each with its own distinct pass name.
+Say plainly that it is a **discovery brief** and give the chunk path. Every row must come
+back in `data/review/discover-<pass>.json`.
 
-**Never give any pass a name starting with `confirm-`, `sources-` or `discover-`.** Those
-prefixes already mean something in `data/review/`: the patcher skips `confirm-*.json` and
-`sources-*.json` by name, so a pass called `sources-x` would have its `sources-x-fixes.json`
-silently never applied; and `returning.mjs` and `discovery-plan.mjs` read every
-`discover-*.json` as a discovery log, so a pass called `discover-x` would have its
-`discover-x-fixes.json` read as one.
+### Pass names
 
-New events come back as `add` patches, which `npm run apply` writes to
-`data/raw/discovered.json`. Nothing is added unverified: the ledger queues each new record
-as `never`, so the next cycle's curators re-check it against the organiser's page.
+**Never give a pass a name starting with `confirm-`, `sources-`, `discover-` or
+`tech-`.** Those prefixes already mean something in `data/review/`: the patch step skips
+them by name, so a pass called `sources-x` would have its `sources-x-fixes.json`
+silently never applied; `returning.mjs` and `discovery-plan.mjs` read every
+`discover-*.json` as a discovery log; and `tech-*` files belong to the AI tech pass.
 
-After applying (Step 3), stamp the cities as searched so they are not offered again
-next cycle:
-
-```bash
-node agent/tools/discovery-plan.mjs --record    # updates data/review/discovery-log.json (tracked)
-```
-
-## Step 3 — apply
+## Step 3 — the patch step
 
 ```bash
 npm run apply -- --dry-run   # read the reasons before trusting them
-npm run apply
-npm run build:data           # rebuild data/events.json
-npm run ledger               # merges the confirm-*.json files
-npm test                     # feed parsers + app unit tests
+npm run apply                # node scripts/apply-patches.mjs
+node agent/tools/discovery-plan.mjs --record    # stamp the searched cities (tracked log)
 ```
 
-Read removals yourself before applying. Curators have been right about squatted domains
-and dead conferences, but a removal is the one operation that loses data.
+It applies every fix file in `data/review/` **not yet applied** to `data/events.json`.
+Each file is applied once and then named on a `- <file>: FILE …` line in
+`data/review/APPLIED.md`; a correction goes in a new file, never an edit to an applied
+one. Every op and every refusal is logged there with its reason. Ops act on hand-checked
+events only: `add`, `update` (refused whole if the result would be invalid), `remove`
+(needs a reason) and `resolve` (the curator looked and nothing needs changing). Any
+applied `update`, `remove` or `resolve` clears the event's `needs_curator`.
 
-## Step 4 — dispatch the auditor
+Read removals and date changes yourself before applying. Curators have been right about
+squatted domains and dead conferences, but a removal is the one operation that loses
+data, and a misread date is the one mistake no script catches.
 
-One `auditor`, after the rebuild. It runs `agent/tools/audit-run.mjs` for everything
-countable, then spot-checks the judgement calls, and writes
-`data/review/AUDIT-REPORT.md` plus `data/review/AUDIT-FINDINGS.json`.
+## Step 4 — the AI tech pass
 
-**Log every audit run**, clean ones included — a clean run is the data point that says
-audits could be less frequent:
+Every script-collected event that is still undecided and whose organiser is not marked
+tech is judged once, by Sonnet, on its own fields.
 
 ```bash
-node agent/tools/audit-log.mjs add      # records the run and its findings in the audit log
+npm run tech:prepare         # node scripts/tech-pass/prepare.mjs [--date=] [--seed=] [--limit=]
 ```
 
-## Keeping the audit log
+It writes `data/review/tech-batch-<date>-b<n>.json`: the events shuffled across
+organisers (seeded from the date, so a re-run gives the same batches) into batches of at
+most 150. Shuffling is deliberate: a run of one organiser's events anchors the judgement
+of the next.
 
-`data/review/audit-log.json` is the permanent record of what auditors found and what was
-done about it; `docs/AUDIT-LOG.md` is generated from it. When you fix, decline or postpone
-a finding — in this cycle or a later one — record it:
+Dispatch **one `tech-judge` agent per batch file, in parallel**, giving each its batch
+path. Each writes `data/review/tech-<date>-b<n>.json` with a decision for every event.
+Before applying, check that every batch has its decisions file and re-dispatch any that
+failed; a batch with no decisions stays undecided (hidden) and goes into the next
+cycle's pass.
 
 ```bash
-node agent/tools/audit-log.mjs resolve <finding-id> fixed "<what changed, which file/patch>"
-node agent/tools/audit-log.mjs resolve <finding-id> wont-fix "<why>"
-node agent/tools/audit-log.mjs resolve <finding-id> deferred "<waiting on what>"
-node agent/tools/audit-log.mjs open     # what is still outstanding
+npm run tech:apply           # node scripts/tech-pass/apply.mjs [--date=] [--dry-run]
 ```
 
-A finding fixed in the fix stage is resolved explicitly once the re-check passes it — the
-log should never need to be inferred. Open findings from earlier cycles are part of each new cycle:
-work them before the queue.
+It applies all of that date's decision files together: refuses a decision for an event
+not in its batch or already decided; locks each event (`tech_decision`, `decided_title`,
+`decided_on`, `decision_reason`); counts each decision toward the organiser's tally,
+and marks an organiser tech at 3 judged tech (followed from the next run; stand-in
+`title:` organiser IDs never earn a mark). It writes
+`data/review/tech-applied-<date>.json`; a date is applied once. A "not tech" event stays
+in the file, locked `false`, and is never shown. The site ships an event only when
+`tech_decision` is `true`, so a pass that fails halfway publishes nothing undecided.
 
-## Step 5 — fix, re-check the changed rows, stop
+## Step 5 — the report
 
-Read only the auditor's counts. Do not re-litigate its findings.
+```bash
+npm run report               # node scripts/report.mjs [--since <git ref>]   (default HEAD)
+npm test                     # feed parsers, patch step, tech pass, app unit tests
+```
 
-| auditor says | you do |
-|---|---|
-| 0 blocking | **done.** Report and stop, even with warnings outstanding |
-| blocking, all with their fix | **apply them yourself** (below), then the scoped re-check |
-| blocking that needs research | **one** curator fixes them from the report, then the scoped re-check |
+The report compares `data/events.json` with the last published version and writes
+`data/review/CHANGES.md` (shown events added, removed by reason with every removed event
+listed, re-dated, hand-checked and script-collected apart, held-back counts, and a "This
+cycle" section with step 1's counts and source health, the hand-checked refresh, the
+patch step and the AI tech pass) and upserts the row in
+`data/review/refresh-history.json`. Then the **safety check**: it exits 1, listing them,
+if any shipped record has no name, no http(s) link, no city, or a country other than the
+United States or Canada. A hand-checked one is fixed through a curator's fix file and the
+patch step; a script-collected one needs a step 1 fix or a `data/feeds/place-overrides.json`
+entry (keyed by `feed_id`), which is the maintainer's call, so report it. Then run the
+report again.
 
-**A finding that arrives with its fix does not need a curator.** The auditor has already
-read the page and verified the correction; dispatching an agent to transcribe an audit
-report into a patch file is exactly the waste this whole design exists to avoid. Write
-the patch yourself and cite the audit as the reason. A patch for a name+city replaces
-earlier ones, so carry the earlier patch's fields into it.
+Then report to the person, plainly: step 1's health warnings and what you did about
+each; what the curators changed, resolved and could not settle (the hand-checked events
+still flagged); patch-step refusals; the AI tech pass's counts and the organisers it
+marked; organisers marked by `sources-*.json`; dropped titles that look like real tech
+events, and word-list changes you think are needed; and the before/after counts from the
+top of `data/review/CHANGES.md`. `CHANGES.md` is the record; your summary only points at
+what needs a person.
 
-Send it to a curator when the fix genuinely needs work the auditor did not do — a date
-nobody has found yet, a replacement URL, a judgement about whether an event is dead. Then
-the curator's input is the audit report itself, not the queue: it is fixing named
-problems, not re-verifying. Give it the report path and say so explicitly. One fix-up
-curator at most (split by finding across two in parallel only if there are more than ~25).
-
-**Then re-check only what the fix stage changed.** Apply and rebuild (Step 3), then
-dispatch one `auditor` with `model: sonnet` and a scoped brief: the list of rows the fix
-stage patched, each with its before and after values and the patch reason. For each row it
-re-reads the organiser's page and answers `ok`, `wrong` (quoting what the page actually
-says) or `unsure`. It does not re-audit anything else. Then:
-
-- `wrong` → revert that row's fix-stage patch (back to its pre-fix state), or set the value
-  the re-check quoted, and rebuild.
-- `unsure` → keep the fix and list it as open.
-
-**Stop there.** No second full audit, no further fix-up, no loop. Anything still wrong or
-unsure is reported for a person to look at — it is listed, not retried. Run
-`node agent/tools/audit-run.mjs` once more after the final rebuild; if its mechanical
-check shows a blocking item, report it rather than starting another pass.
-
-**Fix the cause, not just the instance.** If a finding reveals a gap in the curator brief
-or a bug in the tooling, change that too — otherwise the next run reproduces it. The first
-real cycle's audit produced two: a curator overwriting an elapsed `next_date` and
-destroying the rollover's input, and this audit script reporting every city correction as
-a removal plus a skipped row.
-
-Do not re-run `node agent/tools/snapshot-dispatch.mjs` for the fix stage — a fix-up pass is
-scoped by the report, not the queue.
-
-## Step 6 — report
-
-Say plainly: what the curator changed, what the auditor caught, what the fix stage
-changed, what the re-check reverted, and what is still open (`audit-log.mjs open`; every
-finding should be logged and either resolved or visibly open in `docs/AUDIT-LOG.md`). If
-the re-check reverted any fix or left anything unsure, lead with that — it is the most
-important thing in the report.
-
-Include the feed's health warnings and what you did about each, the organisers you
-retired or followed, and the before/after event counts — take those from the table at
-the top of `data/review/CHANGES.md` (added, removed by reason, re-dated, curated and
-feed apart), which every build rewrites against the last publish.
-
-`data/review/refresh-history.json` keeps the same counts, one row per publish, so the
-trend over many refreshes is readable. Nothing to do: every build replaces the row for
-the commit it compares against, and the publish commit fixes it.
-
-## Step 7 — publish, when asked
+## Step 6 — publish, when asked
 
 **A push to `main` is a deploy.** `.github/workflows/deploy.yml` runs the tests and
 publishes `data/events.json` to GitHub Pages on every push, so committing the data and
@@ -305,8 +270,10 @@ another push. So:
 - Do not commit or push as the end of a cycle. Report, and wait for the person to ask.
 - Before committing, check what is staged — `git status --short` — and that nothing
   secret or local is in it (`.env`, tokens, `data/.cache/`, logs). `data/feeds/last-run.json`
-  is local and ignored; `data/feeds/run-history.json`, `data/review/CHANGES.md` and
+  is local and ignored; `data/events.json`, `data/feeds/organisers.json`,
+  `data/feeds/run-history.json`, `data/review/APPLIED.md`, `data/review/CHANGES.md` and
   `data/review/refresh-history.json` are tracked and belong in the commit. Run
-  `npm run build:data` last before committing, so both describe the data being published.
+  `npm run report` last before committing, so the report describes the data being
+  published.
 - Commit as the configured git user, with no assistant attribution, then push and follow
   the run to the end: it is not published until both jobs (tests, publish) have passed.

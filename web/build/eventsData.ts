@@ -18,7 +18,11 @@ const KEEP = ['name', 'type', 'topics', 'city', 'region', 'country', 'venue', 'c
 
 export function slimDataset(raw: string): string {
   const data = JSON.parse(raw);
-  const events = (data.events as Record<string, unknown>[]).map((e) => {
+  // The site shows an event only once it is decided tech: from a tech board or a
+  // marked organiser, hand-checked, or judged tech by the AI tech pass. Undecided
+  // and "not tech" events stay in data/events.json and never ship.
+  const shown = (data.events as Record<string, unknown>[]).filter((e) => e.tech_decision === true);
+  const events = shown.map((e) => {
     const out: Record<string, unknown> = {};
     for (const k of KEEP) {
       const v = e[k];
@@ -27,7 +31,8 @@ export function slimDataset(raw: string): string {
     }
     return out;
   });
-  return JSON.stringify({ generated_on: data.generated_on, event_count: events.length, city_count: data.city_count, events });
+  const cityCount = new Set(shown.map((e) => `${e.city}, ${e.region}`)).size;
+  return JSON.stringify({ generated_on: data.generated_on, event_count: events.length, city_count: cityCount, events });
 }
 
 export function eventsData(sourcePath: string, placesPath: string = join(dirname(sourcePath), 'places.json')): Plugin {

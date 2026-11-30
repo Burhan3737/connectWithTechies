@@ -1,6 +1,7 @@
 /**
  * Reading a known date off an organiser's page: the judgement behind
- * agent/tools/verify-dates.mjs, kept free of network and files so it can be tested.
+ * step 1's hand-checked refresh (scripts/feeds/lib/handchecked.mjs), kept free of network
+ * and files so it can be tested.
  *
  *   confirmed   the stored date is still on the page
  *   moved       the page's JSON-LD publishes a different date for an event

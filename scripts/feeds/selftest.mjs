@@ -16,15 +16,22 @@ import { toEvent as guildEvent } from './adapters/guild.mjs';
 import { toEvent as localistEvent, merge as localistMerge, localistPageDone } from './adapters/localist.mjs';
 import { eventSitemaps as bevyMonths, sitemapEvents as bevySitemapEvents, readChapters as bevyChapters, chapterOf as bevyChapterOf,
   pastByUrl as bevyPastByUrl, notEnded as bevyNotEnded, plan as bevyPlan, tooMany as bevyTooMany, trimPage as bevyTrim, toEvent as bevyEvent } from './adapters/bevy.mjs';
-import { takenDown } from './lib/history.mjs';
+import { takenDown, emptyReadVouches } from './lib/history.mjs';
 import { typeOf } from './lib/type.mjs';
 import { coreName, coverageIndex, isCovered, decisions, usCaHint, returning, toTsv, genericCore } from './returning.mjs';
 import { today } from '../lib/today.mjs';
 import { parseIcal } from './lib/ical.mjs';
 import { fromText, fromParts, localDate } from './lib/geo.mjs';
-import { judge, judgeOrganiser } from './lib/relevance.mjs';
+import { judge, countKey } from './lib/relevance.mjs';
 import { assignedJson } from './lib/http.mjs';
 import { runEntry, health } from './lib/health.mjs';
+import { loadLists, classifyText } from './lib/terms.mjs';
+import { needsDetails, parseDescription, lockNotTech } from './lib/details.mjs';
+import { parseRunArgs } from './lib/args.mjs';
+import { mergeRun, checkHandChecked } from './lib/merge.mjs';
+import { refreshOne, fingerprint, trimPage } from './lib/handchecked.mjs';
+import { jsonLdEvents } from '../lib/date-match.mjs';
+import { followed, calendarUrlFor, organiserFromId, proposeOrganiser, feedOrganiserId } from './lib/organisers.mjs';
 
 let failed = 0, passed = 0;
 function ok(cond, label, detail = '') {
@@ -70,6 +77,32 @@ console.log('\nLuma');
   const abroad = lumaEvent({ event: { api_id: 'evt-2', name: 'x', url: 'x', start_at: '2026-10-08T10:00:00Z',
     timezone: 'Europe/Dublin', geo_address_info: { city: 'Dublin', region: 'County Dublin', country: 'Ireland' } } }, {});
   ok(abroad.place === null, 'an event outside the US and Canada gets no place');
+
+  // The city search carries hosts, featured guests, the host calendar's short
+  // description and the number going with every event: kept as context for the tech check.
+  const ctx = lumaEvent({
+    event: { api_id: 'evt-3', name: 'Runtime', url: 'runtime', start_at: '2026-12-08T01:00:00.000Z', timezone: 'America/Toronto',
+      geo_address_info: { city: 'Toronto', region: 'Ontario', country: 'Canada' } },
+    hosts: [{ name: 'Ada Lovelace' }, { name: 'Grace Hopper' }], featured_guests: [{ name: 'Grace Hopper' }, { name: 'Alan Kay' }],
+    guest_count: 140, calendar: { api_id: 'cal-9', description_short: 'AI infrastructure that developers love' },
+  }, { api_id: 'cal-9', name: 'Modal' });
+  ok(ctx.hosts.join() === 'Ada Lovelace,Grace Hopper,Alan Kay', 'hosts and featured guests, each once', ctx.hosts.join());
+  ok(ctx.calendarDescription === 'AI infrastructure that developers love' && ctx.guestCount === 140, 'calendar description and number going kept');
+  ok(e.hosts.length === 0 && e.calendarDescription === '' && e.guestCount === null, 'an entry without them (a calendar read) gets empty context');
+
+  ok(feedOrganiserId({ feed: 'luma', organiser: { id: 'cal-9' } }, 'Runtime') === 'luma-cal:cal-9', 'a Luma event: its calendar ID');
+  ok(feedOrganiserId({ feed: 'meetup', organiser: { id: 'sf-python' } }, 'x') === 'meetup:sf-python', 'a Meetup event: its group');
+  ok(feedOrganiserId({ feed: 'luma', registryId: 'luma-cal:cal-1', organiser: { id: 'cal-1' } }, 'x') === 'luma-cal:cal-1', 'a followed calendar: its ID');
+  const stand = feedOrganiserId({ feed: 'devpost', place: { city: 'Toronto' }, organiser: null }, 'Hack the North');
+  ok(stand === 'title:devpost:Toronto:Hack the North', 'no organiser ID from the site: the title stand-in', stand);
+
+  const keyFor = (e, ctx) => countKey(judge({ title: '', description: '', calendarDescription: '', hosts: [], ...e }, { lists: loadLists(), ...ctx }));
+  ok(keyFor({ title: 'x' }, { sourceIsTech: true }) === 'board' && keyFor({ title: 'x' }, { organiserIsTech: true }) === 'organiser',
+    'counted: board, organiser');
+  ok(keyFor({ title: 'Hackathon Weekend' }) === 'title_sure' && keyFor({ title: 'AI Night' }) === 'title_hint'
+    && keyFor({ title: 'Founders Yoga' }) === 'dropped_title', 'counted: title sure, hint, dropped');
+  ok(keyFor({ title: 'Runtime', calendarDescription: 'developers' }) === 'context' && keyFor({ title: 'Runtime', description: 'yoga' }) === 'dropped_context'
+    && keyFor({ title: 'Runtime' }) === 'undecided', 'counted: context kept, context dropped, undecided');
 }
 
 console.log('\nEventbrite');
@@ -135,8 +168,8 @@ console.log('\nReturning editions (returning.mjs)');
   const hc = { feed: 'devpost', feed_id: 'devpost:7', title: 'Hack Canada 2026', url: 'https://hack-canada.devpost.com/',
     start_date: '2026-03-06', end_date: '2026-03-08', place: null, location_text: 'SPUR Innovation Centre' };
   const toronto = { name: 'Hack Canada', city: 'Toronto', region: 'Ontario', country: 'Canada',
-    url: 'https://hackcanada.org/', next_date: '2027-01-08', last_date: '2026-03-06' };
-  const others = [{ name: 'Hack the North', city: 'Waterloo', country: 'Canada', url: 'https://hackthenorth.com/', next_date: '2026-09-12' }];
+    url: 'https://hackcanada.org/', next_date: '2027-01-08', last_date: '2026-03-06', hand_checked: true };
+  const others = [{ name: 'Hack the North', city: 'Waterloo', country: 'Canada', url: 'https://hackthenorth.com/', next_date: '2026-09-12', hand_checked: true }];
   ok(!isCovered(hc, coverageIndex(others, NOW)), 'Hack Canada 2026 (Waterloo, Devpost) not covered without a record of it');
   ok(isCovered(hc, coverageIndex([...others, toronto], NOW)), 'covered by a curated record in another city (Toronto)');
   ok(isCovered({ ...hc, title: 'HackCanada' }, coverageIndex([toronto], NOW)), 'names compared with spaces removed too');
@@ -144,6 +177,9 @@ console.log('\nReturning editions (returning.mjs)');
   const pastFeed = { name: 'Hack Canada 2026', city: 'Waterloo', country: 'Canada', url: 'https://hack-canada.devpost.com/',
     next_date: '2026-03-06', next_date_end: '2026-03-08', feed_source: 'devpost' };
   ok(!isCovered(hc, coverageIndex([pastFeed], NOW)), 'a past feed record (the same edition) does not cover');
+  const { feed_source: _src, ...unflagged } = pastFeed;
+  ok(!isCovered(hc, coverageIndex([unflagged], NOW)), 'script-collected is anything without hand_checked, feed_source or not');
+  ok(isCovered(hc, coverageIndex([{ ...unflagged, hand_checked: true }], NOW)), 'a past hand-checked record covers, whatever its dates');
   ok(isCovered(hc, coverageIndex([{ ...pastFeed, name: 'Hack Canada 2027', next_date: '2027-01-08', next_date_end: '' }], NOW)),
     'an upcoming feed record covers');
   ok(isCovered({ ...hc, title: 'Something Else', url: 'https://www.hackcanada.org/2026' }, coverageIndex([toronto], NOW)),
@@ -247,36 +283,29 @@ for (const [city, venue] of [['iCode Shrewbury', true], ['Princeton High School'
   ok(looksLikeVenue({ city, country: 'United States' }) === venue, `${city}: ${venue ? 'not a place' : 'a city'}`);
 }
 
-console.log('\nRelevance');
-ok(judge({ title: 'Python developers meetup' }).keep, 'clear tech title kept');
-ok(!judge({ title: 'Romantasy Book Club' }).keep, 'off-topic title dropped');
-ok(!judge({ title: 'Negotiation Skills Training | 2 Day Workshop', platformTech: 'eventbrite' }).keep, 'corporate course dropped despite tag');
-// Missed before Luma's full listings were read (oct07): how tech people name their events.
-for (const t of ['Waterloo.Dev Fest: Who Gets to Build, Own, and Define the Future?', 'INNOVATE x Amazon: Tech Careers Edition',
-  'CTO Dinner (Ripple x Mycroft x QA Wolf)', 'Toronto Mac Admins Meetup', 'Private Dinner on Personal Agent Evals']) {
-  ok(judge({ title: t }).keep, `kept: ${t.slice(0, 40)}`);
+console.log('\nTech check');
+{
+  const L = loadLists();
+  const j = (e, ctx = {}) => judge({ title: '', description: '', calendarDescription: '', hosts: [], ...e }, { lists: L, ...ctx });
+  const board = j({ title: 'Wine Tasting' }, { sourceIsTech: true });
+  ok(board.keep && board.by === 'board', 'a tech board keeps any title', JSON.stringify(board));
+  const marked = j({ title: 'Founders Poker Night' }, { organiserIsTech: true });
+  ok(marked.keep && marked.by === 'organiser', 'an organiser marked tech keeps any title', JSON.stringify(marked));
+  const unmarked = j({ title: 'Founders Poker Night' });
+  ok(!unmarked.keep && unmarked.by === 'title', 'the same title from anyone else: hint + non-tech drops', JSON.stringify(unmarked));
+  // The plan's fixture was 'Runtime by Modal', but "modal" is a hint in the v2 lists; 'Runtime' has no term.
+  const modal = j({ title: 'Runtime', calendarDescription: 'AI infrastructure that developers love' });
+  ok(modal.keep && modal.by === 'context' && !modal.undecided, 'a title with no term is decided by its context', JSON.stringify(modal));
+  const none = j({ title: 'Keychain Party' });
+  ok(none.keep && none.undecided && none.by === 'none', 'no term anywhere: kept, undecided', JSON.stringify(none));
+  const ctxDrop = j({ title: 'Keychain Party', description: 'yoga and wine tasting' });
+  ok(!ctxDrop.keep && ctxDrop.by === 'context', 'no term in the title, non-tech context: dropped', JSON.stringify(ctxDrop));
+  const titleWins = j({ title: 'AI Night', description: 'yoga yoga' });
+  ok(titleWins.keep && titleWins.by === 'title', 'a title verdict is never overridden by its context', JSON.stringify(titleWins));
+  const named = j({ title: 'Founders Yoga Morning' });
+  ok(named.reason === 'title: hint founders + non-tech yoga', 'the reason names the terms', named.reason);
+  ok(j({ title: 'CISO talk, Boston, Mass.' }).keep, 'Boston, Mass. is a state, not a Mass');
 }
-// Missed in the oct31 run: a stack named without a field word.
-for (const t of ['Concord Ruby Early Birds', 'Postgres Day SF Meetup', 'Buckeye Cocoaheads', 'Valkey x OpenSearch @ Uber, Sunnyvale']) {
-  ok(judge({ title: t }).keep, `kept: ${t.slice(0, 40)}`);
-}
-// Missed in the nov02 run: a tech word touching punctuation ("Claude AI.", "Ex-Google",
-// "AI-Powered", "Founders/Investors") was read as one unknown word.
-for (const t of ['Your New Everyday Assistant - A free, hands-on intro to Claude AI.', 'Ex-Google Security & IT Leaders Meetup',
-  'AI-Powered Workflows Night', 'Founders/Investors mixer', 'Every Data Center Will Need Its Own Air Defense']) {
-  ok(judge({ title: t }).keep, `kept: ${t.slice(0, 40)}`);
-}
-ok(!judge({ title: 'Real-Estate Investing Night with AI' }).keep, 'hyphenated real-estate still dropped');
-ok(!judge({ title: 'Self-Development Breakfast' }).keep, 'a hyphenated non-tech title is not split into a match');
-// "Mass" after a place is Massachusetts, not a church service (audit 2026-11-03-i1-W3).
-ok(judge({ title: 'AI Brain Fry: Bypassing Digital Friction in Corporate Hiring - BOSTON/MASS' }).keep, 'Boston/Mass is a state, not a Mass');
-ok(judge({ title: 'CISO talk, Boston, Mass.' }).keep, 'Boston, Mass. is a state, not a Mass');
-ok(!judge({ title: 'Sunday Mass at St. Anne' }).keep, 'a church Mass is still off-topic');
-ok(!judge({ title: 'FREE Introduction to Inner Engineering with Meditation' }).keep, 'Isha "Inner Engineering" meditation dropped, whichever chapter hosts it');
-ok(!judge({ title: 'Co-Founder Speed Dating' }).keep, '"co-founder" is one signal, not two, so an off-topic title still loses');
-ok(judgeOrganiser({ name: 'Waterloo.dev', description: '' }, []).tech, 'a .dev organiser name reads as tech');
-ok(!judge({ title: 'Real Estate Investor Pitch Night' }).keep, 'real-estate investing dropped even beside pitch words');
-ok(judge({ title: 'Proptech founders night: AI meets real estate' }).keep, 'proptech still kept');
 
 console.log('\nGuild.host');
 {
@@ -512,6 +541,11 @@ console.log('\nBevy');
   ok(!takenDown(rec, daily), 'daily run: bevy not read, its upcoming events kept');
   ok(takenDown(rec, new Set([...daily, 'bevy'])), 'weekly run read bevy in full: an event missing from it was taken down');
   ok(!takenDown({ ...rec, feed_via: '' }, new Set(['bevy'])), 'no feed_via (a discovery hit): never taken down');
+  // MLH, Devpost and confs.tech return an empty list when their request fails.
+  const held = [{ feed_via: 'mlh', next_date: '2027-01-01' }, { feed_via: 'mlh', next_date: '2027-02-01' }];
+  ok(!emptyReadVouches('mlh', 0, held), 'an empty read of a source that held events proves nothing: not counted as read');
+  ok(emptyReadVouches('mlh', 3, held) && emptyReadVouches('mlh', 0, []), 'a read with events, or of a source that held none, counts');
+  ok(!emptyReadVouches('luma-area:Toronto', 0, [{ feed_via: 'luma-area:Toronto' }]), 'an empty city search of a city that held events proves nothing either');
 }
 
 console.log('\nEmbedded JSON');
@@ -538,6 +572,263 @@ console.log('\nRun health');
   ok(!health([entry('2026-10-15', false, { hackclub: 11 })], entry('2026-10-25', false, { hackclub: 5 })).some((x) => /fell/.test(x)),
     'a small source wobbling is not a warning');
   ok(health([daily], entry('2026-10-25', false, daily.bySource, 3)).some((x) => /3 source\(s\) failed/.test(x)), 'failed sources are counted');
+}
+
+console.log('\nOrganisers');
+{
+  const list = [{ id: 'meetup:a', tech: true }, { id: 'meetup:b' }, { id: 'meetup:c', tech: false }, { id: 'luma-cal:cal-1', tech: true }];
+  ok(followed(list).map((o) => o.id).join() === 'meetup:a,luma-cal:cal-1', 'followed: only entries marked tech: true');
+  ok(calendarUrlFor('luma-cal:cal-XjMH') === 'https://api.lu.ma/ics/get?entity=calendar&id=cal-XjMH', 'a Luma calendar: its calendar address');
+  ok(calendarUrlFor('meetup:sf-python') === 'https://www.meetup.com/sf-python/events/ical/', 'a Meetup group: its events feed');
+  ok(calendarUrlFor('eventbrite:12345678') === 'https://www.eventbrite.com/o/12345678', 'an Eventbrite organiser: its page');
+  ok(calendarUrlFor('title:luma:Toronto:Happy Hour') === null, 'a stand-in ID has no calendar');
+  ok(calendarUrlFor('') === null && calendarUrlFor('tribe:x.org') === null, 'anything else has none to work out');
+  const made = organiserFromId('meetup:sf-python', { name: 'SF Python' });
+  ok(made.platform === 'meetup' && made.page === 'https://www.meetup.com/sf-python/' && made.url === calendarUrlFor('meetup:sf-python'),
+    'an organiser entry made from an ID can be read by step 1', JSON.stringify(made));
+  ok(organiserFromId('luma-cal:cal-1').platform === 'luma' && organiserFromId('eventbrite:9').platform === 'eventbrite',
+    'Luma and Eventbrite entries get their platform');
+
+  // sources-*.json proposals: a URL and no "tech": false marks the organiser tech; there are no bans.
+  const src = { id: 'meetup:sf-python', platform: 'meetup', url: 'https://www.meetup.com/sf-python/events/ical/', name: 'SF Python' };
+  const orgs = [{ id: 'meetup:sf-python', judged: { tech: 1, not_tech: 0 }, titles_seen: ['x'] }];
+  const marked = proposeOrganiser(orgs, src, { url: 'https://www.meetup.com/sf-python/', reason: 'big group' }, 'sources-dec01-d1.json', '2026-12-01');
+  ok(marked.result === 'marked' && orgs[0].tech === true && orgs[0].reason === 'proposed in sources-dec01-d1.json: big group'
+    && orgs[0].judged.tech === 1, 'a proposal marks a known organiser tech, keeping its tally', JSON.stringify(orgs[0]));
+  const fresh = [];
+  ok(proposeOrganiser(fresh, src, { url: 'x' }, 'sources-dec01-d1.json', '2026-12-01').result === 'added' && fresh[0]?.tech === true
+    && fresh[0].judged.tech === 0 && fresh[0].added === '2026-12-01', 'a proposal adds an unknown organiser, marked tech', JSON.stringify(fresh[0]));
+  const banList = [{ id: 'meetup:sf-python', tech: true }];
+  const ban = proposeOrganiser(banList, src, { url: 'x', tech: false, reason: 'all wine nights' }, 'sources-dec01-d1.json', '2026-12-01');
+  ok(ban.result === 'ignored' && /never banned/.test(ban.warning) && banList[0].tech === true, '"tech": false is ignored with a warning; the mark stays');
+  const judgeEach = [];
+  ok(proposeOrganiser(judgeEach, src, { url: 'x', judge_each: true }, 'f.json', '2026-12-01').result === 'ignored' && !judgeEach.length,
+    'a judge_each proposal is ignored: that mark no longer exists');
+  ok(proposeOrganiser(banList, src, { url: 'x' }, 'f.json', '2026-12-01').result === 'already', 'an organiser already marked is left alone');
+}
+
+console.log('\nLuma descriptions (fetched once)');
+{
+  const doc = { event: { api_id: 'evt-1' }, description_mirror: { type: 'doc', content: [
+    { type: 'paragraph', content: [{ type: 'text', text: 'Getting visitors   to your site' }, { type: 'text', text: ' is half the battle.' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: 'Bring\na laptop.' }] }] } };
+  ok(parseDescription(JSON.stringify(doc)) === 'Getting visitors to your site is half the battle. Bring a laptop.',
+    'the event description is read from Luma\'s document, whitespace collapsed', parseDescription(JSON.stringify(doc)));
+  const long = { description_mirror: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'word '.repeat(400) }] }] } };
+  ok(parseDescription(JSON.stringify(long)).length <= 600, 'capped at 600 characters', String(parseDescription(JSON.stringify(long)).length));
+  ok(parseDescription('<html><head><meta property="og:description" content="An  evening of   demos."></head></html>') === 'An evening of demos.',
+    'an event page falls back to its og:description');
+  ok(parseDescription('not json, not html') === '' && parseDescription('{"message":"error"}') === '', 'nothing readable: empty');
+
+  const fresh = { feed_source: 'luma', feed_id: 'luma:evt-abc' };
+  ok(needsDetails(fresh, undefined) === true, 'a new Luma event needs its description');
+  ok(needsDetails(fresh, { feed_id: 'luma:evt-abc', details_done: true }) === false, 'not when its previous record has details_done');
+  ok(needsDetails(fresh, { feed_id: 'luma:evt-abc' }) === true, 'a previous record without details_done: still needed');
+  ok(needsDetails({ feed_source: 'meetup', feed_id: 'meetup:1' }, undefined) === false, 'a Meetup event never');
+  ok(needsDetails({ feed_source: 'luma', feed_id: 'series:abc' }, undefined) === false, 'a Luma record with no event ID (a series) cannot be fetched');
+  // Review finding 2: an event its description shows is not tech is kept, locked not tech, so it is never fetched again.
+  const locked = lockNotTech({ ...fresh, name: 'Keychain Party', details_done: true }, { reason: 'context: non-tech yoga' }, '2026-12-01');
+  ok(locked.tech_decision === false && locked.decided_title === 'Keychain Party' && locked.details_done === true
+    && /context: non-tech yoga/.test(locked.decision_reason) && needsDetails(fresh, locked) === false,
+    'dropped on its fetched description: kept as not tech, and not fetched on the next run', JSON.stringify(locked));
+}
+
+console.log('\nStep 1 writes data/events.json (mergeRun)');
+{
+  const TODAY = '2026-12-01';
+  const base = { type: 'workshop', topics: [], region: 'Ontario', country: 'Canada', venue: '', cadence: 'one-off', month: 'December',
+    next_date_end: '', last_date: '', status: 'upcoming', attendance: '', cost: 'free', audience: '', description: 'Listed on Luma by X.' };
+  const hand = { ...base, name: 'Hack Canada', city: 'Toronto', type: 'hackathon', cadence: 'annual', month: 'January', next_date: '2027-01-08',
+    url: 'https://hackcanada.org/', source: 'https://hackcanada.org/', description: 'A student hackathon.',
+    hand_checked: true, needs_curator: '', page_seen: '', tech_decision: true, decided_title: 'Hack Canada', decided_on: '2026-11-30',
+    decision_reason: 'kept before the new workflow', details_done: true };
+  // A run record, as section 6 of run.mjs builds it: no decision yet.
+  const rec = (o) => ({ ...base, city: 'Toronto', next_date: '2026-12-10', url: `https://luma.com/${o.feed_id}`, source: `https://luma.com/${o.feed_id}`,
+    feed_source: 'luma', feed_via: 'luma-area:Toronto', feed_organiser: 'X', feed_relevance: 'title: hint ai', feed_organiser_id: 'luma-cal:cal-1',
+    feed_first_seen: TODAY, feed_last_seen: TODAY, ...o });
+  const locked = (o) => ({ ...rec(o), feed_first_seen: '2026-11-01', feed_last_seen: '2026-11-30', tech_decision: true, decided_title: o.name,
+    decided_on: '2026-11-30', decision_reason: 'kept before the new workflow', details_done: true });
+  const seen = new Set(['luma-area:Toronto', 'luma:Toronto']);
+  const merge = (prev, run, opts = {}) => mergeRun(prev, run, { seenSources: seen, today: TODAY, ...opts });
+  const byId = (events) => Object.fromEntries(events.map((e) => [e.feed_id || e.name, e]));
+
+  const previous = [hand, locked({ name: 'AI Night', feed_id: 'luma:evt-1', description: 'A night of AI demos.' })];
+  const run = [rec({ name: 'AI Night', feed_id: 'luma:evt-1' }), rec({ name: 'Keychain Party', feed_id: 'luma:evt-2', feed_relevance: 'no term in title or context' })];
+  const first = merge(previous, run);
+  const second = merge(first.events, run);
+  ok(JSON.stringify(second.events) === JSON.stringify(first.events) && !second.unlocked.length, 'two runs: second run changes nothing');
+  const ai = byId(first.events)['luma:evt-1'];
+  ok(ai.tech_decision === true && ai.decided_on === '2026-11-30' && ai.feed_first_seen === '2026-11-01' && ai.details_done === true,
+    'the lock, first-seen date and details_done are carried forward by feed_id', JSON.stringify(ai));
+  ok(ai.description === 'A night of AI demos.', 'a fetched description is kept when the read brings only the stand-in');
+  ok(!('tech_decision' in byId(first.events)['luma:evt-2']), 'a new event arrives undecided');
+  ok(JSON.stringify(byId(first.events)['Hack Canada']) === JSON.stringify(hand), 'hand-checked records are byte-identical after merge');
+  ok(first.events.filter((e) => e.feed_id === 'luma:evt-1').length === 1, 'no duplicate events');
+
+  // A source that failed this run: its events are kept, locks and all.
+  const calEvent = locked({ name: 'Rust Meetup', feed_id: 'luma:evt-9', feed_via: 'luma-cal:cal-7', next_date: '2026-12-20' });
+  const failed = merge([hand, calEvent], run, { seenSources: new Set(['luma-area:Toronto']) });
+  const kept = byId(failed.events)['luma:evt-9'];
+  ok(kept && kept.tech_decision === true && kept.decided_title === 'Rust Meetup', 'failed source keeps its events and locks');
+  const read = merge([hand, calEvent], run, { seenSources: new Set(['luma-area:Toronto', 'luma-cal:cal-7']) });
+  ok(!byId(read.events)['luma:evt-9'], 'a source read in full without the event: taken down');
+
+  // A series keeps its ID across runs; its lock survives the next session moving on.
+  const series = locked({ name: 'Code & Coffee #41', feed_id: 'series:abc', cadence: 'weekly', next_date: '2026-12-03', decision_reason: 'judged tech: devs' });
+  const moved = merge([hand, series], [rec({ name: 'Code & Coffee #42', feed_id: 'series:abc', cadence: 'weekly', next_date: '2026-12-10' })]);
+  const s2 = byId(moved.events)['series:abc'];
+  ok(s2.tech_decision === true && s2.next_date === '2026-12-10' && !moved.unlocked.length, 'series keeps its lock when its next date moves', JSON.stringify(s2));
+
+  // F1: a different title removes the lock.
+  const renamed = merge(previous, [rec({ name: 'Wine Night', feed_id: 'luma:evt-1' })]);
+  const w = byId(renamed.events)['luma:evt-1'];
+  ok(renamed.unlocked.includes('luma:evt-1') && !('tech_decision' in w) && !('decided_title' in w) && !('decision_reason' in w),
+    'title change: unlocked, and the record has no tech_decision', JSON.stringify(renamed.unlocked));
+
+  // Boards and marked organisers are decided by step 1 itself.
+  const org = merge([hand], [rec({ name: 'Founders Poker', feed_id: 'luma:evt-5', feed_relevance: 'organiser marked tech' }),
+    rec({ name: 'Wine Tasting', feed_id: 'mlh:1', feed_source: 'mlh', feed_relevance: 'tech board' })]);
+  ok(byId(org.events)['luma:evt-5'].tech_decision === true && byId(org.events)['luma:evt-5'].decision_reason === 'organiser marked tech'
+    && byId(org.events)['luma:evt-5'].decided_title === 'Founders Poker', 'marked-organiser record gets tech_decision: true');
+  ok(byId(org.events)['mlh:1'].tech_decision === true && byId(org.events)['mlh:1'].decision_reason === 'tech board', 'a board record gets tech_decision: true');
+  const orgAgain = merge(org.events, [rec({ name: 'Founders Poker', feed_id: 'luma:evt-5', feed_relevance: 'organiser marked tech' }),
+    rec({ name: 'Wine Tasting', feed_id: 'mlh:1', feed_source: 'mlh', feed_relevance: 'tech board' })], { today: '2026-12-02' });
+  ok(byId(orgAgain.events)['luma:evt-5'].decided_on === TODAY, 'a standing board or organiser decision keeps its date');
+
+  // A script copy of a hand-checked event is dropped; the hand-checked one wins.
+  const twin = merge([hand], [rec({ name: 'Hack Canada', feed_id: 'luma:evt-7', url: 'https://hackcanada.org/' })]);
+  ok(twin.events.length === 1 && twin.events[0].hand_checked, 'a script record duplicating a hand-checked event is dropped');
+
+  // Held events stay 60 days under Past, then go.
+  const held = locked({ name: 'Old Night', feed_id: 'luma:evt-old', next_date: '2026-11-20' });
+  const gone = locked({ name: 'Older Night', feed_id: 'luma:evt-older', next_date: '2026-09-01' });
+  const past = merge([hand, held, gone], []);
+  ok(byId(past.events)['luma:evt-old']?.status === 'past' && !byId(past.events)['luma:evt-older'], 'a held event stays as past for 60 days, then expires');
+
+  // Protection: step 1 refuses to save a hand-checked record changed outside an op.
+  const changed = [{ ...hand, next_date: '2027-02-01' }];
+  const errs = checkHandChecked([hand], changed, []);
+  ok(errs.length === 1 && /Hack Canada/.test(errs[0]), 'protection reports a hand-checked record changed outside an op', errs.join(' | '));
+  ok(!checkHandChecked([hand], changed, [{ action: 'update', name: 'Hack Canada', city: 'Toronto' }]).length, 'the same change through an op is allowed');
+  ok(!checkHandChecked([hand], [{ ...hand, needs_curator: 'page changed', page_seen: '2026-12-01 abc' }], []).length,
+    'needs_curator and page_seen are bookkeeping, written directly');
+  ok(checkHandChecked([hand], [], []).some((x) => /missing/.test(x)), 'a hand-checked record gone without an op is reported');
+  ok(!first.protectionErrors.length, 'mergeRun reports no protection errors when hand-checked records pass through');
+
+  // Review finding 1: identity carries the region (Manhattan, Kansas is not New York).
+  const ksHand = { ...hand, name: 'Bank Tech Showcase', city: 'Manhattan', region: 'Kansas', country: 'United States' };
+  ok(!checkHandChecked([ksHand], [{ ...ksHand, next_date: '' }], [{ action: 'update', name: ksHand.name, city: 'Manhattan', region: 'Kansas',
+    match: { name: ksHand.name, city: 'Manhattan', region: 'Kansas' } }]).length, 'a Manhattan, Kansas change through an op is allowed');
+
+  // Review finding 4: the tally mark travels with the event, through an unlock.
+  const tallied = { ...locked({ name: 'AI Night', feed_id: 'luma:evt-1' }), tallied: 'tech' };
+  const retitled = byId(merge([hand, tallied], [rec({ name: 'AI Night (sold out)', feed_id: 'luma:evt-1' })]).events)['luma:evt-1'];
+  ok(!('tech_decision' in retitled) && retitled.tallied === 'tech', 'an unlocked event keeps the record that it was already counted', JSON.stringify(retitled));
+
+  // Review finding 6: one event moving between a single listing and a series keeps its lock, and is not listed twice.
+  const single = locked({ name: 'Code & Coffee', feed_id: 'luma:evt-cc', feed_organiser: 'Devs TO', decision_reason: 'AI tech pass: devs' });
+  const toSeries = merge([hand, single], [rec({ name: 'Code & Coffee', feed_id: 'series:cc', cadence: 'weekly', feed_organiser: 'Devs TO' })],
+    { turnedAway: new Set(['luma:evt-cc']) });
+  ok(byId(toSeries.events)['series:cc']?.tech_decision === true && !byId(toSeries.events)['luma:evt-cc'],
+    'a single that becomes a series keeps its lock', JSON.stringify(byId(toSeries.events)['series:cc']));
+  const ser = locked({ name: 'Code & Coffee #5', feed_id: 'series:cc', cadence: 'weekly', feed_organiser: 'Devs TO', feed_via: '', next_date: '2026-12-08' });
+  const toSingle = merge([hand, ser], [rec({ name: 'Code & Coffee #6', feed_id: 'luma:evt-c6', feed_organiser: 'Devs TO', next_date: '2026-12-15' })],
+    { seenSources: new Set() });
+  ok(byId(toSingle.events)['luma:evt-c6']?.tech_decision === true && !byId(toSingle.events)['series:cc'],
+    'a series listed as one session keeps its lock, and the carried series row is dropped', toSingle.events.map((e) => e.feed_id).join());
+  const other = merge([hand, locked({ name: 'Code & Coffee', feed_id: 'luma:evt-x', feed_organiser: 'Someone else' })],
+    [rec({ name: 'Code & Coffee', feed_id: 'luma:evt-y', feed_organiser: 'Devs TO' })]);
+  ok(!('tech_decision' in byId(other.events)['luma:evt-y']), 'another organiser\'s same title does not lend its lock');
+}
+
+console.log('\nHand-checked refresh (refreshOne)');
+{
+  const TODAY = '2026-12-01';
+  const filler = '<p>' + 'Join builders from across the region for talks, workshops and a hackathon. '.repeat(10) + '</p>';
+  const page = (inner) => `<html><head><title>Hack Canada</title></head><body>${filler}${inner}</body></html>`;
+  const withDate = page('<p>January 8, 2027 at Myhal Centre</p>');
+  const hc = { name: 'Hack Canada', city: 'Toronto', cadence: 'annual', status: 'upcoming', next_date: '2027-01-08', next_date_end: '2027-01-10',
+    last_date: '2026-03-06', url: 'https://hackcanada.org/', hand_checked: true, needs_curator: '' };
+  const seenAs = (body) => fingerprint(body, '2026-11-30');
+
+  const same = refreshOne({ ...hc, page_seen: seenAs(withDate) }, withDate, TODAY);
+  ok(same.op === null && !same.needs_curator && same.page_seen === null, 'unchanged fingerprint: no op, no flag', JSON.stringify(same));
+  ok(/^2026-11-30 [0-9a-f]{40}$/.test(seenAs(withDate)), 'page_seen is the date and a sha1 of the readable text', seenAs(withDate));
+
+  const confirmed = refreshOne({ ...hc, page_seen: '2026-11-01 0000' }, withDate, TODAY);
+  ok(confirmed.op === null && !confirmed.needs_curator && confirmed.page_seen?.startsWith(`${TODAY} `),
+    'changed page still showing the known date: confirmed, fingerprint updated', JSON.stringify(confirmed));
+
+  const held = refreshOne({ ...hc, next_date: '2026-11-20', next_date_end: '2026-11-22', page_seen: seenAs(withDate) }, withDate, TODAY);
+  ok(held.op?.action === 'update' && held.op.set.last_date === '2026-11-20' && held.op.set.next_date === '' && held.op.set.next_date_end === ''
+    && held.op.set.status === 'recurring-tbd', 'rollover when next_date < today', JSON.stringify(held.op));
+  const oneOff = refreshOne({ ...hc, cadence: 'one-off', next_date: '2026-11-20', next_date_end: '', page_seen: '' }, '', TODAY);
+  ok(oneOff.op?.set.status === 'past', 'a one-off rolls over to past, whatever the page', JSON.stringify(oneOff.op));
+  ok(oneOff.op.match.name === 'Hack Canada' && oneOff.op.reason, 'the rollover is an ordinary update op with a reason');
+  // Review finding 3: a page that changed by the rollover run may announce the next edition.
+  const heldChanged = refreshOne({ ...hc, next_date: '2026-11-20', next_date_end: '2026-11-22', page_seen: '2026-11-01 0000' }, withDate, TODAY);
+  ok(heldChanged.op?.set.status === 'recurring-tbd' && /^rolled over; page changed/.test(heldChanged.needs_curator || ''),
+    'rollover on a changed page: rolled over and sent to a curator to look for the next edition', JSON.stringify(heldChanged.needs_curator));
+  ok(held.needs_curator === null, 'rollover on an unchanged page: nothing for a curator');
+
+  const ld = page('<script type="application/ld+json">{"@type":"Event","name":"Hack Canada","startDate":"2027-01-15","endDate":"2027-01-17"}</script><p>Dates soon</p>');
+  const moved = refreshOne({ ...hc, page_seen: '2026-11-01 0000' }, ld, TODAY);
+  ok(moved.op?.action === 'update' && moved.op.set.next_date === '2027-01-15' && moved.op.set.next_date_end === '2027-01-17' && !moved.needs_curator,
+    'JSON-LD new date: update op', JSON.stringify(moved.op));
+
+  const noDate = page('<p>Sponsors wanted. Dates to be announced.</p>');
+  const changed = refreshOne({ ...hc, page_seen: '2026-11-01 0000' }, noDate, TODAY);
+  ok(changed.op === null && /^page changed: /.test(changed.needs_curator || '') && changed.page_seen?.startsWith(TODAY),
+    'changed page without the date: needs_curator set', JSON.stringify(changed));
+  const tbd = refreshOne({ ...hc, next_date: '', next_date_end: '', status: 'recurring-tbd', page_seen: '2026-11-01 0000' }, ld, TODAY);
+  ok(tbd.op === null && /2027-01-15/.test(tbd.needs_curator || ''), 'an event with no date: a JSON-LD date goes to a curator, not straight in', JSON.stringify(tbd));
+
+  const stub = refreshOne({ ...hc, page_seen: '2026-11-01 0000' }, '<html>captcha</html>', TODAY);
+  ok(stub.op === null && stub.needs_curator === 'page could not be read' && stub.page_seen === null, 'stub body: needs_curator "page could not be read"');
+
+  const cleared = refreshOne({ ...hc, page_seen: '', needs_curator: 'page could not be read' }, withDate, TODAY);
+  ok(cleared.needs_curator === '', 'a page that could not be read, read now: its "could not be read" flag is cleared', JSON.stringify(cleared));
+  const kept = refreshOne({ ...hc, page_seen: seenAs(withDate), needs_curator: 'page changed: x' }, withDate, TODAY);
+  ok(kept.needs_curator === null, 'any other flag stays until a curator resolves it');
+  const first = refreshOne({ ...hc, page_seen: '' }, noDate, TODAY);
+  ok(first.op === null && !first.needs_curator && first.page_seen?.startsWith(TODAY), 'first visit: records the page, sends nothing to a curator', JSON.stringify(first));
+
+  const trimmed = trimPage(ld);
+  ok(trimmed.length < ld.length && jsonLdEvents(trimmed, TODAY)[0]?.start === '2027-01-15' && fingerprint(trimmed, TODAY) === fingerprint(ld, TODAY),
+    'a page is cached trimmed: its JSON-LD and readable text, same fingerprint');
+}
+
+console.log('\nStep 1 flags (review finding 5)');
+{
+  const cities = ['Toronto', 'Ottawa', 'San Francisco'];
+  const p = (...a) => parseRunArgs(a, cities);
+  const all = p('--discover', '--dry-run', '--no-details', '--city=Toronto,San Francisco', '--handchecked-limit=5');
+  ok(!all.error && all.discover && all.dryRun && all.noDetails && [...all.cities].join() === 'Toronto,San Francisco' && all.handcheckedLimit === 5,
+    'every flag is read', JSON.stringify({ ...all, cities: [...all.cities] }));
+  ok(!p().error && p().handcheckedLimit === Infinity && p().cities.size === 0, 'no flags: every city, every hand-checked event');
+  ok(p('--handchecked-limit=0').handcheckedLimit === 0, '--handchecked-limit=0 refreshes none');
+  ok(/unknown/i.test(p('--dryrun').error || ''), 'a misspelt flag is an error, not a full run that writes', p('--dryrun').error);
+  ok(/unknown/i.test(p('--city', 'Toronto').error || ''), '"--city Toronto" (no =) is an error');
+  ok(/whole number/.test(p('--handchecked-limit').error || '') && /whole number/.test(p('--handchecked-limit=').error || '')
+    && /whole number/.test(p('--handchecked-limit=2.5').error || ''), 'a limit that is not a whole number is an error');
+  ok(/Torotno/.test(p('--city=Torotno').error || ''), 'a city not in cities.json is an error, named');
+}
+
+console.log('\nTerm matcher');
+{
+  const L = loadLists();
+  const c = (t) => classifyText(t, L);
+  ok(c('AI Agent for Real Estate').verdict === 'sure' && c('AI Agent for Real Estate').sure.includes('ai agent'),
+    'a phrase is sure where its first word alone is a hint (longest match wins)', JSON.stringify(c('AI Agent for Real Estate')));
+  const fy = c('Founders Yoga Morning');
+  ok(fy.verdict === 'drop' && fy.hint.includes('founders') && fy.nontech.includes('yoga'), 'hint + non-tech: drop', JSON.stringify(fy));
+  ok(c('Yoga Founders Software Product Event').verdict === 'sure', 'a sure term keeps, whatever else the title says');
+  ok(c('AI Night').verdict === 'hint', 'a hint alone: hint');
+  const dy = c('Donation Yoga Class');
+  ok(dy.verdict === 'drop' && dy.hint.length === 0, 'non-tech only: drop', JSON.stringify(dy));
+  ok(c('Keychain Party').verdict === 'none', 'no term from any list: none');
+  ok(c('Claude Code Meetup').verdict === 'sure' && c('Claude').verdict === 'hint', '"claude code" is sure, "claude" a hint');
+  ok(!c('Said hello').hint.includes('ai'), 'matching is whole-word: "said" holds no "ai"');
 }
 
 console.log(failed ? `\n${failed} CHECK(S) FAILED` : `\nALL ${passed} FEED CHECKS PASSED`);

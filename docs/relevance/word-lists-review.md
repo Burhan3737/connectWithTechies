@@ -1,6 +1,6 @@
 # Tech-word lists v2: review
 
-*2026-11-28. Revises `word-lists-draft.md`. The lists themselves are in `docs/relevance/word-lists.json`. Nothing is wired into the code yet. The scripts behind every number are in `.agentTempWork/wl2/`: `lists.mjs` holds the lists, `engine2.mjs` is the matcher (no false-friends step), `sim.mjs` runs the simulation and `gen.mjs` writes the JSON.*
+*2026-11-28. Revises `word-lists-draft.md`. The lists themselves are in `data/feeds/word-lists.json` (moved from `docs/relevance/` on 2026-11-30, when they were wired into step 1 through `scripts/feeds/lib/terms.mjs`). The scripts behind every number are in `.agentTempWork/wl2/`: `lists.mjs` holds the lists, `engine2.mjs` is the matcher (no false-friends step), `sim.mjs` runs the simulation and `gen.mjs` writes the JSON.*
 
 **The rule these lists feed (unchanged).** A title with a SURE term is kept. A title whose only tech terms are HINTs is kept, unless it also has a NON-TECH term, in which case it is dropped. A title with no tech term is not judged here. The longest matching phrase wins over the shorter terms inside it, across all three lists. There is no false-friends list.
 

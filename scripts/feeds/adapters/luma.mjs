@@ -41,6 +41,12 @@ export function toEvent(x, cal) {
     venue: g.address || '',
     online: ev.location_type === 'online',
     cost: x.ticket_info?.is_free ? 'free' : (x.ticket_info ? 'paid' : 'varies'),
+    // Context for the tech check, which the city search carries with every event
+    // and a calendar read does not: the hosts and featured guests by name, the
+    // host calendar's short description and the number going.
+    hosts: [...new Set([...(x.hosts || []), ...(x.featured_guests || [])].map((h) => String(h?.name || '').trim()).filter(Boolean))],
+    calendarDescription: String(x.calendar?.description_short || '').trim(),
+    guestCount: Number.isFinite(x.guest_count) ? x.guest_count : null,
   };
 }
 

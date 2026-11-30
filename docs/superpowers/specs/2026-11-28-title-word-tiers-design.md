@@ -467,7 +467,7 @@ Organiser tech marks: see "Organiser tech marks".
   non-tech; open mic and comedy are not non-tech; "coding" is a hint.
 - Individual term placements (companies, tools, startup vocabulary) are decided by an
   agent from the general criteria, and reviewed by the maintainer as principles. Lists:
-  `docs/relevance/word-lists.json`; review: `docs/relevance/word-lists-review.md`.
+  `data/feeds/word-lists.json` (moved from `docs/relevance/`, 2026-11-30); review: `docs/relevance/word-lists-review.md`.
 
 ## Approaches considered
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Data-quality audit over data/events.json.
- * Run after `npm run build:data`. Reports the things a review cycle should look at:
+ * Run after `npm run refresh` (or `npm run apply`). Reports the things a review cycle should look at:
  * near-duplicate names, suspicious URLs, thin coverage, date sanity, field gaps.
  */
 import { readFileSync } from 'node:fs';
@@ -12,10 +12,10 @@ import { today as todayInDirectory } from '../../scripts/lib/today.mjs';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const data = JSON.parse(readFileSync(join(ROOT, 'data', 'events.json'), 'utf8'));
 const { generated_on } = data;
-// This audits the curated research. Feed rows (feed_source) are one-off events
+// This audits the hand-checked events. Script-collected rows are one-off events
 // re-read from their sources on every feed run; repeats of a weekly meetup's
 // name would drown the duplicate checks, so they are counted, not audited.
-const events = data.events.filter((e) => !e.feed_source);
+const events = data.events.filter((e) => e.hand_checked === true);
 const feedCount = data.events.length - events.length;
 
 const today = todayInDirectory();

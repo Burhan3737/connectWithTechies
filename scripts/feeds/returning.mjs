@@ -30,9 +30,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { today } from '../lib/today.mjs';
 import { knownCity, region } from './lib/geo.mjs';
+import { readEvents } from '../lib/events-file.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const RAW = join(ROOT, 'data', 'raw');
 const REVIEW = join(ROOT, 'data', 'review');
 const OUT = join(REVIEW, 'RETURNING.tsv');
 
@@ -100,16 +100,17 @@ export function ownHost(url) {
 /* ---- coverage ---------------------------------------------------------- */
 
 /**
- * What we already have, as names and hosts. A curated record counts whatever
- * its dates — the ledger keeps it checked. A feed record counts only if it is
- * still to come: the feed keeps past events for a while (KEEP_PAST_DAYS in
- * run.mjs), so last year's Devpost or MLH edition sits in feed.json under the
- * same name and link as the candidate itself, and would cover it.
+ * What we already have, as names and hosts. A hand-checked record counts
+ * whatever its dates — step 1 refreshes it every run. A script-collected record
+ * (no hand_checked) counts only if it is still to come: step 1 keeps past
+ * events for a while (lib/merge.mjs), so last year's Devpost or MLH edition
+ * sits in data/events.json under the same name and link as the candidate
+ * itself, and would cover it.
  */
 export function coverageIndex(records, now = today()) {
   const names = new Set(), squashed = new Set(), hosts = new Set();
   for (const r of records) {
-    if (r.feed_source && (r.next_date_end || r.next_date || '') < now) continue;
+    if (r.hand_checked !== true && (r.next_date_end || r.next_date || '') < now) continue;
     const core = coreName(r.name);
     if (core && !genericCore(core)) { names.add(core); squashed.add(core.replace(/ /g, '')); }
     const h = ownHost(r.url);
@@ -186,8 +187,8 @@ export function monthsBefore(iso, months) {
 }
 
 /**
- * editions: { source: events[] } from the adapters. records: every data/raw
- * record. logs: parsed discovery logs. Returns the rows and the counts.
+ * editions: { source: events[] } from the adapters. records: every event in
+ * data/events.json. logs: parsed discovery logs. Returns the rows and the counts.
  */
 export function returning({ editions, records, logs, now = today() }) {
   const since = monthsBefore(now, 18);
@@ -249,14 +250,7 @@ export function toTsv(rows) {
 
 /* ---- run --------------------------------------------------------------- */
 
-function readRecords() {
-  const out = [];
-  for (const f of readdirSync(RAW).filter((f) => f.endsWith('.json'))) {
-    const list = JSON.parse(readFileSync(join(RAW, f), 'utf8'));
-    if (Array.isArray(list)) out.push(...list);
-  }
-  return out;
-}
+const readRecords = () => readEvents().events;
 
 // An unreadable log throws: a lost verdict would put a settled candidate back on the list.
 export const readLogs = () => readdirSync(REVIEW).filter((f) => /^discover-.*\.json$/.test(f))

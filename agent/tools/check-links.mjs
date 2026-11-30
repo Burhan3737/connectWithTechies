@@ -14,9 +14,9 @@ import { fileURLToPath } from 'node:url';
 import { today as todayInDirectory } from '../../scripts/lib/today.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-// Curated rows only: feed rows (feed_source) are re-read from their source by
+// Hand-checked rows only: script-collected rows are re-read from their source by
 // scripts/feeds/run.mjs, which is their verification.
-const events = JSON.parse(readFileSync(join(ROOT, 'data', 'events.json'), 'utf8')).events.filter((e) => !e.feed_source);
+const events = JSON.parse(readFileSync(join(ROOT, 'data', 'events.json'), 'utf8')).events.filter((e) => e.hand_checked === true);
 const REPORT = join(ROOT, 'data', 'link-report.json');
 
 const CONCURRENCY = Number(process.env.CONCURRENCY || 8);
