@@ -103,7 +103,8 @@ lists `failedSources` and `warnings`.
 **Then look at what the tech check did**, from `data/feeds/last-run.json`:
 
 - `counts` — how each event was kept or dropped (`board`, `organiser`, `title_sure`,
-  `title_hint`, `context`, `undecided`, `dropped_title`, `dropped_context`).
+  `title_hint`, `title_mixed` (hint + non-tech, sent to the AI pass), `context`,
+  `context_mixed`, `undecided`, `dropped_title`, `dropped_context`).
 - `samples.dropped` — a sample of what the check rejected, each with its reason
   ("hint founders + non-tech yoga"). Mostly right, but look for real tech events in it.
   Their organiser can be followed with a `data/review/sources-<pass>.json` entry; a word

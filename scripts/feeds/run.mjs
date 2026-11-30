@@ -79,7 +79,7 @@ const organisers = readOrganisers();
 const cityList = readCities();
 const LISTS = loadLists();
 const report = { run_on: TODAY, discover: DISCOVER, bySource: {}, dropped: {}, samples: { kept: [], dropped: [] },
-  counts: { board: 0, organiser: 0, title_sure: 0, title_hint: 0, context: 0, undecided: 0, dropped_title: 0, dropped_context: 0 },
+  counts: { board: 0, organiser: 0, title_sure: 0, title_hint: 0, title_mixed: 0, context: 0, context_mixed: 0, undecided: 0, dropped_title: 0, dropped_context: 0 },
   newOrganisers: [], warnings: [], failedSources: [] };
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 

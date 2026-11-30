@@ -46,7 +46,13 @@ event in with no check; every other organiser's events go through the title rule
 2. From a tech-only board (MLH, Devpost, confs.tech…) or an organiser marked tech:
    **keep, no title check.**
 3. Title has a sure term: **keep**.
-4. Title has hint terms and a non-tech term: **drop**. Reason names both terms.
+4. Title has hint terms and a non-tech term: **keep, and leave it to the AI tech pass**
+   (revised by the maintainer, 2026-11-30; it was "drop"). Counted as `title_mixed`; the
+   reason names both terms. An accuracy test found 9 real tech-community socials (a
+   founders' run club, a chess night run by an AI company) dropped by the old rule, and an
+   organiser that only runs socials could then never reach the AI pass or earn a mark.
+   The same applies to the context (`context_mixed`). See
+   `docs/superpowers/reports/2026-11-30-accuracy-test.md`.
 5. Title has hint terms only: **keep**.
 6. Title has no tech term and a non-tech term: **drop**.
 7. Title has no term from any list: **keep** (undecided). There is no label on the

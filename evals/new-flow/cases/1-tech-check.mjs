@@ -137,17 +137,17 @@ export default {
       },
     },
     {
-      id: '1.11', title: 'marked organiser skips the title check; unmarked, the same title drops by title',
-      source: 'spec "Decision order" steps 2 and 4; "Organiser tech marks"',
+      id: '1.11', title: 'marked organiser skips the title check; unmarked, hint + non-tech is kept (mixed) for the AI pass',
+      source: 'spec "Decision order" steps 2 and 4 (revised 2026-11-30: hint + non-tech goes to the AI pass); "Organiser tech marks"',
       async run() {
         const j = await judge();
         const e = { title: 'Startup Founders Poker Night', description: '', calendarDescription: '', hosts: [] };
         const a = j(e, { organiserIsTech: true });
         const b = j(e, { organiserIsTech: false });
         const reasonOk = /poker/i.test(b?.reason || '') && /(founders|startup)/i.test(b?.reason || '');
-        return result(a?.keep === true && a.by === 'organiser' && b?.keep === false && b.by === 'title' && reasonOk,
-          'marked: keep by organiser; unmarked: drop by title, reason names poker and founders/startup',
-          `marked: ${showJ(a)} | unmarked: ${showJ(b)}`);
+        return result(a?.keep === true && a.by === 'organiser' && b?.keep === true && b.mixed === true && !b.undecided && b.by === 'title' && reasonOk,
+          'marked: keep by organiser; unmarked: keep by title, mixed, reason names poker and founders/startup',
+          `marked: ${showJ(a)} | unmarked: ${showJ(b)} mixed=${b?.mixed}`);
       },
     },
     {
@@ -174,14 +174,14 @@ export default {
       },
     },
     {
-      id: '1.14', title: 'undecided title: non-tech context drops, hint + non-tech context drops',
-      source: 'spec "More context per event" (same rule applied to the context)',
+      id: '1.14', title: 'undecided title: non-tech context drops; hint + non-tech context is kept (mixed) for the AI pass',
+      source: 'spec "More context per event" (same rule applied to the context; revised 2026-11-30)',
       async run() {
         const j = await judge();
         const a = j({ title: 'Sunday Social', description: 'Morning yoga, then the run club', calendarDescription: '', hosts: [] });
         const b = j({ title: 'Weekend Meetup', description: 'A founders yoga retreat', calendarDescription: '', hosts: [] });
-        return result(a?.keep === false && a.by === 'context' && b?.keep === false && b.by === 'context',
-          'both drop by context', `A: ${showJ(a)} | B: ${showJ(b)}`);
+        return result(a?.keep === false && a.by === 'context' && b?.keep === true && b.mixed === true && b.by === 'context',
+          'A drops by context; B keeps by context, mixed', `A: ${showJ(a)} | B: ${showJ(b)} mixed=${b?.mixed}`);
       },
     },
     {

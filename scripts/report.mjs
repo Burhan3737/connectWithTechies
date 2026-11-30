@@ -59,7 +59,7 @@ const run = readJson(join(ROOT, 'data', 'feeds', 'last-run.json'), {});
 if (run.run_on) {
   const c = run.counts || {};
   cycle.push(`**Step 1** (${run.run_on}${run.discover ? ', with --discover' : ''}): ${run.totals?.candidates ?? '?'} collected, ` +
-    `kept by sure terms ${c.title_sure ?? 0}, by hint terms ${c.title_hint ?? 0}, by context ${c.context ?? 0}, ` +
+    `kept by sure terms ${c.title_sure ?? 0}, by hint terms ${c.title_hint ?? 0}, by hint + non-tech terms ${(c.title_mixed ?? 0) + (c.context_mixed ?? 0)}, by context ${c.context ?? 0}, ` +
     `from tech boards ${c.board ?? 0}, from marked organisers ${c.organiser ?? 0}, kept as undecided ${c.undecided ?? 0}; ` +
     `dropped by title ${c.dropped_title ?? 0}, by context ${c.dropped_context ?? 0}. ` +
     `Re-judged after a title change: ${(run.unlocked || []).length}.`);

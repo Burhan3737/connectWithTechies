@@ -82,9 +82,9 @@ export default {
         const s2 = byFeedId(events, 'meetup:310001'), s3 = byFeedId(events, 'guild:eval-friday-social');
         const r = await applyD(events, fixtureOrganisers(), [dec(s2, true, 'startup founders demoing software'), dec(s3, false, 'a happy hour')], ids([s2, s3]));
         const a = byFeedId(r.events, 'meetup:310001'), b = byFeedId(r.events, 'guild:eval-friday-social');
-        const ok = r.applied.length === 2 && a?.tech_decision === true && a.decided_title === s2.name && a.decided_on === TODAY && a.decision_reason === 'startup founders demoing software'
-          && b?.tech_decision === false && b.decided_title === s3.name && b.decision_reason === 'a happy hour';
-        return result(ok, 'S2 true / S3 false, decided_title = name, decided_on today, decision_reason = the agent\'s reason',
+        const ok = r.applied.length === 2 && a?.tech_decision === true && a.decided_title === s2.name && a.decided_on === TODAY && String(a.decision_reason).includes('startup founders demoing software')
+          && b?.tech_decision === false && b.decided_title === s3.name && String(b.decision_reason).includes('a happy hour');
+        return result(ok, 'S2 true / S3 false, decided_title = name, decided_on today, decision_reason contains the agent\'s reason (the plan fixes no exact format)',
           `applied ${r.applied.length}; S2 ${short({ t: a?.tech_decision, title: a?.decided_title, on: a?.decided_on, why: a?.decision_reason }, 110)}; S3 ${short({ t: b?.tech_decision, why: b?.decision_reason }, 50)}`);
       },
     },

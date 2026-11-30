@@ -100,7 +100,8 @@ console.log('\nLuma');
   ok(keyFor({ title: 'x' }, { sourceIsTech: true }) === 'board' && keyFor({ title: 'x' }, { organiserIsTech: true }) === 'organiser',
     'counted: board, organiser');
   ok(keyFor({ title: 'Hackathon Weekend' }) === 'title_sure' && keyFor({ title: 'AI Night' }) === 'title_hint'
-    && keyFor({ title: 'Founders Yoga' }) === 'dropped_title', 'counted: title sure, hint, dropped');
+    && keyFor({ title: 'Founders Yoga' }) === 'title_mixed' && keyFor({ title: 'Donation Yoga Class' }) === 'dropped_title',
+    'counted: title sure, hint, mixed, dropped');
   ok(keyFor({ title: 'Runtime', calendarDescription: 'developers' }) === 'context' && keyFor({ title: 'Runtime', description: 'yoga' }) === 'dropped_context'
     && keyFor({ title: 'Runtime' }) === 'undecided', 'counted: context kept, context dropped, undecided');
 }
@@ -291,8 +292,17 @@ console.log('\nTech check');
   ok(board.keep && board.by === 'board', 'a tech board keeps any title', JSON.stringify(board));
   const marked = j({ title: 'Founders Poker Night' }, { organiserIsTech: true });
   ok(marked.keep && marked.by === 'organiser', 'an organiser marked tech keeps any title', JSON.stringify(marked));
+  // Hint + non-tech is sent on to the AI tech pass, not dropped (maintainer, 2026-11-30): a
+  // startup's run club and a yoga studio's class read alike to a word list.
   const unmarked = j({ title: 'Founders Poker Night' });
-  ok(!unmarked.keep && unmarked.by === 'title', 'the same title from anyone else: hint + non-tech drops', JSON.stringify(unmarked));
+  ok(unmarked.keep && !unmarked.undecided && unmarked.by === 'title' && unmarked.mixed,
+    'the same title from anyone else: hint + non-tech is kept for the AI pass', JSON.stringify(unmarked));
+  ok(countKey(unmarked) === 'title_mixed', 'hint + non-tech has its own count', countKey(unmarked));
+  const pureNon = j({ title: 'Donation Yoga Class' });
+  ok(!pureNon.keep && pureNon.by === 'title' && countKey(pureNon) === 'dropped_title', 'non-tech with no tech word: dropped', JSON.stringify(pureNon));
+  const ctxMixed = j({ title: 'Keychain Party', description: 'founders and yoga' });
+  ok(ctxMixed.keep && ctxMixed.by === 'context' && ctxMixed.mixed && countKey(ctxMixed) === 'context_mixed',
+    'no term in the title, hint + non-tech context: kept for the AI pass', JSON.stringify(ctxMixed));
   // The plan's fixture was 'Runtime by Modal', but "modal" is a hint in the v2 lists; 'Runtime' has no term.
   const modal = j({ title: 'Runtime', calendarDescription: 'AI infrastructure that developers love' });
   ok(modal.keep && modal.by === 'context' && !modal.undecided, 'a title with no term is decided by its context', JSON.stringify(modal));
