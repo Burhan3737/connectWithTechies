@@ -1,0 +1,28 @@
+{
+  "version": 0,
+  "date": "2026-12-04",
+  "_about": "Eval fixture: a tiny word list in the shape of data/feeds/word-lists.json. Deliberately small so the term-matcher cases do not depend on the real lists.",
+  "sure": [
+    { "term": "hackathon", "category": "fixture", "why": "fixture" },
+    { "term": "rust lang", "category": "fixture", "why": "fixture: a phrase that promotes the hint 'rust'" },
+    { "term": "machine learning", "category": "fixture", "why": "fixture" },
+    { "term": "ai agent", "category": "fixture", "why": "fixture: a phrase that promotes the hint 'ai'" },
+    { "term": "kubernetes", "category": "fixture", "why": "fixture" }
+  ],
+  "hint": [
+    { "term": "ai", "category": "fixture", "why": "fixture" },
+    { "term": "rust", "category": "fixture", "why": "fixture" },
+    { "term": "founders", "category": "fixture", "why": "fixture" },
+    { "term": "startup", "category": "fixture", "why": "fixture" },
+    { "term": "data", "category": "fixture", "why": "fixture" },
+    { "term": "builders", "category": "fixture", "why": "fixture" }
+  ],
+  "nontech": [
+    { "term": "yoga", "category": "fixture", "why": "fixture" },
+    { "term": "poker", "category": "fixture", "why": "fixture" },
+    { "term": "wine tasting", "category": "fixture", "why": "fixture" },
+    { "term": "run club", "category": "fixture", "why": "fixture" },
+    { "term": "teens", "category": "fixture", "why": "fixture" },
+    { "term": "knitting", "category": "fixture", "why": "fixture" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "_about": "Eval fixture: a minimal data/feeds/last-run.json so the report step has a cycle to summarise.",
+  "counts": { "board": 1, "organiser": 2, "title_sure": 3, "title_hint": 2, "context": 1, "undecided": 1, "dropped_title": 2, "dropped_context": 0 },
+  "dropped": { "not tech": 2 },
+  "samples": { "kept": [], "dropped": ["Riverside Wine Tasting [luma] — title: non-tech wine tasting"] },
+  "failedSources": [],
+  "health": [],
+  "totals": {}
+}
