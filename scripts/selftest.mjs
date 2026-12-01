@@ -20,6 +20,7 @@ import { diffEvents, changesMarkdown, historyRow, upsertHistory, delistings, saf
 import { canonPlace } from './lib/places.mjs';
 import { migrateEvents, migrateOrganisers } from './migrate/2026-11-new-flow.mjs';
 import { pending, batches, applyDecisions } from './tech-pass/lib.mjs';
+import { mergeRun } from './feeds/lib/merge.mjs';
 import { planCities, mergeSearched, candidateCities, TYPES } from '../agent/tools/discovery-plan.mjs';
 
 let failed = 0, passed = 0;
@@ -451,6 +452,13 @@ console.log('\nreport (sandboxed copy)');
     report('--since', root);
     const md2 = readFileSync(join(dir, 'data', 'review', 'CHANGES.md'), 'utf8');
     ok(/7 applied/.test(md2) && /2026-12-01-r2/.test(md2), 'the AI tech pass counts every round of a date', (md2.match(/\*\*AI tech pass.*$/m) || [''])[0]);
+    mkdirSync(join(dir, 'data', 'feeds'), { recursive: true });
+    writeFileSync(join(dir, 'data', 'feeds', 'last-run.json'), JSON.stringify({ run_on: '2026-12-01', totals: { candidates: 40 },
+      counts: { title_sure: 9, decided_sure: 7 }, marked: ['luma-cal:cal-a'] }));
+    report('--since', root);
+    const md3 = readFileSync(join(dir, 'data', 'review', 'CHANGES.md'), 'utf8');
+    ok(/decided tech on a sure title term: 7 \(skip the AI pass\); organisers marked from these: 1/.test(md3),
+      'the report shows how many events step 1 decided on a sure term', (md3.match(/\*\*Step 1\*\*.*$/m) || [''])[0]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -537,6 +545,14 @@ console.log('\nAI tech pass');
   ];
   const p = pending(events, organisers).map((e) => e.feed_id);
   ok(p.join() === 'luma:evt-1,luma:evt-4', 'pending excludes hand-checked, decided and marked-organiser events', p.join());
+  // Sure-word titles are decided by step 1 (maintainer, 2026-12-01), so the AI pass never sees them.
+  const runRec = (id, name, relevance) => ({ ...ev(id, 'luma-cal:cal-a', { name }), region: 'Ontario', country: 'Canada', next_date: '2026-12-20',
+    url: `https://luma.com/${id}`, feed_relevance: relevance, feed_first_seen: NOW, feed_last_seen: NOW });
+  const step1 = mergeRun([], [runRec('luma:evt-sure', 'Rust Hackathon', 'title: sure hackathon, rust'),
+    runRec('luma:evt-ctx', 'Decrypting DeSci', 'context: sure blockchain'), runRec('luma:evt-hint', 'AI Night', 'title: hint ai')],
+  { today: NOW, organisers });
+  const ps = pending(step1.events, step1.organisers).map((e) => e.feed_id);
+  ok(ps.join() === 'luma:evt-ctx,luma:evt-hint', 'pending no longer sees an event step 1 decided on a sure title term', ps.join());
 
   const many = Array.from({ length: 400 }, (_, i) => ({ feed_id: `e${i}` }));
   const b1 = batches(many, { seed: 7 }), b2 = batches(many, { seed: 7 }), b3 = batches(many, { seed: 8 });

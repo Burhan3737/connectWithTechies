@@ -62,7 +62,9 @@ if (run.run_on) {
     `kept by sure terms ${c.title_sure ?? 0}, by hint terms ${c.title_hint ?? 0}, by hint + non-tech terms ${(c.title_mixed ?? 0) + (c.context_mixed ?? 0)}, by context ${c.context ?? 0}, ` +
     `from tech boards ${c.board ?? 0}, from marked organisers ${c.organiser ?? 0}, kept as undecided ${c.undecided ?? 0}; ` +
     `dropped by title ${c.dropped_title ?? 0}, by context ${c.dropped_context ?? 0}. ` +
-    `Re-judged after a title change: ${(run.unlocked || []).length}.`);
+    `Re-judged after a title change: ${(run.unlocked || []).length}. ` +
+    // Sure-word titles skip the AI pass (maintainer, 2026-12-01): step 1 decides them and tallies their organisers.
+    `Step 1 decided tech on a sure title term: ${c.decided_sure ?? 0} (skip the AI pass); organisers marked from these: ${(run.marked || []).length}.`);
   const h = run.handchecked;
   if (h) {
     cycle.push('', `**Hand-checked refresh:** ${h.visited} visited — ${h.unchanged} unchanged, ${h.confirmed} confirmed, ` +

@@ -21,9 +21,11 @@
  * mark. Only a non-tech term with no tech term at all is still dropped.
  *   5. no term anywhere                                 keep, undecided   by 'none'
  *
- * Nothing here judges organisers, and nothing here is final: every kept event
- * that is not from a board or a marked organiser is decided later by the AI
- * tech pass. The verdict is only "worth keeping until then".
+ * Nothing here judges organisers, and the verdict is only "worth keeping until
+ * decided". A board, a marked organiser, or a sure term in the title ("title:
+ * sure …") is decided tech by step 1's merge (lib/merge.mjs; sure-word titles
+ * skip the AI pass since 2026-12-01); every other kept event is decided later
+ * by the AI tech pass.
  *
  *   judge(e, { sourceIsTech, organiserIsTech, lists })
  *     e: { title, description, calendarDescription, hosts: string[] }

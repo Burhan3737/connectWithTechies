@@ -24,8 +24,10 @@
  * flags it needs_curator when its page changed in a way a script cannot read
  * (lib/handchecked.mjs; its fixes go through the patch step's applyOps).
  * It refuses to save if a hand-checked event changed any other way.
- * The script never marks an organiser on its own:
- * marks come from the AI tech pass's tally or a sources-*.json proposal.
+ * An event whose title has a sure term is decided tech here and skips the AI
+ * tech pass (maintainer, 2026-12-01); it counts toward its organiser's tally
+ * like an AI tech judgement, so step 1 writes the tallies to organisers.json.
+ * Marks come only from that tally (3 judged tech) or a sources-*.json proposal.
  */
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -79,8 +81,10 @@ const organisers = readOrganisers();
 const cityList = readCities();
 const LISTS = loadLists();
 const report = { run_on: TODAY, discover: DISCOVER, bySource: {}, dropped: {}, samples: { kept: [], dropped: [] },
-  counts: { board: 0, organiser: 0, title_sure: 0, title_hint: 0, title_mixed: 0, context: 0, context_mixed: 0, undecided: 0, dropped_title: 0, dropped_context: 0 },
-  newOrganisers: [], warnings: [], failedSources: [] };
+  // decided_sure is not a gate bucket: the events step 1 itself decided tech this
+  // run on a sure title term (lib/merge.mjs), which skip the AI tech pass.
+  counts: { board: 0, organiser: 0, title_sure: 0, title_hint: 0, title_mixed: 0, context: 0, context_mixed: 0, undecided: 0, dropped_title: 0, dropped_context: 0, decided_sure: 0 },
+  newOrganisers: [], warnings: [], failedSources: [], marked: [] };
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 
 /* ---- 1. collect -------------------------------------------------------- */
@@ -547,8 +551,12 @@ const hc = { visited: 0, unchanged: 0, confirmed: 0, updated: 0, rolled_over: 0,
 report.handchecked = hc;
 
 const dropIds = new Set(Object.entries(placeOverrides).filter(([, v]) => v?.drop).map(([k]) => k));
-const merged = mergeRun(afterRefresh, runRecords, { seenSources, today: TODAY, turnedAway, dropIds });
+// A sure term in the title decides the event here (skipping the AI pass) and
+// counts toward its organiser's tally, which can earn the mark (lib/merge.mjs).
+const merged = mergeRun(afterRefresh, runRecords, { seenSources, today: TODAY, turnedAway, dropIds, organisers });
 const events = merged.events;
+report.counts.decided_sure = merged.decidedSure.length;
+report.marked = merged.marked;
 
 /* ---- 8. protect, then write ---------------------------------------------- */
 
@@ -577,6 +585,8 @@ for (const [k, v] of Object.entries(report.dropped).sort((a, b) => b[1] - a[1]))
 log(`Output: ${events.length} events — ${scriptOut.length} script-collected (${runRecords.length} from this run, ${carried} carried forward;` +
   ` ${report.totals.undecided} undecided, ${merged.unlocked.length} unlocked by a title change), ${events.length - scriptOut.length} hand-checked`);
 if (!NO_DETAILS) log(`Descriptions: ${detailsFetched} fetched, ${detailsFailed} failed (retried next run)`);
+log(`Decided on a sure title term: ${merged.decidedSure.length} (skip the AI pass); organisers marked tech by the tally: ${merged.marked.length}` +
+  `${merged.marked.length ? ` — followed from the next run: ${merged.marked.slice(0, 25).join(', ')}` : ''}`);
 if (report.newOrganisers.length) {
   log(`\nOrganisers marked tech by a sources-*.json proposal (${report.newOrganisers.length}) — followed from the next run:`);
   report.newOrganisers.slice(0, 25).forEach((s) => log(`  + ${s}`));
@@ -608,7 +618,7 @@ if (protectionErrors.length) {
 if (DRY) { log('\n--dry-run: nothing written.'); process.exit(0); }
 writeEvents(events);
 appendApplied(join(ROOT, 'data', 'review', 'APPLIED.md'), refreshLog, TODAY);
-writeOrganisers(organisers, undefined, { sources_read: [...sourcesRead].sort() });
+writeOrganisers(merged.organisers, undefined, { sources_read: [...sourcesRead].sort() });
 writeFileSync(REPORT, JSON.stringify(report, null, 2) + '\n', 'utf8');
 if (!onlyCities.size) writeFileSync(HISTORY, JSON.stringify([...history, entry].slice(-120), null, 1) + '\n', 'utf8');
 log(`\nWrote data/events.json, data/feeds/organisers.json, data/feeds/last-run.json${onlyCities.size ? '' : ', data/feeds/run-history.json'}`);

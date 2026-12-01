@@ -70,7 +70,12 @@ It does two things and writes `data/events.json`, `data/feeds/organisers.json`,
   `data/feeds/word-lists.json`); anything with no list word anywhere is kept as
   *undecided*, hidden until the AI tech pass decides it. A new kept Luma event's
   description is fetched once. Events from boards and marked organisers are decided tech
-  on the spot; a title change on a decided event removes its decision.
+  on the spot, and so is an event whose **title** has a sure term (reason
+  "sure term: …"): it skips the AI tech pass, and counts toward its organiser's tally
+  like an AI tech judgement, so it can earn the mark (maintainer, 2026-12-01; test 3 of
+  `docs/superpowers/reports/2026-11-30-accuracy-test.md`: on 100 sure-word events the AI
+  pass fixed as many as it broke). A sure term found only in the description or other
+  context does not count. A title change on a decided event removes its decision.
 - **Refreshes every hand-checked event**: visits its page; a held date rolls over; a
   changed page with a new Event JSON-LD date is updated; a page that changed any other
   way, or could not be read, gets `needs_curator` set with the reason. Its fixes go
@@ -104,7 +109,9 @@ lists `failedSources` and `warnings`.
 
 - `counts` — how each event was kept or dropped (`board`, `organiser`, `title_sure`,
   `title_hint`, `title_mixed` (hint + non-tech, sent to the AI pass), `context`,
-  `context_mixed`, `undecided`, `dropped_title`, `dropped_context`).
+  `context_mixed`, `undecided`, `dropped_title`, `dropped_context`), and `decided_sure`:
+  how many events step 1 itself decided tech this run on a sure title term (they skip
+  the AI pass). `marked` lists organisers those decisions earned the mark.
 - `samples.dropped` — a sample of what the check rejected, each with its reason
   ("hint founders + non-tech yoga"). Mostly right, but look for real tech events in it.
   Their organiser can be followed with a `data/review/sources-<pass>.json` entry; a word
@@ -117,8 +124,9 @@ lists `failedSources` and `warnings`.
 
 Organisers are only ever **marked tech** (followed, their events skip every check).
 There is no other mark: an organiser whose events are not tech simply never earns one.
-A mark comes from the AI tech pass's tally (3 events judged tech) or from a curator's
-`sources-*.json` entry; it takes effect on the next step 1 run.
+A mark comes from the tally (3 events judged tech, by the AI tech pass or by step 1 on a
+sure title term) or from a curator's `sources-*.json` entry; it takes effect on the next
+step 1 run.
 
 ## Step 2 — curators
 
@@ -204,7 +212,9 @@ data, and a misread date is the one mistake no script catches.
 ## Step 4 — the AI tech pass
 
 Every script-collected event that is still undecided and whose organiser is not marked
-tech is judged once, by Sonnet, on its own fields.
+tech is judged once, by Sonnet, on its own fields. Events with a sure term in the title
+are not among them: step 1 already decided them (see Step 1; evidence in test 3 of
+`docs/superpowers/reports/2026-11-30-accuracy-test.md`).
 
 ```bash
 npm run tech:prepare         # node scripts/tech-pass/prepare.mjs [--date=] [--seed=] [--limit=]

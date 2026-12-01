@@ -1,8 +1,9 @@
 /**
  * Step 1's write: this run's script-collected records merged into data/events.json.
  *
- *   mergeRun(previousEvents, runRecords, { seenSources, today, turnedAway, dropIds })
- *     -> { events, unlocked: feed_id[], protectionErrors: string[] }
+ *   mergeRun(previousEvents, runRecords, { seenSources, today, turnedAway, dropIds, organisers })
+ *     -> { events, unlocked: feed_id[], protectionErrors: string[],
+ *          decidedSure: feed_id[], organisers, marked: organiser id[] }
  *
  * - Hand-checked events pass through untouched (they change only through the
  *   patch step; step 1's refresh applies its fixes before this).
@@ -15,6 +16,13 @@
  *   `series:…`) is compared without its dates and session numbers, so "#41"
  *   becoming "#42" as its next session moves on keeps the lock.
  * - A record from a tech board or a marked organiser is decided tech here.
+ * - So is an undecided record whose title has a sure term (feed_relevance
+ *   "title: sure …"; a sure term only in the context does not count): reason
+ *   "sure term: <terms>", skipping the AI tech pass (maintainer, 2026-12-01;
+ *   test 3 of docs/superpowers/reports/2026-11-30-accuracy-test.md: on 100
+ *   sure-word events the AI pass fixed as many as it broke). It counts toward
+ *   its organiser's tally like an AI tech judgement and can earn the mark
+ *   (tech-pass/lib.mjs tallyDecisions); `organisers` comes back with the tallies.
  * - An event that moves between a single listing and a series row (same
  *   source, organiser, city and title without dates or numbers) keeps its lock
  *   and is listed once. `tallied` (the AI tech pass has counted it toward its
@@ -31,6 +39,7 @@
 import { fromParts } from './geo.mjs';
 import { takenDown } from './history.mjs';
 import { isHandChecked, isDecided, keyOf } from '../../lib/events-file.mjs';
+import { tallyDecisions } from '../../tech-pass/lib.mjs';
 
 export const KEEP_PAST_DAYS = 60;
 const DECISION = ['tech_decision', 'decided_title', 'decided_on', 'decision_reason'];
@@ -49,8 +58,10 @@ const seriesCore = (t) => plain(t).replace(MONTHS, ' ').replace(/[#№]?\d+(st|n
 export const sameTitle = (a, b, series = false) => (series ? seriesCore(a) === seriesCore(b) : plain(a) === plain(b));
 
 const STEP1_DECIDED = { 'tech board': 'tech board', 'organiser marked tech': 'organiser marked tech' };
+// The sure terms of a title judged by step 1 (lib/relevance.mjs: "title: sure a, b").
+const SURE_TITLE = /^title: sure (.+)$/;
 
-export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), today, turnedAway = new Set(), dropIds = new Set() } = {}) {
+export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), today, turnedAway = new Set(), dropIds = new Set(), organisers = [] } = {}) {
   const daysAgo = (iso) => (Date.parse(today) - Date.parse(iso)) / 86400000;
   const hand = previousEvents.filter(isHandChecked);
   const handKeys = new Set(hand.map(keyOf));
@@ -73,6 +84,8 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
   const runSeriesKeys = new Map(runRecords.map((r) => [seriesKey(r), r]));
 
   const unlocked = [];
+  const decidedSure = [];
+  const counted = [];   // sure-term decisions, for the organiser tally
   const out = [];
   const ids = new Set();
   for (const run of runRecords) {
@@ -110,6 +123,15 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
       const u = unlocked.indexOf(r.feed_id);
       if (u >= 0) unlocked.splice(u, 1);
     }
+    const sure = !isDecided(r) && String(r.feed_relevance || '').match(SURE_TITLE);
+    if (sure) {
+      counted.push({ event: { ...r }, verdict: 'tech' });
+      r.tallied = 'tech';   // before the decision, the order a carried-forward record has
+      Object.assign(r, { tech_decision: true, decided_title: r.name, decided_on: today, decision_reason: `sure term: ${sure[1]}` });
+      decidedSure.push(r.feed_id);
+      const u = unlocked.indexOf(r.feed_id);
+      if (u >= 0) unlocked.splice(u, 1);
+    }
     out.push(r);
   }
 
@@ -140,7 +162,9 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
   }
 
   const events = [...hand, ...out];
-  return { events, unlocked, protectionErrors: checkHandChecked(previousEvents, events, []) };
+  const tally = tallyDecisions(organisers, counted, { today });
+  return { events, unlocked, protectionErrors: checkHandChecked(previousEvents, events, []),
+    decidedSure, organisers: tally.organisers, marked: tally.marked };
 }
 
 /** Hand-checked records changed, removed or added outside the ops applied this run. */

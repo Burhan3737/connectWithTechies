@@ -45,7 +45,16 @@ event in with no check; every other organiser's events go through the title rule
 1. *(removed: banned organisers. There are none.)*
 2. From a tech-only board (MLH, Devpost, confs.tech…) or an organiser marked tech:
    **keep, no title check.**
-3. Title has a sure term: **keep**.
+3. Title has a sure term: **keep, decided tech by step 1; it skips the AI tech pass**
+   (maintainer, 2026-12-01). Step 1 locks it like a board or marked-organiser decision
+   (`tech_decision: true`, `decided_title`, `decided_on`, reason "sure term: <terms>");
+   a title change re-opens it like any other decision (F1). It counts toward its
+   organiser's tally exactly as an AI tech judgement does, and can earn the mark (see
+   "Organiser tech marks"). Only the **title** counts: a sure term found only in the
+   description or other context (see "More context per event") still goes to the AI pass. Evidence:
+   test 3 of `docs/superpowers/reports/2026-11-30-accuracy-test.md`: on 100 sure-word
+   events with full context, the AI pass made as many mistakes as it fixed (2 either
+   way); sure words alone are about 97% right. (`scripts/feeds/lib/merge.mjs`.)
 4. Title has hint terms and a non-tech term: **keep, and leave it to the AI tech pass**
    (revised by the maintainer, 2026-11-30; it was "drop"). Counted as `title_mixed`; the
    reason names both terms. An accuracy test found 9 real tech-community socials (a
@@ -154,7 +163,11 @@ in a limited way: the description now helps only where the title cannot decide.
 One AI pass over `data/events.json` after the patch step. It judges **script-collected
 events whose organiser is not marked tech** (tech boards and tech organisers are already
 kept), whether step 1 kept them on its terms or as undecided, and **locks** each decision
-so the event is not judged again on a later run.
+so the event is not judged again on a later run. **Events with a sure term in the title
+are not in its scope** (maintainer, 2026-12-01): step 1 decides them itself (decision
+order, step 3; evidence in test 3 of
+`docs/superpowers/reports/2026-11-30-accuracy-test.md`). It judges hint-only, mixed,
+context-decided and undecided titles.
 
 - **Only new events.** The one-time script (the same one that marks "details done") marks
   every script-collected event already in `data/events.json` as decided, tech, locked,
@@ -210,7 +223,11 @@ check would otherwise drop.
 - **A running tally on each organiser** in `data/feeds/organisers.json`, for example
   `"judged": { "tech": 2, "not_tech": 0 }, "titles_seen": [...]`. Each time the AI pass's
   decision on an event is applied, a script adds 1 to that event's organiser (matched by
-  `feed_organiser_id`). Each event counts once, because it is locked after its decision.
+  `feed_organiser_id`). Step 1's sure-term decisions (decision order, step 3) count the
+  same way, as judged tech, with the same code (`scripts/tech-pass/lib.mjs`
+  `tallyDecisions`), and step 1 writes the tallies and any mark they earn to
+  `data/feeds/organisers.json` (maintainer, 2026-12-01). Each event counts once, because
+  it is locked after its decision.
   An event re-judged after a title change (F1) would count a second time, so the pass
   also writes `tallied: "tech"` or `"not_tech"` on the event, and step 1 carries it
   through the unlock: a re-judged event moves its count to the new verdict instead of
@@ -220,7 +237,7 @@ check would otherwise drop.
   could fall, and only 296 of 3,744 unmarked organisers have 5 or more events in the file
   at once.
 - **The rule: 3 events judged tech earns the mark.** The script runs every cycle after the
-  AI pass's decisions are applied, and records the reason (for example "auto: 3 judged
+  AI pass's decisions are applied, and in step 1 after its sure-term decisions, and records the reason (for example "auto: 3 judged
   tech, 2026-12-04"). Stand-in `title:…` IDs never earn a mark.
 - **Tally starts at 0** (option B, my reading of the maintainer's choice). Events already
   in the file were kept by the old check, not judged by the AI pass, so they do not count.
@@ -257,7 +274,7 @@ check would otherwise drop.
   read.
 - **How organisers are found and added:** (1) automatically: the city searches surface
   events from new organisers every run, each carrying its organiser ID; the AI pass's tech
-  judgements build the tally; 3 earns the mark and the follow. (2) Discovery curators
+  judgements and step 1's sure-term decisions build the tally; 3 earns the mark and the follow. (2) Discovery curators
   write a `sources-*.json` entry for an organiser found by web research, which gives the
   mark directly (my assumption, to confirm). (3) Events people report (`REPORTED.tsv`),
   looked into by a curator.

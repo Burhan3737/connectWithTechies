@@ -24,11 +24,18 @@ const handChecked = (evs) => evs.filter((e) => e.hand_checked === true);
 /** Every source the fixture's script events came from, read in full this run. */
 const allSeen = () => new IdSet(['luma-area:Toronto', 'luma-area:Miami', 'guild', 'mlh', 'meetup:denver-code-coffee', 'luma-cal:cal-evalMarked', 'luma', 'meetup']);
 
-async function merge(prev, run, seen = allSeen()) {
+async function merge(prev, run, seen = allSeen(), organisers = fixtureOrganisers()) {
   const mergeRun = await fn(MERGE, 'mergeRun');
-  const r = mergeRun(prev, run, { seenSources: seen, today: TODAY, organisers: fixtureOrganisers() });
-  return { events: asList(r?.events, 'events'), unlocked: r?.unlocked || [], protectionErrors: r?.protectionErrors || [] };
+  const r = mergeRun(prev, run, { seenSources: seen, today: TODAY, organisers });
+  return { events: asList(r?.events, 'events'), unlocked: r?.unlocked || [], protectionErrors: r?.protectionErrors || [],
+    organisers: asList(r?.organisers, 'organisers'), decidedSure: r?.decidedSure || [], marked: r?.marked || [] };
 }
+/** A new event this run from Steel City Builders (unmarked; 2 judged tech so far), with a sure term in its title. */
+const sureNew = (prev, patch = {}) => fresh(byFeedId(prev, 'meetup:310001'), {
+  name: 'Rust Belt Hackathon', feed_id: 'meetup:310099', url: 'https://www.meetup.com/steel-city-builders/events/310099/',
+  source: 'https://www.meetup.com/steel-city-builders/events/310099/', feed_relevance: 'title: sure hackathon', ...patch,
+});
+const orgStr = (o) => (o ? `tech=${JSON.stringify(o.tech)} judged=${JSON.stringify(o.judged)} url=${short(o.url, 50)} reason=${short(o.reason, 36)} home=${o.home?.city}` : 'missing');
 const lockStr = (e) => (e ? `tech_decision=${JSON.stringify(e.tech_decision)} decided_title=${short(e.decided_title, 40)} reason=${short(e.decision_reason, 40)}` : 'missing');
 const unlockedHas = (list, id) => list.some((x) => x === id || (typeof x === 'string' && x.includes(id)) || x?.feed_id === id);
 
@@ -222,6 +229,63 @@ export default {
         const a = byFeedId(r.events, 'luma:evt-evalPast1'), b = byFeedId(r.events, 'luma:evt-evalPast2');
         return result(a && a.tech_decision === true && !b, '33 days past: kept with its lock; 75 days past: gone',
           `33 days: ${a ? lockStr(a) : 'gone'}; 75 days: ${b ? 'kept' : 'gone'}`);
+      },
+    },
+    {
+      id: '3.13', title: 'a new event with a sure term in its title is decided tech by step 1 and tallied (3rd tech: organiser marked)',
+      source: 'maintainer 2026-12-01 (sure-word events skip the AI pass); accuracy report test 3; spec "Organiser tech marks"',
+      async run() {
+        const prev = fixtureEvents();
+        const r = await merge(prev, [...scriptEvents(prev).map((e) => fresh(e)), sureNew(prev)]);
+        const e = byFeedId(r.events, 'meetup:310099');
+        const o = r.organisers.find((x) => x.id === 'meetup:steel-city-builders');
+        const pending = await fn('scripts/tech-pass/lib.mjs', 'pending');
+        const sent = pending(r.events, r.organisers).some((x) => x.feed_id === 'meetup:310099');
+        const ok = e && e.tech_decision === true && e.decided_title === 'Rust Belt Hackathon' && e.decided_on === TODAY
+          && e.decision_reason === 'sure term: hackathon' && e.tallied === 'tech' && !sent
+          && o && o.judged.tech === 3 && o.titles_seen.at(-1) === 'Rust Belt Hackathon' && o.tech === true
+          && o.url === 'https://www.meetup.com/steel-city-builders/events/ical/' && o.reason === `auto: 3 judged tech, ${TODAY}`
+          && o.home?.city === 'Pittsburgh' && r.marked.includes('meetup:steel-city-builders');
+        return result(ok, 'decided true, reason "sure term: hackathon", tallied tech, not pending; Steel City Builders 3 judged tech -> marked, iCal URL, home Pittsburgh',
+          `${lockStr(e)} tallied=${e?.tallied} pending=${sent}; ${orgStr(o)}; marked ${short(r.marked, 60)}`);
+      },
+    },
+    {
+      id: '3.14', title: 'a sure term only in the context does not decide: the event still goes to the AI pass',
+      source: 'maintainer 2026-12-01 (only the title counts)',
+      async run() {
+        const prev = fixtureEvents();
+        const r = await merge(prev, [...scriptEvents(prev).map((e) => fresh(e)),
+          sureNew(prev, { name: 'Steel City Social', feed_relevance: 'context: sure blockchain, web3' })]);
+        const e = byFeedId(r.events, 'meetup:310099');
+        const o = r.organisers.find((x) => x.id === 'meetup:steel-city-builders');
+        const pending = await fn('scripts/tech-pass/lib.mjs', 'pending');
+        const sent = pending(r.events, r.organisers).some((x) => x.feed_id === 'meetup:310099');
+        return result(e && !isDecided(e) && sent && !r.decidedSure.length && (!o || (o.judged?.tech === 2 && o.tech !== true)),
+          'undecided, pending for the AI pass; Steel City Builders still 2 judged tech, not marked',
+          `${lockStr(e)} pending=${sent}; decidedSure ${short(r.decidedSure, 40)}; ${orgStr(o)}`);
+      },
+    },
+    {
+      id: '3.15', title: 'a title change re-opens a sure-term decision; its tally moves, it is not added to',
+      source: 'spec F1; "Organiser tech marks" (tallied); maintainer 2026-12-01',
+      async run() {
+        const prev = fixtureEvents();
+        const first = await merge(prev, [...scriptEvents(prev).map((e) => fresh(e)), sureNew(prev)]);
+        // The title loses its sure term: re-opened for the AI pass, still counted once.
+        const toHint = await merge(clone(first.events), [...scriptEvents(prev).map((e) => fresh(e)), sureNew(prev, { name: 'Rust Belt Mixer', feed_relevance: 'title: hint rust' })],
+          allSeen(), clone(first.organisers));
+        const h = byFeedId(toHint.events, 'meetup:310099');
+        const oh = toHint.organisers.find((x) => x.id === 'meetup:steel-city-builders');
+        // The title changes but keeps a sure term: decided again at once, the count moves.
+        const toSure = await merge(clone(first.events), [...scriptEvents(prev).map((e) => fresh(e)), sureNew(prev, { name: 'Rust Belt Hackathon 2027', feed_relevance: 'title: sure hackathon' })],
+          allSeen(), clone(first.organisers));
+        const s = byFeedId(toSure.events, 'meetup:310099');
+        const os = toSure.organisers.find((x) => x.id === 'meetup:steel-city-builders');
+        const ok = h && !isDecided(h) && h.tallied === 'tech' && unlockedHas(toHint.unlocked, 'meetup:310099') && oh.judged.tech === 3
+          && s && s.tech_decision === true && s.decided_title === 'Rust Belt Hackathon 2027' && !unlockedHas(toSure.unlocked, 'meetup:310099') && os.judged.tech === 3;
+        return result(ok, 'hint title: undecided, unlocked, tallied kept, count stays 3; new sure title: decided on it, not left unlocked, count stays 3',
+          `hint: ${lockStr(h)} tallied=${h?.tallied} unlocked=${short(toHint.unlocked, 40)} tech=${oh?.judged?.tech}; sure: ${lockStr(s)} unlocked=${short(toSure.unlocked, 40)} tech=${os?.judged?.tech}`);
       },
     },
   ],

@@ -9,7 +9,7 @@ the public interfaces named in the plan, with tiny fixtures, and needs no networ
 ## Running it
 
 ```sh
-node evals/new-flow/run.mjs                # all offline cases (about 70, a few seconds)
+node evals/new-flow/run.mjs                # all offline cases (about 75, a few seconds)
 node evals/new-flow/run.mjs --area=3       # one area (1-7); comma-separated for several
 node evals/new-flow/run.mjs --case=3.05    # one case; comma-separated for several
 node evals/new-flow/run.mjs --live         # also the live step-1 smoke run (network, a few minutes)
@@ -119,6 +119,9 @@ The sources below cite the spec ("spec") and plan ("plan") section headings.
 | 3.10 | a script copy of a hand-checked event (same name, city, date, link) is dropped | spec flag-rules table |
 | 3.11 | protection: a run record that claims to be a hand-checked event with other dates never changes it silently (see Assumptions) | spec "Protection"; plan Task 8 |
 | 3.12 | a past script event not seen this run is kept at 33 days and gone at 75 | spec "First pass" (60 days under Past) |
+| 3.13 | a new event with a sure term in its title (`feed_relevance` "title: sure hackathon") is decided tech by the merge (reason "sure term: hackathon", `tallied: 'tech'`), is not `pending`, and counts toward its organiser: Steel City Builders reaches 3 judged tech and is marked, with its iCal URL and a Pittsburgh home | maintainer 2026-12-01 (sure-word events skip the AI pass); accuracy report test 3 |
+| 3.14 | a sure term only in the context ("context: sure blockchain, web3") does not decide: the event stays undecided and `pending`, and the organiser's tally is unchanged | maintainer 2026-12-01 (only the title counts) |
+| 3.15 | a title change re-opens a sure-term decision: a hint-only new title leaves it undecided and unlocked with `tallied` kept; a new title that still has a sure term is decided again at once. Either way the organiser's count stays 3 | spec F1; "Organiser tech marks" (`tallied`) |
 
 ### Area 4: hand-checked refresh (plan Task 9)
 
@@ -194,7 +197,8 @@ The sources below cite the spec ("spec") and plan ("plan") section headings.
   `refreshOne`'s op is read from `op.set`.
 - **`seenSources`** (Task 8): a Set of `feed_via` values read in full this run, the same
   contract as today's `takenDown`. The suite passes a Set that also answers `includes`.
-  `organisers` is passed as an extra option; an implementation may ignore it.
+  `organisers` is passed as an extra option. Since 2026-12-01 it is used: the merge counts
+  its sure-term decisions toward it and returns `{ organisers, decidedSure, marked }` too.
 - **Board / marked-organiser signal for `mergeRun`** (3.07, 3.08): the signature carries no
   judge result. The run record says why it was kept in `feed_relevance`: `'tech board'` or
   `'organiser marked tech'`, which are the plan's own `decision_reason` strings. The record

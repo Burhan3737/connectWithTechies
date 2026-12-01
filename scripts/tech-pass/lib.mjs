@@ -15,6 +15,8 @@
  *   batches(events, { size = 150, seed }) -> event[][]
  *   applyDecisions(events, organisers, decisions, batchIds, { today })
  *     -> { events, organisers, applied, refused, marked }
+ *   tallyDecisions(organisers, counted, { today }) -> { organisers, marked }
+ *     the tally and the mark, shared with step 1's sure-term decisions
  *   roundTag(k), roundsOf(files, date) -> the rounds of a date's pass (file names)
  */
 import { isHandChecked, isDecided } from '../lib/events-file.mjs';
@@ -26,7 +28,11 @@ const TITLES_KEPT = 20;
 /** The organiser an event's decision counts for: its feed_organiser_id, else the title stand-in. */
 export const organiserOf = (e) => e.feed_organiser_id || `title:${e.feed_source || ''}:${e.city || ''}:${e.name || ''}`;
 
-/** Script-collected, undecided events whose organiser is not marked tech. */
+/**
+ * Script-collected, undecided events whose organiser is not marked tech. Events
+ * with a sure term in the title are not among them: step 1 decides those itself
+ * (maintainer, 2026-12-01; scripts/feeds/lib/merge.mjs).
+ */
 export function pending(events, organisers) {
   const marked = new Set(organisers.filter((o) => o?.tech === true).map((o) => o.id));
   return events.filter((e) => !isHandChecked(e) && !isDecided(e) && !marked.has(organiserOf(e)));
@@ -99,10 +105,8 @@ export function batches(events, { size = 150, seed = 1 } = {}) {
  */
 export function applyDecisions(events, organisers, decisions, batchIds, { today }) {
   const evs = events.map((e) => e);
-  const orgs = organisers.map((o) => ({ ...o, judged: { tech: 0, not_tech: 0, ...(o.judged || {}) }, titles_seen: [...(o.titles_seen || [])] }));
   const byId = new Map(evs.map((e, i) => [e.feed_id, i]));
-  const orgById = new Map(orgs.map((o) => [o.id, o]));
-  const applied = [], refused = [], marked = [];
+  const applied = [], refused = [], counted = [];
   const done = new Set();
 
   for (const d of Array.isArray(decisions) ? decisions : []) {
@@ -120,14 +124,45 @@ export function applyDecisions(events, organisers, decisions, batchIds, { today 
     evs[i] = { ...e, tech_decision: d.tech_decision, decided_title: e.name, decided_on: today,
       decision_reason: `AI tech pass: ${String(d.reason || '').trim() || (d.tech_decision ? 'tech' : 'not tech')}`, tallied: verdict };
     applied.push({ feed_id: d.feed_id, name: e.name, tech_decision: d.tech_decision });
+    counted.push({ event: e, verdict });
+  }
+  const { organisers: orgs, marked } = tallyDecisions(organisers, counted, { today });
+  return { events: evs, organisers: orgs, applied, refused, marked };
+}
 
+/**
+ * Decisions counted toward their organisers' tallies, in order, and the tech
+ * mark given at MARK_AT judged tech (spec, "Organiser tech marks"). Shared by
+ * the AI pass (applyDecisions) and step 1, which decides sure-word titles
+ * itself (scripts/feeds/lib/merge.mjs).
+ *
+ *   counted: [{ event, verdict: 'tech' | 'not_tech' }] — `event` as it was
+ *     before this decision: a `tallied` it carries (an earlier decision,
+ *     re-opened by a title change) moves that count instead of adding one.
+ *   -> { organisers, marked: id[] }
+ *
+ * The list passed in is not changed: a touched entry is copied, an organiser
+ * met for the first time is added; untouched entries are returned as they were.
+ * Stand-in organiser IDs (`title:…`) are tallied but never marked.
+ */
+export function tallyDecisions(organisers, counted, { today }) {
+  const orgs = [...organisers];
+  const at = new Map(orgs.map((o, i) => [o?.id, i]));
+  const touched = new Set();
+  const marked = [];
+  for (const { event: e, verdict } of counted) {
     const id = organiserOf(e);
-    let o = orgById.get(id);
-    if (!o) {
-      o = { id, name: e.feed_organiser || '', judged: { tech: 0, not_tech: 0 }, titles_seen: [], added: today };
-      orgs.push(o);
-      orgById.set(id, o);
+    let i = at.get(id);
+    if (i === undefined) {
+      i = orgs.push({ id, name: e.feed_organiser || '', judged: { tech: 0, not_tech: 0 }, titles_seen: [], added: today }) - 1;
+      at.set(id, i);
+      touched.add(i);
+    } else if (!touched.has(i)) {
+      const o = orgs[i];
+      orgs[i] = { ...o, judged: { tech: 0, not_tech: 0, ...(o.judged || {}) }, titles_seen: [...(o.titles_seen || [])] };
+      touched.add(i);
     }
+    const o = orgs[i];
     // Each event counts once: one re-judged after a title change (it carries
     // `tallied` from its first decision) moves its count instead of adding one.
     if (e.tallied === 'tech' || e.tallied === 'not_tech') o.judged[e.tallied] = Math.max(0, o.judged[e.tallied] - 1);
@@ -142,5 +177,5 @@ export function applyDecisions(events, organisers, decisions, batchIds, { today 
       marked.push(id);
     }
   }
-  return { events: evs, organisers: orgs, applied, refused, marked };
+  return { organisers: orgs, marked };
 }

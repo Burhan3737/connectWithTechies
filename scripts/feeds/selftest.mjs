@@ -749,6 +749,77 @@ console.log('\nStep 1 writes data/events.json (mergeRun)');
   const other = merge([hand, locked({ name: 'Code & Coffee', feed_id: 'luma:evt-x', feed_organiser: 'Someone else' })],
     [rec({ name: 'Code & Coffee', feed_id: 'luma:evt-y', feed_organiser: 'Devs TO' })]);
   ok(!('tech_decision' in byId(other.events)['luma:evt-y']), 'another organiser\'s same title does not lend its lock');
+
+  // Sure-word titles skip the AI tech pass (maintainer, 2026-12-01; accuracy report test 3):
+  // step 1 decides them tech, locks them and counts them toward the organiser's tally.
+  const sureRec = (o) => rec({ feed_relevance: 'title: sure ai agent, hackathon', ...o });
+  const sure = merge([hand], [sureRec({ name: 'AI Agent Hackathon', feed_id: 'luma:evt-s1' })]);
+  const s1 = byId(sure.events)['luma:evt-s1'];
+  ok(s1.tech_decision === true && s1.decided_title === 'AI Agent Hackathon' && s1.decided_on === TODAY
+    && s1.decision_reason === 'sure term: ai agent, hackathon' && s1.tallied === 'tech',
+    'a new event with a sure term in its title is decided tech by step 1, locked and marked tallied', JSON.stringify(s1));
+  ok(JSON.stringify(sure.decidedSure) === JSON.stringify(['luma:evt-s1']), 'mergeRun lists the events it decided on a sure term', JSON.stringify(sure.decidedSure));
+  const ctxSure = merge([hand], [rec({ name: 'Decrypting DeSci', feed_id: 'luma:evt-c1', feed_relevance: 'context: sure blockchain, web3' })]);
+  ok(!('tech_decision' in byId(ctxSure.events)['luma:evt-c1']) && !ctxSure.decidedSure.length,
+    'a sure term only in the context does not decide: the event is left to the AI pass');
+  const hintOnly = merge([hand], [rec({ name: 'AI Night', feed_id: 'luma:evt-h1' })]);
+  ok(!('tech_decision' in byId(hintOnly.events)['luma:evt-h1']), 'a hint-only title is still left to the AI pass');
+  const aiNo = { ...locked({ name: 'Agentic Marketers Dinner', feed_id: 'luma:evt-k1', feed_relevance: 'title: sure agentic' }),
+    tech_decision: false, decision_reason: 'AI tech pass: marketers', tallied: 'not_tech' };
+  const keptNo = merge([hand, aiNo], [sureRec({ name: 'Agentic Marketers Dinner', feed_id: 'luma:evt-k1', feed_relevance: 'title: sure agentic' })],
+    { organisers: [] });
+  const k1 = byId(keptNo.events)['luma:evt-k1'];
+  ok(k1.tech_decision === false && k1.decision_reason === 'AI tech pass: marketers' && !keptNo.decidedSure.length && !keptNo.organisers.length,
+    'an event already decided on the same title keeps its decision, and is not counted again', JSON.stringify(k1));
+
+  // The tally: shared with the AI pass (tech-pass/lib.mjs tallyDecisions).
+  const orgs = [{ id: 'luma-cal:cal-1', name: 'X', judged: { tech: 1, not_tech: 1 }, titles_seen: ['Old one'] },
+    { id: 'luma-cal:cal-other', name: 'Other' }];
+  const tallied1 = merge([hand], [sureRec({ name: 'AI Agent Hackathon', feed_id: 'luma:evt-s1' })], { organisers: orgs });
+  const o1 = tallied1.organisers.find((o) => o.id === 'luma-cal:cal-1');
+  ok(o1.judged.tech === 2 && o1.judged.not_tech === 1 && o1.titles_seen.join('|') === 'Old one|AI Agent Hackathon' && o1.tech !== true,
+    'a sure-term decision counts toward the organiser tally like an AI tech judgement', JSON.stringify(o1));
+  ok(orgs[0].judged.tech === 1 && JSON.stringify(tallied1.organisers.find((o) => o.id === 'luma-cal:cal-other')) === JSON.stringify(orgs[1]),
+    'the organisers passed in are not changed; untouched entries are returned as they were');
+  const again2 = merge(tallied1.events, [sureRec({ name: 'AI Agent Hackathon', feed_id: 'luma:evt-s1' })], { organisers: tallied1.organisers });
+  ok(again2.organisers.find((o) => o.id === 'luma-cal:cal-1').judged.tech === 2 && !again2.decidedSure.length
+    && JSON.stringify(again2.events) === JSON.stringify(tallied1.events), 'the next run finds it decided: no second count, nothing changes');
+  const newOrg = merge([hand], [sureRec({ name: 'AI Agent Hackathon', feed_id: 'luma:evt-s1', feed_organiser_id: 'luma-cal:cal-new', feed_organiser: 'New Org' })]);
+  const on = newOrg.organisers.find((o) => o.id === 'luma-cal:cal-new');
+  ok(on && on.judged.tech === 1 && on.name === 'New Org' && on.added === TODAY, 'an organiser met for the first time gets an entry with its tally', JSON.stringify(on));
+
+  // The third tech judgement earns the mark, by the AI pass's rules.
+  const two = [{ id: 'luma-cal:cal-1', name: 'X', judged: { tech: 2, not_tech: 0 }, titles_seen: [] }];
+  const third = merge([hand], [sureRec({ name: 'AI Agent Hackathon', feed_id: 'luma:evt-s1', city: 'Ottawa' })], { organisers: two });
+  const m1 = third.organisers.find((o) => o.id === 'luma-cal:cal-1');
+  ok(m1.tech === true && m1.url === calendarUrlFor('luma-cal:cal-1') && m1.reason === `auto: 3 judged tech, ${TODAY}`
+    && m1.home?.city === 'Ottawa' && JSON.stringify(third.marked) === JSON.stringify(['luma-cal:cal-1']),
+    'a third tech judgement from a sure term earns the mark, with URL and home', JSON.stringify(m1));
+  const standTwo = [{ id: 'title:luma:Toronto:AI Agent Hackathon', judged: { tech: 2, not_tech: 0 }, titles_seen: [] }];
+  const standRun = merge([hand], [sureRec({ name: 'AI Agent Hackathon', feed_id: 'luma:evt-s1', feed_organiser_id: 'title:luma:Toronto:AI Agent Hackathon' })],
+    { organisers: standTwo });
+  ok(standRun.organisers[0].judged.tech === 3 && standRun.organisers[0].tech !== true && !standRun.marked.length,
+    'a title: stand-in organiser at 3 is not marked', JSON.stringify(standRun.organisers[0]));
+
+  // F1: a title change re-opens a sure-term decision; the tally moves, it is not added to.
+  const sureLocked = { ...byId(tallied1.events)['luma:evt-s1'] };
+  const toHint = merge([hand, sureLocked], [rec({ name: 'AI Night', feed_id: 'luma:evt-s1' })], { organisers: tallied1.organisers });
+  const th = byId(toHint.events)['luma:evt-s1'];
+  ok(!('tech_decision' in th) && th.tallied === 'tech' && toHint.unlocked.includes('luma:evt-s1')
+    && toHint.organisers.find((o) => o.id === 'luma-cal:cal-1').judged.tech === 2,
+    'a sure-term decision re-opened by a title change goes to the AI pass, still marked tallied', JSON.stringify(th));
+  const toSure = merge([hand, sureLocked], [sureRec({ name: 'AI Agent Hackathon II', feed_id: 'luma:evt-s1', feed_relevance: 'title: sure hackathon' })],
+    { organisers: tallied1.organisers });
+  const ts = byId(toSure.events)['luma:evt-s1'];
+  const ots = toSure.organisers.find((o) => o.id === 'luma-cal:cal-1');
+  ok(ts.tech_decision === true && ts.decided_title === 'AI Agent Hackathon II' && ts.decision_reason === 'sure term: hackathon'
+    && ots.judged.tech === 2 && ots.titles_seen.at(-1) === 'AI Agent Hackathon II' && !toSure.unlocked.length && toSure.decidedSure.includes('luma:evt-s1'),
+    'a new title that still has a sure term is decided again at once; its count moves, not adds', JSON.stringify({ ts, judged: ots.judged }));
+  const fromAi = { ...locked({ name: 'Wine Night', feed_id: 'luma:evt-w1' }), tech_decision: false, decision_reason: 'AI tech pass: wine', tallied: 'not_tech' };
+  const flip = merge([hand, fromAi], [sureRec({ name: 'Wine Night: AI Agent Hackathon', feed_id: 'luma:evt-w1' })],
+    { organisers: [{ id: 'luma-cal:cal-1', judged: { tech: 0, not_tech: 1 }, titles_seen: [] }] });
+  ok(flip.organisers[0].judged.tech === 1 && flip.organisers[0].judged.not_tech === 0 && byId(flip.events)['luma:evt-w1'].tallied === 'tech',
+    'an AI "not tech" re-opened into a sure title moves its count from not_tech to tech', JSON.stringify(flip.organisers[0].judged));
 }
 
 console.log('\nHand-checked refresh (refreshOne)');
