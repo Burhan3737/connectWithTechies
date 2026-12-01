@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an event earns its pin · forTechies refresh flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2ECDF; --paper2:#E8DFCC; --card:#FFFBF2; --ink:#211C17; --muted:#7A705F; --line:#CDBFA5;
+  --clay:#D97757; --clay-d:#B65A3B; --sure:#2E7A4A; --hint:#C2871A; --non:#B83D2B; --lake:#9DBFCB;
+  --display:'Bricolage Grotesque','Trebuchet MS',sans-serif;
+  --mono:'IBM Plex Mono',Consolas,'Courier New',monospace;
+  --pixel:'Silkscreen','Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1d1915}
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+
+#app{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));
+  background:
+    radial-gradient(circle at 1px 1px,rgba(33,28,23,.09) 1px,transparent 1.4px) 0 0/22px 22px,
+    radial-gradient(1200px 500px at 85% -10%,rgba(217,119,87,.16),transparent 60%),
+    var(--paper);
+  color:var(--ink);font-family:var(--display);overflow:hidden;border-radius:6px}
+#app::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.abs{position:absolute}
+
+/* ---------- header ---------- */
+#kicker{left:24px;top:22px;font:600 13px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#kicker b{color:var(--clay-d)}
+h1{position:absolute;left:22px;top:38px;font:800 44px/1 var(--display);letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--clay);}
+#tabs{left:24px;top:98px;display:flex;gap:7px;align-items:center;white-space:nowrap}
+#tabs .grp{font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 2px 0 10px}
+#tabs .grp:first-child{margin-left:0}
+.tab{font:600 13.5px var(--display);white-space:nowrap;padding:5px 11px 5px 6px;border:2px solid var(--ink);border-radius:999px;background:var(--card);cursor:pointer;
+  display:flex;gap:7px;align-items:center;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,background .12s}
+.tab:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--ink)}
+.tab .n{font:700 11px var(--pixel);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--paper2)}
+.tab.on{background:var(--ink);color:var(--paper)}
+.tab.on .n{background:var(--clay);color:var(--ink)}
+.tab.extra{border-style:dashed}
+#controls{right:24px;top:28px;display:flex;gap:8px;align-items:center}
+.ctl{font:600 14px var(--mono);height:38px;min-width:38px;padding:0 10px;border:2px solid var(--ink);border-radius:10px;background:var(--card);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.ctl:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.ctl.on{background:var(--ink);color:var(--paper)}
+#play{min-width:96px;background:var(--clay);}
+#counter{font:600 12px var(--mono);color:var(--muted);margin-right:6px}
+
+/* ---------- stations ---------- */
+.st{position:absolute;top:160px;height:292px;border:2px solid var(--ink);border-radius:16px;background:rgba(255,251,242,.72);
+  backdrop-filter:blur(1px);transition:box-shadow .3s,transform .3s,background .3s;box-shadow:3px 3px 0 var(--ink)}
+.st.active{box-shadow:6px 6px 0 var(--clay);background:var(--card);transform:translate(-2px,-2px)}
+.st h3{position:absolute;left:14px;top:11px;font:800 18px var(--display);display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.st h3 .num{font:700 12px var(--pixel);width:24px;height:24px;border-radius:7px;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+.who{position:absolute;right:12px;top:13px;font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:3px 7px;border-radius:6px;border:1.5px solid var(--ink)}
+.who.script{background:#E3DDCF}
+.who.agent{background:var(--clay);color:var(--ink)}
+#st-inbox{left:16px;width:230px}
+#st-basic{left:262px;width:300px}
+#st-words{left:578px;width:380px}
+#st-claude{left:974px;width:400px}
+#st-out{left:1390px;width:194px}
+
+/* bracket labels above the stations */
+.bracket{position:absolute;top:146px;height:10px;border:2px solid var(--muted);border-bottom:none;border-radius:6px 6px 0 0}
+.bracket span{position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--paper);padding:0 8px;font:600 11px var(--mono);letter-spacing:.08em;color:var(--muted);text-transform:uppercase;white-space:nowrap}
+
+/* inbox */
+.srcs{position:absolute;left:14px;right:14px;top:50px;display:flex;flex-direction:column;gap:6px}
+.src{font:600 14px var(--display);padding:6px 10px;border:1.5px solid var(--line);border-radius:9px;background:var(--paper);display:flex;justify-content:space-between;align-items:center;transition:all .25s}
+.src small{font:400 11px var(--mono);color:var(--muted)}
+.src.lit{border-color:var(--ink);background:var(--clay);box-shadow:2px 2px 0 var(--ink)}
+.src.lit small{color:var(--ink)}
+.inbox-note{position:absolute;left:14px;right:14px;bottom:12px;font:400 11.5px/1.35 var(--mono);color:var(--muted)}
+
+/* basic checks */
+.checks{position:absolute;left:14px;right:14px;top:54px;list-style:none;display:flex;flex-direction:column;gap:7px}
+.checks li{display:flex;align-items:center;gap:10px;font:600 15px var(--display);padding:6px 10px;border-radius:9px;border:1.5px solid transparent;transition:all .2s}
+.checks .lamp{width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);display:grid;place-items:center;font:700 13px var(--mono);background:var(--paper2);flex:none}
+.checks li.on{border-color:var(--ink);background:var(--paper)}
+.checks li.on .lamp{background:#F5D28A;animation:blink .35s steps(2) infinite}
+.checks li.pass .lamp{background:var(--sure);color:#fff}
+.checks li.pass .lamp::after{content:"✓"}
+.checks li.fail{border-color:var(--non);background:#F6DAD3}
+.checks li.fail .lamp{background:var(--non);color:#fff}
+.checks li.fail .lamp::after{content:"✕"}
+.checks li.skip{opacity:.35}
+.checks li .why{margin-left:auto;font:600 11px var(--mono);color:var(--non)}
+@keyframes blink{50%{background:#fff}}
+
+/* words */
+.legend{position:absolute;right:12px;top:40px;display:flex;gap:10px;font:600 11px var(--mono)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.ladder{position:absolute;left:14px;right:14px;top:58px;list-style:none;display:flex;flex-direction:column;gap:2px}
+.ladder li{display:flex;align-items:center;gap:8px;font:600 13px var(--display);padding:2px 8px;border-radius:7px;height:20px;color:var(--muted);transition:all .2s}
+.ladder li .k{font:700 10px var(--pixel);width:16px;color:inherit}
+.ladder li .res{margin-left:auto;font:600 11px var(--mono)}
+.ladder li.on{background:var(--ink);color:var(--paper)}
+.ladder li.no{color:var(--ink)} .ladder li.no .res{color:var(--muted)}
+.ladder li.yes{color:var(--ink);background:#D7E9DB} .ladder li.yes .res{color:var(--sure)}
+.ladder li.drop{color:var(--ink);background:#F6DAD3} .ladder li.drop .res{color:var(--non)}
+.ladder li.ask{color:var(--ink);background:#F6E3D9} .ladder li.ask .res{color:var(--clay-d)}
+.ladder li.skip{opacity:.35;text-decoration:line-through}
+.scan{position:absolute;left:14px;right:14px;top:168px;height:82px;border:2px solid var(--ink);border-radius:10px;background:#FFFDF8;overflow:hidden;padding:4px 10px}
+.scan-label{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.scan-text{font:600 16px/29px var(--display);margin-top:7px}
+.scan-text.ctx{font:400 13px/26px var(--mono)}
+.scan-text .t{position:relative;padding:1px 3px;border-radius:5px;transition:background .25s,color .25s}
+.scan-text .t.hit[data-k=sure]{background:var(--sure);color:#fff}
+.scan-text .t.hit[data-k=hint]{background:var(--hint);color:#fff}
+.scan-text .t.hit[data-k=nontech]{background:var(--non);color:#fff}
+.scan-text .t.hit::after{content:attr(data-k);position:absolute;left:50%;top:-11px;transform:translateX(-50%);font:700 8px var(--pixel);color:var(--ink);background:var(--card);border:1px solid var(--ink);border-radius:3px;padding:0 3px;white-space:nowrap;line-height:10px}
+.scan-text .t.hit[data-k=nontech]::after{content:"non-tech"}
+.scan-text.skipped{opacity:.35;text-decoration:line-through}
+.beam{position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,rgba(217,119,87,.45),transparent)}
+.beam.go{animation:sweep .9s ease-in-out}
+@keyframes sweep{to{left:110%}}
+.verdict{position:absolute;left:14px;right:14px;top:258px;font:600 12px/1.3 var(--mono);display:flex;align-items:center;gap:8px;min-height:24px;opacity:0;transition:opacity .2s}
+.verdict.show{opacity:1}
+.verdict>b{flex:none;font:700 12px var(--pixel);padding:3px 8px;border-radius:6px;color:#fff;border:1.5px solid var(--ink)}
+.verdict.ask>b{background:var(--clay);color:var(--ink)} .verdict.keep>b{background:var(--sure)} .verdict.drop>b{background:var(--non)} .verdict.skip>b{background:var(--ink)} .verdict.none>b{background:var(--muted)}
+.ghost{position:absolute;left:14px;right:14px;top:168px;height:82px;border:2px dashed var(--muted);border-radius:10px;padding:6px 10px;font:400 12px/1.45 var(--mono);color:var(--muted);background:var(--paper);opacity:0;transition:opacity .3s}
+.ghost.show{opacity:1}
+.ghost s{color:var(--non)}
+
+/* claude station */
+#claude{position:absolute;left:18px;top:150px;width:176px;height:121px}
+#claude svg{width:176px;height:121px;display:block;shape-rendering:crispEdges;overflow:visible}
+#claude .body rect{fill:var(--clay);transition:fill .25s}
+#claude[data-mood=angry] .body rect{fill:#C4402A}
+#claude .eyes>g{display:none} #claude .eyes rect{fill:var(--ink)}
+#claude[data-mood=neutral] .e-neutral,#claude[data-mood=look] .e-look,#claude[data-mood=happy] .e-happy,#claude[data-mood=angry] .e-angry,
+#claude[data-mood=think] .e-think,#claude[data-mood=sleep] .e-sleep,#claude[data-mood=wave] .e-happy{display:inline}
+#claude .blush{display:none;fill:#F4B3A0!important}
+#claude[data-mood=happy] .blush,#claude[data-mood=wave] .blush{display:inline}
+#claude .rig{transform-origin:50% 100%;animation:idle 1.2s steps(2) infinite}
+#claude[data-mood=happy] .rig{animation:hop .5s cubic-bezier(.3,0,.5,1) infinite alternate}
+#claude[data-mood=angry] .rig{animation:shake .12s linear infinite}
+#claude[data-mood=think] .rig{animation:tilt 1.4s ease-in-out infinite alternate}
+#claude[data-mood=sleep] .rig{animation:idle 2.4s steps(2) infinite}
+#claude[data-mood=wave] .arm-r{animation:wave .3s steps(2) infinite alternate;transform-box:fill-box;transform-origin:0 100%}
+@keyframes idle{50%{transform:translateY(-.3px)}}
+@keyframes hop{0%{transform:translateY(0) scale(1.04,.96)}100%{transform:translateY(-1.4px) scale(.98,1.03)}}
+@keyframes shake{0%{transform:translateX(-.3px)}50%{transform:translateX(.3px)}100%{transform:translateX(-.3px)}}
+@keyframes tilt{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes wave{to{transform:translateY(-1px)}}
+.fx{position:absolute;pointer-events:none;opacity:0}
+#claude[data-mood=happy] .spark,#claude[data-mood=wave] .spark{opacity:1;animation:twinkle .7s ease-in-out infinite alternate}
+.spark{font:700 20px var(--display);color:var(--hint)}
+.spark:nth-of-type(2){animation-delay:.2s!important} .spark:nth-of-type(3){animation-delay:.4s!important}
+@keyframes twinkle{from{transform:scale(.6) rotate(0)}to{transform:scale(1.2) rotate(40deg)}}
+#claude[data-mood=angry] .steam{opacity:1;animation:steam .9s ease-out infinite}
+.steam{width:12px;height:12px;background:#A49C8E;border-radius:2px}
+.steam.s2{animation-delay:.3s!important} .steam.s3{animation-delay:.6s!important}
+@keyframes steam{0%{transform:translateY(0) scale(.6);opacity:.9}100%{transform:translateY(-38px) scale(1.4);opacity:0}}
+#claude[data-mood=think] .dots{opacity:1}
+.dots{font:700 22px var(--pixel);color:var(--ink);letter-spacing:2px}
+.dots span{animation:dot 1s steps(1) infinite}
+.dots span:nth-child(2){animation-delay:.33s} .dots span:nth-child(3){animation-delay:.66s}
+@keyframes dot{0%{opacity:.15}50%{opacity:1}}
+#claude[data-mood=sleep] .zzz{opacity:1;animation:zz 1.6s ease-out infinite}
+.zzz{font:700 18px var(--pixel);color:var(--muted)}
+@keyframes zz{0%{transform:translate(0,0);opacity:0}30%{opacity:1}100%{transform:translate(18px,-26px);opacity:0}}
+.shadow{position:absolute;left:30px;top:116px;width:116px;height:10px;border-radius:50%;background:rgba(33,28,23,.16)}
+
+#bubble{position:absolute;left:14px;top:48px;width:196px;padding:9px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--card);
+  font:700 16px/1.25 var(--display);box-shadow:3px 3px 0 var(--ink);opacity:0;transform:translateY(6px) scale(.9);transform-origin:30% 100%;transition:opacity .18s,transform .18s}
+#bubble::after{content:"";position:absolute;left:58px;bottom:-11px;width:16px;height:16px;background:var(--card);border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+#bubble.show{opacity:1;transform:none}
+#bubble.mad{background:#F8D9D1} #bubble.mad::after{background:#F8D9D1}
+#bubble.glad{background:#DDEEDC} #bubble.glad::after{background:#DDEEDC}
+
+.reads{position:absolute;left:222px;right:12px;top:48px;bottom:12px;border-left:2px dashed var(--line);padding-left:12px}
+.reads .hd{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.reads ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.reads li{font:400 11.5px/1.3 var(--mono);animation:typein .3s ease-out;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reads li b{display:block;font:600 10px var(--mono);color:var(--clay-d);text-transform:uppercase;letter-spacing:.05em}
+.reads li.q{margin-top:6px;font:700 14px/1.25 var(--display);color:var(--ink);white-space:normal;background:#F6E3D9;border:1.5px solid var(--ink);border-radius:8px;padding:5px 8px}
+@keyframes typein{from{opacity:0;transform:translateX(-6px)}}
+
+/* result / map */
+.map{position:absolute;left:12px;right:12px;top:48px;height:186px;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#EFE6D2}
+.map svg{width:100%;height:100%;display:block}
+.pin{position:absolute;width:22px;height:22px;margin:-22px 0 0 -11px;background:var(--clay);border:2px solid var(--ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg);animation:pindrop .5s cubic-bezier(.3,1.6,.5,1)}
+.pin::after{content:"";position:absolute;left:5px;top:5px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+@keyframes pindrop{from{transform:translateY(-40px) rotate(-45deg);opacity:0}}
+.shown{position:absolute;left:12px;right:12px;bottom:12px;font:600 12px var(--mono);display:flex;justify-content:space-between}
+.shown b{font:700 14px var(--pixel);color:var(--clay-d)}
+
+/* belt */
+#belt{left:0;top:562px;width:1600px;height:22px;background:repeating-linear-gradient(90deg,var(--ink) 0 26px,#3a332b 26px 52px);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink)}
+#belt.run{animation:belt .4s linear infinite}
+@keyframes belt{to{background-position:52px 0}}
+.roller{position:absolute;top:590px;width:16px;height:16px;border-radius:50%;background:var(--paper2);border:2px solid var(--ink)}
+
+/* bins */
+.bin{position:absolute;top:620px;width:200px;height:82px;border:2px solid var(--ink);border-radius:4px 4px 14px 14px;
+  background:repeating-linear-gradient(180deg,#3a332b 0 10px,#2b2520 10px 20px);color:var(--paper);display:grid;place-items:center;text-align:center}
+.bin .lid{position:absolute;left:-8px;right:-8px;top:-12px;height:12px;background:var(--ink);border-radius:4px;transform-origin:0 100%;transition:transform .2s}
+.bin.gulp .lid{transform:rotate(-28deg)}
+.bin .lbl{font:700 15px var(--pixel);letter-spacing:.06em}
+.bin .lbl small{display:block;font:400 11px var(--mono);color:#CBBFA9;margin-top:3px;letter-spacing:0}
+#bin-basic{left:312px} #bin-words{left:668px} #bin-claude{left:1074px}
+/* event card */
+#card{position:absolute;left:0;top:0;width:250px;height:98px;border:2px solid var(--ink);border-radius:12px;background:var(--card);
+  box-shadow:4px 4px 0 var(--ink);padding:9px 12px;transform-origin:50% 50%;z-index:5;
+  -webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.c-top{display:flex;justify-content:space-between;font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.c-src{color:var(--ink);background:var(--paper2);border-radius:4px;padding:0 5px}
+.c-title{font:800 16px/1.15 var(--display);margin-top:6px;height:37px;overflow:hidden;letter-spacing:-.01em}
+.c-org{font:400 11px var(--mono);color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-badge{position:absolute;right:8px;bottom:7px;font:700 9px var(--pixel);padding:2px 5px;border-radius:4px;background:var(--ink);color:var(--paper);display:none}
+.c-badge.show{display:block}
+.c-badge.fast{background:var(--clay);color:var(--ink)}
+.c-stamp{position:absolute;left:58%;top:60%;font:700 22px var(--pixel);padding:2px 10px;border:3px solid;border-radius:8px;background:rgba(255,251,242,.85);
+  transform:translate(-50%,-50%) rotate(-9deg) scale(2.2);opacity:0;white-space:nowrap;pointer-events:none}
+.c-stamp.show{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1);transition:transform .22s cubic-bezier(.3,1.5,.6,1),opacity .1s}
+.c-stamp.ask{color:var(--clay-d);font-size:19px} .c-stamp.keep{color:var(--sure)} .c-stamp.drop{color:var(--non)} .c-stamp.lock{color:var(--ink)} .c-stamp.fast{color:var(--clay-d)}
+
+/* footer: caption + record */
+#cap{left:16px;top:718px;width:1568px;height:166px;border:2px solid var(--ink);border-radius:16px;background:var(--card);box-shadow:3px 3px 0 var(--ink);padding:16px 22px}
+#cap .tag{display:inline-block;font:700 12px var(--pixel);padding:4px 9px;border-radius:7px;border:1.5px solid var(--ink);background:var(--paper2)}
+#cap .tag.script{background:#E3DDCF} #cap .tag.claude{background:var(--clay)} #cap .tag.drop{background:var(--non);color:#fff}
+#cap .tag.keep{background:var(--sure);color:#fff} #cap .tag.lock{background:var(--ink);color:var(--paper)}
+#cap .main{font:600 27px/1.2 var(--display);margin-top:10px;letter-spacing:-.01em}
+#cap .main em{font-style:normal;color:var(--clay-d)}
+#cap .main code,#cap .sub code{font:600 .82em var(--mono);background:var(--paper2);padding:0 5px;border-radius:5px}
+#cap .sub{font:400 16px/1.35 var(--display);color:var(--muted);margin-top:8px}
+#cap.in .main,#cap.in .sub,#cap.in .tag{animation:capin .35s ease-out both}
+#cap.in .sub{animation-delay:.08s}
+@keyframes capin{from{opacity:0;transform:translateY(6px)}}
+#steps{position:absolute;right:16px;top:12px;display:flex;gap:6px;align-items:center}
+.schip{font:600 12px var(--mono);padding:4px 10px 4px 4px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);cursor:pointer;display:flex;gap:6px;align-items:center;white-space:nowrap;transition:all .2s}
+.schip b{font:700 10px var(--pixel);width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--paper2);color:var(--ink)}
+.schip:hover{border-color:var(--ink);color:var(--ink)}
+.schip.done{color:var(--ink);border-color:var(--ink);background:var(--paper2)}
+.schip.done b{background:var(--ink);color:var(--paper)}
+.schip.cur{color:var(--ink);border-color:var(--ink);background:var(--clay);box-shadow:2px 2px 0 var(--ink)}
+.schip.cur b{background:var(--ink);color:var(--clay)}
+.sbtn{font:700 13px var(--mono);width:30px;height:28px;border:2px solid var(--ink);border-radius:8px;background:var(--card);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.sbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.sbtn.pulse{background:var(--clay);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+
+#foot{left:24px;bottom:2px;font:400 10.5px var(--mono);color:var(--muted)}
+.confetti{position:absolute;width:9px;height:9px;z-index:9;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="abs" id="kicker">forTechies · how events are picked · <b>script check → Claude check → the map</b></div>
+  <h1>How an event earns its <em>pin</em></h1>
+
+  <div class="abs" id="controls">
+    <span id="counter">1 / 9</span>
+    <button class="ctl" id="restart" title="Restart this case (R)">⟲</button>
+    <button class="ctl" id="prev" title="Previous case (↑)">⏮</button>
+    <button class="ctl" id="play" title="Play / pause (Space)">❚❚ pause</button>
+    <button class="ctl" id="next" title="Next case (↓)">⏭</button>
+    <button class="ctl" data-speed="0.5">½×</button>
+    <button class="ctl on" data-speed="1">1×</button>
+    <button class="ctl" data-speed="1.5">1.5×</button>
+    <button class="ctl" data-speed="2">2×</button>
+    <button class="ctl on" id="loop" title="Loop through every case (L)">⟳ loop</button>
+  </div>
+  <div class="abs" id="tabs"></div>
+
+  <div class="bracket" style="left:262px;width:696px"><span>The script · instant and free</span></div>
+  <div class="bracket" style="left:974px;width:400px"><span>Claude · a closer look</span></div>
+
+  <section class="st" id="st-inbox">
+    <h3><span class="num">1</span>Collected</h3>
+    <div class="srcs">
+      <div class="src" data-chip="luma">Luma <small>city search</small></div>
+      <div class="src" data-chip="meetup">Meetup <small>city search</small></div>
+      <div class="src" data-chip="eventbrite">Eventbrite <small>city search</small></div>
+      <div class="src" data-chip="boards">Tech boards <small>MLH · Devpost</small></div>
+      <div class="src" data-chip="followed">Trusted <small>tech organisers</small></div>
+    </div>
+    <div class="inbox-note">47 cities, searched every day</div>
+  </section>
+
+  <section class="st" id="st-basic">
+    <h3><span class="num">2</span>Basic checks</h3><span class="who script">script</span>
+    <ul class="checks" id="checks">
+      <li><i class="lamp"></i>In the US or Canada<span class="why"></span></li>
+      <li><i class="lamp"></i>In person, not online<span class="why"></span></li>
+      <li><i class="lamp"></i>Has a real date<span class="why"></span></li>
+      <li><i class="lamp"></i>Still upcoming<span class="why"></span></li>
+      <li><i class="lamp"></i>Has a link<span class="why"></span></li>
+    </ul>
+  </section>
+
+  <section class="st" id="st-words">
+    <h3><span class="num">3</span>Tech words</h3><span class="who script">script</span>
+    <div class="legend"><span><i style="background:var(--sure)"></i>sure</span><span><i style="background:var(--hint)"></i>hint</span><span><i style="background:var(--non)"></i>non-tech</span></div>
+    <ul class="ladder" id="ladder">
+      <li><span class="k">a</span>Tech board or trusted organiser?<span class="res"></span></li>
+      <li><span class="k">b</span>Has a sure word?<span class="res"></span></li>
+      <li><span class="k">c</span>Has a hint word?<span class="res"></span></li>
+      <li><span class="k">d</span>Only non-tech words?<span class="res"></span></li>
+      <li><span class="k">e</span>No word at all?<span class="res"></span></li>
+    </ul>
+    <div class="scan" id="scan"><div class="scan-label" id="scan-label">title</div><div class="scan-text" id="scan-text"></div><div class="beam" id="beam"></div></div>
+    <div class="ghost" id="ghost"></div>
+    <div class="verdict" id="verdict"><b></b><span></span></div>
+  </section>
+
+  <section class="st" id="st-claude">
+    <h3><span class="num">4</span>Claude judges</h3><span class="who agent">AI agent</span>
+    <div id="bubble"></div>
+    <div id="claude" data-mood="neutral">
+      <div class="shadow"></div>
+      <svg viewBox="0 0 16 11" aria-label="Claude">
+        <g class="rig">
+          <g class="body">
+            <rect x="3" y="1" width="10" height="7"/>
+            <rect x="1" y="3" width="2" height="2"/>
+            <rect class="arm-r" x="13" y="3" width="2" height="2"/>
+            <rect x="4" y="8" width="1" height="2"/><rect x="6" y="8" width="1" height="2"/>
+            <rect x="9" y="8" width="1" height="2"/><rect x="11" y="8" width="1" height="2"/>
+          </g>
+          <rect class="blush" x="4" y="5" width="1" height="1"/><rect class="blush" x="11" y="5" width="1" height="1"/>
+          <g class="eyes">
+            <g class="e-neutral"><rect x="5" y="3" width="1" height="2"/><rect x="10" y="3" width="1" height="2"/></g>
+            <g class="e-look"><rect x="4" y="3" width="1" height="2"/><rect x="9" y="3" width="1" height="2"/></g>
+            <g class="e-happy"><rect x="4" y="4" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="6" y="4" width="1" height="1"/>
+              <rect x="9" y="4" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="11" y="4" width="1" height="1"/></g>
+            <g class="e-angry"><rect x="4" y="2" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="4" y="4" width="2" height="1"/>
+              <rect x="11" y="2" width="1" height="1"/><rect x="10" y="3" width="1" height="1"/><rect x="10" y="4" width="2" height="1"/>
+              <rect x="7" y="6" width="2" height="1"/></g>
+            <g class="e-think"><rect x="6" y="2" width="1" height="2"/><rect x="11" y="2" width="1" height="2"/></g>
+            <g class="e-sleep"><rect x="4" y="4" width="2" height="1"/><rect x="10" y="4" width="2" height="1"/></g>
+          </g>
+        </g>
+      </svg>
+      <span class="fx spark" style="left:-6px;top:10px">✦</span><span class="fx spark" style="left:160px;top:0">✦</span><span class="fx spark" style="left:150px;top:62px">✦</span>
+      <span class="fx steam" style="left:52px;top:4px"></span><span class="fx steam s2" style="left:84px;top:0"></span><span class="fx steam s3" style="left:116px;top:4px"></span>
+      <span class="fx dots" style="left:142px;top:-6px"><span>.</span><span>.</span><span>.</span></span>
+      <span class="fx zzz" style="left:140px;top:0">z</span>
+    </div>
+    <div class="reads"><div class="hd">Claude reads</div><ul id="reads"></ul></div>
+  </section>
+
+  <section class="st" id="st-out">
+    <h3><span class="num">5</span>The site</h3>
+    <div class="map" id="map">
+      <svg viewBox="0 0 170 186" preserveAspectRatio="none">
+        <g stroke="#D3C5A6" stroke-width="2" fill="none">
+          <path d="M0 30H170M0 64H170M0 98H170M30 0V140M70 0V140M112 0V140M150 0V140"/>
+          <path d="M0 120 L170 70" stroke="#C9B48C" stroke-width="4"/>
+        </g>
+        <path d="M0 140 C40 128 70 150 105 136 C130 126 150 138 170 130 V186 H0Z" fill="var(--lake)" stroke="#211C17" stroke-width="2"/>
+        <text x="85" y="168" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#2A4A55">lake ontario</text>
+      </svg>
+    </div>
+    <div class="shown"><span>on the map</span><b id="shown-n">0</b></div>
+  </section>
+
+  <div class="abs" id="belt"></div>
+  <span class="roller" style="left:40px"></span><span class="roller" style="left:1544px"></span>
+
+  <div class="bin" id="bin-basic"><div class="lid"></div><div class="lbl">DROPPED</div></div>
+  <div class="bin" id="bin-words"><div class="lid"></div><div class="lbl">DROPPED</div></div>
+  <div class="bin" id="bin-claude"><div class="lid"></div><div class="lbl">DROPPED</div></div>
+
+  <div id="card">
+    <div class="c-top"><span class="c-src" id="c-src">luma</span><span id="c-meta">Sat Dec 12 · Toronto</span></div>
+    <div class="c-title" id="c-title">Title</div>
+    <div class="c-org" id="c-org">by Organiser</div>
+    <div class="c-badge" id="c-badge"></div>
+    <div class="c-stamp" id="c-stamp"></div>
+  </div>
+
+  <div class="abs" id="cap"><span class="tag" id="cap-tag">READY</span><div id="steps"></div><div class="main" id="cap-main"></div><div class="sub" id="cap-sub"></div></div>
+
+  <div class="abs" id="foot">Space play/pause · ← → previous/next step · ↑ ↓ previous/next case · R restart · L loop · 1–9 jump to a case · click a step to jump to it</div>
+</div>
+
+<script>
+/* ===================== stage scaling ===================== */
+const app = document.getElementById('app');
+const fit = () => app.style.setProperty('--k', Math.min(innerWidth / 1600, innerHeight / 900));
+addEventListener('resize', fit); fit();
+
+/* ===================== engine ===================== */
+const $ = (s) => document.querySelector(s);
+const STN = { inbox: 131, basic: 412, words: 768, claude: 1174, out: 1487 };
+const BELT_Y = 460, OFF_LEFT = -180;
+const st = { paused: false, speed: 1, loop: true, idx: 0, done: false, held: false, ffTo: 0, holdAt: null };
+let stepIdx = 0;
+// Jumping to a step replays the case instantly up to it (ff), plays it, then holds.
+const ff = () => stepIdx < st.ffTo;
+let RUN = 0;
+const tracked = new Set();
+class Cancel extends Error {}
+const guard = (tok) => { if (tok !== RUN) throw new Cancel(); };
+
+function wait(ms) {
+  const tok = RUN;
+  if (ff()) return Promise.resolve();
+  return new Promise((res, rej) => {
+    let left = ms, last = performance.now();
+    const f = (now) => {
+      if (tok !== RUN) return rej(new Cancel());
+      const dt = now - last; last = now;
+      if (!st.paused && !st.held) left -= dt * st.speed;
+      left <= 0 ? res() : requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+  });
+}
+
+function anim(el, frames, dur, easing = 'cubic-bezier(.55,0,.25,1)', commit = true) {
+  const tok = RUN;
+  const a = el.animate(frames, { duration: ff() ? 0 : dur, easing, fill: 'forwards' });
+  a.playbackRate = st.speed; if (st.paused) a.pause();
+  tracked.add(a);
+  return a.finished.then(() => {
+    tracked.delete(a); guard(tok);
+    if (commit) { try { a.commitStyles(); } catch (e) {} a.cancel(); }
+  }, () => { tracked.delete(a); throw new Cancel(); });
+}
+
+/* ---------- card ---------- */
+const card = $('#card');
+let P = { x: OFF_LEFT, y: BELT_Y, r: 0, s: 1, o: 1 };
+const tf = (p) => `translate(${p.x - 125}px, ${p.y}px) rotate(${p.r}deg) scale(${p.s})`;
+function placeCard(p) { P = { ...P, ...p }; card.style.transform = tf(P); card.style.opacity = P.o; }
+async function moveCard(p, dur, easing) {
+  const from = P, to = { ...P, ...p }; P = to;
+  await anim(card, [{ transform: tf(from), opacity: from.o }, { transform: tf(to), opacity: to.o }], dur, easing);
+}
+async function travel(key, dur = 1200) {
+  $('#belt').classList.add('run');
+  await moveCard({ x: STN[key] }, dur);
+  $('#belt').classList.remove('run');
+}
+function stamp(text, kind) {
+  const s = $('#c-stamp'); s.className = 'c-stamp'; s.textContent = text; void s.offsetWidth; s.className = `c-stamp ${kind} show`;
+}
+const unstamp = () => { $('#c-stamp').className = 'c-stamp'; };
+function badge(text, kind = '') { const b = $('#c-badge'); b.textContent = text; b.className = `c-badge show ${kind}`; }
+
+/* ---------- stations ---------- */
+function stationOn(key) { document.querySelectorAll('.st').forEach((s) => s.classList.toggle('active', s.id === `st-${key}`)); }
+function chip(key) { document.querySelectorAll('.src').forEach((c) => c.classList.toggle('lit', c.dataset.chip === key)); }
+
+async function basicChecks(failAt = -1, why = '') {
+  const rows = [...document.querySelectorAll('#checks li')];
+  for (let i = 0; i < rows.length; i++) {
+    rows[i].className = 'on'; await wait(380);
+    if (i === failAt) {
+      rows[i].className = 'fail'; rows[i].querySelector('.why').textContent = why;
+      rows.slice(i + 1).forEach((r) => (r.className = 'skip'));
+      return false;
+    }
+    rows[i].className = 'pass';
+  }
+  return true;
+}
+
+const ladderRows = () => [...document.querySelectorAll('#ladder li')];
+async function ladder(i, state, res = '', ms = 520) {
+  const r = ladderRows()[i]; r.className = 'on'; r.querySelector('.res').textContent = '…';
+  await wait(ms);
+  r.className = state; r.querySelector('.res').textContent = res;
+}
+function ladderSkip(from) { ladderRows().slice(from).forEach((r) => { r.className = 'skip'; }); }
+
+function renderScan(label, parts, ctx = false) {
+  $('#scan-label').textContent = label;
+  const t = $('#scan-text'); t.className = 'scan-text' + (ctx ? ' ctx' : ''); t.innerHTML = '';
+  for (const p of parts) {
+    if (typeof p === 'string') t.append(p);
+    else { const s = document.createElement('span'); s.className = 't'; s.dataset.k = p.k; s.textContent = p.t; t.append(s); }
+  }
+}
+async function scanHits() {
+  const b = $('#beam'); b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+  await wait(800);
+  for (const s of document.querySelectorAll('#scan-text .t')) { s.classList.add('hit'); await wait(650); }
+}
+function verdict(kind, label, text) {
+  const v = $('#verdict'); v.className = `verdict ${kind} show`; v.querySelector('b').textContent = label; v.querySelector('span').innerHTML = text;
+}
+
+/* ---------- Claude ---------- */
+const claude = $('#claude'), bubble = $('#bubble');
+function mood(m) { claude.dataset.mood = m; }
+function say(text, tone = '') {
+  bubble.className = ''; bubble.innerHTML = text; void bubble.offsetWidth; bubble.className = `show ${tone}`;
+}
+const hush = () => { bubble.className = ''; };
+async function react(ok, text, ms = 1700) {
+  mood(ok ? 'happy' : 'angry'); say(text, ok ? 'glad' : 'mad'); await wait(ms);
+}
+async function readNotes(notes) {
+  const ul = $('#reads');
+  for (const [k, v] of notes) {
+    const li = document.createElement('li'); li.innerHTML = `<b>${k}</b>${v}`; ul.append(li); await wait(520);
+  }
+  const q = document.createElement('li'); q.className = 'q'; q.textContent = 'Would you meet tech people here?'; ul.append(q);
+}
+
+/* ---------- caption ---------- */
+function cap(kind, tag, main, sub = '') {
+  const c = $('#cap'); $('#cap-tag').className = `tag ${kind}`; $('#cap-tag').textContent = tag;
+  $('#cap-main').innerHTML = main; $('#cap-sub').innerHTML = sub;
+  c.classList.remove('in'); void c.offsetWidth; c.classList.add('in');
+}
+
+/* ---------- steps ---------- */
+async function beat() {
+  const n = stepIdx + 1;
+  if (st.holdAt != null && n >= st.holdAt) { st.held = true; syncUI(); await wait(1); }
+  stepIdx = n; renderSteps();
+}
+
+/* ---------- endings ---------- */
+async function toBin(key) {
+  const bin = $(`#bin-${key}`);
+  await moveCard({ y: BELT_Y + 30, r: -8 }, 300);
+  bin.classList.add('gulp');
+  await moveCard({ y: 650, r: -30, s: .4, o: 0 }, 700, 'cubic-bezier(.6,0,.9,.5)');
+  await wait(250); bin.classList.remove('gulp');
+}
+const PINS = { 2: [58, 86], 4: [112, 62], 5: [84, 112], 6: [132, 104], 9: [36, 58] };
+const pinned = new Set();
+async function toMap(id) {
+  await travel('out', 900);
+  await moveCard({ y: 250, s: .2, o: 0 }, 700);
+  if (!pinned.has(id)) {
+    pinned.add(id);
+    const [x, y] = PINS[id]; const p = document.createElement('div'); p.className = 'pin'; p.style.left = x + 'px'; p.style.top = y + 'px';
+    $('#map').append(p); $('#shown-n').textContent = pinned.size;
+  }
+}
+function confetti() {
+  const cols = ['#D97757', '#2E7A4A', '#C2871A', '#211C17', '#9DBFCB'];
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElement('div'); c.className = 'confetti';
+    c.style.background = cols[i % cols.length]; c.style.left = '1080px'; c.style.top = '330px';
+    app.append(c);
+    const dx = (Math.random() - .5) * 520, dy = -120 - Math.random() * 200;
+    anim(c, [{ transform: 'translate(0,0) rotate(0)', opacity: 1 },
+      { transform: `translate(${dx * .6}px,${dy}px) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: .45 },
+      { transform: `translate(${dx}px,${dy + 360}px) rotate(${Math.random() * 900}deg)`, opacity: 0 }], 1800 + Math.random() * 600, 'ease-out', false)
+      .then(() => c.remove(), () => c.remove());
+  }
+}
+
+/* ---------- reset & load ---------- */
+function resetScene() {
+  tracked.forEach((a) => a.cancel()); tracked.clear();
+  document.querySelectorAll('.confetti').forEach((c) => c.remove());
+  document.querySelectorAll('#checks li').forEach((r) => { r.className = ''; r.querySelector('.why').textContent = ''; });
+  ladderRows().forEach((r) => { r.className = ''; r.querySelector('.res').textContent = ''; });
+  renderScan('title', []); $('#verdict').className = 'verdict'; $('#ghost').className = 'ghost'; $('#scan').style.opacity = '';
+  $('#reads').innerHTML = ''; $('#belt').classList.remove('run');
+  document.querySelectorAll('.bin').forEach((b) => b.classList.remove('gulp'));
+  mood('neutral'); hush(); unstamp(); $('#c-badge').className = 'c-badge'; stationOn(''); chip('');
+  card.getAnimations().forEach((a) => a.cancel());
+  placeCard({ x: OFF_LEFT, y: BELT_Y, r: 0, s: 1, o: 1 });
+}
+function load(e) {
+  $('#c-src').textContent = e.src; $('#c-meta').textContent = `${e.date} · ${e.city}`;
+  $('#c-title').textContent = e.title; $('#c-org').textContent = 'by ' + e.org;
+}
+
+/* ===================== shared beats ===================== */
+const LEGEND = '<b style="color:var(--sure)">sure</b> word: kept, no check needed · <b style="color:var(--hint)">hint</b> word, or no word at all: Claude checks · only <b style="color:var(--non)">non-tech</b> words: dropped';
+
+async function collect(e, line) {
+  await beat();
+  load(e); chip(e.chip); stationOn('inbox'); mood('look');
+  cap('', 'COLLECTED', line, 'Every day we search 47 cities on Luma, Meetup and Eventbrite, plus tech event boards and the tech organisers we trust.');
+  await travel('inbox', 1100);
+  say('Ooh, a new one!'); await wait(1800);
+}
+async function basics(failAt = -1, why = '') {
+  await beat();
+  hush(); mood('look');
+  cap('script', 'BASIC CHECKS · SCRIPT', 'First, is it a <em>real event you can go to</em>?', 'In the US or Canada, in person, with a real date that hasn’t passed, and a link.');
+  await travel('basic'); stationOn('basic');
+  const ok = await basicChecks(failAt, why);
+  if (ok) await react(true, 'Real event, in person. ✓', 1500);
+  return ok;
+}
+// outcome: 'sure' (kept, no Claude) · 'hint' (to Claude) · 'drop' (only non-tech) · 'none' (no word: to Claude)
+const OUT = {
+  sure: { row: 1, state: 'yes', res: 'yes → kept', kind: 'keep', label: 'KEPT', stamp: 'KEPT' },
+  hint: { row: 2, state: 'ask', res: 'yes → Claude', kind: 'ask', label: 'ASK CLAUDE', stamp: 'ASK CLAUDE' },
+  drop: { row: 3, state: 'drop', res: 'yes → dropped', kind: 'drop', label: 'DROPPED', stamp: 'DROPPED' },
+  none: { row: 4, state: 'ask', res: 'yes → Claude', kind: 'ask', label: 'ASK CLAUDE', stamp: 'ASK CLAUDE' },
+};
+async function titleWords({ parts, outcome, reason, line }) {
+  await beat();
+  hush(); mood('look');
+  cap('script', 'TECH WORDS · SCRIPT', 'Then the script looks for <em>tech words</em> in the title.', LEGEND);
+  await travel('words'); stationOn('words');
+  await ladder(0, 'no', 'no');
+  renderScan('title', parts); await scanHits();
+  const o = OUT[outcome];
+  for (let r = 1; r < o.row; r++) await ladder(r, 'no', 'no', 380);
+  await ladder(o.row, o.state, o.res, 380);
+  ladderSkip(o.row + 1);
+  verdict(o.kind, o.label, reason);
+  stamp(o.stamp, o.kind);
+  await react(outcome !== 'drop', line, 2200);
+}
+async function skipClaude(tag, main, why) {
+  await beat();
+  cap('keep', tag, main);
+  unstamp(); mood('wave'); say('No need to check. Go! ✓', 'glad');
+  await travel('claude', 1000); stationOn('claude'); $('#reads').innerHTML = `<li class="q">Skipped: ${why}</li>`;
+  await wait(1800);
+}
+async function onMap(id, main) {
+  await beat();
+  cap('keep', 'ON THE MAP', main);
+  mood('happy'); stationOn('out'); await toMap(id); await wait(1500);
+}
+async function toClaude() {
+  await beat();
+  hush(); mood('look'); unstamp();
+  cap('claude', 'PASSED TO CLAUDE', 'The words alone can’t settle it, so <em>Claude takes a closer look</em>.',
+    'Nothing reaches the map until Claude says yes.');
+  await travel('claude', 1500); stationOn('claude');
+  await wait(1800);
+}
+async function judged({ notes, tech, line }) {
+  await beat();
+  cap('claude', 'CLAUDE CHECKS', 'Claude reads the event and asks one question: <em>would you meet tech people here?</em>',
+    'Claude only sees events with a hint word, or with no keyword at all.');
+  mood('neutral'); say('Let me read this…');
+  await readNotes(notes);
+  mood('think'); hush(); await wait(1500);
+  stamp(tech ? 'KEPT' : 'DROPPED', tech ? 'keep' : 'drop');
+  await react(tech, line, 2400);
+}
+
+/* ===================== the cases ===================== */
+const BUILDERS = 'Toronto Builders Collective';
+const SCEN = [
+  { id: 1, tab: 'Script says no', steps: ['Collected', 'Basic checks', 'Tech words', 'Dropped'],
+    title: 'Only a non-tech word: the script drops it.', async run() {
+    await collect({ title: 'Sunrise Yoga & Mimosas', src: 'luma', chip: 'luma', city: 'Toronto', date: 'Sat Dec 12', org: 'Sunrise Wellness Club' },
+      'A new event turns up in Luma’s Toronto search.');
+    await basics();
+    await titleWords({ parts: ['Sunrise ', { t: 'Yoga', k: 'nontech' }, ' & Mimosas'], outcome: 'drop',
+      reason: 'non-tech <b>yoga</b>, and no tech word', line: 'Yoga and mimosas?! Not on my map.' });
+    await beat();
+    cap('drop', 'DROPPED', 'A non-tech word and <em>no tech word at all</em>: dropped. Claude never even sees it.');
+    await toBin('words'); await wait(1400);
+  } },
+  { id: 2, tab: 'Script says yes', steps: ['Collected', 'Basic checks', 'Tech words', 'Skips Claude', 'On the map'],
+    title: 'A sure tech word: kept, no Claude check needed.', async run() {
+    await collect({ title: 'Toronto AI Agents Hack Night', src: 'luma', chip: 'luma', city: 'Toronto', date: 'Thu Dec 10', org: BUILDERS },
+      'A new event turns up in Luma’s Toronto search.');
+    await basics();
+    await titleWords({ parts: ['Toronto ', { t: 'AI Agents', k: 'sure' }, ' ', { t: 'Hack Night', k: 'sure' }], outcome: 'sure',
+      reason: 'sure <b>ai agents</b>, <b>hack night</b>', line: 'Sure words! Clearly tech! ✓' });
+    await skipClaude('NO CLAUDE NEEDED', 'A sure tech word settles it. <em>Straight to the map.</em>', 'it has a sure tech word.');
+    await onMap(2, 'Kept by the script alone. <em>Pin earned.</em>');
+  } },
+  { id: 3, tab: 'Claude says no', steps: ['Collected', 'Basic checks', 'Tech words', 'Passed to Claude', 'Claude checks', 'Dropped'],
+    title: 'A hint word: Claude checks, and says no.', async run() {
+    await collect({ title: 'Claude Monet: Impressionist Painting Night', src: 'eventbrite', chip: 'eventbrite', city: 'Toronto', date: 'Fri Dec 11', org: 'Paint & Sip Toronto' },
+      'A new event turns up in Eventbrite’s Toronto search.');
+    await basics();
+    await titleWords({ parts: [{ t: 'Claude', k: 'hint' }, ' Monet: Impressionist Painting Night'], outcome: 'hint',
+      reason: 'hint <b>claude</b>: might be tech', line: 'That’s my name! Let me see! ✓' });
+    await toClaude();
+    await judged({ notes: [['title', 'Claude Monet: Impressionist Painting Night'], ['hosts', 'Paint & Sip Toronto'], ['about the organiser', 'BYOB painting classes for all ages'], ['going', '24']],
+      tech: false, line: 'That’s a <i>different</i> Claude. ✕' });
+    await beat();
+    cap('drop', 'DROPPED BY CLAUDE', 'A hint word is only a maybe. <em>Claude says no</em>, so it never reaches the map.');
+    await toBin('claude'); await wait(1800);
+  } },
+  { id: 4, tab: 'Claude says yes', steps: ['Collected', 'Basic checks', 'Tech words', 'Passed to Claude', 'Claude checks', 'On the map'],
+    title: 'The same hint word as case 3, but this time Claude says yes.', async run() {
+    await collect({ title: 'Build with Claude: Toronto', src: 'luma', chip: 'luma', city: 'Toronto', date: 'Wed Dec 16', org: 'Toronto AI Builders' },
+      'A new event turns up in Luma’s Toronto search.');
+    await basics();
+    await titleWords({ parts: ['Build with ', { t: 'Claude', k: 'hint' }, ': Toronto'], outcome: 'hint',
+      reason: 'hint <b>claude</b>: might be tech', line: 'My name again! Let me see! ✓' });
+    await toClaude();
+    await judged({ notes: [['title', 'Build with Claude: Toronto'], ['hosts', 'Priya S., Marco D.'], ['about the organiser', 'Hands-on nights building apps and agents with Claude'], ['going', '140']],
+      tech: true, line: 'That one IS me! Tech! ✓' });
+    await onMap(4, 'Same hint word as the Monet night, but <em>this one really is about Claude</em>. Pin earned.');
+  } },
+  { id: 5, extra: true, tab: 'No keyword', steps: ['Collected', 'Basic checks', 'Tech words', 'Passed to Claude', 'Claude checks', 'On the map'],
+    title: 'No word from any list: Claude decides.', async run() {
+    await collect({ title: 'Tuesday Social', src: 'luma', chip: 'luma', city: 'Toronto', date: 'Tue Dec 15', org: 'Toronto AI Builders' },
+      'A new event with a <em>very vague</em> title.');
+    await basics();
+    await titleWords({ parts: ['Tuesday Social'], outcome: 'none',
+      reason: 'no word from any list', line: 'Can’t tell from that. My turn! ✓' });
+    await toClaude();
+    await judged({ notes: [['title', 'Tuesday Social'], ['hosts', 'Priya S., Marco D.'], ['about the organiser', 'A community of AI builders in Toronto'], ['going', '41']],
+      tech: true, line: 'A social for AI builders. Tech! ✓' });
+    await onMap(5, 'A vague title, but <em>clearly a tech crowd</em>. Pin earned.');
+  } },
+  { id: 6, extra: true, tab: 'Fast lane', steps: ['Collected', 'Basic checks', 'Fast lane', 'Skips Claude', 'On the map'],
+    title: 'A trusted tech organiser skips every check.', async run() {
+    await collect({ title: 'Founders Poker Night', src: 'meetup', chip: 'followed', city: 'Toronto', date: 'Wed Dec 9', org: 'Toronto Tech Founders' },
+      'This one comes from a <em>tech organiser we already trust</em>.');
+    badge('★ TRUSTED', 'fast');
+    await basics();
+    await beat();
+    hush(); mood('look');
+    cap('script', 'FAST LANE', 'Tech event boards and trusted tech organisers <em>skip the word check</em>.', 'This is how a tech community’s poker night, run club or social gets in without a second look.');
+    await travel('words'); stationOn('words');
+    await ladder(0, 'yes', 'yes → kept');
+    ladderSkip(1);
+    renderScan('title', ['Founders Poker Night']); $('#scan-text').classList.add('skipped');
+    $('#ghost').innerHTML = 'Same title from an unknown organiser:<br>hint <b>founders</b> + non-tech <b>poker</b> → Claude checks';
+    $('#ghost').className = 'ghost show'; $('#scan').style.opacity = 0;
+    verdict('skip', 'KEPT', 'trusted organiser, no word check');
+    stamp('FAST LANE', 'fast');
+    await react(true, 'One of ours! Go on through. ✓', 2400);
+    await skipClaude('NO CLAUDE NEEDED', 'A trusted organiser’s events go <em>straight to the map</em>.', 'trusted organiser.');
+    await onMap(6, 'No checks needed. <em>Pin earned.</em>');
+  } },
+  { id: 7, extra: true, tab: 'Fails basics', steps: ['Collected', 'Basic checks', 'Dropped'],
+    title: 'Dropped before the title is even read.', async run() {
+    await collect({ title: 'Intro to LLMs: Live Webinar', src: 'eventbrite', chip: 'eventbrite', city: 'Online', date: 'Tue Dec 8', org: 'DataSkills Online' },
+      'A new event turns up in Eventbrite’s search.');
+    const ok = await basics(1, 'online');
+    if (!ok) await react(false, 'Online?! We’re here to meet people. ✕', 2000);
+    await beat();
+    cap('drop', 'DROPPED AT THE FIRST CHECK', '<em>“LLMs”</em> is a sure tech word, but that doesn’t matter. Online events are out.',
+      'The same goes for no date, already over, no link, or outside the US and Canada.');
+    await toBin('basic'); await wait(1600);
+  } },
+  { id: 8, extra: true, tab: 'Seen again', steps: ['Collected', 'Basic checks', 'Tech words', 'Already judged', 'Dropped'],
+    title: 'The next day, Claude remembers its answer.', async run() {
+    await collect({ title: 'Claude Monet: Impressionist Painting Night', src: 'eventbrite', chip: 'eventbrite', city: 'Toronto', date: 'Fri Dec 11', org: 'Paint & Sip Toronto' },
+      '<em>The next day</em>, the same event turns up again.');
+    badge('SEEN BEFORE');
+    await basics();
+    await titleWords({ parts: [{ t: 'Claude', k: 'hint' }, ' Monet: Impressionist Painting Night'], outcome: 'hint',
+      reason: 'hint <b>claude</b>: might be tech', line: 'Hmm. You again?' });
+    await beat();
+    hush(); mood('look'); unstamp();
+    cap('claude', 'ALREADY JUDGED', 'Claude already said no yesterday, and <em>the title hasn’t changed</em>.', 'If the organiser renames the event, Claude takes another look.');
+    await travel('claude', 1500); stationOn('claude');
+    $('#reads').innerHTML = '<li><b>yesterday</b>Claude Monet: Impressionist Painting Night</li><li><b>today</b>Claude Monet: Impressionist Painting Night</li><li class="q">Same event, same answer.</li>';
+    mood('sleep'); say('Zzz… already said no.');
+    stamp('DROPPED', 'drop');
+    await wait(3000);
+    await beat();
+    cap('drop', 'DROPPED AGAIN, FOR FREE', 'Claude judges <em>each event once</em>, so seeing it again costs nothing.');
+    await toBin('claude'); await wait(1600);
+  } },
+  { id: 9, extra: true, tab: 'Becomes trusted', steps: ['Collected', 'Basic checks', 'Tech words', 'Passed to Claude', 'Claude checks', 'Now trusted', 'On the map'],
+    title: 'Three yeses from Claude: the organiser becomes trusted.', async run() {
+    await collect({ title: 'Startup Demo Night', src: 'luma', chip: 'luma', city: 'Toronto', date: 'Thu Jan 14', org: BUILDERS },
+      'A new event from an organiser Claude has <em>already said yes to twice</em>.');
+    await basics();
+    await titleWords({ parts: [{ t: 'Startup', k: 'hint' }, ' ', { t: 'Demo Night', k: 'hint' }], outcome: 'hint',
+      reason: 'hints <b>startup</b>, <b>demo night</b>', line: 'Hint words! Let me see! ✓' });
+    await toClaude();
+    await judged({ notes: [['title', 'Startup Demo Night'], ['hosts', 'Priya S., Marco D.'], ['about the organiser', 'Monthly build nights for people shipping with AI'], ['going', '112']],
+      tech: true, line: 'Tech again! ✓' });
+    await beat();
+    cap('keep', 'NOW A TRUSTED ORGANISER', 'That’s the <em>third yes</em> from Claude for this organiser. It’s now trusted.',
+      'From tomorrow we follow it directly, and its events take the fast lane, like case 6.');
+    confetti(); mood('happy'); say('Promoted! Welcome to the fast lane! ★', 'glad');
+    await wait(3600);
+    await onMap(9, 'Pin earned, and many more to come.');
+  } },
+];
+
+/* ===================== player & UI ===================== */
+const tabs = $('#tabs');
+tabs.innerHTML = '<span class="grp">Main</span>' + SCEN.map((s, i) =>
+  (s.extra && !SCEN[i - 1].extra ? '<span class="grp">Also happens</span>' : '') +
+  `<button class="tab ${s.extra ? 'extra' : ''}" data-i="${i}"><span class="n">${s.id}</span>${s.tab}</button>`).join('');
+tabs.addEventListener('click', (e) => { const b = e.target.closest('.tab'); if (b) play(+b.dataset.i); });
+
+function syncUI() {
+  document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('on', +t.dataset.i === st.idx));
+  $('#counter').textContent = `${st.idx + 1} / ${SCEN.length}`;
+  $('#play').textContent = st.done ? '▶ replay' : (st.paused || st.held) ? '▶ play' : '❚❚ pause';
+  $('#loop').classList.toggle('on', st.loop);
+  document.querySelectorAll('[data-speed]').forEach((b) => b.classList.toggle('on', +b.dataset.speed === st.speed));
+  document.body.classList.toggle('paused', st.paused);
+  renderSteps();
+}
+
+function renderSteps() {
+  const s = SCEN[st.idx];
+  $('#steps').innerHTML = `<button class="sbtn" data-go="prev" title="Previous step (←)">◀</button>` +
+    s.steps.map((l, i) => `<button class="schip ${i + 1 < stepIdx ? 'done' : i + 1 === stepIdx ? 'cur' : ''}" data-k="${i + 1}"><b>${i + 1}</b>${l}</button>`).join('') +
+    `<button class="sbtn ${st.held ? 'pulse' : ''}" data-go="next" title="Next step (→)">▶</button>`;
+}
+function stepTo(k) {
+  const s = SCEN[st.idx];
+  if (k < 1) { const j = (st.idx - 1 + SCEN.length) % SCEN.length; return play(j, SCEN[j].steps.length); }
+  if (k > s.steps.length) return play(st.idx + 1, 1);
+  play(st.idx, k);
+}
+$('#steps').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-k]'); if (c) return stepTo(+c.dataset.k);
+  const g = e.target.closest('[data-go]'); if (g) stepTo(stepIdx + (g.dataset.go === 'next' ? 1 : -1));
+});
+window.__state = () => ({ idx: st.idx, stepIdx, steps: SCEN[st.idx].steps.length, held: st.held });
+
+async function play(i, step = null) {
+  RUN++; const tok = RUN;
+  st.idx = (i + SCEN.length) % SCEN.length; st.done = false;
+  st.paused = false; st.held = false; tracked.forEach((a) => a.play());
+  // step: replay instantly up to that step, play it, then hold until Play or another step.
+  st.ffTo = step || 0; st.holdAt = step ? step + 1 : null; stepIdx = 0;
+  resetScene(); syncUI();
+  const s = SCEN[st.idx];
+  try {
+    await s.run();
+    st.ffTo = 0;
+    if (st.holdAt != null) { st.held = true; syncUI(); await wait(1); guard(tok); }
+    stationOn(''); mood('neutral'); hush();
+    if (st.loop) { await wait(2200); guard(tok); play(st.idx + 1); }
+    else { st.done = true; syncUI(); }
+  } catch (e) { if (!(e instanceof Cancel)) console.error(e); }
+}
+
+function togglePause() {
+  if (st.done) return play(st.idx);
+  if (st.held) { st.held = false; st.holdAt = null; syncUI(); return; }
+  st.paused = !st.paused;
+  tracked.forEach((a) => (st.paused ? a.pause() : a.play()));
+  syncUI();
+}
+function setSpeed(v) { st.speed = v; tracked.forEach((a) => (a.playbackRate = v)); syncUI(); }
+
+$('#play').onclick = togglePause;
+$('#restart').onclick = () => play(st.idx);
+$('#prev').onclick = () => play(st.idx - 1);
+$('#next').onclick = () => play(st.idx + 1);
+$('#loop').onclick = () => { st.loop = !st.loop; syncUI(); };
+document.querySelectorAll('[data-speed]').forEach((b) => (b.onclick = () => setSpeed(+b.dataset.speed)));
+addEventListener('keydown', (e) => {
+  if (e.key === ' ') { e.preventDefault(); togglePause(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stepTo(stepIdx + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); stepTo(stepIdx - 1); }
+  else if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); play(st.idx + 1); }
+  else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); play(st.idx - 1); }
+  else if (e.key === 'r' || e.key === 'R') play(st.idx);
+  else if (e.key === 'l' || e.key === 'L') { st.loop = !st.loop; syncUI(); }
+  else if (/^[1-9]$/.test(e.key)) play(+e.key - 1);
+});
+
+play(0);
+</script>
+</body>
+</html>
