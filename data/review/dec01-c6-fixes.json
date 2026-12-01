@@ -1,0 +1,138 @@
+[
+  { "action": "resolve",
+    "match": { "name": "The Montgomery Summit", "city": "Santa Monica" },
+    "reason": "montgomerysummit.com drops curl's TLS handshake (schannel 'server closed abruptly'), which is why step 1 could not read it; read via WebFetch on 2026-12-01: home page gives 'March 9th & 10th, 2027' and says it draws 1,200+ entrepreneurs, investors and executives 'to Santa Monica', in person with no virtual option. Matches record 2027-03-09 to 2027-03-10." },
+
+  { "action": "update",
+    "match": { "name": "GeekWire Seattle AI Summit", "city": "Seattle" },
+    "reason": "The GeekWire calendar URL now 404s. The organiser's site www.seattleaiweek.com says: 'Seattle AI Week - October 25-29, 2027 ... with the Welcome Reception on Monday, October 25 and the AI Summit on Tuesday, October 26.' Its 2026 recap gives 'The Summit Tuesday, October 27 at Bell Harbor Conference Center', which matches the record's last_date 2026-10-27. The summit is hosted by WTIA, not GeekWire: the 2026 Luma page luma.com/2y4s6z25 says 'Hosted By WTIA', and seattleaiweek.com credits GeekWire only as press coverage. The description is corrected to match. The 2027 venue is not announced (2025 was Block 41, 2026 Bell Harbor), so venue is cleared rather than carried over. Name left unchanged.",
+    "set": { "next_date": "2027-10-26", "next_date_end": "2027-10-26", "status": "upcoming", "month": "October",
+             "venue": "",
+             "url": "https://www.seattleaiweek.com/", "source": "https://www.seattleaiweek.com/",
+             "description": "The flagship one-day summit of Seattle AI Week, run by the Washington Technology Industry Association (WTIA): panels and firesides on two stages, a startup alley and expo, on where the region's AI ecosystem goes next." } },
+
+  { "action": "resolve",
+    "match": { "name": "TechCon 365 / DataCon / PWRCon Seattle", "city": "Seattle" },
+    "reason": "www.techcon365.com sits behind a Cloudflare challenge that intermittently 403s (it served curl a 200 on retry). The home page JSON-LD still describes 'Techcon365 Seattle', startDate 2026-08-24, endDate 2026-08-28, at Seattle Convention Center, 900 Pine Street - Summit Building, which matches the record's last_date and venue. No Seattle 2027 edition is announced: the home page now promotes only 'TechCon 365, DATACON, PWRCON Atlanta, Georgia September 13-17, 2027 Georgia World Congress Center', and techcon365.com/Seattle/ redirects to that Atlanta page. Kept as recurring-tbd. The next curator should check whether Seattle returns or the series has moved to Atlanta for good (Atlanta added as its own record in this file)." },
+
+  { "action": "add",
+    "reason": "Found while checking the Seattle record. Confirmed on the organiser's own site: techcon365.com home page reads 'TechCon 365, DATACON, PWRCON Atlanta, Georgia September 13-17, 2027 Georgia World Congress Center'. techcon365.com/conference/ gives the schedule: Mon Sep 13 and Tue Sep 14, 2027 pre-conference workshops; Wed Sep 15 to Fri Sep 17 conference sessions and sponsor expo. techcon365.com/conference/venue/ gives 'Georgia World Congress Center Building B, 285 Andrew Young International Blvd NW, Atlanta, GA 30313'. In person: the page's JSON-LD uses OfflineEventAttendanceMode. No TechCon 365 record exists for Atlanta (only Seattle and Irving/Dallas). The earlier Atlanta edition's date was not confirmed on the organiser's page, so last_date is empty.",
+    "record": { "name": "TechCon 365, DATACON & PWRCON Atlanta", "type": "conference",
+                "topics": ["microsoft-365", "power-platform", "data", "copilot", "fabric"],
+                "city": "Atlanta", "region": "Georgia", "country": "United States",
+                "venue": "Georgia World Congress Center, Building B",
+                "cadence": "annual", "month": "September",
+                "next_date": "2027-09-13", "next_date_end": "2027-09-17", "last_date": "",
+                "status": "upcoming", "attendance": "", "cost": "paid",
+                "audience": "Microsoft 365 admins, Power Platform makers, data professionals",
+                "url": "https://techcon365.com/conference/",
+                "description": "Three co-located Microsoft conferences (TechCon 365 for Microsoft 365, PWRCON for Power Platform, DATACON for Azure data and Fabric) with two days of pre-conference workshops and three days of 180+ sessions and a sponsor expo.",
+                "source": "https://techcon365.com/conference/" } },
+
+  { "action": "resolve",
+    "match": { "name": "DubHacks NEXT Demo Day", "city": "Seattle" },
+    "reason": "next.dubhacks.co is a React shell with no server-rendered text, so step 1 cannot read it. Its JS bundle (static/js/main.8a28d61b.js) shows the program is active: a Batch 6 events list with an Oct 13, 2026 info session in Allen Center 305, an Oct 26 priority deadline and 'Applications Close' on Nov 2, 2026. The curriculum ends with 'WEEK 16 - Demo Day: Present to investors'. No Batch 6 Demo Day date is published. Record (recurring-tbd, last 2026-05-07) still holds." },
+
+  { "action": "update",
+    "match": { "name": "Papers We Love Seattle", "city": "Seattle" },
+    "reason": "paperswelove.org/chapter/seattle/ is an empty template: the article element has no content and no events. The chapter publishes on Meetup (meetup.com/papers-we-love-seattle, 2,459 members). Its most recent event is 'PWL Seattle: From understanding computation to understanding neural circuitry', Thu Mar 21, 2024, at the Capitol Hill Branch of the Seattle Public Library. Nothing is scheduled. last_date is recorded and url moved to the Meetup group, where any revival will appear. The group has been quiet for 20 months; a curator may want to remove it if nothing appears by spring 2027.",
+    "set": { "last_date": "2024-03-21", "url": "https://www.meetup.com/papers-we-love-seattle/", "source": "https://www.meetup.com/papers-we-love-seattle/" } },
+
+  { "action": "update",
+    "match": { "name": "techNL Industry Awards", "city": "St. John's" },
+    "reason": "technl.ca/news-events/ is behind a Cloudflare challenge (403), which is why step 1 could not read it. The organiser's own awards page technl.ca/technl-industry-awards-2026/ (200, linked from the site menu under Past Events) says 'Award ceremony to announce winners: April 16th, 2026', which matches last_date. No 2027 awards page exists yet. url and source moved to the readable page.",
+    "set": { "url": "https://technl.ca/technl-industry-awards-2026/", "source": "https://technl.ca/technl-industry-awards-2026/" } },
+
+  { "action": "update",
+    "match": { "name": "techNL Innovation Week", "city": "St. John's" },
+    "reason": "The event has been renamed. technl.ca/technlsummit26/ says 'ST. JOHN'S CONVENTION CENTRE, OCTOBER 19-20  INNOVATION WEEK IS NOW TECHNL SUMMIT 2026.' technl.ca/technl-summit-2027/ says 'ST. JOHN'S CONVENTION CENTRE, OCTOBER 27-28, 2027' with passes at techNL Member $399, Non-Member $599, Post-Secondary Student $249. The 2026 Summit (Oct 19, 2026) replaces the record's last_date of 2025-10-28. That date was also a day off: technl.ca/innovation-week-2025/ says the 2025 week ran 'October 27-29'. Renamed to the organiser's name and given the 2027 dates; type changed from tech-week to conference since it is now a two-day conference at one venue.",
+    "set": { "name": "techNL Summit", "type": "conference", "venue": "St. John's Convention Centre",
+             "next_date": "2027-10-27", "next_date_end": "2027-10-28", "last_date": "2026-10-19",
+             "status": "upcoming", "cost": "paid",
+             "url": "https://technl.ca/technl-summit-2027/", "source": "https://technl.ca/technl-summit-2027/",
+             "description": "techNL's annual two-day tech-sector conference for Newfoundland and Labrador (formerly techNL Innovation Week), with mainstage talks, expert sessions and the Genesis pitch event at the St. John's Convention Centre." } },
+
+  { "action": "update",
+    "match": { "name": "ElleHacks", "city": "Toronto" },
+    "reason": "ellehacks.com is a JS shell (title only). Its bundle assets/index-BLxzYu-7.js shows the hero 'ElleHacks 2027' with 'January 29th - 31st, 2027 . In-person event . MLH Official Member', and the FAQ says 'ElleHacks will be in-person at York University in Toronto. There will be no option to participate in the event virtually.' The venue block reads 'Accolade East at York University, 4700 Keele St.' The dates match the record (2027-01-29 to 2027-01-31) and now come from the organiser rather than MLH. Venue sharpened and source moved to the organiser.",
+    "set": { "venue": "Accolade East, York University (Keele Campus)", "source": "https://ellehacks.com/" } },
+
+  { "action": "update",
+    "match": { "name": "Day of Data Toronto", "city": "Toronto" },
+    "reason": "sqlsaturday.com/2026-09-26-sqlsaturday1160/ is now a meta-refresh stub pointing to dayofdata.org/2026-09-26-dayofdata1160/, so step 1 saw no content. The organiser page there reads 'SQL Saturday Toronto 2026 (#1160) Event Date: 26 September 2026 This event is: in-person', describes 'Day of Data Toronto (rebranded from SQL Saturday Toronto)', and gives 'Microsoft Toronto HQ 81 Bay St., Toronto, ON M5J 0E7'. That matches last_date 2026-09-26. The dayofdata.org list of scheduled events has no Toronto 2027 yet. url, source and venue updated.",
+    "set": { "url": "https://dayofdata.org/2026-09-26-dayofdata1160/", "source": "https://dayofdata.org/2026-09-26-dayofdata1160/",
+             "venue": "Microsoft Toronto HQ, 81 Bay St." } },
+
+  { "action": "resolve",
+    "match": { "name": "Difinity Conference Toronto", "city": "Toronto" },
+    "reason": "difinityconf.com is a React shell (title 'Toronto Difinity Conference' only). Its bundle assets/index-DNIyKcm-.js shows the countdown label 'Toronto, 10th and 11th Sep 2026' and registration links for difinity-toronto-2026. This matches last_date 2026-09-10. No 2027 Toronto edition is published. Record (recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "PodCamp Toronto", "city": "Toronto" },
+    "reason": "podcamptoronto.com is a hub page linking yearly sites, the latest PCTO26. 2026.podcamptoronto.com says '18th Annual Un-Conference ... George Brown Polytechnic - Feb 28 - Mar 1 2026 - Live In-Person', which matches last_date 2026-02-28 and the venue. No 2027 site yet (2027.podcamptoronto.com does not resolve). Record (recurring-tbd) holds." },
+
+  { "action": "remove",
+    "match": { "name": "Papers We Love Toronto", "city": "Toronto" },
+    "reason": "Dormant for almost five years, and its last session was online. paperswelove.org/chapter/toronto/ is an empty template with no content. The chapter's Meetup group (meetup.com/papers-we-love-toronto) lists 34 past events. The latest is '[ONLINE] #34 Jenny Ren on Linux Performance Revolution, Wed, Feb 9, 2022 - Online'; the last in-person meeting was Feb 5, 2020 at Microsoft Reactor Toronto. No upcoming events. This follows the PyGotham precedent (removed after three dormant years with an online last edition)." },
+
+  { "action": "remove",
+    "match": { "name": "Global Game Jam - RPI Game Development Club", "city": "Troy" },
+    "reason": "Not open to the public in person. The organiser's own GGJ site page (globalgamejam.org/jam-sites/2026/2026-rpi-game-development-club; Cloudflare-challenged, read on retry) says: 'Jammers who plan to attend must be current RPI students, and must sign-up at least one week in advance to have card access' and 'Who Can Participate: Anyone, but only RPI Students may attend in-person (RPI Card-Access to our building will be required)'. Venue Sage Labs, 1800 6th Avenue, Troy. Anyone outside RPI enrolment could only take part online, so this does not belong in a directory of events you physically attend. The record's audience ('students, hobbyist and professional game developers') was misleading. No 2027 RPI site is registered (globalgamejam.org/jam-sites/2027?label=RPI returns none)." },
+
+  { "action": "resolve",
+    "match": { "name": "Tulsa AWS Community Day", "city": "Tulsa" },
+    "reason": "awsdaytulsa.com is a React shell. Its bundle assets/index-CXZHERap.js has the recap 'On Saturday, August 22, 2026, Tulsa hosted its first-ever Tulsa AWS Community Day' (matches last_date) and a 2027 section: 'Planning for Tulsa AWS Community Day 2027 begins this fall'. No 2027 date is published. Record (recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "KeanUHackThis", "city": "Union" },
+    "reason": "keanuhackthis.com is a React shell (title 'KeanUHackThis 2027'). Its bundle assets/index-DJfP9D7s.js shows the hero 'KeanUHackThis 2027' with date 'April 2, 2027', 'Free To Attend', 'Kean University - Union, NJ', the footer address 1000 Morris Ave, Union, NJ 07083, and an FAQ calling it 'a 24-hour event'. The registration school list includes Rutgers and others, so it is open beyond Kean. Matches record next_date 2027-04-02. No end date is printed, so next_date_end stays empty." },
+
+  { "action": "resolve",
+    "match": { "name": "Global Game Jam - LaSalle College Vancouver", "city": "Vancouver" },
+    "reason": "globalgamejam.org/jam-sites/2026/lasalle-college-vancouver (200 on this fetch; GGJ sits behind Cloudflare, which intermittently blocks) gives Event Start Monday, January 26, 2026 - 13:00, End Sunday, February 1, 2026 - 17:00, at 2808 Bradfield Court, Vancouver, rooms 224 and 226, 'Open to the public. Free.' and 'Who Can Participate: Anyone'. Matches last_date 2026-01-26. GGJ's site header announces the 2027 jam for 25-31 January 2027, but no LaSalle 2027 site is registered yet (2027 list filtered by label=LaSalle returns none). Kept as recurring-tbd." },
+
+  { "action": "update",
+    "match": { "name": "VIATEC AI Meetup", "city": "Victoria" },
+    "reason": "members.viatec.ca/event-calendar is behind a Cloudflare challenge (403) for every non-browser client, hence the flag. The series is ticketed on Eventbrite by its organiser (eventbrite.ca/o/robert-cooper-13547248539). Sessions ran after the record's last_date of 2026-09-10; the latest past one is 'VIATEC AI Meetup: Technology Track', Thu Nov 26, 2026, at Fort Tectoria - Shaw Conference Room. The organiser page lists one upcoming session: 'VIATEC AI Meetup: Christmas Social', Thu Dec 10, 2026, 3-5 PM, Fort Tectoria - Shaw Conference Room, free. Its event page JSON-LD has startDate 2026-12-10, OfflineEventAttendanceMode, and the description 'wrap up the year with the people who made the AI Meetup worth showing up for'. Fort Tectoria is VIATEC's building at 777 Fort Street (address from viatec.ca footer). url kept as VIATEC's calendar.",
+    "set": { "next_date": "2026-12-10", "next_date_end": "2026-12-10", "last_date": "2026-11-26", "status": "upcoming",
+             "venue": "Fort Tectoria - Shaw Conference Room, 777 Fort Street",
+             "source": "https://www.eventbrite.ca/e/viatec-ai-meetup-christmas-social-tickets-2005394253195" } },
+
+  { "action": "update",
+    "match": { "name": "VIATEC Awards", "city": "Victoria" },
+    "reason": "The members.viatec.ca event detail is behind a Cloudflare challenge (403). The awards' own site viatecawards.com (linked from viatec.ca) says 'Save the Date: Friday, April 9, 2027 ... We look forward to seeing you again on April 9, 2027! Location: Carson Hall, Victoria Conference Centre 720 Douglas Street, Victoria BC'. It also thanks attendees of the 2026 awards, consistent with last_date 2026-04-02. Next edition set; url and source moved to the readable organiser site.",
+    "set": { "next_date": "2027-04-09", "next_date_end": "2027-04-09", "status": "upcoming",
+             "venue": "Carson Hall, Victoria Conference Centre",
+             "url": "https://viatecawards.com/", "source": "https://viatecawards.com/" } },
+
+  { "action": "resolve",
+    "match": { "name": "UVic Hacks", "city": "Victoria" },
+    "reason": "www.uvichacks.com (Next.js, content in the flight data) lists the club's events. The most recent is 'Healthcare Hackathon', March 27-28, 2026, which matches last_date 2026-03-27. Earlier ones: Claude Hackathon (Mar 21), Startup Hackathon (Feb 27-28), Inspire: 2026 Kickoff (Jan 30-31), Strudel Music Hackathon (Nov 16, 2025), Inspire Hackathon (Oct 3-4, 2025). The footer reads '(c) 2026 UVic Hacks'. No fall 2026 or 2027 event is listed, so it stays recurring-tbd." },
+
+  { "action": "update",
+    "match": { "name": "SANS Virginia Beach", "city": "Virginia Beach" },
+    "reason": "The 2026 page (sans.org/.../virginia-beach-2026) now 404s. The organiser's 2027 page www.sans.org/cyber-security-training-events/virginia-beach-2027 reads 'SANS Virginia Beach 2027 Mon, Aug 30 - Fri, Sep 3, 2027 6 Courses ... Hilton Virginia Beach Oceanfront & Virtual (ET) 3001 Atlantic Avenue, Virginia Beach, VA, 23451 ... Courses are 5 Days Long ... Training Formats In-Person or Live Online'. Next edition set; last_date 2026-08-24 kept, since next_date was empty and nothing is being overwritten. Description updated: 2027 is a one-week, 6-course event, not the two-week, 18-course format described before.",
+    "set": { "next_date": "2027-08-30", "next_date_end": "2027-09-03", "status": "upcoming",
+             "url": "https://www.sans.org/cyber-security-training-events/virginia-beach-2027/",
+             "source": "https://www.sans.org/cyber-security-training-events/virginia-beach-2027/",
+             "description": "SANS in-person cybersecurity training week at the Virginia Beach oceanfront (with a live-online option), offering five-day courses across AI security, cyber defense, cloud security and security leadership, aligned to GIAC certifications." } },
+
+  { "action": "resolve",
+    "match": { "name": "Cybersecurity, Stronger Together Conference", "city": "Washington" },
+    "reason": "cyberconference.cps.gwu.edu returned 200 to curl on retry (intermittent 403 to step 1). The home page reads 'SAVE THE DATE 3rd Annual Stronger Together Cybersecurity Conference on April 21, 2027!' and adds a career fair this year. Matches record next_date 2027-04-21. The room is still unannounced, as the record's venue says." },
+
+  { "action": "resolve",
+    "match": { "name": "GW OSCON", "city": "Washington" },
+    "reason": "ospo.gwu.edu/open-source-conference-gw-oscon-2027 (200) reads 'GW's Third Annual Open Source Conference March 31 - April 1, 2027 - Washington, D.C.', with call for proposals and keynote speakers (Nithya Ruff, Travis Oliphant, Omar Mohsine) listed. Matches record 2027-03-31 to 2027-04-01. The page was readable on this fetch, so the flag looks transient." },
+
+  { "action": "update",
+    "match": { "name": "Hack the North", "city": "Waterloo" },
+    "reason": "hackthenorth.com is a React shell, so step 1 sees no text. Its meta description reads 'Experience Canada's biggest hackathon, Hack the North, on September 18-20, 2026', and the bundle main.985bd524.js has the same range. Matches last_date 2026-09-18. No 2027 dates are published. Source moved from a uwaterloo.ca news article to the organiser's own site.",
+    "set": { "source": "https://hackthenorth.com/" } },
+
+  { "action": "update",
+    "match": { "name": "Empowering Innovation Spirit Conference", "city": "Whitehorse" },
+    "reason": "EntrepreNorth moved its pages from /events-updates/ to /events-news/, so the recorded URL 404s. The page now at entreprenorth.ca/events-news/empowering-innovation-spirit-conference-2026 (title '2026 Conference - EntrepreNorth') reads 'Whitehorse, Yukon | August 24-26, 2026 Hosted on the traditional territory of the Kwanlin Dün First Nation and the Ta'an Kwäch'än Council', which matches last_date 2026-08-24. The home page shows no 2027 conference yet. url and source updated.",
+    "set": { "url": "https://entreprenorth.ca/events-news/empowering-innovation-spirit-conference-2026",
+             "source": "https://entreprenorth.ca/events-news/empowering-innovation-spirit-conference-2026" } }
+]

@@ -1,15 +1,17 @@
 /**
- * The curated record, as data/SCHEMA.md defines it.
+ * The hand-checked record, as data/SCHEMA.md defines it.
  *
- * A curated record used to arrive only by hand, so the schema was enforced by
- * whoever typed it. The `add` patch action lets an agent create one, and an
- * agent's typo (a "Canda", a date written "March 3") would land in data/raw/
- * and be read by every later tool as fact. Everything an add carries is
- * checked here, before anything is written.
+ * A hand-checked record enters and changes only through the patch step
+ * (scripts/lib/patch.mjs): an `add` is checked here before it lands in
+ * data/events.json, and so is the record an `update` would leave behind. An
+ * agent's typo (a "Canda", a date written "March 3") would otherwise be read
+ * by every later tool as fact.
  */
 import { today } from './today.mjs';
 
-// Order is the order of SCHEMA.md; apply-patches compares records field by field.
+// Order is the order of SCHEMA.md; the patch step compares records field by field.
+// Bookkeeping fields (hand_checked, needs_curator, tech_decision...) are not part
+// of what a curator writes: the patch step checks this projection of a record.
 export const FIELDS = ['name', 'type', 'topics', 'city', 'region', 'country', 'venue', 'cadence', 'month',
   'next_date', 'next_date_end', 'last_date', 'status', 'attendance', 'cost', 'audience', 'url', 'description', 'source'];
 
@@ -55,31 +57,4 @@ export function validateRecord(rec, now = today()) {
     bad.push('topics must be an array of lowercase strings');
   }
   return bad;
-}
-
-/**
- * What an `add` should do. `curated` is the records already on file under the
- * same name+city in curated files (never feed.json: the curated record wins on
- * the next feed run, so a feed twin is no reason to refuse); `addedThisRun` is
- * whether an earlier add in this run already took that name+city;
- * `appliedBefore` is whether this same add, from this same patch file, landed
- * on an earlier run (the caller reads that from APPLIED.md).
- * Returns { verdict: 'ADD' | 'DONE' | 'REJECT', message }.
- */
-export function decideAdd(rec, curated, { addedThisRun = false, appliedBefore = false } = {}, now = today()) {
-  // First, and unconditionally: an add happens once. What became of the record
-  // since — updated by a later patch, removed by a curator — is that later
-  // patch's business, and replaying the add would undo it or REJECT on every run.
-  if (appliedBefore) return { verdict: 'DONE', message: 'applied on an earlier run' };
-  const problems = validateRecord(rec, now);
-  if (problems.length) return { verdict: 'REJECT', message: `invalid record: ${problems.join('; ')}` };
-  // Checked before the idempotency test: the first add is already on file by now,
-  // so an identical repeat would otherwise read as "already applied".
-  if (addedThisRun) return { verdict: 'REJECT', message: 'duplicate add in this run' };
-  if (curated.length) {
-    const same = curated.some((have) => FIELDS.every((k) => JSON.stringify(have[k]) === JSON.stringify(rec[k])));
-    return same ? { verdict: 'DONE', message: 'already applied' }
-      : { verdict: 'REJECT', message: 'exists — patch it with update instead' };
-  }
-  return { verdict: 'ADD', message: '' };
 }

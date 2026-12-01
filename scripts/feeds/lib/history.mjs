@@ -15,3 +15,11 @@
  * seenSources holds a source only after a successful, complete read.
  */
 export const takenDown = (record, seenSources) => !!record.feed_via && seenSources.has(record.feed_via);
+
+/**
+ * Whether a read that returned `count` events may vouch for its source.
+ * MLH, Devpost and confs.tech return an empty list when their request fails, so
+ * an empty read of a source that held upcoming events is treated as a failed
+ * read: its events are kept, with their locks, not taken down.
+ */
+export const emptyReadVouches = (source, count, previous) => count > 0 || !previous.some((r) => r.feed_via === source);

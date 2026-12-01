@@ -38,7 +38,8 @@ export default defineConfig({
     globals: true,
     // Worker processes are slow to start on Windows and time out; threads are not.
     pool: 'threads',
-    include: ['src/**/*.test.{ts,tsx}'],
+    // The data plugin's own test sits beside it in web/build (Node code, outside the app).
+    include: ['src/**/*.test.{ts,tsx}', 'build/**/*.test.ts'],
     setupFiles: ['src/test/setup.ts'],
     css: false,
   },

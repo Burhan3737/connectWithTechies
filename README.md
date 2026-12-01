@@ -35,7 +35,7 @@ npm run build      # type-check and build to dist/
 ```
 
 The app reads `data/events.json` at run time; the build ships a copy trimmed to the fields the
-app uses. Deploying is automatic: every push to `main` runs the type check, the unit tests and
+app uses, holding only the events decided tech (`tech_decision: true`). Deploying is automatic: every push to `main` runs the type check, the unit tests and
 the end-to-end suite, and only then publishes `dist/` to GitHub Pages
 (`.github/workflows/deploy.yml`). A data refresh deploys the same way: commit and push.
 
@@ -44,43 +44,54 @@ How the app is organised — Model, ViewModel, View — is in [docs/APP.md](docs
 ## The data pipeline
 
 ```
-data/raw/*.json     one file per research pass, hand-verified records
-data/raw/feed.json  the live feed — written by scripts/feeds/run.mjs, never by hand
-      |
-      |  npm run build:data merge, validate, normalise, de-duplicate, recompute status
-      v
-data/events.json    the single file the app reads
+data/events.json    every event, in one file — the file the app reads
+                    hand-checked events (hand_checked: true): found and confirmed by a
+                      curator, kept across years, changed only through the patch step
+                    script-collected events: written by step 1 on every run
+data/feeds/         organisers.json (whom to follow), cities.json (where to search),
+                    word-lists.json (the tech check's three lists)
+data/review/        the contract surface: curators' fix files, AI tech-pass batches and
+                    decisions, APPLIED.md, CHANGES.md
 ```
 
-`scripts/build-data.mjs`:
+There is no build step merging files into `data/events.json`: each script that writes it
+checks what it writes.
 
-- **validates** every record against `data/SCHEMA.md`, dropping any with no name, city,
-  country or working link — a listing with a hole in it is worse than no listing
-- **normalises** city names through `scripts/lib/places.mjs`, so "New York City" and
-  "New York" do not become two entries in the picker
-- **de-duplicates** on `(name, city)` *and* `(page, city)`, which catches the same event
-  filed under two different titles by two different researchers. The URL half matches on
-  host **and path** — matching on host alone folded every event a single organisation ran
-  in its home city into one record, and was silently eating 40 real events
-- **recomputes** each event's `upcoming` / `past` / `recurring-tbd` status from today's
-  date rather than trusting whatever the researcher wrote
+- **Step 1** (`npm run refresh`) checks every script-collected event as it comes in — in
+  person, in the US or Canada, a valid upcoming date, a link, and the tech check — and
+  de-duplicates it: across platforms, a weekly group's sessions into one series, and
+  against the hand-checked events, which always win. Place names go through
+  `scripts/lib/places.mjs`, so "New York City" and "New York" do not become two entries
+  in the picker.
+- **The patch step** (`npm run apply`) validates every curator's change against
+  `data/SCHEMA.md` — an `add`, and the record an `update` would produce — refuses
+  duplicates and unexplained removals, and logs every change with its reason in
+  `data/review/APPLIED.md`. Step 1 applies its own fixes to hand-checked events through the
+  same code, and refuses to save if a hand-checked event changed any other way.
+- **The report** (`npm run report`) refuses a broken record before it ships: any shown
+  event with no name, no http(s) link, no city, or a country other than the US or Canada
+  fails it. A listing with a hole in it is worse than no listing.
+- **The site** shows an event only once it is decided tech (`tech_decision: true`).
 
 | command | what it does |
 |---|---|
-| `npm run refresh` | **the maintenance loop** — re-read the feed, rollover, script-confirm what it can, regenerate the queue |
-| `npm run feeds` | re-read every registered organiser and the tech datasets, then rebuild |
-| `npm run feeds:discover` | also search Meetup and Eventbrite in every discovery city for new events and organisers (weekly; Luma is searched every run) |
-| `npm run stale` | print the re-check queue |
-| `npm run build:data` | rebuild `data/events.json` and print a validation report |
-| `npm run apply` | apply reviewer patches from `data/review/` |
-| `npm run ledger` | merge confirmations, regenerate the ledger and queue |
-| `npm run verify:dates` | script-side date confirmation (dry run) |
-| `npm run check:data` | data audit: coverage, near-duplicates, field gaps, date sanity |
+| `npm run refresh` | **step 1 of a cycle** — collect and check script-collected events, refresh every hand-checked event, write `data/events.json` |
+| `npm run feeds` | the same as `npm run refresh` |
+| `npm run feeds:discover` | step 1 plus Meetup and Eventbrite city searches and the Bevy chapter sites (weekly; Luma is searched every run) |
+| `npm run apply` | the patch step: apply curators' fix files from `data/review/` (`-- --dry-run` to report only) |
+| `npm run tech:prepare` | AI tech pass: write the batches of undecided script-collected events for the tech-judge agents |
+| `npm run tech:apply` | AI tech pass: apply the agents' decisions, update organiser tallies and marks |
+| `npm run report` | write `data/review/CHANGES.md` and `refresh-history.json`; fail on a broken shipped record |
+| `npm run returning` | last year's events that have not come back → `data/review/RETURNING.tsv` (weekly) |
+| `npm run discover:plan` | the cities curators search for events we lack → `data/review/DISCOVER.tsv` |
+| `npm run check:data` | data check: coverage, near-duplicates, field gaps, date sanity |
 | `npm run check:places` | events in cities with no map position (fails above 3%) |
 | `npm run check:links` | probe every event URL, report dead links and redirects |
 | `npm run dev` | run the site locally with hot reload |
 | `npm run build` | type-check and build the site to `dist/` |
-| `npm test` | unit tests: feed parsers, and the app's model, view-model and components |
+| `npm run typecheck` | type-check only |
+| `npm test` | unit tests: step 1's parsers and tech check, the patch step, the tech pass, and the app's model, view-model and components |
+| `npm run test:feeds` | step 1's tests alone |
 | `npm run test:e2e` | the end-to-end contract, in a real browser |
 
 ### Layout
@@ -89,29 +100,29 @@ data/events.json    the single file the app reads
 web/            the site: React app (Model / ViewModel / View). See docs/APP.md.
 tests/e2e/      the end-to-end contract the site must keep.
 scripts/        the deterministic pipeline. Owns data/. Maintainer-run.
-scripts/feeds/  the live feed: source adapters, relevance gate, runner.
+scripts/feeds/  step 1: source adapters, the tech check, the hand-checked refresh, the runner.
+scripts/tech-pass/  the AI tech pass: prepare the batches, apply the decisions.
 agent/tools/    what agents call — and what replaces agents where possible.
 agent/README.md the division of labour, in full.
-data/review/    the contract surface: queue in, patches and confirmations out.
+data/review/    the contract surface: flagged events and batches in, fixes and decisions out.
 ```
 
 Agents are for **discovery and judgement**; scripts are for **maintenance**. An event is
 researched by an agent once and maintained by script thereafter — it should only reach an
-agent again if the script genuinely cannot settle it. Measured on this dataset,
-**86% of dated events confirm by script alone**, so routine upkeep costs roughly a sixth
-of what an all-agent pass would.
+agent again if the script genuinely cannot settle it.
 
 ## The live feed
 
-The curated data is annual fixtures; the feed is everything in between — the hackathon a
-startup announced last week, the AI Collective's city launch, the Tuesday founders' run.
-It is built and maintained by script from several sources, none of which needs an API key:
+The hand-checked events are annual fixtures; the script-collected ones are everything in
+between — the hackathon a startup announced last week, the AI Collective's city launch,
+the Tuesday founders' run. Step 1 collects them from several sources, none of which needs
+an API key:
 
 | source | how it is read | what it gives |
 |---|---|---|
 | **Luma** | the listing Luma's map uses, and calendar pages | every public event around each city, on every run, with places and time zones |
-| **Meetup** | the structured data embedded in search and group pages | weekly topic searches per city find groups; each group is then read in full |
-| **Eventbrite** | server data on city listings and organiser pages | weekly: every Science & Tech page per city + hackathon/startup/networking searches, then tech organisers with 2+ events |
+| **Meetup** | the structured data embedded in search and group pages | weekly topic searches per city; followed groups read in full every run |
+| **Eventbrite** | server data on city listings and organiser pages | weekly: every Science & Tech page per city + hackathon/startup/networking searches; followed organisers every run |
 | **MLH** | the season pages | every in-person student hackathon |
 | **Devpost** | its public hackathon listing | in-person hackathons |
 | **confs.tech** | the open conference dataset on GitHub | US and Canadian tech conferences |
@@ -129,29 +140,38 @@ OAuth and a paid Pro plan. The Luma and Meetup endpoints used instead are undocu
 they are read gently — one request per host at a time, with pauses, and a six-hour cache —
 and can change without notice.
 
-**Discover once, maintain by script.** A discovery run searches each city and judges the
-organisers behind what it finds. The ones that prove to be tech communities go into
-`data/feeds/registry.json` (476 followed today: 123 Luma calendars, 328 Meetup groups, 23 Eventbrite organisers, BSides and GeekWire), and every
-later run re-reads each of them in full — so a new event from a registered organiser appears
-without anyone searching for it, and one they cancel disappears. An agent that finds an
-organiser worth following lists its URL in `data/review/sources-<pass>.json`; the next run
-registers it.
+**Follow once, maintain by script.** An organiser marked tech in
+`data/feeds/organisers.json` is followed (1,474 today: 153 Luma calendars, 1,147 Meetup
+groups, 171 Eventbrite organisers, BSides and GeekWire): every run re-reads its calendar
+in full, so a new event from it appears without anyone searching for it, and one it
+cancels disappears. An organiser earns the mark when the AI tech pass has judged three of
+its events tech, or when a curator who finds it lists its URL in
+`data/review/sources-<pass>.json`. There is no other mark, and nothing removes one.
 
-**The gate.** Every event must be in person, in the US or Canada, upcoming, and linked — and
-must pass a relevance judgement (`scripts/feeds/lib/relevance.mjs`) whose bar is
-deliberately low: *could you meet tech people here?* A registered tech organiser gets the
-benefit of the doubt; a general platform's listing needs a tech signal in its title or
-description, and off-topic titles (prayer evenings, book clubs, real-estate investing,
-forex "signals") are dropped even from tech organisers. Every kept event records why in
-`feed_relevance`, and `data/feeds/last-run.json` samples what was dropped and why.
+**The tech check.** Every event must be in person, in the US or Canada, upcoming, and
+linked, and then pass the tech check (`scripts/feeds/lib/relevance.mjs`), whose bar is
+deliberately low: *could you meet tech people here?* Events from tech boards (MLH, Devpost,
+confs.tech…) and followed organisers are kept with no check. Everything else is judged on
+its title against three word lists in `data/feeds/word-lists.json`: a *sure* term ("ai
+agent", "hackathon") keeps it; *hint* terms ("founders", "ai") keep it unless a *non-tech*
+term ("yoga") is there too; a non-tech term alone drops it. A title with no list word is
+judged the same way on its description and host details; with nothing there either, it is
+kept as undecided. Every kept event records why in `feed_relevance`, and
+`data/feeds/last-run.json` counts and samples what was dropped and why.
+
+**The AI tech pass.** An event step 1 kept from an organiser not marked tech is hidden
+until it is decided. Once per cycle, `tech-judge` agents (Sonnet) judge each such event on
+its own fields — title, organiser, hosts, description — in shuffled batches, and a script
+locks each decision (`tech_decision`) so it is not judged again unless its title changes.
+"Not tech" events stay in the file, locked and never shown.
 
 **De-duplication.** One event on several platforms is kept once (MLH and confs.tech first,
 then Luma, Meetup, Devpost, Eventbrite). A weekly group's fifty upcoming sessions become one
-series record carrying the next date. And the curated data always wins: an event already
-curated is never repeated by the feed, and a feed record can never replace a curated one.
+series record carrying the next date. And a hand-checked event always wins: step 1 never
+repeats one, and a script-collected record can never replace it.
 
-Feed rows are re-read from their sources on every run, which is their verification — so
-they never enter the ledger, the re-check queue, or an agent's workload.
+Script-collected events are re-read from their sources on every run, which is their
+verification — so they never reach a curator.
 
 ## Review cycles
 
@@ -176,83 +196,42 @@ quietly ceased to exist.
 Round two of the completeness cycle went after the thinnest jurisdictions and event types,
 and added the TransportationCamp unconference series the first round had missed entirely.
 
-Reviewers never edit `data/raw/` directly. They write patch files to `data/review/`, which
-`scripts/apply-patches.mjs` applies — so cycles can run in parallel without clobbering each
-other, and `data/review/APPLIED.md` records every correction with the reason it was made.
-
-### The verification ledger
-
-**Every one of the 880 events has been checked against a source.** The ledger below is how
-that was reached without re-verifying the same events each round.
-
-Early rounds kept re-deciding what to check, which wasted effort on settled events and left
-others untouched for rounds on end. `data/review/VERIFIED.md` fixes that: it records which
-events have actually been checked against the organiser's own page, and for the ones that
-could not be, exactly what blocked them.
-
-| status | meaning |
-|---|---|
-| `confirmed` | read the page, record correct as stored — skip |
-| `corrected` | read the page, record was wrong, patched — skip |
-| `blocked` | attempted, page unreadable by fetch — needs a web search or a human with a browser |
-| _absent_ | never checked — verify first |
-
-A reviewer writes `data/review/confirm-<pass>.json` for **every** row it attempts, whatever
-the outcome, and `node scripts/ledger.mjs` merges those in and regenerates both the ledger
-and `data/review/TO-VERIFY.tsv` — the working list of everything unchecked or blocked,
-dated events first and soonest first. A stronger outcome or a newer check date always wins,
-so a re-check refreshes a stale entry rather than being discarded.
-
-The `blocked` list is the useful by-product: it is precisely the set where a web search
-would earn its cost, rather than being spent re-reading pages that already answered.
+Curators never edit `data/events.json` directly. They write fix files to `data/review/`,
+which `scripts/apply-patches.mjs` applies — so curators can work in parallel without
+clobbering each other, and `data/review/APPLIED.md` records every correction with the
+reason it was made.
 
 ## Keeping it true
 
 A verification is a snapshot, not a subscription. Left alone this dataset rots fast —
-in the ten days after one build, **42 events passed their date**. So the refresh loop
-runs on its own schedule of decay rather than on someone remembering:
+in the ten days after one build, **42 events passed their date**. So every refresh cycle
+re-checks every hand-checked event, rather than relying on someone remembering:
 
 ```
-npm run refresh    rollover: a held edition moves into last_date and the record
-                   returns as recurring-tbd, instead of vanishing from Upcoming
-                   then the script confirms every date it can read
-                   then the re-check queue is regenerated
-      ↓ agents     work only what the script could not settle
-npm run apply      apply their patches
-npm run build:data
-npm run ledger     merge confirmations; the queue shrinks
+npm run refresh       step 1: re-collect the script-collected events; visit every
+                      hand-checked event's page — roll a held edition into last_date
+                      (it returns as recurring-tbd instead of vanishing from Upcoming),
+                      apply a new date the page publishes in machine-readable form,
+                      and flag needs_curator only when the page changed in a way a
+                      script cannot read, or could not be read
+      ↓ curators      work only the flagged events, plus discovery of new ones
+npm run apply         the patch step: apply their fixes
+npm run tech:prepare  the AI tech pass: tech-judge agents decide the undecided events
+npm run tech:apply
+npm run report        CHANGES.md, refresh-history.json, the safety check
 ```
 
-On a real run of that loop: 883 events in, **429 of 498 dated events confirmed by script**,
-the queue down from 152 to 40, and 69 rows handed to agents. The script half costs nothing
-but wall-clock.
+Step 1 keeps a fingerprint of each hand-checked page (`page_seen`), so an unchanged page
+costs nothing, and a page that still shows the known date is confirmed by script. A curator
+answers a flagged event with a fix — `update`, `remove`, or `resolve` when nothing needs
+changing — and the evidence goes in the fix's reason. Until 2026-11-30 a verification
+ledger scheduled these re-checks by due-date rules; checking every page on every run
+replaced it.
 
-`npm run stale` prints the queue any time. The full procedure — including everything
-learned the hard way about reading these sites — lives in the `refresh-events` skill at
-`.claude/skills/refresh-events/SKILL.md`, so a pass does not depend on anyone
-reconstructing it from memory.
-
-### What puts an event back in the queue
-
-| reason | fires when |
-|---|---|
-| `never` | a new record nobody has checked |
-| `blocked` | a previous pass could not read the page |
-| `regroup` | a weekly or monthly group is showing no next date — **wrong on the page today** |
-| `imminent` | the check is stale *relative to how close the event is* |
-| `rolled` | an annual edition ran since it was checked; the next one is far off |
-| `window` | undated, and its usual month is close enough that dates get announced |
-| `aged` | 90 days for a dated event, 180 for a recurring group |
-
-`imminent` scales freshness to proximity rather than using a fixed window: an event
-three weeks out checked last week is fine, the same check on an event two days out is
-not. Recurring groups get the longer clock because the useful question for them is
-whether the group still meets, not what its next date is.
-
-Because all 883 records were verified in one batch they also expire in one batch, so the
-queue is lumpy by nature. `node scripts/ledger.mjs --limit 60` trims the working file to
-the most urgent slice and reports how many remain — bounding a pass by effort rather than
-by fiddling with thresholds until the number looks comfortable.
+The full procedure — including everything learned the hard way about reading these
+sites — lives in the `refresh-events` skill at `.claude/skills/refresh-events/SKILL.md`
+and the curator brief at `.claude/agents/curator.md`, so a pass does not depend on anyone
+reconstructing it from memory. How the pieces fit: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## What counts as an event here
 

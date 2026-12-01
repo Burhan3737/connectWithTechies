@@ -290,6 +290,62 @@
     "no longer listed": 60
    },
    "relisted": 25
+  },
+  {
+   "base": "95f02e8",
+   "built_on": "2026-11-30",
+   "before": 19240,
+   "after": 20476,
+   "added": {
+    "total": 1594,
+    "curated": 16,
+    "feed": 1578
+   },
+   "removed": {
+    "total": 357,
+    "curated": 8,
+    "feed": 349
+   },
+   "redated": {
+    "total": 87,
+    "curated": 1,
+    "feed": 86
+   },
+   "removed_by_reason": {
+    "no longer listed": 346,
+    "hand-checked record removed": 8,
+    "aged out": 2,
+    "hidden: judged not tech": 1
+   },
+   "relisted": 102
+  },
+  {
+   "base": "df71579",
+   "built_on": "2026-11-30",
+   "before": 19582,
+   "after": 20476,
+   "added": {
+    "total": 1622,
+    "curated": 16,
+    "feed": 1606
+   },
+   "removed": {
+    "total": 728,
+    "curated": 8,
+    "feed": 720
+   },
+   "redated": {
+    "total": 101,
+    "curated": 1,
+    "feed": 100
+   },
+   "removed_by_reason": {
+    "no longer listed": 459,
+    "aged out": 259,
+    "hand-checked record removed": 8,
+    "hidden: judged not tech": 2
+   },
+   "relisted": 85
   }
  ]
 }

@@ -1,0 +1,27 @@
+{
+  "_about": "Eval fixture: a tiny data/feeds/organisers.json. tech: true = followed and its events skip the checks.",
+  "organisers": [
+    {
+      "id": "luma-cal:cal-evalMarked", "name": "Builders Guild", "tech": true,
+      "url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-evalMarked",
+      "judged": { "tech": 0, "not_tech": 0 }, "titles_seen": [], "reason": "marked before the new workflow"
+    },
+    {
+      "id": "meetup:denver-code-coffee", "name": "Denver Code & Coffee", "tech": true,
+      "url": "https://www.meetup.com/denver-code-coffee/events/ical/",
+      "judged": { "tech": 0, "not_tech": 0 }, "titles_seen": [], "reason": "marked before the new workflow"
+    },
+    {
+      "id": "meetup:steel-city-builders", "name": "Steel City Builders",
+      "judged": { "tech": 2, "not_tech": 0 }, "titles_seen": ["Rust Belt Demo Night", "Pittsburgh Product Hours"]
+    },
+    {
+      "id": "luma-cal:cal-evalAppliedML", "name": "Applied ML TO",
+      "judged": { "tech": 0, "not_tech": 0 }, "titles_seen": []
+    },
+    {
+      "id": "luma-cal:cal-evalNightOwls", "name": "Miami Night Owls",
+      "judged": { "tech": 0, "not_tech": 1 }, "titles_seen": ["Sunset Founders Poker"]
+    }
+  ]
+}

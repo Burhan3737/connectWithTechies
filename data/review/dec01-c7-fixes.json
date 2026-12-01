@@ -1,0 +1,23 @@
+[
+  {
+    "action": "update",
+    "match": { "name": "Day of Data Winnipeg", "city": "Winnipeg" },
+    "reason": "Step 1 could not read the record's url because sqlsaturday.com/2026-09-19-sqlsaturday1159/ is now only a meta-refresh/JS redirect page ('Page Redirection') with canonical https://dayofdata.org/2026-09-19-dayofdata1159/, the organiser network's new home (other Day of Data records already point at dayofdata.org and read fine). That page, titled 'Day of Data Winnipeg 2026 (#1159)', reads 'Event Date : 19 September 2026', 'This event is: in-person', venue 'University of Manitoba, Engineering and Information Technology Complex 75 Chancellors Circle, Winnipeg MB', organiser Mike Diehl, Winnipeg Modern Data Meetup. last_date 2026-09-19, city and free cost all match the record. No 2027 edition yet: dayofdata.org's upcoming list (checked 2026-12-01) shows only Houston, Lima, Richmond 2027 and Jacksonville 2027, and a web search for 'Day of Data Winnipeg 2027' found nothing, so recurring-tbd stays. Changed: url and source to the dayofdata.org page, venue filled from it.",
+    "set": {
+      "url": "https://dayofdata.org/2026-09-19-dayofdata1159/",
+      "source": "https://dayofdata.org/2026-09-19-dayofdata1159/",
+      "venue": "University of Manitoba, Engineering and Information Technology Complex, 75 Chancellors Circle"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "MasseyHacks", "city": "Windsor" },
+    "reason": "masseyhacks.ca returns 200 but is an empty React shell (<div id=root>), so step 1 saw no text. Its JS bundle (assets/index-GjSRo0x4.js, fetched 2026-12-01) carries the site copy: 'MasseyHacks XII has concluded! See you at MasseyHacks XIII in 2027!', FAQ 'MasseyHacks XII will be in-person' and 'MasseyHacks will be held at Vincent Massey Secondary School at 1800 Liberty St, Windsor, ON', 'absolutely free to attend', schedule days 'Saturday, May 9' / 'Sunday, May 10'. MLH 2026 season registry agrees: MasseyHacks, ended, 2026-05-09 to 2026-05-10, Windsor, Ontario, In Person. MLH 2027 season page (checked 2026-12-01) does not list MasseyHacks. Record (last_date 2026-05-09, next_date empty, recurring-tbd, Windsor, Vincent Massey Secondary School, free) matches; the organiser names only the year 2027, so no next date is set. Note: step 1 will likely flag this SPA again on its next run."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Yukonstruct Maker Academy", "city": "Whitehorse" },
+    "reason": "The whole yukonstruct.com domain (/, www., /calendar, /calendar/, http and https) returns 502 Bad Gateway from its nginx/SiteGround host on 2026-12-01; it served 200 in Wayback captures as late as 2026-09-07, so this looks like a hosting outage, not a dead organisation, and the url is kept. The programme is confirmed live on the organiser's own Ticket Tailor box office, 'Yukonstruct Makespace Programming' (tickettailor.com/events/ykstmake): 'Maker Academy | Choose Your Own Woodworking Adventure' Sun 15 Nov 2026 - Sun 6 Dec 2026 at Yukonstruct Makespace (JSON-LD OfflineEventAttendanceMode, postal code Y1A5N6), plus in-person classes and shop orientations dated 2-15 Dec 2026 (Festive Print Making, Book binding 101, Metal Shop Orientation, Beginner Laser Cutter, Wood Turning 101). Address '2180, 2nd Avenue, Whitehorse' is from the Yukonstruct homepage footer in the 2026-09-07 Wayback capture, matching the record's venue. Cadence rolling / recurring-tbd remains correct. Changed: source to the Ticket Tailor box office where this was confirmed. If yukonstruct.com stays down, step 1 will flag it again and a curator should look once more.",
+    "set": { "source": "https://www.tickettailor.com/events/ykstmake" }
+  }
+]

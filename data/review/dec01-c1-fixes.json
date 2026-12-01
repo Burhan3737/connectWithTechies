@@ -1,0 +1,139 @@
+[
+ {
+  "action": "remove",
+  "match": { "name": "Global Game Jam - Abilene Christian University", "city": "Abilene" },
+  "reason": "Closed to the public. The organiser's own site page globalgamejam.org/jam-sites/2026/abilene-christian-university (read 2026-12-01; it was a Cloudflare challenge on the first tries, then 200) says under Site Details 'Limited to Abilene Christian University students (current and alumni).' and under 'Who Can Participate' 'ACU students and alumni only'. It was a hybrid site in MBB 315, 1601 College, Abilene TX, Monday January 26 to Sunday February 1, 2026. No one outside ACU's enrolment and alumni can attend, so it does not belong in a public directory; this is the same test the discovery brief applies ('must be a student at ...'). No 2027 site is registered: globalgamejam.org/jam-sites/2027?city=Abilene lists nothing, and /jam-sites/2027/abilene-christian-university is 404."
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Blastoff Rails", "city": "Albuquerque" },
+  "reason": "blastoffrails.com (200): meta description 'Blastoff Rails is coming back June 10-11, 2027', page body 'June 10 - 11, 2027'; its sponsor page also says 'Blastoff Rails, June 10-11, 2027'. The holding page names no city. The Rails Foundation's rubyonrails.org/events lists 'Albuquerque, New Mexico / Blastoff Rails / June 10–11, 2027 / www.blastoffrails.com'. The 2026 site linked from the home page (2026.blastoffrails.com) reads 'June 11 - 12, 2026 Albuquerque, New Mexico'. Record (next 2027-06-10..11, last 2026-06-11, Albuquerque) matches. June 10 2027 is a Thursday. No venue named yet."
+ },
+ {
+  "action": "update",
+  "match": { "name": "New Mexico Tech Summit", "city": "Albuquerque" },
+  "reason": "The recorded url nmtechcouncil.org/new-mexico-tech-summit/ now redirects to www.nmtechcouncil.org/new-mexico-tech-summit and returns 404; the site was rebuilt. The council's menu links the summit at www.nmtechcouncil.org/tech-summit (200): 'Tech Summit 2026 Agenda Sandia Resort & Casino · September 24, 2026', 'Date: September 24, 2026 Time: 8:00 AM - 6:00 PM Location: 30 Rainbow Rd. NE, Albuquerque, NM 87113', and '1,000+ Attendees'. last_date 2026-09-24 and venue match. No 2027 date is published there or on the council's event list (www.nmtechcouncil.org/event-list). Url and source moved to the new page; attendance updated from 700 to the 1000 the organiser now states.",
+  "set": { "url": "https://www.nmtechcouncil.org/tech-summit", "source": "https://www.nmtechcouncil.org/tech-summit", "attendance": "1000" }
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Global Game Jam Albuquerque", "city": "Albuquerque" },
+  "reason": "globalgamejam.org/jam-sites/2026/global-game-jam-albuquerque-hosted-unm-agdg (200): 'Mesa Del Sol, 3rd Floor, 5700 University Blvd SE Albuquerque, NM 87106', Jam Site Type Hybrid, 'This jam site will be hosted in-person at Mesa Del Sol and online in the AGDG Discord', Event Start Time Friday, January 30, 2026 - 17:30, End Sunday, February 1, 2026 - 17:30, Entrance Fee None, Who Can Participate Anyone. Matches last_date 2026-01-30, venue and free cost. GGJ's header gives GGJ 2027 as 25-31 January 2027, but no Albuquerque site is registered: /jam-sites/2027?city=Albuquerque lists nothing and the 2027 version of this slug is 404. recurring-tbd stands."
+ },
+ {
+  "action": "update",
+  "match": { "name": "The AI Pivot Conference", "city": "Anaheim" },
+  "reason": "The record's source was dev.events (an aggregator). theaipivot.ai now redirects to home.aspx, which reads only 'Check back for more information on the next AI Pivot Conference' (c) 1105 Media. The organiser's 2026 event pages are still up on the same 1105 Media platform: esj.com/ecg/theaipivot/events/anaheim-2026/information/venue.aspx reads 'September 25, 2026 Anaheim, CA' and 'AI Pivot: AI for SMBs takes place at the JW Marriott Anaheim Resort ... 1775 S Clementine St Anaheim, CA 92802', with an attendee hotel block. This confirms last_date 2026-09-25 and the venue from the organiser. No next date is published, so recurring-tbd stands. Source moved from dev.events to the organiser's page.",
+  "set": { "source": "https://esj.com/ecg/theaipivot/events/anaheim-2026/information/venue.aspx" }
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "HackUTA", "city": "Arlington" },
+  "reason": "hackuta.com (redirects to www.hackuta.com, 200): title 'HackUTA 2026', body 'November 14–15, 2026 · UT Arlington, Arlington, Texas. A 24-hour hackathon for college students 18+.' Matches last_date 2026-11-14 and venue. The event has passed and no 2027 date is posted. recurring-tbd stands."
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "HashiConf", "city": "Atlanta" },
+  "reason": "curl gets a Vercel Security Checkpoint (429) on hashicorp.com, so I read it with WebFetch. hashicorp.com/en/conferences/hashiconf is now a recap: title 'HashiConf at IBM TechXchange 2026', 'Thank you for joining HashiConf at IBM TechXchange'. On 2026-11-02 the same page read 'Atlanta | October 26-29, 2026' (verified.json, nov02-t2), and IBM's TechXchange developer guide gives the same dates and city. That matches last_date 2026-10-26. The page's only forward date is a banner, 'Save the date: TechXchange 2027 November 8-11 | Atlanta, GA'. IBM's own TechXchange page carries the same line and does not mention HashiConf. Because neither page names a HashiConf 2027, I have not set that as HashiConf's date. recurring-tbd stands."
+ },
+ {
+  "action": "update",
+  "match": { "name": "HackGT", "city": "Atlanta" },
+  "reason": "hack.gt is a React shell (title 'HackGT 13'). Its bundle hack.gt/assets/index-NUR18dE1.js reads 'HackGT is Georgia Tech's largest hackathon and will run from September 25th to September 27th, 2026 at the Klaus Center for Advanced Computing at Georgia Tech', with 'you must be 18 years or older by the day the hackathon starts (September 25th, 2026)' and a schedule beginning 'Day 1 Friday, September 25'. That matches last_date 2026-09-25 and the venue. No 2027 date is posted. Source moved from the MLH registry to the organiser's own page.",
+  "set": { "source": "https://hack.gt/" }
+ },
+ {
+  "action": "update",
+  "match": { "name": "Global Game Jam - Georgia State University CMII", "city": "Atlanta" },
+  "reason": "The 2027 site is registered. globalgamejam.org/jam-sites/2027/cmii-georgia-state-university-2027 redirects to /jam-sites/2027/ggj27-cmii-georgia-state-university-2027 (200), titled 'GGJ27 CMII @ Georgia State University 2027'. It gives 'Creative Media Industries Institute (CMII), 25 Park Place NE Atlanta, GA 30303', Jam Site Type Hybrid, Event Start Time 'Friday, January 29, 2027 - 17:00' and End Time 'Sunday, January 31, 2027 - 17:00'. Its text reads 'Our site will open on the 29th at 1:00 pm ... The Game Jam will end at 5:00 pm on January 31st, followed by a final showcase', 'open to anyone 18+', Entrance Fee None. These dates fall inside GGJ 2027 (25-31 January 2027). The 2026 page still shows Jan 30 to Feb 1, 2026 at the same address, so last_date 2026-01-30 is kept. The url moves to the 2027 page.",
+  "set": { "next_date": "2027-01-29", "next_date_end": "2027-01-31", "status": "upcoming", "url": "https://globalgamejam.org/jam-sites/2027/ggj27-cmii-georgia-state-university-2027", "source": "https://globalgamejam.org/jam-sites/2027/ggj27-cmii-georgia-state-university-2027" }
+ },
+ {
+  "action": "update",
+  "match": { "name": "HackTX", "city": "Austin" },
+  "reason": "hacktx.com is a React shell (title 'HackTX 26 — Freetail Hackers'). Its bundle hacktx.com/assets/index-BIe85JXN.js answers the FAQ 'When is HackTX?' with 'HackTX 26 starts at 8am on October 24, 2026 and ends at 5pm on October 25, 2026', and 'Where is HackTX?' with 'HackTX 26 will take place on the University of Texas at Austin campus! Hacking, judging, mini-events, and more will occur fully in-person!' (countdown new Date('2026-10-24T14:00:00Z')). That matches last_date 2026-10-24 and the venue. No 2027 date is posted. Source moved from the MLH registry to the organiser's own page.",
+  "set": { "source": "https://hacktx.com/" }
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Baltimore Health Tech Startup Symposium", "city": "Baltimore" },
+  "reason": "ventures.jhu.edu returns a Cloudflare challenge (403) to curl, WebFetch and its ?ical=1 feed. The organisers' own Luma page, luma.com/38rw5hgn ('Baltimore Health Tech Startup Symposium, Hosted by the NSF I-Corps Hub Mid-Atlantic Region'), has JSON-LD startDate 2026-05-01T09:30-04:00 and reads 'Date: May 1, 2026 Time: 9:30–11:30 a.m. Location: The Garage at R. House (301 W. 29th Street, Baltimore)'. UMD's Idea Factory news post says the April 2026 Health Tech cohort 'culminated in the Health Tech Startup Symposium on May 1'. Date and venue match the record. No 2027 edition is posted anywhere. The event closes the hub's cohort, so whether it recurs depends on the next Health Tech cohort. recurring-tbd stands."
+ },
+ {
+  "action": "update",
+  "match": { "name": "SANS DC Metro", "city": "Bethesda" },
+  "reason": "The recorded 2026 page (sans.org/cyber-security-training-events/dc-metro-september-2026) now returns 404 because the event is over. SANS's DC Metro event brochure for September 2026 gives Sep 28-Oct 3, 2026 in Bethesda, which matches last_date 2026-09-28. The next edition has its own page, sans.org/cyber-security-training-events/dc-metro-september-2027 (200): 'SANS DC Metro September 2027 Mon, Sep 20 - Sat, Sep 25, 2027 13 Courses ... The Bethesdan Hotel, Tapestry Collection by Hilton & Virtual (ET) 8120 Wisconsin Avenue, Bethesda, Maryland, 20814', 'Training Formats In-Person or Live Online (ET)'. Per-day JSON startDate runs 2027-09-20 through 2027-09-25. Same venue and city. The edition that just ran is already in last_date, so it is kept.",
+  "set": { "next_date": "2027-09-20", "next_date_end": "2027-09-25", "status": "upcoming", "url": "https://www.sans.org/cyber-security-training-events/dc-metro-september-2027", "source": "https://www.sans.org/cyber-security-training-events/dc-metro-september-2027" }
+ },
+ {
+  "action": "update",
+  "match": { "name": "Global Game Jam - The Sheep's Meow at Bloomfield College", "city": "Bloomfield" },
+  "reason": "globalgamejam.org/jam-sites/2026/2026-sheeps-meow-onlinevirtual-bloomfield-college-person (200 on retry): title '2026 The Sheep's Meow (online/virtual) + Bloomfield College (in-person)'. The site-type field says 'Online/Virtual Only', but the organiser's text says 'Our jam site is hybrid: primarily online, with an optional in-person venue available' and gives 'OPTIONAL IN-PERSON VENUE: Center for Technology + Creativity 198 Liberty St., Bloomfield, NJ Public hours: Friday Jan 30: 5PM - 10PM, Saturday Jan 31: Online, Sunday Feb 1: 4PM - 7PM', with in-person rooms for the Friday kickoff (Room 115) and the Sunday showcase (Room 205). There is a real physical venue, so it is kept, unlike the removed GGJ entries that were online only. The in-person part began Friday Jan 30, which matches last_date 2026-01-30. Venue narrowed from 'Bloomfield College' to the building and address. No 2027 site yet: /jam-sites/2027?city=Bloomfield lists nothing.",
+  "set": { "venue": "Center for Technology + Creativity, Bloomfield College, 198 Liberty St" }
+ },
+ {
+  "action": "update",
+  "match": { "name": "Boise Code Camp", "city": "Boise" },
+  "reason": "boisecodecamp.com is a Vue shell. Its bundle boisecodecamp.com/assets/index-ggNff4SJ.js holds the event config: name 'Boise CodeCamp', fullDate 'Saturday, May 2, 2026', dTime new Date('2026-05-02 9:00'), location 'Boise, ID', venue 'CWI Pintail Building / ADA Campus', address '1360 S. Eagle Flight Way, Boise, ID 83709', sessionize 'boise-code-camp-2026'. That matches last_date 2026-05-02. The venue was blank, so it is filled from the organiser's config, and the source moves from a third-party listicle (virtualit.com) to the organiser's site. No 2027 date is posted.",
+  "set": { "venue": "College of Western Idaho Pintail Building, 1360 S. Eagle Flight Way", "source": "https://boisecodecamp.com/" }
+ },
+ {
+  "action": "update",
+  "match": { "name": "ODSC East", "city": "Boston" },
+  "reason": "odsc.ai returns a 520 stub to curl, so I read it with WebFetch. odsc.ai/east/ reads 'MAY 10–12, 2027' and 'BOSTON', and sells in-person and virtual passes ('Every In-Person tier includes access to the virtual conference platform'). That matches next_date 2027-05-10..12. On 2026-10-31 the hero read 'BOSTON CONVENTION & EXHIBITION CENTER' (verified.json). The record had no last_date. ODSC's own Luma event, luma.com/fzypluc8 ('Presented by ODSC AI'), has JSON-LD startDate 2026-04-28T09:00-04:00 and endDate 2026-04-30, and reads 'ODSC AI East is returning to Boston, MA at the Hynes Convention Center, April 28–30'. last_date is set to 2026-04-28.",
+  "set": { "last_date": "2026-04-28" }
+ },
+ {
+  "action": "update",
+  "match": { "name": "Boston TechJam", "city": "Boston" },
+  "reason": "The record's last_date of 2026-06-13 is wrong. It came from an 'unblock-search' patch that cited no organiser page. June 13 at City Hall Plaza was the 7th edition, on Thursday June 13, 2019; 2026-06-13 is a Saturday. mtlc.co fails TLS to curl, so I read it with WebFetch. MassTLC's own TechJam page, mtlc.co/all-events/boston-tech-jam/, gives no date and is in the past tense: 'TechJam was an annual event that featured the hottest companies, live music, delicious food ... Stay tuned for updates on TechJam's return.' The last edition MassTLC announced is in its own GlobeNewswire release of July 12, 2023 (rss.globenewswire.com/news-release/2023/07/12/2703453/..., 'Source: MassTLC'): 'Boston TechJam ... is back for 2023. The block party-style event will take place Sept. 13, 2023, at The Lawn On D.' Web searches for a 2024, 2025 or 2026 edition find none. last_date corrected to 2023-09-13, with venue and month to match. The description now says the event is paused, and the url points to the organiser's TechJam page. Not removed: the organiser says it may return.",
+  "set": { "last_date": "2023-09-13", "venue": "The Lawn On D", "month": "September", "url": "https://www.mtlc.co/all-events/boston-tech-jam/", "source": "https://www.mtlc.co/all-events/boston-tech-jam/", "description": "The Mass Technology Leadership Council's outdoor block party for the Massachusetts tech community, with company booths, food and live music. Last held in September 2023 at The Lawn On D; MassTLC says to stay tuned for its return." }
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Boston Globe Tech Innovation Summit", "city": "Boston" },
+  "reason": "events.bostonglobe.com returns a 403 JS/ad-block wall. The Globe's own release at bostonglobemedia.com/tech-innovation-summit/ (dated June 4, 2026) reads 'Register for June 9 event at globe.com/techsummit' and 'the Tech Innovation Summit, held on Tuesday, June 9, which will bring together the region's top tech leaders'. That matches last_date 2026-06-09. The venue (The State Room, 60 State St) was confirmed on 2026-11-11 from a search snippet of the event page. No 2027 date is published. recurring-tbd stands."
+ },
+ {
+  "action": "update",
+  "match": { "name": "Tech Week Boston", "city": "Boston" },
+  "reason": "tech-week.com serves a Vercel Security Checkpoint (429) to curl and WebFetch. The organiser's Tech Week Host HQ, hosts.tech-week.com (200), reads 'Tech Week returns in 2027 across four cities' and 'BOS Boston Apr 26 – May 2'. Its countdown shows 'Boston APRIL 26 – MAY 2, 2027 Upcoming', alongside NY June 7–13, LA September 13–19 and SF October 4–10, 2027. Search snippets of tech-week.com and tech-week.com/boston ('Boston Tech Week 2027') give the same dates. The 2026 edition (May 26-31, 2026) is already in last_date and is kept. The month moves from May to April-May.",
+  "set": { "next_date": "2027-04-26", "next_date_end": "2027-05-02", "status": "upcoming", "month": "April-May", "source": "https://hosts.tech-week.com/" }
+ },
+ {
+  "action": "update",
+  "match": { "name": "BSides Boulder", "city": "Boulder" },
+  "reason": "bsidesboulder.org (200): 'BSides Boulder 2026 Date: June 13th, 2026 Location: Wolf Law Building, 2450 Kittredge Loop Dr, Boulder, CO 80305 ... That's a wrap for 2026, see you next year!' That matches last_date 2026-06-13. The venue was blank and is filled from this page; the source moves from the allbsides.com directory to the organiser's site. No 2027 date is posted.",
+  "set": { "venue": "Wolf Law Building, 2450 Kittredge Loop Dr", "source": "https://bsidesboulder.org/" }
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Boulder Startup Week", "city": "Boulder" },
+  "reason": "boulderstartupweek.com (200, React shell): title 'Boulder Startup Week 2026 | May 4-8 | Free Conference for Entrepreneurs', meta description 'Join 5,000+ attendees for 200+ sessions at 50+ venues. May 4-8, 2026.' The bundle (assets/index-DIB7NDdp.js) has the same 'May 4–8, 2026' and no 2027 date. That matches last_date 2026-05-04. recurring-tbd stands."
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "UB Hacking", "city": "Buffalo" },
+  "reason": "curl fails TLS to ubhacking.cse.buffalo.edu (a schannel certificate error), which is why step 1 could not read it. Node's fetch gets it (200): og:title 'UB Hacking 2026', og:description 'UB Hacking is a yearly hackathon event hosted at the University at Buffalo. It is a 24-hour event ... Join us from November 7th to November 8th!' That matches last_date 2026-11-07, and MLH's 2027 season agreed on 2026-11-23. No 2027 edition is posted. recurring-tbd stands."
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "ODSC West", "city": "Burlingame" },
+  "reason": "odsc.ai returns a 520 stub to curl, so I read it with WebFetch. odsc.ai/west/ is now titled 'ODSC AI West 2027 - California' with a 'Join 2027 waitlist' button and no 2027 dates. odsc.ai/west/west-venue/ reads 'Venue ODSC AI West 2027 ... Hyatt Regency, SFO, 1333 Old Bayshore Hwy, Burlingame, CA 94010'. The 2026 edition, Oct 27-29, 2026 at the same hotel, was read on the organiser's page on 2026-10-28 (verified.json, oct29-t2), and ODSC's 2026 Eventbrite and Meetup listings agree. That matches last_date 2026-10-27, city and venue. recurring-tbd stands until ODSC posts 2027 dates."
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Boston Code Camp", "city": "Burlington" },
+  "reason": "bostoncodecamp.com blocks with a Cloudflare 403 for both curl and WebFetch. The organiser's call-for-speakers page, sessionize.com/boston-code-camp-41/ (200), reads 'Boston Code Camp 41 event date 21 Nov 2026 location Burlington, Massachusetts, United States website bostoncodecamp.com'. That matches last_date 2026-11-21 and the city. sessionize.com/boston-code-camp-42/ is 404, so the next edition (usually March) is not announced. recurring-tbd stands."
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Global Game Jam YYC", "city": "Calgary" },
+  "reason": "globalgamejam.org/jam-sites/2026/cgda (200 on retry): 'Platform Innovation Center, 407 9 Ave SE Calgary AB T2G 2K7 Canada', Jam Site Type 'In-Person Only', CGDA hosting 'from January 30th to February 1st', schedule Friday January 30th check-in 5:00 pm through Sunday February 1st closing 7:30 pm, 'Early Bird Tickets Available until January 23rd'. CGDA's own Meetup event (meetup.com/calgary-game-developers/events/312627613) has JSON-LD 2026-01-30T18:00-07:00 to 2026-02-01T19:30-07:00 at Platform Calgary, and its Showpass page agrees. That matches last_date 2026-01-30, the venue and paid cost. No 2027 Calgary site: /jam-sites/2027?city=Calgary lists nothing and /jam-sites/2027/cgda is 'Page not found'. recurring-tbd stands."
+ },
+ {
+  "action": "resolve",
+  "match": { "name": "Cambridge Science Festival", "city": "Cambridge" },
+  "reason": "cambridgesciencefestival.org fails TLS to curl and Node, so I read it with WebFetch. It reads 'Returns on Sunday October 4, 2026!', produced by the MIT Museum (314 Main Street, Cambridge). cambridgesciencecarnival.org reads 'Sunday October 4 ... from 12-4pm', 'Kendall/MIT Open Space, 292 Main St, Cambridge, MA 02142', with calendar links to 2026, and 'Please note: registration for Carnival opens in April 2027.' That matches last_date 2026-10-04 and the venue. A 2027 carnival is implied, but no date is set. recurring-tbd stands."
+ }
+]

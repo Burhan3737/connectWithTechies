@@ -1,0 +1,45 @@
+{
+  "_about": "Eval fixture: a tiny pre-migration data/feeds/registry.json (sources = organisers, discovery = cities).",
+  "discovery": [
+    { "city": "Toronto", "region": "Ontario", "country": "Canada", "luma_place": "discplace-evalTO", "eventbrite": "canada--toronto", "meetup": "ca--on--Toronto", "lat": 43.65, "lng": -79.38 },
+    { "city": "Denver", "region": "Colorado", "country": "United States", "luma_place": "discplace-evalDEN", "eventbrite": "co--denver", "meetup": "us--co--Denver", "lat": 39.74, "lng": -104.99 }
+  ],
+  "sources": [
+    {
+      "id": "luma-cal:cal-evalAppliedML", "kind": "luma-calendar", "platform": "luma",
+      "url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-evalAppliedML", "name": "Applied ML TO",
+      "description": "Machine learning practitioners in Toronto", "website": "", "home": { "city": "Toronto", "region": "Ontario", "country": "Canada" },
+      "page": "https://luma.com/applied-ml-to", "tech": true, "reason": "organiser described as: machine learning",
+      "added": "2026-09-27", "last_read": "2026-11-26", "last_count": 4
+    },
+    {
+      "id": "luma-cal:cal-evalLuckyFounders", "kind": "luma-calendar", "platform": "luma",
+      "url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-evalLuckyFounders", "name": "Lucky Founders Club",
+      "description": "Founders who like a night out", "website": "", "home": { "city": "Austin", "region": "Texas", "country": "United States" },
+      "page": "https://luma.com/lucky-founders", "tech": true, "reason": "organiser described as: founder",
+      "added": "2026-09-27", "last_read": "2026-11-26", "last_count": 6, "judgeEvents": true
+    },
+    {
+      "id": "meetup:eval-bonsai-claude-sessions", "kind": "meetup-group", "platform": "meetup",
+      "url": "https://www.meetup.com/eval-bonsai-claude-sessions/events/ical/", "name": "Bonsai Claude Sessions",
+      "description": "", "website": "", "home": { "city": "Oakland", "region": "California", "country": "United States" },
+      "page": "https://www.meetup.com/eval-bonsai-claude-sessions/", "tech": false,
+      "reason": "retired by sources-oct11-audit.json: templated session network (eval fixture)",
+      "added": "2026-09-27", "last_read": "2026-10-10", "last_count": 0
+    },
+    {
+      "id": "meetup:eval-garden-club", "kind": "meetup-group", "platform": "meetup",
+      "url": "https://www.meetup.com/eval-garden-club/events/ical/", "name": "Eval Garden Club",
+      "description": "Gardening friends", "website": "", "home": { "city": "Denver", "region": "Colorado", "country": "United States" },
+      "page": "https://www.meetup.com/eval-garden-club/", "tech": false, "reason": "no tech word in name, description or website",
+      "added": "2026-10-02", "last_read": "", "last_count": 0, "checked": "2026-10-02"
+    },
+    {
+      "id": "meetup:denver-code-coffee", "kind": "meetup-group", "platform": "meetup",
+      "url": "https://www.meetup.com/denver-code-coffee/events/ical/", "name": "Denver Code & Coffee",
+      "description": "Developers working side by side", "website": "", "home": { "city": "Denver", "region": "Colorado", "country": "United States" },
+      "page": "https://www.meetup.com/denver-code-coffee/", "tech": true, "reason": "organiser described as: developers",
+      "added": "2026-09-27", "last_read": "2026-11-26", "last_count": 3, "checked": "2026-11-01"
+    }
+  ]
+}

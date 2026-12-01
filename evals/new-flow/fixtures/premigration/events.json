@@ -1,0 +1,46 @@
+{
+  "generated_on": "2026-11-26",
+  "event_count": 4,
+  "city_count": 4,
+  "events": [
+    {
+      "name": "Northwind DevConf", "type": "conference", "topics": ["software"], "city": "Winnipeg", "region": "Manitoba",
+      "country": "Canada", "venue": "Northwind Convention Hall", "cadence": "annual", "month": "June",
+      "next_date": "2027-06-09", "next_date_end": "2027-06-10", "last_date": "2026-06-10", "status": "upcoming",
+      "attendance": "", "cost": "paid", "audience": "developers", "url": "https://northwind-devconf.example/",
+      "description": "A two-day developer conference (eval fixture).", "source": "https://northwind-devconf.example/",
+      "sort_date": "2027-06-09", "id": "northwind-devconf-winnipeg", "source_file": "conferences"
+    },
+    {
+      "name": "Harbour Hack Night", "type": "hackathon", "topics": ["hackathon"], "city": "Halifax", "region": "Nova Scotia",
+      "country": "Canada", "venue": "", "cadence": "one-off", "month": "October",
+      "next_date": "", "next_date_end": "", "last_date": "2026-10-17", "status": "past",
+      "attendance": "", "cost": "free", "audience": "students", "url": "https://harbour-hack.example/",
+      "description": "A one-off overnight hackathon (eval fixture).", "source": "https://harbour-hack.example/",
+      "sort_date": "2026-10-17", "id": "harbour-hack-night-halifax", "source_file": "discovered"
+    },
+    {
+      "name": "Toronto Applied ML Night", "type": "meetup", "topics": [], "city": "Toronto", "region": "Ontario",
+      "country": "Canada", "venue": "King Street Lab", "cadence": "one-off", "month": "December",
+      "next_date": "2026-12-10", "next_date_end": "2026-12-10", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://luma.com/eval-s1",
+      "description": "Listed on Luma by Applied ML TO.", "source": "https://luma.com/eval-s1",
+      "feed_source": "luma", "feed_id": "luma:evt-evalS1", "feed_via": "luma-area:Toronto",
+      "feed_organiser": "Applied ML TO", "feed_relevance": "title: machine learning",
+      "feed_first_seen": "2026-11-20", "feed_last_seen": "2026-11-26",
+      "sort_date": "2026-12-10", "id": "toronto-applied-ml-night-toronto", "source_file": "feed"
+    },
+    {
+      "name": "Code & Coffee Denver", "type": "meetup-series", "topics": [], "city": "Denver", "region": "Colorado",
+      "country": "United States", "venue": "Union Station Cafe", "cadence": "weekly", "month": "Varies",
+      "next_date": "2026-11-28", "next_date_end": "", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://www.meetup.com/denver-code-coffee/events/77001/",
+      "description": "Meets weekly; also Dec 5, Dec 12. Listed on Meetup by Denver Code & Coffee.",
+      "source": "https://www.meetup.com/denver-code-coffee/events/77001/",
+      "feed_source": "meetup", "feed_id": "series:evalc0ffee000001", "feed_dates": ["2026-11-28", "2026-12-05", "2026-12-12"],
+      "feed_via": "meetup:denver-code-coffee", "feed_organiser": "Denver Code & Coffee",
+      "feed_relevance": "registered tech organiser", "feed_first_seen": "2026-10-01", "feed_last_seen": "2026-11-26",
+      "sort_date": "2026-11-28", "id": "code-coffee-denver-denver", "source_file": "feed"
+    }
+  ]
+}

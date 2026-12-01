@@ -1,0 +1,5 @@
+[
+  { "url": "https://luma.com/aiutah", "reason": "AI Utah (calendar homed in Lehi): monthly in-person AI Utah Demo Day at Pattern's Lehi office, two Utah AI practitioners presenting over lunch; attendance is by request/approval. Its events already reach us via the Salt Lake City Luma area search with no organiser id, so the calendar itself is not followed." },
+  { "url": "https://luma.com/justbuild", "reason": "JustBuild (Lehi): Utah AI builder community running in-person hackathons (AI Agents Hackathon Feb 2026, Build with Gemma at Pattern Lehi Jul 2026) and Saturday coworking sessions in Provo/Lehi." },
+  { "url": "https://api.lu.ma/ics/get?entity=calendar&id=cal-Wl4Bejj7LDyfvH6", "name": "Women Tech Council", "reason": "Women Tech Council, Utah's women-in-tech organisation: in-person Innovation Summit (Lehi), Tech Trends talks at member tech companies (BILL Draper, Lucid South Jordan), 3x3 Connections and an annual holiday social at Adobe Lehi. Calendar has no public slug, so given by its feed URL." }
+]

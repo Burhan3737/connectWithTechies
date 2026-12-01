@@ -9,7 +9,7 @@
  *    accepted and silently returns page one again, which would read as a
  *    complete (and tiny) listing. `first` itself is capped at 5.
  *  - The venue is coordinates only: no city, region or country. The place is
- *    therefore the nearest city we already follow (the registry's discovery
+ *    therefore the nearest city we already follow (data/feeds/cities.json's
  *    list, which carries coordinates), if one is close enough.
  */
 import { readFileSync } from 'node:fs';
@@ -48,8 +48,8 @@ const zoneCountry = (tz) => CA_ZONE.test(tz) ? 'Canada' : US_ZONE.test(tz) ? 'Un
   : MX_ZONE.test(tz) ? 'Mexico' : '';
 
 function registryCities() {
-  const file = new URL('../../../data/feeds/registry.json', import.meta.url);
-  return JSON.parse(readFileSync(file, 'utf8')).discovery.filter((c) => c.lat != null && c.lng != null);
+  const file = new URL('../../../data/feeds/cities.json', import.meta.url);
+  return JSON.parse(readFileSync(file, 'utf8')).cities.filter((c) => c.lat != null && c.lng != null);
 }
 
 /** One node of the connection -> a feed event, or null (online, outside US/Canada, not public). */

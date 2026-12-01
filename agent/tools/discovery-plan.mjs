@@ -9,14 +9,14 @@
  * reads what a registered source lists. Nothing went looking for the event nobody
  * had heard of: Hack Canada 2027 was in neither. So each cycle a few cities get a
  * curator with a search brief, and this picks them: never-searched
- * registry cities (the places the feed already treats as tech hubs) first, then
+ * the cities in data/feeds/cities.json (the places the feed already treats as tech hubs) first, then
  * other never-searched cities, then searched ones. Tiers 1 and 2 go fewest curated
  * records first, then name (the thinnest coverage has the most to find); tier 3
  * goes longest since searched, then fewest records, then name. Per city it lists the
  * event types with no curated record there, which is what the curator searches for.
  *
  * Output: data/review/DISCOVER.tsv (git-ignored, rewritten every run). Local only,
- * no network. "Curated" is a record with no feed_source: the feed's one-offs say
+ * no network. "Curated" is a hand-checked record (hand_checked: true): the script-collected one-offs say
  * nothing about whether a city has been looked at by a person.
  *
  * --record reads the curators' discovery logs (data/review/discover-*.json, the
@@ -31,7 +31,7 @@ import { readLogs } from '../../scripts/feeds/returning.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const EVENTS = join(ROOT, 'data', 'events.json');
-const REGISTRY = join(ROOT, 'data', 'feeds', 'registry.json');
+const CITIES = join(ROOT, 'data', 'feeds', 'cities.json');
 const OUT = join(ROOT, 'data', 'review', 'DISCOVER.tsv');
 const LOG = join(ROOT, 'data', 'review', 'discovery-log.json');
 
@@ -44,7 +44,7 @@ export const cityKey = (city, region) => `${city}|${region}`;
 
 /**
  * { key -> { city, region, country, count, types:Set } } for every US/Canada city
- * with a curated record, plus every registry discovery city (count 0 if none).
+ * with a hand-checked record, plus every city in data/feeds/cities.json (count 0 if none).
  */
 export function candidateCities(events, discovery = []) {
   const out = new Map();
@@ -55,7 +55,7 @@ export function candidateCities(events, discovery = []) {
   };
   for (const d of discovery) if (COUNTRIES.has(d.country) && d.city) slot(d.city, d.region || '', d.country).inRegistry = true;
   for (const e of events) {
-    if (e.feed_source || !e.city || !COUNTRIES.has(e.country)) continue;
+    if (e.hand_checked !== true || !e.city || !COUNTRIES.has(e.country)) continue;
     const c = slot(e.city, e.region || '', e.country);
     c.count++;
     c.types.add(e.type);
@@ -65,7 +65,7 @@ export function candidateCities(events, discovery = []) {
 
 /**
  * The cities to search this cycle, in three tiers: (1) never searched and in the
- * registry, (2) never searched, (3) searched. Tiers 1 and 2 go fewest curated
+ * city list, (2) never searched, (3) searched. Tiers 1 and 2 go fewest curated
  * records first; tier 3 longest since searched first, then fewest records. Name
  * breaks any remaining tie, so the order is stable.
  * searched: { "<City>|<Region>": "YYYY-MM-DD" }.
@@ -76,8 +76,8 @@ export function planCities({ events, discovery = [], searched = {}, limit = 10 }
     missing_types: TYPES.filter((t) => !c.types.has(t)).join(','),
     last_searched: searched[c.key] || '', inRegistry: c.inRegistry,
   }));
-  // Tiers: never searched and in the registry, never searched, then searched (oldest first).
-  // Without the registry tier the first cycles went to one-record towns like Abilene.
+  // Tiers: never searched and in the city list, never searched, then searched (oldest first).
+  // Without the city-list tier the first cycles went to one-record towns like Abilene.
   const tier = (r) => (r.last_searched ? 2 : r.inRegistry ? 0 : 1);
   rows.sort((a, b) => tier(a) - tier(b)
     || a.last_searched.localeCompare(b.last_searched)
@@ -134,12 +134,12 @@ function main() {
   if (!Number.isInteger(limit) || limit < 1) throw new Error('--limit needs a positive whole number');
 
   const events = readJson(EVENTS, null)?.events;
-  if (!Array.isArray(events)) throw new Error(`${EVENTS} has no events list — run npm run build:data`);
-  const registry = readJson(REGISTRY, { discovery: [] });
-  const rows = planCities({ events, discovery: registry.discovery || [], searched, limit });
+  if (!Array.isArray(events)) throw new Error(`${EVENTS} has no events list — run npm run refresh`);
+  const { cities = [] } = readJson(CITIES, { cities: [] });
+  const rows = planCities({ events, discovery: cities, searched, limit });
   writeFileSync(OUT, toTsv(rows));
 
-  console.log(`Cities to search (${rows.length}) (never-searched registry cities, other never-searched cities, then searched, oldest first):`);
+  console.log(`Cities to search (${rows.length}) (never-searched listed cities, other never-searched cities, then searched, oldest first):`);
   console.log(toTsv(rows));
   console.log(`Wrote ${OUT}`);
 }

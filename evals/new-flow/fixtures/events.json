@@ -1,0 +1,128 @@
+{
+  "generated_on": "2026-12-03",
+  "event_count": 10,
+  "city_count": 8,
+  "events": [
+    {
+      "name": "Northwind DevConf", "type": "conference", "topics": ["software"], "city": "Winnipeg", "region": "Manitoba",
+      "country": "Canada", "venue": "Northwind Convention Hall", "cadence": "annual", "month": "June",
+      "next_date": "2027-06-09", "next_date_end": "2027-06-10", "last_date": "2026-06-10", "status": "upcoming",
+      "attendance": "", "cost": "paid", "audience": "developers", "url": "https://northwind-devconf.example/",
+      "description": "A two-day developer conference (eval fixture).", "source": "https://northwind-devconf.example/",
+      "sort_date": "2027-06-09",
+      "hand_checked": true, "needs_curator": "", "page_seen": "",
+      "tech_decision": true, "decided_title": "Northwind DevConf", "decided_on": "2026-11-30",
+      "decision_reason": "kept before the new workflow", "details_done": true
+    },
+    {
+      "name": "Lakeshore Rust Meetup", "type": "meetup-series", "topics": ["rust"], "city": "Chicago", "region": "Illinois",
+      "country": "United States", "venue": "Lakeshore Library", "cadence": "monthly", "month": "Varies",
+      "next_date": "2026-12-17", "next_date_end": "", "last_date": "2026-11-19", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "rust programmers", "url": "https://lakeshore-rust.example/",
+      "description": "A monthly Rust meetup (eval fixture).", "source": "https://lakeshore-rust.example/",
+      "sort_date": "2026-12-17",
+      "hand_checked": true, "needs_curator": "page changed: schedule section rewritten", "page_seen": "2026-11-27 0000000000000000000000000000000000000000",
+      "tech_decision": true, "decided_title": "Lakeshore Rust Meetup", "decided_on": "2026-11-30",
+      "decision_reason": "kept before the new workflow", "details_done": true
+    },
+    {
+      "name": "Harbour Hack Night", "type": "hackathon", "topics": ["hackathon"], "city": "Halifax", "region": "Nova Scotia",
+      "country": "Canada", "venue": "", "cadence": "one-off", "month": "February",
+      "next_date": "2027-02-20", "next_date_end": "2027-02-21", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "students", "url": "https://harbour-hack.example/",
+      "description": "A one-off overnight hackathon (eval fixture).", "source": "https://harbour-hack.example/",
+      "sort_date": "2027-02-20",
+      "hand_checked": true, "needs_curator": "", "page_seen": "",
+      "tech_decision": true, "decided_title": "Harbour Hack Night", "decided_on": "2026-11-30",
+      "decision_reason": "kept before the new workflow", "details_done": true
+    },
+    {
+      "name": "Toronto Applied ML Night", "type": "meetup", "topics": [], "city": "Toronto", "region": "Ontario",
+      "country": "Canada", "venue": "King Street Lab", "cadence": "one-off", "month": "December",
+      "next_date": "2026-12-10", "next_date_end": "2026-12-10", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://luma.com/eval-s1",
+      "description": "Three short talks on machine learning in production (fetched description, eval fixture).",
+      "source": "https://luma.com/eval-s1",
+      "feed_source": "luma", "feed_id": "luma:evt-evalS1", "feed_via": "luma-area:Toronto",
+      "feed_organiser": "Applied ML TO", "feed_organiser_id": "luma-cal:cal-evalAppliedML",
+      "feed_relevance": "title: sure machine learning", "feed_first_seen": "2026-11-20", "feed_last_seen": "2026-12-03",
+      "sort_date": "2026-12-10",
+      "tech_decision": true, "decided_title": "Toronto Applied ML Night", "decided_on": "2026-11-30",
+      "decision_reason": "kept before the new workflow", "details_done": true
+    },
+    {
+      "name": "Rust Belt Startup Mixer", "type": "meetup", "topics": [], "city": "Pittsburgh", "region": "Pennsylvania",
+      "country": "United States", "venue": "Strip District Hall", "cadence": "one-off", "month": "December",
+      "next_date": "2026-12-11", "next_date_end": "2026-12-11", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://www.meetup.com/steel-city-builders/events/310001/",
+      "description": "Listed on Meetup by Steel City Builders.", "source": "https://www.meetup.com/steel-city-builders/events/310001/",
+      "feed_source": "meetup", "feed_id": "meetup:310001", "feed_via": "",
+      "feed_organiser": "Steel City Builders", "feed_organiser_id": "meetup:steel-city-builders",
+      "feed_relevance": "title: hint rust, startup", "feed_first_seen": "2026-12-03", "feed_last_seen": "2026-12-03",
+      "sort_date": "2026-12-11"
+    },
+    {
+      "name": "Friday Social Hour", "type": "meetup", "topics": [], "city": "Austin", "region": "Texas",
+      "country": "United States", "venue": "", "cadence": "one-off", "month": "December",
+      "next_date": "2026-12-12", "next_date_end": "2026-12-12", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://guild.host/events/eval-friday-social",
+      "description": "Listed on guild.", "source": "https://guild.host/events/eval-friday-social",
+      "feed_source": "guild", "feed_id": "guild:eval-friday-social", "feed_via": "guild",
+      "feed_organiser": "", "feed_organiser_id": "title:guild:Austin:Friday Social Hour",
+      "feed_relevance": "undecided", "feed_first_seen": "2026-12-03", "feed_last_seen": "2026-12-03",
+      "sort_date": "2026-12-12"
+    },
+    {
+      "name": "Sunset Founders Poker", "type": "meetup", "topics": [], "city": "Miami", "region": "Florida",
+      "country": "United States", "venue": "Bayside Lounge", "cadence": "one-off", "month": "December",
+      "next_date": "2026-12-13", "next_date_end": "2026-12-13", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "paid", "audience": "", "url": "https://luma.com/eval-s4",
+      "description": "Listed on Luma by Miami Night Owls.", "source": "https://luma.com/eval-s4",
+      "feed_source": "luma", "feed_id": "luma:evt-evalS4", "feed_via": "luma-area:Miami",
+      "feed_organiser": "Miami Night Owls", "feed_organiser_id": "luma-cal:cal-evalNightOwls",
+      "feed_relevance": "undecided", "feed_first_seen": "2026-12-01", "feed_last_seen": "2026-12-03",
+      "sort_date": "2026-12-13",
+      "tech_decision": false, "decided_title": "Sunset Founders Poker", "decided_on": "2026-12-01",
+      "decision_reason": "a card night, no tech subject or audience", "details_done": true
+    },
+    {
+      "name": "Code & Coffee Denver", "type": "meetup-series", "topics": [], "city": "Denver", "region": "Colorado",
+      "country": "United States", "venue": "Union Station Cafe", "cadence": "weekly", "month": "Varies",
+      "next_date": "2026-12-05", "next_date_end": "", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://www.meetup.com/denver-code-coffee/events/77001/",
+      "description": "Meets weekly; also Dec 12, Dec 19. Listed on Meetup by Denver Code & Coffee.",
+      "source": "https://www.meetup.com/denver-code-coffee/events/77001/",
+      "feed_source": "meetup", "feed_id": "series:evalc0ffee000001", "feed_dates": ["2026-12-05", "2026-12-12", "2026-12-19"],
+      "feed_via": "meetup:denver-code-coffee",
+      "feed_organiser": "Denver Code & Coffee", "feed_organiser_id": "meetup:denver-code-coffee",
+      "feed_relevance": "organiser marked tech", "feed_first_seen": "2026-10-01", "feed_last_seen": "2026-12-03",
+      "sort_date": "2026-12-05",
+      "tech_decision": true, "decided_title": "Code & Coffee Denver", "decided_on": "2026-11-30",
+      "decision_reason": "kept before the new workflow", "details_done": true
+    },
+    {
+      "name": "Frostbyte Hacks", "type": "hackathon", "topics": ["hackathon"], "city": "Minneapolis", "region": "Minnesota",
+      "country": "United States", "venue": "", "cadence": "one-off", "month": "January",
+      "next_date": "2027-01-23", "next_date_end": "2027-01-24", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://frostbyte-hacks.example/",
+      "description": "Listed on MLH.", "source": "https://frostbyte-hacks.example/",
+      "feed_source": "mlh", "feed_id": "mlh:frostbyte-hacks-2027", "feed_via": "mlh",
+      "feed_organiser": "", "feed_organiser_id": "title:mlh:Minneapolis:Frostbyte Hacks",
+      "feed_relevance": "tech board", "feed_first_seen": "2026-11-15", "feed_last_seen": "2026-12-03",
+      "sort_date": "2027-01-23",
+      "tech_decision": true, "decided_title": "Frostbyte Hacks", "decided_on": "2026-11-30",
+      "decision_reason": "tech board", "details_done": true
+    },
+    {
+      "name": "Builders Brunch", "type": "meetup", "topics": [], "city": "Toronto", "region": "Ontario",
+      "country": "Canada", "venue": "", "cadence": "one-off", "month": "December",
+      "next_date": "2026-12-14", "next_date_end": "2026-12-14", "last_date": "", "status": "upcoming",
+      "attendance": "", "cost": "free", "audience": "", "url": "https://luma.com/eval-s7",
+      "description": "Listed on Luma by Builders Guild.", "source": "https://luma.com/eval-s7",
+      "feed_source": "luma", "feed_id": "luma:evt-evalS7", "feed_via": "luma-cal:cal-evalMarked",
+      "feed_organiser": "Builders Guild", "feed_organiser_id": "luma-cal:cal-evalMarked",
+      "feed_relevance": "organiser marked tech", "feed_first_seen": "2026-12-03", "feed_last_seen": "2026-12-03",
+      "sort_date": "2026-12-14"
+    }
+  ]
+}

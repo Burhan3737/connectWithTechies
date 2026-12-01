@@ -1,0 +1,108 @@
+{
+  "pass": "dec01-d1",
+  "date": "2026-12-01",
+  "returning": [],
+  "cities": [
+    {
+      "city": "Laramie",
+      "region": "Wyoming",
+      "queries": [
+        "Laramie Wyoming hackathon 2027",
+        "Laramie tech conference 2027 University of Wyoming",
+        "\"Mountain West AI & HPC Summit\" 2025 OR 2027",
+        "\"NSF Engine Open Hackathon\" 2027",
+        "Wyoming Computing Symposium 2025 Laramie dates",
+        "UW Libraries \"AI Summit\" 2026 Wyoming State Library",
+        "University of Wyoming game jam OR CTF OR cyber competition Laramie 2026",
+        "Laramie startup week OR \"1 Million Cups Laramie\" OR \"Laramie tech meetup\""
+      ],
+      "found": [
+        { "name": "Wyoming Blockchain Stampede", "url": "https://www.uwyo.edu/acct-fin/cbdi/stampede/", "verdict": "added", "reason": "UW CBDI page + UW News: ninth annual, free and public, Sept 30 2026 at UW; 2027 not announced, added recurring-tbd" },
+        { "name": "Wyoming Computing Symposium", "url": "https://www.uwyo.edu/soc/news-events/events/2026/wyo-computing-symposium-2026.html", "verdict": "added", "reason": "UW School of Computing: Oct 19-23 2026, Wyoming Union, free (Eventbrite isFree); annual since 2023; added recurring-tbd" },
+        { "name": "Mountain West AI & HPC Summit", "url": "https://www.uwyo.edu/research/announcements/events/mw-ai-and-hpc-summit.html", "verdict": "unresolved", "reason": "Aug 31-Sep 2 2026, UW Conference Center, co-hosted by UW, NVIDIA and NSF ASCEND Engine; only one edition exists and no second is announced, so not added as a recurring event. Worth re-checking in mid-2027" },
+        { "name": "AI Summit (UW Libraries)", "url": "https://www.uwyo.edu/libraries/ai-summit.html", "verdict": "rejected", "reason": "Save the date Friday June 4 2027, UW Conference Center (2025 May 30, 2026 May 29); but it is a professional-development day 'created for librarians, archivists, and information professionals' on AI in library and archival work, offered in person and virtually, with no fee published. Judged out of scope for a tech-events directory; reconsider if the scope is wider" },
+        { "name": "NSF Engine Open Hackathon", "url": "https://www.uwyo.edu/arcc/news/2026/nsfenginehackathon26.html", "verdict": "rejected", "reason": "Jan 27-30 2026 at UW ARCC with about 40 selected participants (application/peer-reviewed teams); a first and so far single edition with no 2027 announcement" },
+        { "name": "TechTalkLaramie", "url": "https://www.meetup.com/techtalklaramie/", "verdict": "rejected", "reason": "Meetup returns 'Group not found'; the group no longer exists" },
+        { "name": "CyberWyoming MAGIC Capture the Flag", "url": "https://library.wyo.gov/48259-2/", "verdict": "rejected", "reason": "Virtual CTF run by the Laramie-based CyberWyoming Alliance; online-only" },
+        { "name": "Techstars Startup Weekend Laramie", "url": "https://kowb1290.com/techstars-startup-weekend-laramie-coming-in-october/", "verdict": "rejected", "reason": "Last held October 2019; no later edition found" }
+      ]
+    },
+    {
+      "city": "Lawrence",
+      "region": "Kansas",
+      "queries": [
+        "Lawrence Kansas tech conference 2027",
+        "\"Lawrence Tech Conference\" 2025 OR 2026 Lawrence Tech Guild",
+        "\"Lawrence Tech Guild\" Kansas",
+        "KU \"Cybersecurity Intelligence Conference\" FBI 2025 OR 2027",
+        "\"Kansas Data Science Conference\" 2026 KDSCON26",
+        "Lawrence Kansas hackathon OR CTF OR \"game jam\" OR \"startup week\" 2026 2027",
+        "\"Midwest Blockathon\" KU Blockchain Institute",
+        "\"Gamechangers & Champions\" KU Conference Center pitch competition"
+      ],
+      "found": [
+        { "name": "KU & FBI Cybersecurity Intelligence Conference", "url": "https://cyberconference.ku.edu/", "verdict": "added", "reason": "cyberconference.ku.edu: Mar 31-Apr 1 2026, KU Conference Center, $200; fourth annual; added recurring-tbd" },
+        { "name": "Kansas Digital Government Summit", "url": "https://events.govtech.com/Kansas-Digital-Government-Summit.html", "verdict": "added", "reason": "GovTech page: 7th annual, Aug 26 2026, University of Kansas Conference Center, Lawrence; added recurring-tbd" },
+        { "name": "Midwest Blockathon", "url": "https://the-midwest-blockathon.devpost.com/", "verdict": "added", "reason": "KU I2S news + Devpost: second annual 36-hour blockchain hackathon, Mar 6-8 2026, KU School of Engineering; added recurring-tbd" },
+        { "name": "Techstars Startup Weekend University of Kansas", "url": "https://luma.com/p72lca1k", "verdict": "unresolved", "reason": "First edition Nov 13-15 2026 at Capitol Federal Hall (Techstars newsroom + Luma); held already and no second edition announced, so recurrence is unknown. Re-check in 2027" },
+        { "name": "Lawrence Tech Conference", "url": "https://kuinnovationpark.com/first-ever-lawrence-tech-conference-coming-to-ku-innovation-park/", "verdict": "rejected", "reason": "Only edition found is April 5 2024 (Lawrence Tech Guild at KU Innovation Park); no 2025 or 2026 edition found" },
+        { "name": "Kansas Data Science Conference", "url": "https://data.ku.edu/kdscon", "verdict": "rejected", "reason": "Rotates between campuses: 2025 in Lawrence (Apr 26), 2026 in Manhattan KS (May 2, K-State); not a Lawrence event" },
+        { "name": "Gamechangers & Champions", "url": "https://www.kansascommerce.gov/2026/02/gamechangers-champions-event-to-feature-startup-pitch-competition-networking/", "verdict": "rejected", "reason": "Kansas Commerce statewide startup pitch bracket; 2025 in Wichita, 2026 (Mar 10) at KU Conference Center; host city rotates and it is a general (not tech-specific) startup competition" }
+      ]
+    },
+    {
+      "city": "Lehi",
+      "region": "Utah",
+      "queries": [
+        "Lehi Utah tech conference 2027",
+        "Lehi Utah startup pitch competition OR demo day 2027",
+        "Lehi Utah hackathon OR \"game jam\" OR CTF OR \"tech summit\" Thanksgiving Point 2026",
+        "Women Tech Council \"Innovation Summit\" 2025 venue"
+      ],
+      "found": [
+        { "name": "WTC Innovation Summit", "url": "https://womentechcouncil.com/events/talent-innovation-summit/", "verdict": "added", "reason": "WTC page (annual) + WTC's Luma event: June 4 2026, Show Barn at Thanksgiving Point, Lehi, $35; added recurring-tbd. Women Tech Council's Luma calendar also proposed in sources-dec01-d1.json" },
+        { "name": "AI Utah Demo Day", "url": "https://luma.com/aiutah", "verdict": "exists", "reason": "Monthly invite/approval AI demo lunch at Pattern, Lehi; already in data/events.json as script-collected Luma events (Oct 9 and Nov 13 2026). Organiser calendar proposed in sources-dec01-d1.json instead of an add" },
+        { "name": "Third Thursday @ Three Startup Pitch Event", "url": "https://luma.com/9dewrcax", "verdict": "exists", "reason": "Monthly startup pitch event in Lehi (Silicon Slopes HQ per press), already in data/events.json as script-collected Luma events; its personal Luma calendar lists monthly dates through Dec 2027. Not proposed as a source: a personal calendar and a general startup (not tech-specific) pitch night" },
+        { "name": "JustBuild hackathons", "url": "https://luma.com/justbuild", "verdict": "rejected", "reason": "Not added as one-off events (Build with Gemma Jul 17-18 2026 at Pattern Lehi; AI Agents Hackathon Feb 2026); the organiser's Luma calendar is proposed in sources-dec01-d1.json instead" },
+        { "name": "Utah Indie Game Jam", "url": "https://www.meetup.com/utah-indie-games/", "verdict": "rejected", "reason": "Held in person at Game Grid Lehi Nov 2024 and Oct 17 2025, but the Oct 2026 edition on the Meetup group is listed as Online; no in-person 2026/2027 edition, group says it is 'getting back to in-person events soon'" },
+        { "name": "Build Then Bless Conference", "url": "https://luma.com/35mufbss", "verdict": "rejected", "reason": "Mar 11 2026 at Thanksgiving Point; a business-culture/leadership conference (faith, sports, music speakers), not a tech event" },
+        { "name": "Hack the SDLC (Waystar)", "url": "https://www.eventbrite.com/e/hack-the-sdlc-presented-by-waystar-tickets-1965611643338", "verdict": "rejected", "reason": "One-off corporate hackathon at Waystar's Lehi office, Nov 20 2026, already past; no recurrence" },
+        { "name": "STACKED Summit (Silicon Slopes)", "url": "https://luma.com/stackedsummitday2", "verdict": "rejected", "reason": "Held at SLCC Miller Campus, Sandy, not Lehi (Sept 11 2026)" }
+      ]
+    },
+    {
+      "city": "Lone Tree",
+      "region": "Colorado",
+      "queries": [
+        "Lone Tree Colorado hackathon OR tech summit 2027",
+        "\"Lone Tree\" Colorado tech meetup OR summit OR \"pitch\" OR hackathon 2026",
+        "\"Lone Tree, CO\" conference technology 2027 venue Lone Tree",
+        "Douglas County Colorado \"startup week\" OR \"tech week\" OR \"game jam\" OR \"capture the flag\" Lone Tree Castle Rock Highlands Ranch"
+      ],
+      "found": [
+        { "name": "Colorado Startup Week - South Denver", "url": "https://luma.com/9igrfc7b", "verdict": "rejected", "reason": "Sept 16 2026 satellite day at The Village Workspace, Centennial (not Lone Tree); part of Colorado Startup Week, already held hand-checked under Denver" },
+        { "name": "Colorado Tech Summit + APEX Awards", "url": "https://coloradotechnology.org/apex-awards/", "verdict": "exists", "reason": "Feb 18 2027 at Grand Hyatt Denver; already held as 'Colorado Technology Association APEX Awards' (Denver)" },
+        { "name": "Agile Denver meetups", "url": "https://www.meetup.com/agile-denver2/", "verdict": "exists", "reason": "Meets in Lone Tree; already a followed tech organiser (meetup:agile-denver2, home Lone Tree)" }
+      ]
+    },
+    {
+      "city": "Lubbock",
+      "region": "Texas",
+      "queries": [
+        "Lubbock Texas tech conference 2027",
+        "Lubbock startup pitch competition OR \"1 Million Cups Lubbock\" OR \"Lubbock startup week\" 2026",
+        "Texas Tech University CTF OR \"game jam\" OR \"DevFest Lubbock\" OR \"BSides Lubbock\" 2026"
+      ],
+      "found": [
+        { "name": "Texas Tech Accelerator Competition", "url": "https://www.depts.ttu.edu/research/research-park/Startup_Program_and_Events/Acceleration/Texas_Tech_Accelerator/", "verdict": "added", "reason": "Annual Innovation Hub pitch competition in April; DTI 2027 schedule says Apr 22-23 2027, the Hub's timeline PDF says Apr 21-22, so added recurring-tbd without a date" },
+        { "name": "Red Raider Startup Challenge", "url": "https://www.depts.ttu.edu/research/research-park/Startup_Program_and_Events/Ideation/Red_Raider_Startup/index.php", "verdict": "added", "reason": "Innovation Hub: Oct 2-4 2026, 135 participants, runs each semester; added biannual recurring-tbd" },
+        { "name": "DevCon Texas Tech", "url": "https://gdg.community.dev/events/details/google-gdg-on-campus-texas-tech-university-lubbock-united-states-presents-devcon-30-annual-developers-conference-texas-tech-university/", "verdict": "added", "reason": "GDG on Campus TTU: DevCon 3.0, annual developers conference, Apr 8 2026, TTU SUB Ballroom; added recurring-tbd" },
+        { "name": "Discoveries to Impact (DTI) Month / Startup Week", "url": "https://www.depts.ttu.edu/dti/schedule/index.php", "verdict": "rejected", "reason": "April 2027 umbrella programme of mostly research events (undergraduate research conference, invite-only banquets); its startup pieces are the Accelerator Competition, added on its own, and a keynote luncheon/expo Apr 19 2027" },
+        { "name": "iLaunch Competition", "url": "https://www.depts.ttu.edu/research/research-park/Startup_Program_and_Events/Ideation/iLaunch/2026-finalists.php", "verdict": "unresolved", "reason": "Texas Tech Innovation Hub student pitch competition, finalists pitched Nov 12 2026; not researched far enough to settle cadence, venue and public attendance. Candidate for the next Lubbock pass" },
+        { "name": "Capra Tank Pitch Competition", "url": "https://www.lubbockchamber.com/?p=66390", "verdict": "rejected", "reason": "Lubbock Chamber + Capra Bank small-business pitch (2nd annual May 21 2026); general business, not tech" },
+        { "name": "HackWesTX", "url": "https://hackwestx.gdgttu.com/", "verdict": "exists", "reason": "Already hand-checked in Lubbock (HackWesTX VII held autumn 2026 at the TTU Innovation Hub per TTU College of Engineering news, Oct 30 2026)" }
+      ]
+    }
+  ],
+  "reported": []
+}

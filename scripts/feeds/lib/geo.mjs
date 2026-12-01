@@ -133,7 +133,7 @@ export function fromText(text) {
  * fallback — never a guess from outside our own data.
  */
 //
-// Only curated (hand-verified) records count. Feed records are excluded: a
+// Only hand-checked records (hand_checked: true) count. Script-collected ones are excluded: a
 // feed city is whatever a source typed, and letting those in made the index
 // vouch for itself — a Devpost venue line, "iCode Shrewbury", became a "known
 // city" on the run after it first appeared.
@@ -145,7 +145,7 @@ function known() {
       const root = new URL('../../../', import.meta.url);
       const { events } = JSON.parse(readFileSync(new URL('data/events.json', root), 'utf8'));
       for (const e of events) {
-        if (e.feed_source || e.city === 'Multiple cities') continue;
+        if (e.hand_checked !== true || e.city === 'Multiple cities') continue;
         const k = `${fold(e.city)}|${e.country}`;
         if (!knownIndex.has(k)) knownIndex.set(k, { city: e.city, region: e.region });
       }
