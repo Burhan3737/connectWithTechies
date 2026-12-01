@@ -5,6 +5,17 @@ delete it, when it is done.
 
 ## Open
 
+### Research the old organiser tech marks on makerspaces and libraries
+*Added 2026-11-30*
+
+The 1,474 organisers marked tech were carried over from the old script's loose test (one
+tech word was enough), and a marked organiser's events skip every check. The accuracy test
+(`docs/superpowers/reports/2026-11-30-accuracy-test.md`) found 5 of 30 sampled
+marked-organiser events were not tech: makerspace craft classes (stick welding,
+bladesmithing), a library's beginner classes, a consumer "buying and selling online"
+class. To research before deciding: which kinds of marked organisers these are, how many
+there are, and whether to remove their marks from `data/feeds/organisers.json`.
+
 ### Review the city list (where new events are searched for)
 *Added 2026-11-30*
 

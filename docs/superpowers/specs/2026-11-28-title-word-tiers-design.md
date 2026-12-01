@@ -54,7 +54,10 @@ event in with no check; every other organiser's events go through the title rule
    The same applies to the context (`context_mixed`). See
    `docs/superpowers/reports/2026-11-30-accuracy-test.md`.
 5. Title has hint terms only: **keep**.
-6. Title has no tech term and a non-tech term: **drop**.
+6. Title has no tech term and a non-tech term: **drop**. Accepted limit (maintainer,
+   2026-11-30): a tech community's social with only a non-tech term ("Corgi Run Club
+   NYC", "Climbing @ Benchmark") is dropped here and never reaches the AI pass; it gets
+   in once its organiser earns a tech mark from its other events (step 2).
 7. Title has no term from any list: **keep** (undecided). There is no label on the
    record; the next pass finds these by running the same title check. (Maintainer,
    2026-11-29.)
@@ -134,6 +137,17 @@ in a limited way: the description now helps only where the title cannot decide.
   kept as undecided. Option 3b (title and description judged as one text) was rejected:
   in a long description, a passing "wine" could drop a tech event, or a passing "AI" could
   keep a non-tech one.
+- **Exception: a description that says "not tech" is saved locked, not dropped**
+  (accepted deviation, maintainer, 2026-11-30). Dropped events are otherwise not saved.
+  But a new Luma event whose title has no list term and whose fetched description shows
+  it is not tech is saved in `data/events.json` as `tech_decision: false`, locked (the
+  reason "step 1, on its fetched description: …"), and never shipped, like the AI pass's
+  "not tech" events (C1). Dropped, it would be new again on every run (it is still listed
+  on Luma) and its description fetched again every run, at 1.2 seconds a request; saved,
+  its lock and `details_done` stop both. A title change unlocks it like any other
+  decision (F1). Evidence: a random 25 of the 130 events saved this way in the
+  2026-11-30 San Francisco + New York run were all clearly not tech.
+  (`scripts/feeds/lib/details.mjs` `lockNotTech`, `scripts/feeds/run.mjs`.)
 
 ## The AI tech pass, after step 3 (maintainer, 2026-11-30; details being decided)
 
@@ -173,7 +187,12 @@ so the event is not judged again on a later run.
   decisions file per batch (for example `data/review/tech-<date>-b<n>.json`: event ID,
   `tech_decision`, one-line reason), because parallel agents writing one file would overwrite
   each other. One script applies all of a run's files together, refusing any event that
-  was not in that batch or is already locked. The files stay as the record.
+  was not in that batch or is already locked. The files stay as the record. A date can
+  have more than one round (a second refresh the same day, or one crossing midnight):
+  round 1 keeps the plain names, a later round adds `-r<k>`
+  (`tech-batch-<date>-r2-b<n>.json`, `tech-<date>-r2-b<n>.json`,
+  `tech-applied-<date>-r2.json`) and holds only the events still pending. Each round is
+  applied once, and a locked event is refused, so no event is decided twice.
 - **F1: re-judged only if the title changes** (maintainer, 2026-11-30). The decision
   stores the title it was made on (`decided_title`). Step 1 already rewrites every
   script-collected event from its site each run, matched by ID, and carries the decision
@@ -192,6 +211,10 @@ check would otherwise drop.
   `"judged": { "tech": 2, "not_tech": 0 }, "titles_seen": [...]`. Each time the AI pass's
   decision on an event is applied, a script adds 1 to that event's organiser (matched by
   `feed_organiser_id`). Each event counts once, because it is locked after its decision.
+  An event re-judged after a title change (F1) would count a second time, so the pass
+  also writes `tallied: "tech"` or `"not_tech"` on the event, and step 1 carries it
+  through the unlock: a re-judged event moves its count to the new verdict instead of
+  adding one (`scripts/tech-pass/lib.mjs`, `scripts/feeds/lib/merge.mjs`).
   The tally never goes down when events expire from `data/events.json` (about 60 days after
   they happen). Counting only the events currently in the file was rejected: the count
   could fall, and only 296 of 3,744 unmarked organisers have 5 or more events in the file
@@ -224,7 +247,10 @@ check would otherwise drop.
 
   The calendar address is worked out from the organiser ID when the mark is given:
   `luma-cal:<id>` → that Luma calendar's event list; `meetup:<group>` → that group's
-  events; `eventbrite:<number>` → that organiser's page. Marks are given at the end of a
+  events; `eventbrite:<number>` → that organiser's page. An organiser with no `home` also
+  gets one then, from the city, region and country of the event whose decision earned
+  the mark, so step 1's `--city=` runs (which read only followed calendars homed in those
+  cities) read it too. Marks are given at the end of a
   run, so following starts on the next run. Following finds the organiser's events
   outside the 47 cities (36% of today's followed-calendar events), picks up Meetup and
   Eventbrite events every run instead of weekly, and catches cancellations from a complete

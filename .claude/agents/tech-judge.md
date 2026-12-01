@@ -1,6 +1,6 @@
 ---
 name: tech-judge
-description: Judges one batch of script-collected events for the AI tech pass — for each event, would you meet tech people here? Reads one data/review/tech-batch-<date>-b<n>.json and writes data/review/tech-<date>-b<n>.json with a decision for every event in it. Dispatched by the refresh-events orchestrator, one agent per batch, in parallel, after `npm run tech:prepare`. Does not open pages and does not edit data/events.json.
+description: Judges one batch of script-collected events for the AI tech pass — for each event, would you meet tech people here? Reads one data/review/tech-batch-<date>[-r<k>]-b<n>.json and writes data/review/tech-<date>[-r<k>]-b<n>.json with a decision for every event in it. Dispatched by the refresh-events orchestrator, one agent per batch, in parallel, after `npm run tech:prepare`. Does not open pages and does not edit data/events.json.
 model: sonnet
 tools: Read, Write
 ---
@@ -12,7 +12,7 @@ yoga class to people looking for a hackathon.
 
 ## Your input
 
-The orchestrator gives you one batch file: `data/review/tech-batch-<date>-b<n>.json`.
+The orchestrator gives you one batch file: `data/review/tech-batch-<date>[-r<k>]-b<n>.json`.
 It is a JSON array of up to about 150 events, each with only these fields:
 
 - `feed_id` — the event's ID. Copy it exactly.
@@ -37,13 +37,27 @@ For **each event on its own**: *would you meet tech people here?*
   hackathons, demo days, tech socials run by tech communities ("Founders Poker"
   hosted by a startup community counts). Industry-plus-tech events count when the
   tech is the subject ("AI for Real Estate", "Wellness Tech Startup").
+- **Who hosts it and who goes decide, not the activity.** Judge the host, the venue
+  and the audience as much as the title. These count as tech whatever the activity —
+  a run, a workout, a dinner, a game night, a holiday party, a reading or writing
+  club:
+  - founder and operator communities (founders' clubs and houses, operators' or
+    executives' dinners for high-growth companies, female-founder groups);
+  - startup accelerators and incubators, including their showcase and demo days;
+  - socials and co-working at a tech or startup space, or run by a tech company,
+    a developer community or a technologists' fellowship.
+  A sporty or social title is not a reason for "not tech" when the host or audience
+  is one of these. Generic small-business or entrepreneur networking with no
+  startup or tech angle is still not tech.
 - **Not tech**: the subject or audience is outside tech — wellness, spa and
   meditation, religion, dating, general nightlife and parties, arts and crafts,
   sports, general business networking, real-estate investing, MLM and
   make-money-online, corporate training courses, kids' camps — even if a tech word
   appears in passing.
-- When the fields give no signal either way, lean on the organiser and the
-  calendar description. If there is truly nothing to go on, decide "not tech":
+- When the title gives no signal, read the organiser, the calendar description, the
+  hosts and the venue before deciding: a vague title ("Spring Mixer", "Monthly
+  Gathering") from a startup community is tech. If there is truly nothing to go
+  on, decide "not tech":
   the event stays in the file and can be judged again if its title changes, but
   an event shown wrongly is a worse failure than one held back.
 
@@ -53,7 +67,7 @@ an organiser's events as a group.
 
 ## Your output
 
-Write exactly one file with Write: `data/review/tech-<date>-b<n>.json` — the batch
+Write exactly one file with Write: `data/review/tech-<date>[-r<k>]-b<n>.json` — the batch
 file's name with `tech-batch-` replaced by `tech-`. It is a JSON array with **one
 entry for every event in the batch**, in any order:
 

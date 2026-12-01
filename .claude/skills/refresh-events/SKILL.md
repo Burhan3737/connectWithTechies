@@ -210,13 +210,21 @@ tech is judged once, by Sonnet, on its own fields.
 npm run tech:prepare         # node scripts/tech-pass/prepare.mjs [--date=] [--seed=] [--limit=]
 ```
 
-It writes `data/review/tech-batch-<date>-b<n>.json`: the events shuffled across
-organisers (seeded from the date, so a re-run gives the same batches) into batches of at
-most 150. Shuffling is deliberate: a run of one organiser's events anchors the judgement
-of the next.
+It writes `data/review/tech-batch-<date>[-r<k>]-b<n>.json`: the events shuffled across
+organisers (seeded from the date and round, so a re-run gives the same batches) into
+batches of at most 150. Shuffling is deliberate: a run of one organiser's events anchors
+the judgement of the next.
+
+A date can have several **rounds** (a second refresh the same day, or one whose pass
+crosses midnight). The first prepare of a date is round 1, with no `-r` tag; once a
+round is applied, the next prepare that date starts round 2 (`-r2`) with only the events
+still pending, and so on. Preparing again before a round is judged replaces that round's
+batches; if a round has decisions but is not applied, prepare refuses: apply it first.
+Pass the same `--date` to `tech:apply` as `tech:prepare` printed, even after midnight.
 
 Dispatch **one `tech-judge` agent per batch file, in parallel**, giving each its batch
-path. Each writes `data/review/tech-<date>-b<n>.json` with a decision for every event.
+path. Each writes `data/review/tech-<date>[-r<k>]-b<n>.json` (the batch file's name with
+`tech-batch-` replaced by `tech-`) with a decision for every event.
 Before applying, check that every batch has its decisions file and re-dispatch any that
 failed; a batch with no decisions stays undecided (hidden) and goes into the next
 cycle's pass.
@@ -225,12 +233,13 @@ cycle's pass.
 npm run tech:apply           # node scripts/tech-pass/apply.mjs [--date=] [--dry-run]
 ```
 
-It applies all of that date's decision files together: refuses a decision for an event
-not in its batch or already decided; locks each event (`tech_decision`, `decided_title`,
+It applies each round of the date not yet applied, all of the round's decision files
+together: refuses a decision for an event not in its batch or already decided; locks each event (`tech_decision`, `decided_title`,
 `decided_on`, `decision_reason`); counts each decision toward the organiser's tally,
 and marks an organiser tech at 3 judged tech (followed from the next run; stand-in
 `title:` organiser IDs never earn a mark). It writes
-`data/review/tech-applied-<date>.json`; a date is applied once. A "not tech" event stays
+`data/review/tech-applied-<date>[-r<k>].json`; each round is applied once (running it
+again changes nothing), and an event is never decided twice. A "not tech" event stays
 in the file, locked `false`, and is never shown. The site ships an event only when
 `tech_decision` is `true`, so a pass that fails halfway publishes nothing undecided.
 

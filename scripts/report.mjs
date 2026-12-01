@@ -83,11 +83,11 @@ const step1 = lines.filter((l) => /^- step1-refresh-/.test(l));
 const curators = lines.filter((l) => !/^- step1-refresh-/.test(l) && !/: FILE /.test(l));
 cycle.push('', `**Patch step** (APPLIED.md since ${sinceDate || 'the start'}): curators' fixes ${tallyOps(curators)}; step 1's own ${tallyOps(step1)}.`);
 
-const techFiles = existsSync(REVIEW) ? readdirSync(REVIEW).filter((f) => /^tech-applied-\d{4}-\d{2}-\d{2}\.json$/.test(f) && (!sinceDate || f.slice(13, 23) >= sinceDate)).sort() : [];
+const techFiles = existsSync(REVIEW) ? readdirSync(REVIEW).filter((f) => /^tech-applied-\d{4}-\d{2}-\d{2}(-r\d+)?\.json$/.test(f) && (!sinceDate || f.slice(13, 23) >= sinceDate)).sort((a, b) => a.slice(13, -5).localeCompare(b.slice(13, -5))) : [];
 if (techFiles.length) {
   const t = techFiles.map((f) => readJson(join(REVIEW, f), {}));
   const sum = (k) => t.reduce((n, x) => n + (Array.isArray(x[k]) ? x[k].length : x[k] || 0), 0);
-  cycle.push('', `**AI tech pass** (${techFiles.map((f) => f.slice(13, 23)).join(', ')}): ${sum('applied')} applied — ${sum('tech')} judged tech, ` +
+  cycle.push('', `**AI tech pass** (${techFiles.map((f) => f.slice(13, -5)).join(', ')}): ${sum('applied')} applied — ${sum('tech')} judged tech, ` +
     `${sum('not_tech')} judged not tech; ${sum('refused')} refused; ${sum('missing')} left undecided; ${sum('marked')} organiser(s) marked tech.`);
 } else {
   cycle.push('', '**AI tech pass:** not applied since the last publish.');

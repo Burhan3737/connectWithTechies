@@ -71,7 +71,10 @@ Whether the site shows an event is decided once and locked:
   city and title without dates or numbers) keeps its decision and is listed once.
 - If a script-collected event's title changes, step 1 removes its decision (a series is
   compared without its dates and session numbers), and the next AI tech pass judges it
-  again.
+  again. `tallied` is not removed with the decision: the AI tech pass sets it when it
+  counts the event toward its organiser's `judged` tally, and on a re-judgement it moves
+  that count to the new verdict instead of adding a second one
+  (`scripts/tech-pass/lib.mjs`; carried through the unlock by `scripts/feeds/lib/merge.mjs`).
 - The one-time move of 2026-11-30 (`scripts/migrate/2026-11-new-flow.mjs`) marked all
   19,582 events then held `tech_decision: true` ("kept before the new workflow") and
   `details_done: true`.
@@ -139,8 +142,11 @@ Not events, but step 1 reads them on every run:
 
 - `data/feeds/organisers.json` — `{ _about, sources_read: [...], organisers: [...] }`.
   Each organiser has `id` (the same form as `feed_organiser_id`), `url` (its calendar
-  address), `name`, `platform`, `page`, `home`, `judged: { tech, not_tech }` (the AI tech
-  pass's decisions on its events), `titles_seen` (the latest 20), `reason`, and
+  address), `name`, `platform`, `page`, `home` (`{ city, region, country }` or null; step
+  1's `--city=` runs read only followed calendars homed in those cities; an organiser the
+  tally marks gets it from the event that earned the mark), `judged: { tech, not_tech }`
+  (the AI tech pass's decisions on its events, each event counted once — see `tallied`),
+  `titles_seen` (the latest 20), `reason`, and
   optionally `tech: true` — the only mark: followed, its calendar read every run and its
   events skipping every tech check. `sources_read` names the `data/review/sources-*.json`
   files already read, so each is read once.

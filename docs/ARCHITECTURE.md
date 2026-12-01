@@ -205,9 +205,9 @@ The 1,474 marks made before the 2026-11-30 move were kept as they are.
 | `data/feeds/cities.json`, `data/feeds/word-lists.json` | by hand, by the maintainer | agents |
 | `data/feeds/last-run.json` (local), `data/feeds/run-history.json` | step 1 | anyone else |
 | `data/review/<pass>-fixes.json`, `sources-<pass>.json`, `discover-<pass>.json` | curator agents | — |
-| `data/review/tech-batch-<date>-b<n>.json` | `tech-pass/prepare.mjs` | agents |
-| `data/review/tech-<date>-b<n>.json` (decisions) | tech-judge agents | — |
-| `data/review/tech-applied-<date>.json` | `tech-pass/apply.mjs` | anyone else |
+| `data/review/tech-batch-<date>[-r<k>]-b<n>.json` | `tech-pass/prepare.mjs` | agents |
+| `data/review/tech-<date>[-r<k>]-b<n>.json` (decisions) | tech-judge agents | — |
+| `data/review/tech-applied-<date>[-r<k>].json` | `tech-pass/apply.mjs` | anyone else |
 | `data/review/APPLIED.md` (every applied op and refusal with its reason; a `FILE` line marks each fix file applied, so it is never applied twice) | `apply-patches.mjs` and step 1's refresh, append only | anyone by hand |
 | `data/review/CHANGES.md`, `refresh-history.json` | `report.mjs` | anyone else |
 | `data/review/RETURNING.tsv` (last year's events not back yet) | `feeds/returning.mjs` | agents |

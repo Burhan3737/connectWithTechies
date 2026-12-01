@@ -75,3 +75,96 @@ ALL MISTAKES:
   WRONGLY HIDDEN | Everything You Need to Know About Plug-in Solar (PIPV) and How to Do I | AI pass | step1: no term in title or context | AI: DIY solar, climate hub, not software | label(low): Plug-in solar lunch & learn at 9Zero climate-tech hub for its founder/innovator community
   WRONGLY HIDDEN | Private Capital Forum | AI pass | step1: no term in title or context | AI: private capital forum, no tech signal | label(low): Invite-only venture capital forum for VCs, LPs and venture-backed founders
 ```
+
+
+# Test 2 — events collected by the new step 1 (San Francisco + New York, 2026-11-30)
+
+128 events first seen in the new step 1 run, all with Luma host and calendar details and 108 with a fetched description; the AI pass input as it will really be. Labelled independently by Opus (12 checked on the web); judged by a real tech-judge (Sonnet). Note: the "OLD FLOW" line below does not apply to this sample (these are new events, many of which the old check dropped).
+
+```
+labelled 128 of 128; missing labels 0
+NEW FLOW overall: 113/128 correct (88%); wrongly shown 2; wrongly hidden 13
+  precision (shown that are tech) 96%; recall (tech that are shown) 79%
+OLD FLOW (all 128 are on the site today): 63/128 are tech (49%); 65 non-tech shown
+
+by stratum (how step 1 routed it):
+  title-sure  n= 25  correct  96%  wrongly shown 0  wrongly hidden 1  (labelled tech 25/25)
+  title-hint  n= 30  correct  83%  wrongly shown 2  wrongly hidden 3  (labelled tech 22/30)
+  title-mixed n=  8  correct  75%  wrongly shown 0  wrongly hidden 2  (labelled tech 6/8)
+  context     n= 15  correct 100%  wrongly shown 0  wrongly hidden 0  (labelled tech 3/15)
+  context-mixed n= 10  correct  90%  wrongly shown 0  wrongly hidden 1  (labelled tech 1/10)
+  undecided   n= 40  correct  85%  wrongly shown 0  wrongly hidden 6  (labelled tech 6/40)
+
+AI pass alone: 113/128 agree with the labels (88%); said tech but not 2; said not tech but tech 13
+high-confidence labels only: 86/86 correct (100%)
+
+ALL MISTAKES:
+  WRONGLY HIDDEN | Onchain Intelligence: After Hours By McDermott Will & Schulte, Arkham, | AI pass | step1: title: sure onchain | AI: legal and compliance cocktail hour | label(medium): Blockchain analytics for compliance and investigations (Arkham); tech is the subject
+  WRONGLY HIDDEN | [BEFORE AI for Real-World Impact Event] Harlem Biospace Tour | AI pass | step1: title: hint ai | AI: biotech lab tour | label(low): Tour of a biotech startup incubator ahead of an AI for real-world impact event
+  WRONGLY HIDDEN | 𓊍 Community Co-Work | AI pass | step1: title: hint co-work | AI: generic co-work, no signal | label(medium): Weekly co-work at 1RG, a Toronto space for people in tech
+  WRONGLY HIDDEN | Marketing Mentorship at Salesforce Tower | AI pass | step1: title: hint salesforce | AI: marketing mentorship circles | label(medium): Career mentorship with Salesforce product marketing leaders for COOP fellows
+  WRONGLY SHOWN  | 🔥Mississauga Founder Coffee #3 - Meet ambitious founders and builders | AI pass | step1: title: hint founder, founders, builders | AI: founders and builders coffee meetup | label(low): Coffee meetup for general entrepreneurs, business owners and creators (AI only a side topi
+  WRONGLY SHOWN  | In-Person TKS Demo Day | AI pass | step1: title: hint demo day | AI: student emerging tech project demo day | label(low): Teen education program demo day for families (TKS student projects)
+  WRONGLY HIDDEN | Founders Running Club NYC x Moonrise Sanctuary: Morning 5K & Meditatio | AI pass | step1: title: hint founders + non-tech running club, meditation | AI: run and meditation | label(medium): Founders running club 5K and meditation (founder-community social)
+  WRONGLY HIDDEN | Founders Fitness Club: Female Founders Workout presented by FH x FCIB | AI pass | step1: title: hint founders + non-tech workout | AI: pilates and sauna workout | label(medium): Founder fitness class run by a founders house and innovation bank (startup-community socia
+  WRONGLY HIDDEN | Writing Club | AI pass | step1: context: hint programming + non-tech journaling | AI: writing club | label(medium): Weekly writing club of Interact, a fellowship of technologists (tech-community social)
+  WRONGLY HIDDEN | The Hard Half with Mark Ang - 5 to 9 Society | AI pass | step1: no term in title or context | AI: no tech signal | label(medium): Invite-only dinner for founders/operating execs of high-growth companies (5 to 9 Society),
+  WRONGLY HIDDEN | Tokenized Assets Are Here. Is Your Desk Ready to Trade Them? | AI pass | step1: no term in title or context | AI: institutional finance on tokenized trading, finance-led | label(medium): Institutional event on trading tokenized assets (digital-asset infrastructure)
+  WRONGLY HIDDEN | Red Hour - 5 to 9 Society Year-End Reception | AI pass | step1: no term in title or context | AI: general reception, no tech signal | label(medium): Year-end reception of 5 to 9 Society, founders/operators of high-growth companies
+  WRONGLY HIDDEN | EmpowHER 2026: Showcase Day | AI pass | step1: no term in title or context | AI: no signal on subject | label(medium): Showcase of a women-led tech venture accelerator (EmpowHER Tech Launchpad, YSpace)
+  WRONGLY HIDDEN | Un-Silent Night: A Goody Holiday Party | AI pass | step1: no term in title or context | AI: company holiday party | label(low): Holiday party at the showroom of Goody, a B2B gifting platform startup; general party cont
+  WRONGLY HIDDEN | Mathematical Sociodynamics reading group (Psychohistory but real) | AI pass | step1: no term in title or context | AI: math and sociology reading group | label(low): Quantitative modeling reading group at Mox, an SF AI/tech community space; subject is math
+```
+
+
+# Test 2 again, with the sharpened tech-judge instructions
+
+Same 128 events and labels as test 2; only `.claude/agents/tech-judge.md` changed (who hosts and who goes decide, not the activity). Old instructions: 113/128 (88%), 13 hidden, 2 shown.
+
+```
+labelled 128 of 128; missing labels 0
+NEW FLOW overall: 121/128 correct (95%); wrongly shown 3; wrongly hidden 4
+  precision (shown that are tech) 95%; recall (tech that are shown) 94%
+OLD FLOW (all 128 are on the site today): 63/128 are tech (49%); 65 non-tech shown
+
+by stratum (how step 1 routed it):
+  title-sure  n= 25  correct 100%  wrongly shown 0  wrongly hidden 0  (labelled tech 25/25)
+  title-hint  n= 30  correct  87%  wrongly shown 2  wrongly hidden 2  (labelled tech 22/30)
+  title-mixed n=  8  correct 100%  wrongly shown 0  wrongly hidden 0  (labelled tech 6/8)
+  context     n= 15  correct 100%  wrongly shown 0  wrongly hidden 0  (labelled tech 3/15)
+  context-mixed n= 10  correct  90%  wrongly shown 1  wrongly hidden 0  (labelled tech 1/10)
+  undecided   n= 40  correct  95%  wrongly shown 0  wrongly hidden 2  (labelled tech 6/40)
+
+AI pass alone: 121/128 agree with the labels (95%); said tech but not 3; said not tech but tech 4
+high-confidence labels only: 86/86 correct (100%)
+
+ALL MISTAKES:
+  WRONGLY HIDDEN | 𓊍 Community Co-Work | AI pass | step1: title: hint co-work | AI: nothing to go on | label(medium): Weekly co-work at 1RG, a Toronto space for people in tech
+  WRONGLY HIDDEN | Marketing Mentorship at Salesforce Tower | AI pass | step1: title: hint salesforce | AI: marketing mentorship for fellowship alumni | label(medium): Career mentorship with Salesforce product marketing leaders for COOP fellows
+  WRONGLY SHOWN  | 🔥Mississauga Founder Coffee #3 - Meet ambitious founders and builders | AI pass | step1: title: hint founder, founders, builders | AI: founders and builders coffee | label(low): Coffee meetup for general entrepreneurs, business owners and creators (AI only a side topi
+  WRONGLY SHOWN  | In-Person TKS Demo Day | AI pass | step1: title: hint demo day | AI: student emerging-tech project demo day | label(low): Teen education program demo day for families (TKS student projects)
+  WRONGLY SHOWN  | Uncorked Part Two: Sip, Seed, Sustain, Stars & Stability | AI pass | step1: context: hint founders + non-tech acupuncture, tarot | AI: female founders gathering at founder space | label(medium): Wellness and wine stations by female small-business founders
+  WRONGLY HIDDEN | The Hard Half with Mark Ang - 5 to 9 Society | AI pass | step1: no term in title or context | AI: general society event, nothing tech | label(medium): Invite-only dinner for founders/operating execs of high-growth companies (5 to 9 Society),
+  WRONGLY HIDDEN | Red Hour - 5 to 9 Society Year-End Reception | AI pass | step1: no term in title or context | AI: general reception, no tech signal | label(medium): Year-end reception of 5 to 9 Society, founders/operators of high-growth companies
+```
+
+# Test 3 — 100 sure-word events (evidence for skipping the AI pass on sure words)
+
+100 events whose titles have a sure term, all with Luma context; Opus labels; sharpened tech-judge.
+
+```
+labelled 100 of 100; missing labels 0
+NEW FLOW overall: 98/100 correct (98%); wrongly shown 1; wrongly hidden 1
+  precision (shown that are tech) 99%; recall (tech that are shown) 99%
+OLD FLOW (all 100 are on the site today): 98/100 are tech (98%); 2 non-tech shown
+
+by stratum (how step 1 routed it):
+  title-sure  n=100  correct  98%  wrongly shown 1  wrongly hidden 1  (labelled tech 98/100)
+
+AI pass alone: 98/100 agree with the labels (98%); said tech but not 1; said not tech but tech 1
+high-confidence labels only: 77/77 correct (100%)
+
+ALL MISTAKES:
+  WRONGLY SHOWN  | Level up your marketing for 2027 with Meta + Muse + Zapier | AI pass | step1: title: sure zapier | AI: automation event hosted by Zapier with tech partners | label(low): Workshop for marketers running Meta ads (ad tactics, lead automation); audience and subjec
+  WRONGLY HIDDEN | Kana Agentic Marketers Dinner | AI pass | step1: title: sure agentic | AI: marketers' dinner; audience is marketers, not tech people | label(medium): Dinner on agentic AI adoption in marketing for marketing/data/AI leaders; AI is the subjec
+```

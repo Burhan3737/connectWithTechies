@@ -444,6 +444,13 @@ console.log('\nreport (sandboxed copy)');
     const bad = report('--since', root);
     ok(bad.code === 1 && /Hack CDMX/.test(bad.out) && existsSync(join(dir, 'data', 'review', 'CHANGES.md')),
       'a shipped record outside the US and Canada: exit 1, named', bad.out.split('\n').filter((l) => /!/.test(l)).join(' | '));
+    write([ev('Stays'), ev('New')]);
+    const tp = (f, n) => writeFileSync(join(dir, 'data', 'review', f), JSON.stringify({ applied: n, tech: n, not_tech: 0, refused: [], marked: [], missing: [] }));
+    tp('tech-applied-2026-12-01.json', 3);
+    tp('tech-applied-2026-12-01-r2.json', 4);
+    report('--since', root);
+    const md2 = readFileSync(join(dir, 'data', 'review', 'CHANGES.md'), 'utf8');
+    ok(/7 applied/.test(md2) && /2026-12-01-r2/.test(md2), 'the AI tech pass counts every round of a date', (md2.match(/\*\*AI tech pass.*$/m) || [''])[0]);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
@@ -549,6 +556,15 @@ console.log('\nAI tech pass');
   ok(z?.tech === true && z.url === 'https://api.lu.ma/ics/get?entity=calendar&id=cal-z' && z.reason === `auto: 3 judged tech, ${NOW}`
     && r.marked.includes('luma-cal:cal-z'), 'a third tech decision marks the organiser with a URL', JSON.stringify(z));
   ok(z.judged.tech === 3 && z.titles_seen.length === 3, 'the tally and titles seen are kept');
+  // A marked organiser gets a home from the event that earned the mark, so --city= runs read it.
+  const placed = [1, 2, 3].map((i) => ev(`luma:evt-p${i}`, 'luma-cal:cal-p', { city: i < 3 ? 'Toronto' : 'Ottawa', region: 'Ontario', country: 'Canada' }));
+  const rp = applyDecisions(placed, [], placed.map((e) => dec(e.feed_id, true)), new Set(placed.map((e) => e.feed_id)), { today: NOW });
+  const op = rp.organisers.find((o) => o.id === 'luma-cal:cal-p');
+  ok(op?.tech === true && JSON.stringify(op.home) === JSON.stringify({ city: 'Ottawa', region: 'Ontario', country: 'Canada' }),
+    'a newly marked organiser gets its home from the event that earned the mark', JSON.stringify(op?.home));
+  const homed = [{ id: 'luma-cal:cal-h', home: { city: 'Boston', region: 'Massachusetts', country: 'United States' }, judged: { tech: 2, not_tech: 0 }, titles_seen: [] }];
+  const rh = applyDecisions([placed[0]].map((e) => ({ ...e, feed_organiser_id: 'luma-cal:cal-h' })), homed, [dec('luma:evt-p1', true)], new Set(['luma:evt-p1']), { today: NOW });
+  ok(rh.organisers[0].tech === true && rh.organisers[0].home.city === 'Boston', 'an organiser that already has a home keeps it', JSON.stringify(rh.organisers[0].home));
 
   const stand = [1, 2, 3].map((i) => ev(`luma:evt-s${i}`, 'title:luma:Toronto:Happy Hour'));
   const rs = applyDecisions(stand, [], stand.map((e) => dec(e.feed_id, true)), new Set(stand.map((e) => e.feed_id)), { today: NOW });
@@ -618,9 +634,40 @@ console.log('\nAI tech pass: prepare and apply (sandboxed copy)');
     ok(orgs.find((o) => o.id === 'luma-cal:cal-q')?.tech === true, 'and marks the organiser after three tech decisions');
     const summary = JSON.parse(readFileSync(review(`tech-applied-${NOW}.json`), 'utf8'));
     ok(summary.applied === 4 && summary.marked.length === 1 && summary.refused.length === 0, 'a summary is written for the report', JSON.stringify(summary));
+    const applied1 = readFileSync(join(dir, 'data', 'events.json'), 'utf8');
+    const again = node('apply.mjs', `--date=${NOW}`);
+    ok(readFileSync(join(dir, 'data', 'events.json'), 'utf8') === applied1, 'applying a round a second time changes nothing', again.trim().split('\n').pop());
+
+    // A second refresh on the same date: its new events go into round 2, alongside round 1's files.
+    const more = [1, 2].map((i) => ({ ...events[0], name: `Later ${i}`, feed_id: `meetup:later-${i}`, feed_source: 'meetup', feed_organiser_id: 'meetup:later' }));
+    const file = JSON.parse(applied1);
+    writeFileSync(join(dir, 'data', 'events.json'), JSON.stringify({ ...file, events: [...file.events, ...more] }));
+    let p2 = '';
+    try { p2 = node('prepare.mjs', `--date=${NOW}`); } catch (err) { p2 = String(err.stderr || err.message); }
+    const r2 = existsSync(review(`tech-batch-${NOW}-r2-b1.json`)) ? JSON.parse(readFileSync(review(`tech-batch-${NOW}-r2-b1.json`), 'utf8')) : [];
+    ok(r2.map((e) => e.feed_id).sort().join() === 'meetup:later-1,meetup:later-2' && existsSync(review(`tech-batch-${NOW}-b1.json`)),
+      'a second prepare on an applied date writes round 2 with only the events still pending', p2.trim().split('\n').pop());
     let threw = false;
     try { node('prepare.mjs', `--date=${NOW}`); } catch { threw = true; }
-    ok(threw, 'prepare refuses to replace batches that already have decisions');
+    ok(!threw && existsSync(review(`tech-batch-${NOW}-r2-b1.json`)) && !existsSync(review(`tech-batch-${NOW}-r3-b1.json`)),
+      'preparing again before round 2 is judged replaces round 2, not a new round');
+    writeFileSync(review(`tech-${NOW}-r2-b1.json`), JSON.stringify([
+      ...r2.map((e) => ({ feed_id: e.feed_id, tech_decision: true, reason: 'r' })),
+      { feed_id: batch[0].feed_id, tech_decision: !(after.find((e) => e.feed_id === batch[0].feed_id).tech_decision), reason: 'again' },
+    ]));
+    threw = false;
+    try { node('prepare.mjs', `--date=${NOW}`); } catch { threw = true; }
+    ok(threw, 'prepare refuses to replace a round that already has decisions');
+    node('apply.mjs', `--date=${NOW}`);
+    const after2 = JSON.parse(readFileSync(join(dir, 'data', 'events.json'), 'utf8')).events;
+    const s2 = existsSync(review(`tech-applied-${NOW}-r2.json`)) ? JSON.parse(readFileSync(review(`tech-applied-${NOW}-r2.json`), 'utf8')) : {};
+    ok(after2.filter((e) => /^meetup:later/.test(e.feed_id)).every((e) => e.tech_decision === true) && s2.applied === 2,
+      'apply applies round 2 and writes its own summary', JSON.stringify(s2));
+    ok(s2.refused?.length === 1 && after2.find((e) => e.feed_id === batch[0].feed_id).tech_decision === after.find((e) => e.feed_id === batch[0].feed_id).tech_decision,
+      'an event decided in round 1 is not decided again in round 2');
+    const applied2 = readFileSync(join(dir, 'data', 'events.json'), 'utf8');
+    node('apply.mjs', `--date=${NOW}`);
+    ok(readFileSync(join(dir, 'data', 'events.json'), 'utf8') === applied2, 'applying round 2 a second time changes nothing');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 

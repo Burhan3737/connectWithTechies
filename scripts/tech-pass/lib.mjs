@@ -15,6 +15,7 @@
  *   batches(events, { size = 150, seed }) -> event[][]
  *   applyDecisions(events, organisers, decisions, batchIds, { today })
  *     -> { events, organisers, applied, refused, marked }
+ *   roundTag(k), roundsOf(files, date) -> the rounds of a date's pass (file names)
  */
 import { isHandChecked, isDecided } from '../lib/events-file.mjs';
 import { calendarUrlFor, organiserFromId, isStandIn } from '../feeds/lib/organisers.mjs';
@@ -29,6 +30,33 @@ export const organiserOf = (e) => e.feed_organiser_id || `title:${e.feed_source 
 export function pending(events, organisers) {
   const marked = new Set(organisers.filter((o) => o?.tech === true).map((o) => o.id));
   return events.filter((e) => !isHandChecked(e) && !isDecided(e) && !marked.has(organiserOf(e)));
+}
+
+/**
+ * A date can have several rounds of the pass (a second refresh the same day, or
+ * one crossing midnight). Round 1 keeps the plain names; round k > 1 adds `-r<k>`:
+ *   tech-batch-<date>[-r<k>]-b<n>.json   batches (prepare.mjs)
+ *   tech-<date>[-r<k>]-b<n>.json         decisions (tech-judge agents)
+ *   tech-applied-<date>[-r<k>].json      the round is applied (apply.mjs)
+ */
+export const roundTag = (k) => (k > 1 ? `-r${k}` : '');
+
+/** A date's rounds found among file names: [{ round, batches, decisions, applied }], in round order. */
+export function roundsOf(files, date) {
+  const re = new RegExp(`^tech-(batch-|applied-)?${date}(?:-r(\\d+))?(?:-b(\\d+))?\\.json$`);
+  const rounds = new Map();
+  for (const f of [...files].sort()) {
+    const m = f.match(re);
+    if (!m || (m[1] === 'applied-') === Boolean(m[3])) continue;
+    const k = m[2] ? Number(m[2]) : 1;
+    if (!rounds.has(k)) rounds.set(k, { round: k, batches: [], decisions: [], applied: false });
+    const r = rounds.get(k);
+    if (m[1] === 'applied-') r.applied = true;
+    else (m[1] ? r.batches : r.decisions).push(f);
+  }
+  const num = (f) => Number(f.match(/-b(\d+)\.json$/)[1]);
+  for (const r of rounds.values()) for (const list of [r.batches, r.decisions]) list.sort((a, b) => num(a) - num(b));
+  return [...rounds.values()].sort((a, b) => a.round - b.round);
 }
 
 /** mulberry32: a small seeded generator, so a seed always gives the same shuffle. */
@@ -108,6 +136,8 @@ export function applyDecisions(events, organisers, decisions, batchIds, { today 
     if (o.tech !== true && o.judged.tech >= MARK_AT && !isStandIn(id) && calendarUrlFor(id)) {
       const made = organiserFromId(id, { name: o.name });
       for (const k of ['kind', 'platform', 'page', 'description', 'website', 'home']) if (o[k] == null || o[k] === '') o[k] = made[k];
+      // A home from the event that earned the mark: step 1's --city= runs read only followed calendars homed there.
+      if (!o.home && e.city) o.home = { city: e.city, region: e.region || '', country: e.country || '' };
       Object.assign(o, { tech: true, url: calendarUrlFor(id), reason: `auto: ${o.judged.tech} judged tech, ${today}` });
       marked.push(id);
     }
