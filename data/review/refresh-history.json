@@ -292,31 +292,60 @@
    "relisted": 25
   },
   {
+   "base": "95f02e8",
+   "built_on": "2026-11-30",
+   "before": 19240,
+   "after": 20476,
+   "added": {
+    "total": 1594,
+    "curated": 16,
+    "feed": 1578
+   },
+   "removed": {
+    "total": 357,
+    "curated": 8,
+    "feed": 349
+   },
+   "redated": {
+    "total": 87,
+    "curated": 1,
+    "feed": 86
+   },
+   "removed_by_reason": {
+    "no longer listed": 346,
+    "hand-checked record removed": 8,
+    "aged out": 2,
+    "hidden: judged not tech": 1
+   },
+   "relisted": 102
+  },
+  {
    "base": "df71579",
    "built_on": "2026-11-30",
    "before": 19582,
-   "after": 19319,
+   "after": 20476,
    "added": {
-    "total": 6,
-    "curated": 0,
-    "feed": 6
+    "total": 1622,
+    "curated": 16,
+    "feed": 1606
    },
    "removed": {
-    "total": 269,
-    "curated": 0,
-    "feed": 269
+    "total": 728,
+    "curated": 8,
+    "feed": 720
    },
    "redated": {
-    "total": 2,
-    "curated": 0,
-    "feed": 2
+    "total": 101,
+    "curated": 1,
+    "feed": 100
    },
    "removed_by_reason": {
-    "aged out": 256,
-    "no longer listed": 11,
-    "hidden: undecided, awaiting the AI tech pass": 2
+    "no longer listed": 459,
+    "aged out": 259,
+    "hand-checked record removed": 8,
+    "hidden: judged not tech": 2
    },
-   "relisted": 0
+   "relisted": 85
   }
  ]
 }

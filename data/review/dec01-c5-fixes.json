@@ -1,0 +1,142 @@
+[
+  {
+    "action": "update",
+    "match": { "name": "New York Tech Week", "city": "New York" },
+    "reason": "tech-week.com returns a Vercel Security Checkpoint (429) to scripts and WebFetch, which is why step 1 could not read it. The organiser's own help centre, intercom.help/tech-week-by-a16z article 'What are the dates for Tech Week 2027?' (dated October 21, 2026), says: 'Below are the dates for each city for Tech Week 2027: Boston: April 26 - May 2, New York: June 7-13, San Francisco: Oct 4-10, Los Angeles: Sep 13-19'. Set the 2027 NYC dates. last_date stays 2026-06-01 because the record had no elapsed next_date to roll over.",
+    "set": { "next_date": "2027-06-07", "next_date_end": "2027-06-13", "status": "upcoming", "source": "https://intercom.help/tech-week-by-a16z/en/articles/14174633-what-are-the-dates-for-tech-week-2027" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "Global Game Jam - NYU Game Center", "city": "New York" },
+    "reason": "The 2026 page now reads (200): January 30 - February 1, 2026, at NYU Game Center, 370 Jay St 6th Floor, in person, which matches last_date. GGJ has registered the site for 2027 at globalgamejam.org/jam-sites/2027/2027-nyu-game-center: 'Jam Site Type In-Person Only, Jam Year 2027', NYU Game Center, 370 Jay St 6th floor, Brooklyn, NY 11201. The page gives 'Jam Hours: TBA, likely 29-31st January' (GGJ's global window is 25-31 January 2027), so no date is set and the record stays recurring-tbd. url and source now point to the 2027 site page.",
+    "set": { "url": "https://globalgamejam.org/jam-sites/2027/2027-nyu-game-center", "source": "https://globalgamejam.org/jam-sites/2027/2027-nyu-game-center", "venue": "NYU Game Center, 370 Jay St 6th Floor, Brooklyn" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Global Game Jam - Parsons School of Design", "city": "New York" },
+    "reason": "The page now reads (200). 'Global Game Jam 2026 Parsons DT' gives January 30 - February 1, 2026, at The New School, 6 E 16th St, 12th floor, as an in-person site ('jam with DT on January 30th 4:00 PM for in person'), which matches last_date and venue. GGJ 2027 runs 25-31 January 2027, with site registration open since 1 November. A search of the 2027 jam-site list for the labels 'Parsons' and 'New School' finds no Parsons site yet, and the guessed 2027 slug returns 404. The record makes no forward claim (recurring-tbd, no next_date), so it holds as it is."
+  },
+  {
+    "action": "update",
+    "match": { "name": "CodeCrush", "city": "Omaha" },
+    "reason": "aiminstitute.org/codecrush now returns 404 because AIM Institute has rebranded as TechX: aiminstitute.org redirects to aimtechx.org. The programme lives at www.aimtechx.org/codecrush ('Code Crush - TechX'), which says: 'iSTEM immersion experience for 8th and 9th-grade female students and their teachers', 'Format: In-person, multi-day immersion. Sessions: Two immersion cohorts per year and a culminating summer summit. Location: Omaha, Nebraska', free for students, with the participants staying at the Residence Inn Aksarben Village adjacent to UNO's Pacific Street Campus. No cohort dates are published, so the record stays recurring-tbd. Updated the url, source and the organiser name in the description.",
+    "set": { "url": "https://www.aimtechx.org/codecrush", "source": "https://www.aimtechx.org/codecrush", "description": "TechX's (formerly AIM Institute) residential iSTEM immersion, running two cohorts a year plus a summer summit, with hands-on workshops in cybersecurity, robotics, AI, Python and mobile app development." }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "DrupalCon North America", "city": "Orlando" },
+    "reason": "events.drupal.org serves a JS 'Client Challenge' page to curl, which is why step 1 could not read it. Read through WebFetch, events.drupal.org/orlando2027 gives '22 March 2027 - 25 March 2027' at 'the Hyatt Regency Grand Cypress Resort', Orlando, Florida, with all sessions on the hotel grounds (in person). This matches the record's dates and venue."
+  },
+  {
+    "action": "update",
+    "match": { "name": "uOttaHack", "city": "Ottawa" },
+    "reason": "2027.uottahack.ca is a JS app. Its bundle reads 'uOttaHack 9 ... Premiering Jan 15th - Jan 17th, In Person @ The University Of Ottawa', the FAQ says 'hosted on the beautiful campus of the University of Ottawa and will take place from January 15th - 17th', and the Location section names 'Learning Crossroads (CRX), University of Ottawa'. MLH's 2027 season lists 'uOttaHack 9 JAN 15 - 17 Ottawa, In Person' and agrees. The dates match the record. The source moves from MLH to the organiser's page, and the venue is made specific.",
+    "set": { "venue": "Learning Crossroads (CRX), University of Ottawa", "source": "https://2027.uottahack.ca/" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "DevOpsDays Kansas City", "city": "Overland Park" },
+    "reason": "The record url is an 840-byte redirect stub, which is why step 1 could not read it. The real page, devopsdays.org/events/2026-kansas-city/welcome/, reads: 'devopsdays Kansas City May 28 - 29, 2026, Lifted Logic, 5600 W 95th St, Overland Park, KS 66207 ... our SEVENTH year ... part of CommunityDays KC'. This matches last_date and venue. No 2027 Kansas City edition appears on the devopsdays.org upcoming list (it runs to Bogota Oct 22, 2027), and /events/2027-kansas-city/welcome/ is 404, so the record stays recurring-tbd. url and source now point to the readable welcome page.",
+    "set": { "url": "https://devopsdays.org/events/2026-kansas-city/welcome/", "source": "https://devopsdays.org/events/2026-kansas-city/welcome/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Venture Café Phoenix Thursday Gathering", "city": "Phoenix" },
+    "reason": "venturecafephoenix.org closes the TLS connection to scripts. WebFetch shows /programs/thursday-gathering/ 'Every Thursday' with the banner 'Closed for the Holidays - December 3rd'. The organiser's event platform community.venturecafephoenix.org lists: events/250 'The Venture Advantage...' Nov 19, 2026, 4:30-7:00 PM MST at 850 PBC (the record's last_date); events/251-256 'Closed for the Holidays' for Nov 26 and Dec 3, 10, 17, 24 and 31; events/257 'Founders Resource Night', Thursday Gathering, Jan 7, 2027, 4:30-7:00 PM MST at 850 PBC. next_date 2027-01-07 and last_date 2026-11-19 are both right."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Phoenix Technology Summit", "city": "Phoenix" },
+    "reason": "eitevents.com closes the TLS connection to scripts. Read through WebFetch, the 2026 page shows 'March 19, 2026' at Phoenix Convention Center South Ballroom (the record's last_date) and links a 2027 edition. The organiser's 2027 page, eitevents.com/event_pages/phoenix-technology-summit-2027/, reads 'ElevateIT: Phoenix Technology Summit 2027 ... Join us ... on March 3rd at the Phoenix Convention Center | South Ballroom', 100 N 3rd St, Phoenix, AZ 85004, with an exhibit hall (in person). The infosec-conferences.com slug 20270303 agrees. The 2027 agenda is 'coming soon'. A single day, like 2026. last_date stays 2026-03-19, because next_date was empty.",
+    "set": { "next_date": "2027-03-03", "next_date_end": "2027-03-03", "status": "upcoming", "url": "https://eitevents.com/event_pages/phoenix-technology-summit-2027/", "source": "https://eitevents.com/event_pages/phoenix-technology-summit-2027/" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "AlphaLab Demo Day", "city": "Pittsburgh" },
+    "reason": "alphalab.org closes the TLS connection to scripts. Read through WebFetch, it describes the 2026 Demo Day as past ('For the AlphaLab 2026 cohort, 21 startups presented ... to an audience of more than 300') and lists no upcoming date. AlphaLab's Luma event 'AlphaLab AL26 Demo Day' (luma.com/93ikh8xk, presented by AlphaLab) gives 'Date: Wednesday, June 3, 2026 ... Charity Randall Theatre at the Stephen Foster Memorial, 4301 Forbes Ave, Pittsburgh', free and open to the public, after the cohort's five months. JSON-LD startDate 2026-06-03. Fills the empty last_date. Cohorts are now named by year ('AL26', 'AlphaLab 2026 cohort'), one a year closing in June, so cadence moves from biannual to annual and month to June. No 2027 date is published.",
+    "set": { "last_date": "2026-06-03", "cadence": "annual", "month": "June" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "HackPrinceton", "city": "Princeton" },
+    "reason": "hackprinceton.com and www.hackprinceton.com both return Vercel 'DEPLOYMENT_NOT_FOUND' (404) on every path tried (/, /spring26, /spring27), which is why step 1 could not read them. MLH's 2027 season lists 'HackPrinceton Fall 2026', status ended, Nov 13-15, 2026, Princeton, New Jersey, In Person, websiteUrl www.hackprinceton.com. A search-engine copy of the organiser's site also gave November 13-15, 2026 at Princeton University, in person. Filling last_date with the elapsed edition only; no next edition is published anywhere, so next_date stays empty. The site outage came two weeks after the event and is likely the organisers redeploying, not a shutdown. The url is kept, and if it stays down step 1 will flag it again.",
+    "set": { "last_date": "2026-11-13" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "The Reinforcement Learning Conference (RLC)", "city": "Providence" },
+    "reason": "The root rl-conference.cc is a 392-byte meta-refresh to /2027/index.html, which is why step 1 could not read it. rl-conference.cc/2027/ reads: 'The fourth Reinforcement Learning Conference (RLC) will take place in 2027 at two locations: Brown University, Providence, RI, USA and Nyborg, Denmark (joint with EWRL)', with 'Conference (Providence) August 2 - 6, Conference (Nyborg) August 22 - 25'. The dates match the record. The description wrongly said Odense, so it now says Nyborg, and url points at the /2027/ page.",
+    "set": { "url": "https://rl-conference.cc/2027/", "description": "Academic conference for reinforcement learning research, publishing in the Reinforcement Learning Journal; its location changes each year, and 2027 is split between Brown University in Providence (August 2-6) and Nyborg, Denmark (joint with EWRL)." }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Hack@Brown", "city": "Providence" },
+    "reason": "hackatbrown.org now reads (200): 'Hack@Brown 2027 COMING SOON! FEBRUARY 6-7, 2027', which matches the record. MLH's 2027 season lists 'Hack@Brown 2027 FEB 05 - 07, Providence, RI, In-Person' (its start is 01:11Z on Feb 5, i.e. the evening of Feb 4 local, a placeholder time). The organiser's own page governs, and the record follows it."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "TexSAW", "city": "Richardson" },
+    "reason": "texsaw.org returns Cloudflare 522 (origin unreachable), which is why step 1 could not read it. The organiser's own Eventbrite event, '[FREE] TexSAW 2026: 3-Day Cybersecurity Capture-the-Flag (CTF)' by Computer Security Group (CSG) at UTD, gives Friday, February 27, 2026 at Erik Jonsson School ECSW, Richardson, TX (JSON-LD startDate 2026-02-27). This matches last_date and venue, and the event was in person. CTFtime's TexSAW page lists 'TexSAW 2026' as the latest of an annual series. No 2027 edition is announced, so the record holds as recurring-tbd. The site outage may recur on later runs."
+  },
+  {
+    "action": "update",
+    "match": { "name": "WiCHacks", "city": "Rochester" },
+    "reason": "wichacks.io is a 469-byte JS shell with no visible date, and its bundle only has a 'Countdown to WiCHacks 2027' target of 2027-02-27T12:00-05:00. The organiser's own '2027 information packet' linked from the site, wichacks.io/2027WiCHacksSponsorshipPacket.pdf, says: 'Women in Computing at RIT is proud to host the 13th anniversary of our annual 24-hour in-person hackathon, WiCHacks, that will take place at Rochester Institute of Technology on February 27th & 28th, 2027.' This matches the record. The FAQ in the bundle says 'in person only, at the RIT main campus'. The source moves from MLH to the organiser's packet.",
+    "set": { "source": "https://wichacks.io/2027WiCHacksSponsorshipPacket.pdf" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "Silicon Slopes Summit", "city": "Salt Lake City" },
+    "reason": "siliconslopes.com is a Circle community shell with no text, which is why step 1 could not read it. Its official summit page, www.siliconslopes.com/summit, embeds an iframe titled 'Silicon Slopes SUMMIT 2027' served from silicon-slopes-summit-redesign.replit.app. That page reads 'Salt Lake City, Utah / MARCH 18-19, 2027 ... Two days, one location ... March 18-19, 2027 Salt Palace. Salt Lake City, Utah', with JSON-LD startDate 2027-03-18, endDate 2027-03-19, an agenda for 'Day 1 Thursday, March 18' and 'Day 2 Friday, March 19' (these weekdays are right for 2027), '15,000+ attendees', and 'Full agenda announced by January 15, 2027'. The 2026 edition (last_date 2026-02-04) was a four-day multi-venue festival. The 2027 edition returns to a single venue, so the venue, description and attendance are updated. last_date stays, because next_date was empty.",
+    "set": { "next_date": "2027-03-18", "next_date_end": "2027-03-19", "status": "upcoming", "month": "March", "venue": "Salt Palace Convention Center", "attendance": "15000", "url": "https://www.siliconslopes.com/summit", "source": "https://silicon-slopes-summit-redesign.replit.app/", "description": "Utah's flagship tech gathering: two days of main-stage keynotes, eight topic Basecamps (AI, quantum, cybersecurity, go-to-market and more), an expo hall and after-parties at the Salt Palace in downtown Salt Lake City." }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Agile2027", "city": "San Diego" },
+    "reason": "agilealliance.org closes the TLS connection to scripts. Read through WebFetch, agilealliance.org/event/agile2027/ says 'Save the date! August 9-11, 2027 | San Diego, California, USA' and 'Agile2027 will bring the Agile communities together in San Diego, California'. This matches the record. No venue is named yet, and CFP and registration are not open."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "San Diego Startup Week", "city": "San Diego" },
+    "reason": "sandiegostartupweek.org returns a Cloudflare 520 to scripts. Read through WebFetch, it shows 'NOVEMBER 2-6, 2026, SAN DIEGO', with day venues City of Carlsbad (New Village Arts), Mintz in Carmel Valley, UCSD Design and Innovation Building, Cooley at Torrey Pines and the SDSU Alumni Center. This matches last_date 2026-11-02 and the venue list. No 2027 dates are shown, so the record holds as recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": { "name": "TechCon SoCal", "city": "San Diego" },
+    "reason": "startupsd.org returns a Cloudflare 520 to scripts. Read through WebFetch, startupsd.org/event/techcon-socal-2026/ is a past partner listing for May 21-22 at SDSU, organiser 'TechCon Socal'. The organiser is TechCon Global: techconglobal.com lists 'SoCal San Diego, CA - June 4, 2027'. Its page techconglobal.com/techcon-socal-2027/ reads '2027 DATE ANNOUNCED // TECHCON SOCAL 2027 ... FRIDAY, JUNE 4, 2027, CITY: SAN DIEGO, CA, VENUE: SAN DIEGO STATE UNIVERSITY' (June 4, 2027 is a Friday). The 2026 edition, at socal2026.techconglobal.com, was 'May 21-23, 2026, San Diego State University, 6075 Aztec Circle Dr', which gives last_date. url and source move to the organiser's own site.",
+    "set": { "next_date": "2027-06-04", "next_date_end": "2027-06-04", "last_date": "2026-05-21", "status": "upcoming", "month": "May-June", "venue": "San Diego State University", "url": "https://techconglobal.com/techcon-socal-2027/", "source": "https://techconglobal.com/techcon-socal-2027/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Microsoft Ignite", "city": "San Francisco" },
+    "reason": "ignite.microsoft.com now reads (200, redirecting to /en-US/home). Its page data contains the announcement 'Mark your calendar: Microsoft Ignite in San Francisco, November 16-19, 2027.' This matches next_date and next_date_end. The 2026 edition, November 17-20, 2026, also appears in the page data and matches last_date."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Tech Week San Francisco", "city": "San Francisco" },
+    "reason": "tech-week.com returns a Vercel Security Checkpoint (429) to scripts and WebFetch. The organiser's help centre article 'What are the dates for Tech Week 2027?' (intercom.help/tech-week-by-a16z, October 21, 2026) lists 'San Francisco: Oct 4-10'. This matches next_date 2027-10-04 and next_date_end 2027-10-10, the record's own source."
+  },
+  {
+    "action": "update",
+    "match": { "name": "RSAC Conference", "city": "San Francisco" },
+    "reason": "rsaconference.com/usa returns 403 even to a UA-only curl and to WebFetch, which is why step 1 could not read it. The organiser's own FAQ, www.rsaconference.com/About/FAQ (200), says 'When is RSA Conference 2027? RSA Conference 2027 will take place April 5 - 8 in San Francisco. Where is RSAC 2027? RSAC 2027 will take place at the Moscone Center and Yerba Buena Center for the Arts'. The site banner sells 'RSAC 2027 Core Pass'. Moscone's own event page agrees: 'IN-PERSON | April 5-8, 2027'. The dates match the record, and the source moves from the infosec-conferences.com aggregator to the organiser's FAQ.",
+    "set": { "source": "https://www.rsaconference.com/About/FAQ" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "Microsoft Build", "city": "San Francisco" },
+    "reason": "build.microsoft.com (200, redirecting to /en-US/home) switched to its 'Announce' phase on 2026-12-01. The hero reads 'Microsoft Build is back: June 9-10, 2027. Meet us in San Francisco to get hands on with Microsoft developer tools ... Sign up below for 2027 updates.' The FAQ text still describes 2026 ('Microsoft Build will take place June 2-3, 2026, at Fort Mason Center'), which matches last_date. No venue is named for 2027, so venue is cleared rather than carrying Fort Mason forward. last_date stays 2026-06-02, because next_date was empty.",
+    "set": { "next_date": "2027-06-09", "next_date_end": "2027-06-10", "status": "upcoming", "month": "June", "venue": "", "source": "https://build.microsoft.com/en-US/home" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "AI & Big Data Expo North America", "city": "San Jose" },
+    "reason": "ai-expo.net, techexevent.com and iottechexpo.com all return nginx 502 to scripts. Read through WebFetch, www.ai-expo.net/northamerica/ lists the next event as 'June 16-17, 2027' at 'San Jose McEnery Convention Center, CA'. This matches next_date, next_date_end and venue."
+  },
+  {
+    "action": "update",
+    "match": { "name": "WordCamp Santa Clarita", "city": "Santa Clarita" },
+    "reason": "santaclarita.wordcamp.org/2027/ renders its page but with HTTP status 404, which is why step 1 could not read it. The page reads 'WordCamp Santa Clarita 2027 ... The decision has been made to postpone WordCamp Santa Clarita until the Spring of 2027. Please subscribe for updates.' central.wordcamp.org/schedule/ still lists 'WordCamp Santa Clarita 2027, Santa Clarita, California'. No date is published, so the record stays recurring-tbd. The description now says it was postponed, and source points to the camp's own page.",
+    "set": { "source": "https://santaclarita.wordcamp.org/2027/", "description": "Community-run WordPress camp for the Santa Clarita Valley and greater Los Angeles area; its organisers have postponed it to spring 2027, with no date published yet." }
+  }
+]

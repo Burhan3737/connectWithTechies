@@ -1,0 +1,219 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackMIT",
+      "city": "Cambridge"
+    },
+    "reason": "hackmit.org is a JS shell (459 bytes, why step 1 could not read it); its bundle (assets/index-CtnLsUEq.js) renders 'HackMIT 2027' with the subtitle 'Mid-September' and no days, so next_date stays empty. The site's own archive.hackmit.org/2026/ bundle shows '9.19-9.20', matching last_date 2026-09-19. Event continues annually, in person at MIT; record holds as recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam - College of Charleston",
+      "city": "Charleston"
+    },
+    "reason": "globalgamejam.org jam-site page (served 200 on retry; Cloudflare intermittently 403s scripts): '2026 College of Charleston Global Game Jam', Harbor Walk East, 2nd Floor Innovation Center, 360 Concord Street, Charleston SC; Event Start Friday January 30 2026 17:00, End Sunday February 1 2026 15:00; Jam Site Type Hybrid, with open in-person hours listed. Matches last_date 2026-01-30. globalgamejam.org home: GGJ 2027 jam dates 25-31 January 2027, site registration opened 1 Nov 2026; no 2027 College of Charleston site found yet (first page of /jam-sites/2027 and a web search), so next_date stays empty, recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "DevFest Charlotte",
+      "city": "Charlotte"
+    },
+    "reason": "The stored url gdg.community.dev/gdg-charlotte/ now returns 404 'Page not found', as do the chapter's gdg.community.dev event pages (e.g. build-with-ai-2026-charlotte). The chapter's Meetup group meetup.com/gdg-charlotte/ is live (2,015 members) and carries the DevFest history: 'GDG Charlotte DevFest 2025 ... 4th Annual DevFest 2025 - Charlotte ... November 6, 2025 ... Woodward 106 at UNC Charlotte' (event 311570110), matching last_date 2025-11-06. Its 2026 events were Build with AI (Apr 2 2026), a June event and a 'Spooktacular Mixer 2026' (Oct 30 2026); no DevFest 2026 is listed and the group shows 0 upcoming events, so the record stays recurring-tbd. url and source moved to the live Meetup group.",
+    "set": {
+      "url": "https://www.meetup.com/gdg-charlotte/",
+      "source": "https://www.meetup.com/gdg-charlotte/events/311570110/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HooHacks",
+      "city": "Charlottesville"
+    },
+    "reason": "hoohacks.io is a JS shell titled 'HooHacks 2027'; its meta description reads 'Virginia's largest hackathon returns to the University of Virginia in 2027. 24 hours of building, free for every student, open to any major. Dates and theme to be announced.' No month published and HooHacks is not in MLH's 2027 season list, so next_date stays empty; record (recurring-tbd, last 2026-03-21, UVA, in person) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Splunk .conf",
+      "city": "Chicago"
+    },
+    "reason": "conf.splunk.com (200 via fetch-page; Akamai intermittently denies plain curl): '.conf27 is going to Chicago! ... Join us at the McCormick Place Convention Center October 4-7, 2027 to meet Splunk experts in person'. Matches next_date 2027-10-04 / end 2027-10-07 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cybersecurity Summit Chicago",
+      "city": "Chicago"
+    },
+    "reason": "The stored url cyberriskalliance.swoogo.com/Chicago2027 returns 404 ('Oops - we can't find that page'), apparently because registration is not live yet: the organiser's own events listing cyberriskalliance.com/communities still links that exact URL from a card reading 'Cybersecurity Summit: Chicago Apr 27, 2027 In-Person' (data-date 'April 27, 2027'). Matches next_date 2027-04-27, one day, in person. url left as the organiser's own link for the edition; it should start resolving when registration opens."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Uncommon Hacks",
+      "city": "Chicago"
+    },
+    "reason": "uncommonhacks.com (200): 'Hack 24-hour college hackathon May 16 - 17, 2026 University of Chicago'. Matches last_date 2026-05-16; no 2027 edition announced yet, record holds as recurring-tbd."
+  },
+  {
+    "action": "remove",
+    "match": {
+      "name": "Papers We Love Chicago",
+      "city": "Chicago"
+    },
+    "reason": "Dormant chapter. paperswelove.org/chapter/chicago/ now serves an empty chapter page (the chapter-description section has no content, no meetings, no link). The Wayback copy of that page (web.archive.org/web/20250130132923/https://paperswelove.org/chapter/chicago/) lists the chapter's meetings, the most recent being 2018-05-24, then 2018-04-19 and 2018-03-10 (WeWork / Next Door Cafe, Chicago). meetup.com/papers-we-love-chicago/ returns 'Group not found' and a web search found no Chicago session since 2018. The record has never held a date (next_date and last_date both empty). No meeting in over eight years."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CUhackit",
+      "city": "Clemson"
+    },
+    "reason": "cuhack.it is a JS shell titled 'CUhackit 2027'; its bundle (assets/index-zbuwORxB.js) renders 'location: clemson university' and 'date: february 20th and 21st' under 'cuhackit 2027', with the MLH 2027 trust badge. The organiser names the days itself; MLH's 2027 season agrees (CUhackit, Clemson SC, In Person, startsAt 2027-02-20, endsAt 2027-02-21). Matches next_date 2027-02-20 / end 2027-02-21."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "BSides Cleveland",
+      "city": "Cleveland"
+    },
+    "reason": "The stored url www.allbsides.com no longer answers scripts (BunnyCDN 403 / connection reset). The organiser's own site is bsidescle.com (linked from its Sessionize CFP): bsidescle.com/events/2026-conference.php reads 'BSides Cleveland 2026 Annual Conference September 26th, 2026 - Tinkham Veale University Center, Case Western Reserve University ... 11038 Bellflower Road, Cleveland, OH 44106 ... Status Completed ... Saturday, September 26, 2026 - 10am-7pm'. So the 2026 edition was held and last_date 2025-10-18 is stale; set to 2026-09-26. The 2025 edition was Oct 18 2025, so month widened to September-October. No 2027 date published; stays recurring-tbd. Venue changes year to year (Ingenuity Cleveland 2025, CWRU 2026), left empty.",
+    "set": {
+      "last_date": "2026-09-26",
+      "month": "September-October",
+      "url": "https://www.bsidescle.com/",
+      "source": "https://bsidescle.com/events/2026-conference.php"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CAST",
+      "city": "Cocoa Beach"
+    },
+    "reason": "associationforsoftwaretesting.org closes TLS connections from curl/Node (why step 1 could not read it); WebFetch reads the site, which is live and promotes CAST as its yearly three-day conference ('Check Out This Year's Event!') but shows no 2027 dates. qase.io/blog/cast-2026-recap/ (dated Aug 10 2026): AST 'hosted its annual conference, CAST, in Cocoa Beach, Florida last week', in person at a beachfront venue, three days - consistent with last_date 2026-08-03 and city Cocoa Beach. 'See you next year at CAST!' but no 2027 date or city found; record holds as recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Midwest Tech Conference",
+      "city": "Columbia"
+    },
+    "reason": "mwtc.io (200): 'A tech conference for the people October 7th, 2026 8am to 5pm Stoney Creek Inn, Columbia, MO ... $10 Free for students ... Volunteer-Run'. Matches last_date 2026-10-07 and venue; no 2027 date yet, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TigerHacks",
+      "city": "Columbia"
+    },
+    "reason": "tigerhacks.dev is a JS shell; its bundle (static/js/main.352120b3.js) renders 'TigerHacks 2026' / 'University of Missouri - September 25-27' with a countdown to 2026-09-25. Matches last_date 2026-09-25; no 2027 edition announced, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Central Ohio InfoSec Summit",
+      "city": "Columbus"
+    },
+    "reason": "infosecsummit.com redirects to its event page titled 'Archived Event - 2026 Central Ohio InfoSec Summit ... June 8, 2026 - June 10, 2026 Hilton Columbus Downtown'. Matches last_date 2026-06-08 and venue. No 2027 date published (web search found none), recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MakeOHI/O",
+      "city": "Columbus"
+    },
+    "reason": "hack.osu.edu/make/ is a meta-refresh to /make/2026 (why step 1 read no content). hack.osu.edu/make/2026/: 'The Ohio State University's annual makeathon. In-person @ Physics Research Building and online March 7 - 8, 2026 ... This event has passed'; the OHI/O home page lists 'MakeOHI/O Hardware Focused Marathon March 7-8, 2026'. Matches last_date 2026-03-07 and venue; no 2027 date, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam - OSU Game Creation Club",
+      "city": "Columbus"
+    },
+    "reason": "globalgamejam.org jam-site page (Cloudflare 403 on first try, 200 on retry): 'GGJ 2026 OSU Game Creation Club', 331 Sullivant Hall, 1813 N High St, Columbus OH; Event Start Friday January 30 2026 18:00, End Sunday February 1 2026 18:00; Hybrid site, open the entire 48 hours, 18+, no fee. Matches last_date 2026-01-30 and venue. GGJ 2027 runs 25-31 January 2027 per globalgamejam.org; no 2027 OSU site found yet, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack Cupertino",
+      "city": "Cupertino"
+    },
+    "reason": "cupertino.gov returns Akamai 'Access Denied' to curl; read via WebFetch: 'Hack Cupertino 2027 ... April 10 to 11, 2027 ... Quinlan Community Center (10185 North Stelling Road, Cupertino, CA 95014)', for individuals 13-18, registration opens in February. Matches next_date 2027-04-10 / end 2027-04-11 and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Hack Dearborn",
+      "city": "Dearborn"
+    },
+    "reason": "hackdearborn.org fails the TLS handshake for scripts and WebFetch ('Socket is closed'). The organiser's chapter page on Google's GDG platform, gdg.community.dev/events/details/google-gdg-on-campus-university-of-michigan-dearborn-dearborn-united-states-presents-hack-dearborn-5/: 'Hack Dearborn 5 ... James C. Renick University Center, 4901 Evergreen Road, Dearborn ... October 3 - 4, 2026 8:00 AM - 6:30 PM (EDT)', a free 24+ hour in-person event, registration via hackdearborn.org (JSON-LD startDate 2026-10-03, endDate 2026-10-04). Matches last_date 2026-10-03. The stored source was MLH's 2027 season page, which does not list Hack Dearborn; source moved to the organiser's page and venue made specific. No 2027 edition announced; recurring-tbd holds.",
+    "set": {
+      "venue": "James C. Renick University Center, University of Michigan-Dearborn",
+      "source": "https://gdg.community.dev/events/details/google-gdg-on-campus-university-of-michigan-dearborn-dearborn-united-states-presents-hack-dearborn-5/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Mile High Dreamin'",
+      "city": "Denver"
+    },
+    "reason": "milehighdreamin.com is a Salesforce LWR site (HTML text is only 'Welcome to LWC Communities!'). Its home view bundle (/webruntime/view/.../home_view) carries the page text: the timeline 'August 26-27 - Mile High Dreamin' 2026', heading 'Denver, Colorado', 'Thanks to everyone who helped make the 2026 conference an amazing success!' and 'Stay tuned for: ... 2027 dates!'. Matches last_date 2026-08-26; no 2027 date yet, recurring-tbd holds. The stored source was the aggregator dev.events; moved to the organiser's site.",
+    "set": {
+      "source": "https://www.milehighdreamin.com/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "OWASP SnowFROC",
+      "city": "Denver"
+    },
+    "reason": "snowfroc.com is a JS shell titled 'SNOWFROC '26'; its bundle (assets/index-Ddh16oDn.js) shows 'Thursday, April 16, 2026' and 'Friday, April 17, 2026' at the 'Cable Center at 2000 Buchtel Blvd, Denver, CO 80210', plus 'Watch for SnowFROC 2027 - see you next year in the Rockies'. Matches last_date 2026-04-16 and venue; no 2027 date yet."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Iowa Code Camp",
+      "city": "Des Moines"
+    },
+    "reason": "iowacodecamp.com home: 'Iowa Code Camp November 7, 2026 Ankeny, IA'; its Contact page gives the venue as 'FFA Enrichment Center 1055 SW Prairie Trail Parkway Ankeny, Iowa 50023'; About: 'a free, one-day, in-person event ... our Des Moines area events'. Date matches last_date 2026-11-07. The event is held in Ankeny, which the patch step files under the Des Moines metro (scripts/lib/places.mjs maps ankeny to Des Moines), so city stays Des Moines and the venue now names the Ankeny site so nobody goes to downtown Des Moines. No next date published; recurring-tbd holds.",
+    "set": {
+      "venue": "FFA Enrichment Center, 1055 SW Prairie Trail Parkway, Ankeny"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Tech Fuse Des Moines",
+      "city": "Des Moines"
+    },
+    "reason": "techfusedsm.com is a JS shell; its bundle (assets/index-DfRwjIx-.js) renders the banner 'Tech Fuse DSM 2027 | Oct 21-22 | Des Moines' and the venue page 'Tech Fuse DSM 2027 takes place at the Community Choice Convention Center, in the heart of downtown Des Moines ... Date: October 21-22, 2027 ... Address: 833 5th Ave, Des Moines, IA 50309', with early-bird tickets on sale until March 1 2027. Its past-events section lists 'Tech Fuse DSM 2026 ... October 15-16, 2026', matching the held last_date 2026-10-15, which stays.",
+    "set": {
+      "next_date": "2027-10-21",
+      "next_date_end": "2027-10-22",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Michigan DevFest",
+      "city": "Detroit"
+    },
+    "reason": "midevfest.com is a JS shell titled 'Michigan DevFest 2026'; its bundle (assets/index-BUHW-UNi.js) renders 'DevFest & AI Hackathon November 13-14, 2026' with JSON-LD Place 'Hollywood Casino Hotel at Greektown, 555 E. Lafayette St, Detroit, MI 48226', organiser 'Compass Detroit / GDG Detroit'. Matches last_date 2026-11-13 and venue; no 2027 date yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Frontera Hacks",
+      "city": "Edinburg"
+    },
+    "reason": "The url fronteradevs.com is the Frontera Devs (UTRGV) club's React site, with no hackathon text in its bundle, which is why step 1 reads nothing. The hackathon's own 2026 site (the record's source, fronterahacksplaceholder.pages.dev, footer '2026 Frontera Hacks. Made with love by the Frontera Devs team'): 'April 18th - 19th, 2026', '3rd annual 24-hour hackathon hosted by Frontera Devs', free, in person (schedule: Check In 9:00 AM, Board Games Room, Midnight Movie, closing ceremony). Matches last_date 2026-04-18. The organiser's page names no city; Edinburg, TX comes from the thejoai.com listing (Location: Edinburg, TX, USA) and agrees with UTRGV's main campus. fronterahacks.com still shows the 2024 edition. No 2027 edition announced; recurring-tbd holds."
+  }
+]

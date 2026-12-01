@@ -1,0 +1,229 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Adobe MAX",
+      "city": "Miami Beach"
+    },
+    "reason": "max.adobe.com redirects to adobe.com/max.html, which returns 403 to a fetcher, so the page was read through max.adobe.com/llms.txt (Adobe's own file): 'Adobe MAX 2026 Creativity Conference ... Attend in person in Miami Beach or join us online ... Conference is Nov 10-12, preconference is Nov 8-9', with hotel blocks 'near the Miami Beach Convention Center'. That matches last_date 2026-11-10 and the Miami Beach city. The edition has now been held. adobe.com/max.html (read via WebFetch) still shows only 2026 content, and no 2027 dates or city are announced anywhere, so recurring-tbd with an empty next_date stays correct. Adobe has moved MAX between cities (Los Angeles in 2024-2025), so re-check the city when 2027 is announced."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Midwest Gaming Classic",
+      "city": "Milwaukee"
+    },
+    "reason": "Every page on midwestgamingclassic.com returns a Cloudflare challenge (403) to curl, Node and WebFetch, so the organiser's page could not be read directly. The 2027 dates were cross-checked another way. CBS 58's report of Apr 26 2026 on the show's last day says 'The dates for next year were just announced, the Midwest Gaming Classic will be back at the Baird Center April 23-25 in 2027.' The search index of the organiser's own Game Center registration page (midwestgamingclassic.com/?p=42036) gives Friday April 23 2027 (setup and Preview Night), Saturday April 24 and Sunday April 25 2027. The organiser also hosts a '2027 MIDWEST GAMING CLASSIC EXHIBITOR AGREEMENT' (wp-content/mgc-forms/vendor-hall-2027). The stored 2027-04-23..25 at the Baird Center holds. last_date was empty. The 2026 (25th-anniversary) show ran April 24-26 2026 at the Baird Center: the organiser's press release on Urban Milwaukee is titled '...marks 25th anniversary with expanded show and new experiences April 24-26', and CBS 58 reported its last day on Apr 26 2026. last_date is set to 2026-04-24.",
+    "set": {
+      "last_date": "2026-04-24"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides MKE",
+      "city": "Milwaukee"
+    },
+    "reason": "bsidesmke.org fails TLS from curl here, so it was read through WebFetch. The header reads 'March 26, 2027' with 'Milwaukee, WI · 414', matching the stored 2027-03-26. The ticket block still says 'Sept 2027 · Milwaukee, WI'. The previous curator (nov24-c3) judged this a leftover placeholder, because CypherCon's call for speakers puts BSidesMKE on March 26 2027, the Friday of CypherCon week. The page names no 2027 venue. The stored venue (Baird Center, 400 W Wisconsin Ave) is the 2026 venue and was left as it was, but it has not been confirmed for 2027."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CypherCon",
+      "city": "Milwaukee"
+    },
+    "reason": "cyphercon.com, read via WebFetch because curl's TLS handshake is cut off here: 'March 24-25, 2027' (header 'Mar 24-25, 2027'), day one Wednesday March 24 and day two Thursday March 25, 'CypherCon 10', venue 'Baird Center, Milwaukee, 400 W Wisconsin Ave, Milwaukee, WI 53203'. This matches the record's dates and venue exactly. The page title still says 'Wisconsin Hacker Conference 2026', which is stale metadata only."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides TC",
+      "city": "Minneapolis"
+    },
+    "reason": "bsidestc.org refuses connections (ECONNREFUSED from WebFetch, connect timeout from curl and Node), so the site appears to be down. The organiser's own ticket page, events.humanitix.com/bsidestc-2026 (host 'BSides Twin Cities'), reads 'BSidesTC 2026 · Fri, Oct 23, 9am - 6pm CDT · Open Book, 1011 Washington Ave S, Minneapolis, MN 55415' and 'This event has passed'. It also says BSidesTC began in 2024 as a revival of BSidesMSP. This matches last_date 2026-10-23 and the venue. No 2027 date is published, so recurring-tbd holds. If bsidestc.org stays down next cycle, consider moving url to the Humanitix host page."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Minneapolis Technology Summit",
+      "city": "Minneapolis"
+    },
+    "reason": "eitevents.com/event_pages/minneapolis-technology-summit-2026/, read via WebFetch because curl's socket is reset here: 'MINNEAPOLIS TECHNOLOGY SUMMIT 2026', '3rd Annual', 'October 22, 2026', 'Hyatt Regency Minneapolis | Great Lakes Ballroom (4th Floor)'. This matches last_date 2026-10-22 and the venue. The same page lists the organiser's 2027 summits (Phoenix Mar 3, Tampa Apr 14, Houston May 13, Dallas Jun 11, Denver Jul 21, Kansas Sep 16, Seattle Oct 21) with no Minneapolis 2027 date yet, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Analytics for Good Hackathon",
+      "city": "Minneapolis"
+    },
+    "reason": "carlsonschool.umn.edu/conferences/agihackathon (the organiser, Minnesota Carlson; read with curl because Node and WebFetch get a Cloudflare challenge) is headed 'Analytics for Good Hackathon January 29-30, 2027' and says 'The Analytics for Good Hackathon returns to Minnesota Carlson January 29-30, 2027'. It is still 'open to undergraduate and graduate students from the University of Minnesota's Twin Cities and Duluth campuses'. The page's 'Registration for the 2027 event is open until January 18, 2026' is a year typo that does not affect the event dates. last_date 2026-01-30 is kept.",
+    "set": {
+      "next_date": "2027-01-29",
+      "next_date_end": "2027-01-30",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BearHacks",
+      "city": "Mississauga"
+    },
+    "reason": "bearhacks.com (title 'BearHacks 2027') is a React shell. Its bundle assets/index-BZlfp2ef.js renders the hero 'April 23-25, 2027 · Sheridan HMC Campus' (Sheridan College Hazel McCallion Campus, Mississauga). This matches the stored 2027-04-23..25 and the venue exactly. last_date 2026-04-24 is unchanged."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam - University of Montana",
+      "city": "Missoula"
+    },
+    "reason": "globalgamejam.org returns a Cloudflare block to Node and WebFetch, but curl reads the site page. 'GGJ26 University of Montana': McGill Hall Room 223, 32 Campus Drive, Missoula, MT 59812; Jam Site Type 'Hybrid' (an in-person lab, with Discord for remote jammers); Event Start 'Friday, January 30, 2026 - 17:00' and End 'Sunday, February 1, 2026 - 17:00'; Who Can Participate 'Anyone'. This matches last_date 2026-01-30 and the venue. The GGJ header now reads 'Global Game Jam 25 - 31 January 2027'. The 2027 jam-site listing (globalgamejam.org/jam-sites/2027, 173 sites so far) has no University of Montana or Missoula site yet, so the 2027 edition is unconfirmed and recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ALL IN",
+      "city": "Montreal"
+    },
+    "reason": "allinevent.ai (title 'ALL IN 2027 | Canada's Largest AI and Tech Event'): 'September 22-23, 2027', banner 'SEPT2027 22-23', 'Join us for ALL IN in Montreal'. allinevent.ai/pages/2027-tickets: 'Join us for ALL IN 2027 on September 22-23 at the Palais des congres de Montreal'. A news post dated September 18 2026 says the fourth edition 'wrapped up ... yesterday in Montreal', which is consistent with last_date 2026-09-16. Dates, city and venue all match the record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MariHacks",
+      "city": "Montreal"
+    },
+    "reason": "MLH rule applied. The organiser's marihacks.com is a React shell. Its bundle assets/index-29e2ddfb.js gives the named month and in-person format: 'April, 2027', 'Marianopolis College | In-person Hackathon', 'The 10th edition of MariHacks will be in person at Marianopolis College', 'MariHacks 10.0 is coming in 2027! The exact dates ... will be announced soon', with a 2027-season MLH badge. The exact days come from MLH's 2027 season registry (mlh.com/seasons/2027/events?upcoming_page=2), which lists 'MariHacks', dateRange 'APR 09 - 10', location 'Montreal, Quebec', formatType physical, and websiteUrl www.marihacks.com. Month, city, venue and in-person come from the organiser and the days from MLH. They match the stored 2027-04-09..10."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevFest Montréal",
+      "city": "Montreal"
+    },
+    "reason": "devfest.gdgmontreal.com/fr/ (GDG Montréal): '8e Édition · 6 novembre 2026 · Merci Montréal !', 'Espace Ax.c, 800 Square-Victoria, Montréal', 368 tickets sold and 295 attended in person, and 'Édition 2027 · Rendez-vous au début novembre de l'an prochain !' with no exact date. This matches last_date 2026-11-06, the venue and recurring-tbd. The root URL is a client-rendered shell, which is why step 1 could not read it."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MPC Hacks",
+      "city": "Montreal"
+    },
+    "reason": "mpchacks.com is a React shell. Its bundle assets/index-B3u6UEYI.js still shows the 2026 edition: 'Montreal's largest inter-university hackathon', 'May 30-31st 2026', built by McGill's Girls Who Code, Polytechnique Montréal's PolyAI and Concordia's SCS; the FAQ says 'Polytechnique in Montreal'. This matches last_date 2026-05-30. No 2027 edition is announced, and MPC Hacks is not in MLH's 2027 season registry (all pages checked), so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "C2 Montreal",
+      "city": "Montreal"
+    },
+    "reason": "c2montreal.com reads in full: 'C2 Montréal is evolving. In 2026, C2 Montréal will be taking a pause from its annual May gathering. We are currently exploring a new format and look forward to sharing more soon.' It names no 2027 edition, and a search turned up no 2027 announcement. The record's description claimed 'plans to return in 2027', which the organiser never says, so it is corrected. Status recurring-tbd and the empty next_date are kept, because the organiser describes a pause rather than an end.",
+    "set": {
+      "description": "An immersive commerce-and-creativity conference known for unconventional session formats and collaborative labs. Organizers paused the annual May gathering in 2026 while exploring a new format; no return date has been announced."
+    }
+  },
+  {
+    "action": "remove",
+    "match": {
+      "name": "Papers We Love Montreal",
+      "city": "Montreal"
+    },
+    "reason": "The chapter is defunct. Its Meetup group, meetup.com/papers-we-love-montreal/, now returns 'Group not found'. The group's last event page (meetup.com/papers-we-love-montreal/events/289219240, 'Protein folding with Alphafold 2', Mon Nov 14 2022 at Maison Notman House, which opened 'After a long hiatus, Papers We Love Montreal will be meeting again!') carries the group status 'DEAD' in its page data. Control groups (papers-we-love, montreal-python) load normally. paperswelove.org/chapter/montreal still appears in the chapter index, but the page renders an empty template with no meetings, organisers or links. There has been no sign of a meeting since November 2022, and the record never held a date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Google I/O",
+      "city": "Mountain View"
+    },
+    "reason": "io.google redirects to io.google/2026/, now a recap page ('Catch up on Google I/O', keynotes and sessions on demand). The FAQ on io.google/2026/about/ says 'This year's event is open to everyone online on May 19 - 20, 2026'. This matches last_date 2026-05-19. io.google/2027/ returns 404, so no 2027 edition is announced and recurring-tbd holds. The in-person keynote at Shoreline Amphitheatre, Mountain View (limited, registration-based audience) is from Google's February 2026 announcement as reported by Tom's Guide and Android Central. The organiser's current page no longer describes in-person attendance."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "CT Tech Week",
+      "city": "Multiple cities"
+    },
+    "reason": "cttechweek.com (Realist Lab; title 'CT Tech Week 2027') gives 'returning June 7-11, 2027' in its hero, sponsor block and JSON-LD description. This matches the stored next dates. The record's last_date of 2026-06-08 was wrong. The same site's bundle (assets/index-CRyoX0oa.js) carries JSON-LD name 'CT Tech Week 2026', startDate 2026-06-01, endDate 2026-06-05, and labels the 2026 edition 'June 1-5, 2026' and 'CT Tech Week 2026 · June 1-5' in several places. The 2026 Kickoff Party was startDate 2026-06-01 in Stamford. A #CTTechWeek demo day already in our data ran June 2 2026, which agrees. last_date is corrected to 2026-06-01.",
+    "set": {
+      "last_date": "2026-06-01"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam",
+      "city": "Multiple cities"
+    },
+    "reason": "globalgamejam.org blocks Node and WebFetch, but curl reads its pages. The site header on every page reads 'Global Game Jam 25 - 31 January 2027'. This matches the stored 2027-01-25..31. The 2027 jam-site directory (globalgamejam.org/jam-sites/2027) already lists 173 physical sites worldwide, including NYU Game Center, Buffalo Game Space and Carleton (Ottawa), so the in-person, multi-site format holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Latinas in Tech",
+      "city": "Multiple cities"
+    },
+    "reason": "latinasintech.org is now a Next.js shell. Its served HTML holds only the title 'Latinas in Tech - Connecting, supporting and empowering Latina women working in tech', and /events is client-rendered with the description 'We gather together online and in-person'. events.latinasintech.org fails its TLS handshake. Because the organiser's pages cannot be read, the network's activity was checked through its chapters instead. Latinas in Tech Boston has in-person 2026 mixers listed (Apr 28 2026 at Dorchester Brewing Company, Jun 30 2026 with SHPE, and a Dec 5 2026 year-end brunch at Microsoft NERD Center, all from thebostoncalendar.com). The San Diego chapter runs its own Luma calendar (cal-Lna63VxRhgQt0hM). The record holds no date, and its multi-city, in-person chapter description still holds."
+  },
+  {
+    "action": "remove",
+    "match": {
+      "name": "MITRE Embedded Capture the Flag",
+      "city": "Multiple cities, US & Canada"
+    },
+    "reason": "This is not an in-person event. ectf.mitre.org returns a challenge page, but MITRE's rules site for the competition (rules.ectf.mitre.org, 2026/schedule/index.html) sets out the format. It is a remote, semester-long competition: 'January 14: Competition Kickoff, Design Phase begins ... April 15: Scoreboard closes ... April 21: Virtual Poster Session ... April 24: Hybrid 2026 Award Ceremony in Bedford, MA and online'. Its workshops run online at noon Eastern, with announcements on Zulip. Teams compete from their own institutions. The only physical gathering is the award ceremony at MITRE's Bedford campus, where 'Select teams will be invited to present' and which is 'livestreamed for remote participants' (2026/schedule/award_ceremony.html). Nobody can attend the competition itself in person, and the record's city, 'Multiple cities, US & Canada', names no place to go."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Slate Summit",
+      "city": "Nashville"
+    },
+    "reason": "The record's url technolutions.com/slatesummit2026 now returns 404. The organiser's current pages are technolutions.com/slatesummit ('A look back at our 2026 Slate Summit in Nashville!', 'Exclusive to the Slate community, this dynamic in-person event') and technolutions.com/slatesummit2027: 'Join us at Slate Summit! June 2 - 4, 2027 • Nashville, TN', 'Location: Music City Center', sessions 'wrap up in the early afternoon on Friday, June 4'. The schedule page technolutions.com/summitschedule lists Wednesday June 2 to Friday June 4. The FAQ gives the next editions as '2028: June 7-9, Chicago 2029: June 6-9, Las Vegas'. The 2026 edition is no longer on a readable organiser page. Two partner pages give June 24-26, 2026: carnegiehighered.com (pre-summit Slate Camp on June 23 2026) and axiomhighered.com (Music City Center, 201 Rep. John Lewis Way S). With the organiser's own 'look back at our 2026 Slate Summit in Nashville', that supports last_date 2026-06-24.",
+    "set": {
+      "next_date": "2027-06-02",
+      "next_date_end": "2027-06-04",
+      "last_date": "2026-06-24",
+      "status": "upcoming",
+      "url": "https://technolutions.com/slatesummit",
+      "source": "https://technolutions.com/slatesummit2027"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides NOLA",
+      "city": "New Orleans"
+    },
+    "reason": "nolabsides.com redirects to bsidesnola.notion.site, a JS-only Notion page, which was read through Notion's public loadPageChunk endpoint. It says 'BSidesNOLA May 11, 2027 tickets ON SALE NOW!' with a link to events.ticketleap.com/tickets/bsidesnola/bsidesnola-2027-may-pre-release, 'Call for 2027 Papers is now Open!!', and 'BSidesNOLA 2026 may be over'. This matches next_date 2027-05-11 (one day), the New Orleans city and last_date 2026-05-13."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Lesbians Who Tech + Allies Summit",
+      "city": "New York"
+    },
+    "reason": "lwtsquad.com, read via WebFetch because curl's socket is reset here: 'June 7-9, 2027 • New York', 'June 7th (Full Day stand alone experience)', 'June 8 & 9' curated days, 'Apply to Speak in 2027', with the summit placed at Pier 17 in the Seaport. This matches the stored 2027-06-07..09 and last_date 2026-10-05 (the 2026 edition, Oct 5-7). The page also carries older agenda labels (9.17-9.20) from a past year. Pier 17 was not written into venue because the venue text sits beside that stale material."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ETHGlobal New York",
+      "city": "New York"
+    },
+    "reason": "ethglobal.com serves a Cloudflare challenge to curl, Node and WebFetch, so the organiser's page could not be read. The 2026 edition is consistently reported as June 12-14, 2026 at Metropolitan Pavilion, 125 W 18th St (KuCoin and CryptoBriefing coverage, and the sponsor Everstake's event page), which matches last_date 2026-06-12 and the venue. ETHGlobal's own Luma calendar (luma.com/ethglobal, already a followed organiser) lists ETHConf 2027 in New York from 2027-06-14 but no 2027 New York hackathon yet, so recurring-tbd with an empty next_date stays correct."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Tech Week New York",
+      "city": "New York"
+    },
+    "reason": "www.tech-week.com returns a Vercel Security Checkpoint (429) to every fetcher. The organiser's host site on the same domain, hosts.tech-week.com ('Tech Week Host HQ'), reads: 'Tech Week countdowns Boston APRIL 26 - MAY 2, 2027 ... New York JUNE 7-13, 2027 Upcoming ... Los Angeles SEPTEMBER 13-19, 2027 ... OCTOBER 4-10, 2027'. A search summary of the tech-week.com homepage gives the same 'New York (June 7 to 13)'. The 2026 edition ran June 1-7 2026, which is already held as last_date 2026-06-01 and is kept.",
+    "set": {
+      "next_date": "2027-06-07",
+      "next_date_end": "2027-06-13",
+      "status": "upcoming"
+    }
+  }
+]

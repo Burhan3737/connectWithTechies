@@ -1,0 +1,95 @@
+{
+ "pass": "dec01-d2",
+ "date": "2026-12-01",
+ "returning": [],
+ "reported": [],
+ "cities": [
+  {
+   "city": "Madison",
+   "region": "South Dakota",
+   "queries": [
+    "Dakota State University Madison SD hackathon OR \"game jam\" OR \"pitch competition\" 2026 2027",
+    "Madison South Dakota tech summit OR cyber summit OR startup event OR meetup 2027",
+    "K-State CTF OR \"game jam\" OR cybersecurity competition (surfaced DSU HiveCTF)",
+    "globalgamejam.org jam-sites 2026 Dakota State University"
+   ],
+   "found": [
+    { "name": "Global Game Jam - Dakota State University", "url": "https://globalgamejam.org/jam-sites/2026/dsu-2026", "verdict": "added", "reason": "game-jam. GGJ site page: Beacom College Building, 820 N. Washington Ave., Madison SD, Jan 30 - Feb 1 2026, 18+, no fee, anyone may join. DSU news says it hosts a site every January and the jam is open to the public. No 2027 site page yet, so added as recurring-tbd with last_date 2026-01-30." },
+    { "name": "HiveCTF", "url": "https://dsu.edu/News/2026/04/hive-ctf-competition.html", "verdict": "rejected", "reason": "ctf. DSU CTF Club's April 18 2026 event is 'a student Capture the Flag (CTF) virtual cybersecurity competition'. It is online, and its prizes are for DSU students." },
+    { "name": "Wildfire Ignite Hackathon (DSU)", "url": "https://dsu.edu/News/2026/03/ignite-hackathon.html", "verdict": "rejected", "reason": "hackathon. First edition was Apr 17-19 2026 at the Beacom Institute of Technology, with Wildfire Labs. dsu-ignite.wildfirelabs.io is an empty shell and no second edition is announced, so it is not yet a recurring event." },
+    { "name": "DSU Entrepreneurs Day", "url": "https://dsu.edu/News/2026/03/2026-entrepreneurs-day.html", "verdict": "rejected", "reason": "demo-day. The eighth annual edition was Mar 27 2026 at the Beacom PREMIER Complex. It is a general-business speaker day (fintech consultant, dog trainer, rural recruiter) plus a business-plan pitch contest for regional high school and college students. Not a tech event." },
+    { "name": "Shark Tank DSU", "url": "https://trojan-times.com/?p=14365", "verdict": "rejected", "reason": "demo-day. A pitch night for DSU students, run by the Trojans Entrepreneurship Club (Feb 26 2026, East Hall 100). It is a campus club event and the only source is the student paper. Not a public tech event." },
+    { "name": "DakotaCon / Dakota Conquest CTF", "url": "https://dakotacon.org/", "verdict": "exists", "reason": "ctf. Madison's in-person CTF is the weekend Dakota Conquest held inside DakotaCon, already a hand-checked record (Madison, South Dakota). No tech week, startup week, summit, meetup series or demo day based in Madison SD turned up." }
+   ]
+  },
+  {
+   "city": "Manhattan",
+   "region": "Kansas",
+   "queries": [
+    "Manhattan Kansas startup week OR pitch competition OR demo day 2026",
+    "K-State CTF OR \"game jam\" OR cybersecurity competition Manhattan KS 2026",
+    "Manhattan KS tech meetup developers OR \"1 Million Cups Manhattan\" OR tech summit",
+    "\"Tech Entrepreneur Meetup\" Manhattan Kansas chamber",
+    "\"1 Million Cups\" Manhattan KS 2026",
+    "\"K-State\" \"game jam\" Game Development Club annual open to public high school"
+   ],
+   "found": [
+    { "name": "Hack K-State", "url": "https://hackkstate.tech/", "verdict": "added", "reason": "hackathon. hackkstate.tech: Dec 4-6 2026, in person at K-State's College of Business, free, open to high school and college students from any school. MLH 2027 lists it as 'Hack Cats', Dec 04-06, Manhattan, In Person. Step 1 already had it as a script-collected 'Hack Cats' row, which the hand-checked record replaces (same url). last_date 2025-10-17 from the 2025 Devpost." },
+    { "name": "K-State Annual Game Jam", "url": "https://gdc.cs.ksu.edu/game-jam/", "verdict": "added", "reason": "game-jam. K-State Game Development Club page: '2026 Game Jam will be held February 20th - February 22nd', in the Engineering building. Annual since 2017. The CS outreach page says it is open to college and high school students. No 2027 date, so added as recurring-tbd." },
+    { "name": "K-State Technology Innovation Showcase", "url": "https://www.k-state.edu/digital-ag-advanced-analytics/events/technology-innovation-showcase-2026.html", "verdict": "rejected", "reason": "summit. Inaugural edition Oct 27 2026 at the Museum of Art + Light, a research-commercialisation showcase. The ID3A events page lists it under Past Events with no next edition, so it is a one-off so far." },
+    { "name": "Tech Entrepreneur Meetup (Manhattan Chamber)", "url": "https://business.manhattan.org/ap/Events/Register/WqFWnlEfaCJCE", "verdict": "unresolved", "reason": "meetup-series. The chamber's registration page describes an informal group of local founders and engineers and lists one date, Feb 5 2026, 8:30 AM. The chamber calendar (business.manhattan.org/events) sits behind a Cloudflare challenge, and a web search found no later date or stated schedule. Cadence cannot be confirmed." },
+    { "name": "1 Million Cups Manhattan", "url": "https://www.ksre.k-state.edu/news/stories/2019/05/kansas-profile-one-million-cups-kauffman-foundation.html", "verdict": "rejected", "reason": "meetup-series. The only sources are 2019 articles (first Wednesday monthly at the Wareham). A 2026 search found Lawrence and Wichita chapters but no current Manhattan one, so it is treated as lapsed. No startup week, tech week, summit or CTF based in Manhattan KS found." }
+   ]
+  },
+  {
+   "city": "Menlo Park",
+   "region": "California",
+   "queries": [
+    "Menlo Park hackathon 2027",
+    "\"Menlo Park\" annual tech summit OR demo day OR pitch night 2026 2027 Silicon Valley",
+    "\"TechEquity\" AI Summit Menlo Park 2025 OR 2026 Snowflake",
+    "IEEE \"Venture Summit\" Silicon Valley 2025 SRI Menlo Park hard tech",
+    "DLA Piper \"Global Technology Summit\" 2026 Menlo Park registration invitation"
+   ],
+   "found": [
+    { "name": "IEEE Hard Tech Venture Summit Silicon Valley", "url": "https://sv.vsummit.ieeesystemscouncil.org/", "verdict": "added", "reason": "summit. The organiser page says 'February 2027 Menlo Park ... Applications will open soon'. The 2026 edition was Apr 16-17 at SRI, Menlo Park. Only the month is published, so added as recurring-tbd with last_date 2026-04-16." },
+    { "name": "Tech Weekend (Founders Village)", "url": "https://luma.com/tech-weekend", "verdict": "added", "reason": "demo-day / summit. A quarterly two-day founder-VC fundraising event with AI and deep-tech pitch competitions at Allied Arts Guild, Menlo Park. The next one is Feb 18-19 2027, per the organiser's Luma calendar. It publishes on Luma, so it is listed in sources-dec01-d2.json rather than added as a record." },
+    { "name": "AI Cyber Alliance Meetup: Bay Area", "url": "https://luma.com/aicyberalliance", "verdict": "added", "reason": "meetup-series. Monthly in-person AI security meetup at Snowflake's Silicon Valley AI Hub, 135 Constitution Dr, Menlo Park. It publishes on Luma, so it is listed in sources-dec01-d2.json." },
+    { "name": "Data for AI", "url": "https://luma.com/dataforai", "verdict": "added", "reason": "meetup-series. Bay Area data and AI meetups, some at 135 Constitution Dr, Menlo Park (Oct 28 2026, Feb 2 2027). It publishes on Luma, so it is listed in sources-dec01-d2.json." },
+    { "name": "TechEquity Ai Summit", "url": "https://luma.com/ai-summit-2026", "verdict": "exists", "reason": "summit. Nov 3-6 2026 at Snowflake's Silicon Valley AI Hub, Menlo Park. Its organiser, TechEquity Ai - Silicon Valley (luma-cal:cal-OwLywRAFub0sFge), is already marked tech and followed, so its summit, hackathons and monthly AI Forum reach the data through step 1. No earlier edition or 2027 date was found to anchor a hand-checked record." },
+    { "name": "DLA Piper Global Technology Summit", "url": "https://www.dlapiper.com/en/events/global-technology-summit-2026", "verdict": "rejected", "reason": "summit. Ninth edition Oct 15 2026 in Menlo Park (2024 at Rosewood Sand Hill). It is a law firm's client conference with no public registration found, and the page is behind a Vercel checkpoint. Not added." },
+    { "name": "Fellows Forum 2026", "url": "https://luma.com/f5afh1ba", "verdict": "rejected", "reason": "summit. Described by its host as 'our flagship invite-only AI summit' (Sep 23-24 2026, Menlo Park)." },
+    { "name": "For The Bay Hackathon (Menlo Church)", "url": "https://www.menlo.church/upcoming-events/for-the-bay-hackathon", "verdict": "rejected", "reason": "hackathon. The church's event page now returns 404. The only trace is a search snippet for Sep 25-26 2026, with no organiser page to confirm a date, a venue or a recurrence. No tech week, startup week, CTF or game jam based in Menlo Park found; the many one-off Luma meetups there are already script-collected." }
+   ]
+  },
+  {
+   "city": "Merced",
+   "region": "California",
+   "queries": [
+    "Merced California tech conference OR startup pitch OR \"game jam\" OR CTF 2026 2027 UC Merced",
+    "Merced CA startup pitch competition OR entrepreneurship week OR tech meetup 2026",
+    "HackMerced XI 2027 OR \"HackMerced X\" 2026 dates UC Merced hackathon"
+   ],
+   "found": [
+    { "name": "HackMerced", "url": "https://hackmerced.com/", "verdict": "added", "reason": "hackathon. Not one of the missing types, but UC Merced's main annual hackathon was absent; only its Hacktually mini-event was held. HackMerced XI ran Mar 6-8 2026 at UC Merced: Devpost, plus the site FAQ ('fully in-person', free). No XII date, so added as recurring-tbd." },
+    { "name": "UC Tech Conference", "url": "https://uctechconference.ucop.edu/", "verdict": "rejected", "reason": "conference. The 2026 edition was at UC Merced, Jul 8-10. Registration is limited to UC employees and sponsor representatives. The host campus rotates, and 2027 goes to UC Irvine." },
+    { "name": "Merced To Market (M2M)", "url": "https://otiir.ucmerced.edu/Merced2Market2025", "verdict": "unresolved", "reason": "demo-day. UC Merced's innovation day with a startup pitch competition, held during Research Week in April. Every ucmerced.edu page returns Akamai 403 to curl and WebFetch. Search snippets disagree on the 2026 date (April 15 vs April 18). Could not confirm the date, the format or that it is open to the public." },
+    { "name": "GDG Merced", "url": "https://gdg.community.dev/gdg-merced/", "verdict": "exists", "reason": "meetup-series. Its weekly Study Jam sessions (Dec 6 2026 to Jan 2027) are already script-collected via Bevy. The chapter page says 'Date to be confirmed' and 'venue confirmation coming soon' for each one, so nothing can be hand-checked yet. No startup week, tech week, summit, CTF or game jam based in Merced found." }
+   ]
+  },
+  {
+   "city": "Middleton",
+   "region": "Wisconsin",
+   "queries": [
+    "Middleton Wisconsin tech event hackathon OR summit OR meetup OR \"pitch\" 2026 2027",
+    "\"Middleton, WI\" technology conference OR \"game jam\" OR CTF OR \"startup\" event venue 2027",
+    "\"AI Code Jam\" Paradigm Middleton Madison AI meetup"
+   ],
+   "found": [
+    { "name": "MadAI Hackathon - AI Code Jam", "url": "https://www.meetup.com/madison-ai/", "verdict": "added", "reason": "hackathon / meetup-series. MadAI (Madison AI meetup, IEEE-sponsored) runs a drop-in AI Code Jam at Paradigm, 1850 Deming Way #120, Middleton: Jun 13, Aug 15 and Oct 3 2026, per IEEE vTools and the group page. The January 16 2027 session's address is hidden to non-attendees, so a hand-checked record could not confirm its city. The group publishes on Meetup and is listed in sources-dec01-d2.json." },
+    { "name": "MadHackers", "url": "https://www.meetup.com/madhackers/", "verdict": "rejected", "reason": "meetup-series. A search snippet said it moved to Paradigm, Middleton, but meetup.com/madhackers now returns 'Group not found'." },
+    { "name": "Badger Startup Summit / Forward Fest", "url": "https://forwardfest2026.sched.com/", "verdict": "rejected", "reason": "summit. Held in Madison (Engineering Centers Building, Morgridge Hall), not Middleton, so it is outside this city row. No startup week, tech week, demo day, CTF or game jam based in Middleton found. The Madison Marriott West in Middleton is a venue, not an organiser." }
+   ]
+  }
+ ]
+}

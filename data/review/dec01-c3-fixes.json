@@ -1,0 +1,129 @@
+[
+  {
+    "action": "resolve",
+    "match": { "name": "QuackHacks", "city": "Eugene" },
+    "reason": "quackhacks.org (React app; event list in its JS chunk assets/constants-DegIfCGT.js, read 2026-12-01): 'quackhacks 3', date 'May 30 - Jun 1, 2026', location 'Eugene, OR' (matches last_date 2026-05-30); 'quackhacks 4', 'Spring 2027 · dates TBD', 'Where: Eugene, Oregon', '24 hours'; register page 'Event: Spring 2027 - Exact dates to be announced', 'University of Oregon'. Story page: open to any student 'from any school and any major'. A season, not a month, so next_date stays empty; record holds. The page loads with curl; the flag was a transient read failure."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Hack Knight", "city": "Flushing" },
+    "reason": "hackknight.org (React app; text in assets/index-wwelBHt6.js): 'Hack Knight is a 48-hour hackathon', 'October 9th – 11th, 2026', schedule 'Fri Oct 9 / Sat Oct 10 / Sun Oct 11', location 'Queens College - CUNY', 'Hack Knight is open to all college students!', and now 'No events scheduled yet.' MLH 2027 season (mlh.com/seasons/2027/events) lists Hack Knight Oct 09-11 2026, Flushing, New York, In Person, ended. Matches last_date 2026-10-09; no next edition announced, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "NBIF Breakthru", "city": "Fredericton" },
+    "reason": "The old link nbif.ca/breakthru/ now serves NBIF's own 404 page. NBIF's menu now links 'Breakthru Pitch Competition 2027' at https://www.nbif.ca/breakthru-2027: 'New Brunswick's premier startup pitch competition is back', 'Applications for the 2027 cohort are now closed'. NBIF news 'Breakthru returns to help New Brunswick entrepreneurs...' (Sep 21): a four-month program 'before competing live at the Breakthru Finale in March 2027'. That is a month only, so next_date stays empty. NBIF news 'Infralytix Takes Top Prize at NBIF breakthru Live Finale' (Mar 23; 'gathered last Thursday', 'the 2026 breakthru Live Finale') puts the last finale on Thursday 2026-03-19, so last_date is filled. City Fredericton unchanged (NBIF, 40 Crowther Lane, Fredericton).",
+    "set": { "url": "https://www.nbif.ca/breakthru-2027", "source": "https://www.nbif.ca/breakthru-2027", "last_date": "2026-03-19" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "SwampHacks", "city": "Gainesville" },
+    "reason": "swamphacks.com redirects to xii.swamphacks.com. Its JS bundle (assets/index-CvlCc8ya.js) gives 'SwampHacks XII', 'Oct 16 - 18, 2026', location 'Reitz Union', 'the University of Florida's flagship hackathon', and the FAQ 'SwampHacks is FULLY in-person!'. MLH 2027 season lists SwampHacks XII Oct 16-18, Gainesville, Florida, ended. Matches last_date 2026-10-16; no 2027 edition announced; record holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ProfHacks", "city": "Glassboro" },
+    "reason": "profhacks.rowanieee.org (title 'ProfHacks 2026 - Space Cowboys'); the JS bundle assets/index-D5ULngZ2.js gives 'March 20–21, 2026' and sponsors Rowan IEEE / ECE Department. Matches last_date 2026-03-20; no 2027 date published; record holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BSidesOK", "city": "Glenpool" },
+    "reason": "bsidesok.com, read via WebFetch because curl from this machine gets a connection reset from the host: 'See you April 5-9, 2027!', with student day (grades 9-12) April 5, training April 6-7, AI Security Summit April 8 and main conference April 9; venue Glenpool Conference Center, Glenpool (near Tulsa). Matches next_date 2027-04-05, next_date_end 2027-04-09 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Tech Week Greenville", "city": "Greenville" },
+    "reason": "techweekgreenville.com title 'Tech Week Greenville | Sept 20 – Sept 26, 2026'; bundle assets/index-Bqy2d6r2.js: 'September 20th – 26th, 2026 • Greenville, SC', 'a 7-day, 11-experience event taking place September 20–26, 2026', full-week passes. Matches last_date 2026-09-20; no 2027 dates on the page; recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Atlantic Venture Forum", "city": "Halifax" },
+    "reason": "atlanticventureforum.ca, read via WebFetch because curl from here is reset by the host. Verbatim: '#AVF2027 - Atlantic Venture Forum', 'June 7 & 8, 2027', 'Join us at the Halifax Convention Centre for the 2027 Atlantic Venture Forum!'. The next edition now has dates; venue unchanged. last_date 2026-06-17 kept (no elapsed next_date was held).",
+    "set": { "next_date": "2027-06-07", "next_date_end": "2027-06-08", "status": "upcoming" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "H2O Conference", "city": "Halifax" },
+    "reason": "h2oconference.ca currently returns HTTP 500 with an empty body to curl. That is a server error, not a parked or squatted domain. Wayback snapshot of the organiser's page (2026-08-11): 'H2O HOME TO OVERSEAS CONFERENCE June 8 – 11, 2026 Halifax Nova Scotia', exhibitor move-in Monday June 8, sessions June 9-10 'at the Halifax Convention Centre', COVE Demo Day June 11, 2026; 11th edition, Ocean Technology Council of Nova Scotia. Matches last_date 2026-06-08 and venue. Searches found no 2027 date (a showsbee listing says TBD). The record holds as recurring-tbd; if the 500 persists, step 1 will flag it again."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Propelify Innovation Festival", "city": "Hoboken" },
+    "reason": "last_date 2026-06-27 was wrong. The record's own source, hobokennj.gov 'The City of Hoboken announces ninth annual Propelify Innovation Festival at Maxwell Place Park', is dated June 6, 2024 and gives 'Thursday, June 27'. June 27 is a Thursday in 2024 and a Saturday in 2026. Jewish Link (July 25, 2024) confirms the 2024 edition was held in Hoboken on June 27. Patch (Sep 17, 2025: 'After 9 years, Propelify tech festival won't return to Hoboken this year') says it was not held in 2025 and quotes the organiser: 'We fully expect Propelify to return in the future.' propelify.com still shows 'Propelify 2024' sign-up text and '© 2017-2024', plus an 'Agenda 2026' page labelled 'PREVIOUS AGENDA' with no date. Searches found no 2026 edition. last_date is set to the last confirmed edition, and the description no longer claims a next edition. Kept as recurring-tbd rather than discontinued, because the organiser says it will return.",
+    "set": { "last_date": "2024-06-27", "description": "Billed as the SXSW of the Northeast and powered by TechUnited:NJ, an outdoor festival on the Hoboken waterfront with keynotes, panels and startup demos." }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "TechCon 365 Dallas", "city": "Irving" },
+    "reason": "techcon365.com/Dallas/ reads 'Microsoft 365, AI & Power Platform Conference November 2-6, 2026 | Dallas, TX', with a schedule from Monday November 2 to Friday November 6, 2026. /Dallas/venue/ reads 'Irving Convention Center 500 W. Las Colinas Blvd, Irving, TX'. Matches last_date 2026-11-02 and venue. No 2027 Dallas date yet; the page's JSON-LD 2026-08-24 belongs to another TechCon city. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BigRed//Hacks", "city": "Ithaca" },
+    "reason": "bigredhacks.com title 'BigRed//Hacks 2026'; the bundle's only date is 'Application deadline: September 9, 2026'. MLH 2027 season (mlh.com/seasons/2027/events): 'BigRed//Hacks 2026' Oct 02-04, Ithaca, New York, In Person, ended. Matches last_date 2026-10-02; no next edition announced; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BSidesKC", "city": "Kansas City" },
+    "reason": "bsideskc.org, read via WebFetch because curl from here is reset by the host: 'Coming Soon - April 24, 2027', location '7250 State Ave, Kansas City KS, 66112' (the Kansas City Kansas Community College address). Matches next_date 2027-04-24, city, region and venue."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "DataHacks", "city": "La Jolla" },
+    "reason": "datahacks.ds3ucsd.com title 'DataHacks 2027 | January 16–17, 2027 · UC San Diego'; bundle home/index-DYL3BkZP.js carries 2027-01-16 and 'January 16–17, 2027'. Matches next_date 2027-01-16, next_date_end 2027-01-17 and venue. The page loads normally; the flag was a transient read failure."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "DEF CON", "city": "Las Vegas" },
+    "reason": "defcon.org resets connections from this machine (both curl and WebFetch), so it was read through the Wayback snapshot of defcon.org from 2026-11-25: 'DEF CON 35 Aug. 5-8, 2027', 'Please join us at the Las Vegas Convention Center August 6-9 in 2026 and August 5-8 in 2027.' Matches next_date 2027-08-05, next_date_end 2027-08-08, last_date 2026-08-06 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ServiceNow Knowledge", "city": "Las Vegas" },
+    "reason": "servicenow.com resets connections from here. Wayback snapshot of servicenow.com/events/knowledge.html (2026-11-02): 'Knowledge 2027', 'May 4-6, 2027 | Las Vegas', 'Registration opens soon', 'Watch 2026 Highlights'. Matches next_date 2027-05-04, next_date_end 2027-05-06 and city."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Gartner Identity & Access Management Summit", "city": "Las Vegas" },
+    "reason": "The dates had only an aggregator source (dev.events). gartner.com serves a Cloudflare challenge (403) to curl and WebFetch. Wayback snapshot of the organiser page gartner.com/en/conferences/na/identity-access-management-us (2026-11-09): JSON-LD startDate 2026-12-07 and endDate 2026-12-09; text 'Gartner Identity & Access Management Summit 2026 December 7 – 9, 2026 | Las Vegas, NV', 'Venue Caesars Forum'. Dates and city confirmed; venue filled in and source moved to the organiser page.",
+    "set": { "venue": "Caesars Forum", "source": "https://www.gartner.com/en/conferences/na/identity-access-management-us" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "SAP Connect", "city": "Las Vegas" },
+    "reason": "sap.com returns 403 to curl and WebFetch. Wayback snapshot of the organiser page sap.com/events.html (2026-11-23): 'SAP Connect Las Vegas: October 5–7, 2027 Virtual: October 6–7, 2027', repeated for each Connect track (Customer Experience, Finance, Spend, Success and Supply Chain Connect, and Concur Fusion: 'Las Vegas: October 5–7, 2027'). sap.com search snippets show the 2026 edition as 'October 5–7, 2026 | Las Vegas, NV and Virtual', matching last_date 2026-10-05. In person in Las Vegas, with a separate virtual stream. url moved from the generic events listing to the event's own page, sap.com/events/connect.html (title 'SAP Connect | SAP Events'). source was dev.events and is now SAP's events page.",
+    "set": { "next_date": "2027-10-05", "next_date_end": "2027-10-07", "status": "upcoming", "url": "https://www.sap.com/events/connect.html", "source": "https://www.sap.com/events.html" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "VMware Explore", "city": "Las Vegas" },
+    "reason": "vmware.com/explore is a JS shell with no readable text. VMware's own Explore blog post 'VMware Explore 2026 in Las Vegas | Day 1 Recap' (Aug 31, 2026) reads 'August 31, 2026' and 'Venetian Convention and Expo', which gives last_date 2026-08-31. That recap announced 'May 3 – 6, 2027' at Resorts World. The later post 'Save the Date for VMware Explore 2027' (blogs.vmware.com/explore/save-the-date-2027/, Sep 1, 2026) reads 'Las Vegas, Nevada | Resorts World May 10 – 13, 2027' and 'moving to the new spring dates of May 10 – 13, 2027, hosted at the premier Resorts World Las Vegas'. Community posts from Nov 2026 report the move from May 3-6 to May 10-13. The later official dates are used. Month moves from August to May.",
+    "set": { "next_date": "2027-05-10", "next_date_end": "2027-05-13", "last_date": "2026-08-31", "status": "upcoming", "venue": "Resorts World Las Vegas", "month": "May", "source": "https://blogs.vmware.com/explore/save-the-date-2027/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "dev2next", "city": "Lone Tree" },
+    "reason": "dev2next.com redirects to www.dev2next.com. Its main.js gives the next edition as 'October 18-21, 2027' with nextEditionLocation 'Lone Tree, CO', and the last edition as 'October 12 - 15, 2026' at Denver Marriott South at Park Meadows, Lone Tree. Matches next_date 2027-10-18, next_date_end 2027-10-21 and last_date 2026-10-12. Venue left empty because the 2027 venue is not stated."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "LA Hacks AI Hackathon", "city": "Los Angeles" },
+    "reason": "ai.lahacks.com bundle static/js/main.28b4f32a.js: 'AI Hackathon 2026', 'October 17-18, 2026 | James West Alumni Center (JWAC), UCLA'. MLH 2027 season: 'LA Hacks AI Hackathon 2026' Oct 17-18, Los Angeles, CA, In Person, ended. Matches last_date 2026-10-17. No next AI edition announced; MLH's 'LA Hacks 27' in April is the separate spring LA Hacks. Record holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "LA Tech Week", "city": "Los Angeles" },
+    "reason": "tech-week.com serves a Vercel checkpoint (429) to curl, WebFetch and the Wayback Machine. a16z's Tech Week host site hosts.tech-week.com (200) reads 'Tech Week returns in 2027 across four cities', 'LA SEPTEMBER 13–19', with a countdown to 'SEPTEMBER 13–19, 2027'. Wayback snapshot of tech-week.com (2026-10-04): 'LA Tech Week October 12–18', matching last_date 2026-10-12. Search snippets of tech-week.com/la ('Los Angeles Tech Week 2027') give the same September 13-19 dates. The 2027 edition moves from October to September.",
+    "set": { "next_date": "2027-09-13", "next_date_end": "2027-09-19", "status": "upcoming", "month": "September-October", "source": "https://hosts.tech-week.com/" }
+  },
+  {
+    "action": "remove",
+    "match": { "name": "IndieCade", "city": "Los Angeles" },
+    "reason": "The IndieCade Festival is online-only. indiecade.com resets connections from here. Wayback snapshot of the organiser's submissions page (indiecade.com/submissions/, 2026-11-16): 'The 20th annual IndieCade Festival will be held in January 2027' and 'What is the IndieCade Festival? IndieCade Festival is an annual celebration of innovation, creators, and games centered around the IndieCade Awards. It is an online event, organized to enable access and participation from around the globe.' The 2024 festival page (indiecade.com/festival-2024/) calls it 'IndieCade Anywhere & Everywhere Festival 2024! Steam & Online Festival', and the organiser's festival FAQ lists 'IndieCade Anywhere and Everywhere Festival : Autumn, 2024 | Online'. The record had no date and no venue. IndieCade's separate in-person side events (Night Games, Game Educators Summit) are not this record."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "State of the Map US", "city": "Madison" },
+    "reason": "openstreetmap.us/events/state-of-the-map-us/ is a meta-refresh to /2026/, which is why it read as empty. That page reads: 'OpenStreetMap US hosted the 14th annual State of the Map US conference on June 11–13, 2026 in Madison, Wisconsin.' Matches last_date 2026-06-11 and city. /2027/ redirects back to the series page, and the events index lists no 2027 State of the Map US (only Mapping USA 2027, online). No 2027 host city or date has been announced. Record holds as recurring-tbd."
+  }
+]
