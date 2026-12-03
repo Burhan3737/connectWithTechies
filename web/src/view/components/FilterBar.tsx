@@ -8,7 +8,7 @@ const WHENS: { value: When; label: string }[] = [
   { value: 'upcoming', label: 'Upcoming' }, { value: 'past', label: 'Past' }, { value: 'all', label: 'All' },
 ];
 
-/** Search, cities, When, Kind, Country and Province/state — and the chosen-city chips beneath. */
+/** Search, cities, When, Kind, Company, Country and Province/state — and the chosen-city chips beneath. */
 export function FilterBar() {
   const { filters, options, actions } = useApp();
   return (
@@ -40,6 +40,14 @@ export function FilterBar() {
         <Dropdown id="type" label="Kind" value={filters.type} onChange={actions.setKind}
           groups={[{ options: [{ value: '', label: 'All kinds' }, ...options.kinds] }]} />
       </div>
+
+      {options.companies.length > 0 && (
+        <div className="field field--company">
+          <FieldLabel id="company">Company</FieldLabel>
+          <Dropdown id="company" label="Company" value={filters.company} onChange={actions.setCompany}
+            groups={[{ options: [{ value: '', label: 'Any company' }, ...options.companies] }]} />
+        </div>
+      )}
 
       <div className="field field--country">
         <FieldLabel id="country">Country</FieldLabel>

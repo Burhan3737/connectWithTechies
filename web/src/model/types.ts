@@ -28,6 +28,8 @@ export interface TechEvent {
   description?: string;
   /** Upcoming sessions of a recurring series, from the feed. */
   feed_dates?: string[];
+  /** The company that hosts it, from data/feeds/companies.json; absent for everyone else. */
+  company?: string;
 }
 
 export interface Dataset {
@@ -50,6 +52,7 @@ export interface Filters {
   cities: string[];        // city keys, "toronto|ontario"
   when: When;
   type: string;
+  company: string;         // host company, '' for any
   country: string;
   region: string;
   sort: SortKey;
@@ -60,7 +63,7 @@ export interface Filters {
 }
 
 export const DEFAULT_FILTERS: Filters = {
-  q: '', cities: [], when: 'upcoming', type: '', country: '', region: '',
+  q: '', cities: [], when: 'upcoming', type: '', company: '', country: '', region: '',
   sort: 'date', view: 'list', month: '', day: '', r: 0,
 };
 

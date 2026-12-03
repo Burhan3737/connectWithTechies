@@ -9,7 +9,7 @@ describe('URL state', () => {
 
   it('round-trips every filter', () => {
     const f = { ...DEFAULT_FILTERS, q: 'ai & ml', cities: ['toronto|ontario', 'seattle|washington'], when: 'all' as const,
-      type: 'hackathon', country: 'Canada', region: 'Ontario', sort: 'city' as const,
+      type: 'hackathon', company: 'Amazon Web Services', country: 'Canada', region: 'Ontario', sort: 'city' as const,
       view: 'calendar' as const, month: '2026-12', day: '2026-12-10' };
     expect(parseFilters(serializeFilters(f))).toEqual(f);
   });

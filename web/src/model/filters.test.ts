@@ -23,6 +23,12 @@ describe('applyFilters', () => {
     expect(run({ cities: ['waterloo|ontario'] })).toEqual(['Long Workshop Series', 'Hack the North']);
   });
 
+  it('narrows by the company that hosts the event', () => {
+    expect(run({ company: 'Acme' })).toEqual(['Seattle Python Meetup', 'Montréal AI Night']);
+    expect(run({ company: 'Acme', country: 'Canada' })).toEqual(['Montréal AI Night']);
+    expect(isFiltered({ ...DEFAULT_FILTERS, company: 'Acme' })).toBe(true);
+  });
+
   it('searches any field, accent-free', () => {
     expect(run({ q: 'montreal' })).toEqual(['Montréal AI Night']);
     expect(run({ q: 'MACHINE learning' })).toEqual(['Montréal AI Night']);

@@ -38,6 +38,20 @@ test.describe('Dropdowns', () => {
     expect((await params(page)).get('type')).toBe('hackathon');
   });
 
+  test('Company narrows the board to the events that company hosts', async ({ page, request }) => {
+    const data = await dataset(request);
+    const hosted = data.events.filter((e) => isUpcoming(e) && e.company === 'Amazon Web Services');
+    expect(hosted.length, 'the data has upcoming AWS events').toBeGreaterThan(0);
+    await openBoard(page);
+    await expect(page.locator('#company-dd')).toHaveText('Any company');
+    await expect(page.locator('label[for="company-dd"]')).toHaveText('Company');
+    await choose(page, 'company', 'Amazon Web Services');
+    await expect.poll(() => shownCount(page)).toBe(hosted.length);
+    expect((await params(page)).get('company')).toBe('Amazon Web Services');
+    await openBoard(page, 'company=Nobody+Inc');
+    await expect(page.locator('#company-dd')).toHaveText('Any company');
+  });
+
   test('Country narrows the board, and the province list with it', async ({ page, request }) => {
     const data = await dataset(request);
     await openBoard(page);

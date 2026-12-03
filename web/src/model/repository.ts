@@ -19,6 +19,7 @@ export interface Indexes {
   cities: CityOption[];                // most events first
   regions: Map<string, RegionOption>;  // by region name
   kinds: KindOption[];                 // most events first
+  companies: KindOption[];             // host companies, by name
   countryCounts: Map<string, number>;
   counts: { events: number; cities: number; upcoming: number; tbd: number };
 }
@@ -40,6 +41,7 @@ export function buildIndexes(data: Dataset, today: string = todayISO(), places: 
   const cityMap = new Map<string, CityOption>();
   const regions = new Map<string, RegionOption>();
   const kindCount = new Map<string, number>();
+  const companyCount = new Map<string, number>();
   const countryCounts = new Map<string, number>();
   for (const e of events) {
     const c = cityMap.get(e.cityKey) || { key: e.cityKey, city: e.city, region: e.region, country: e.country, count: 0 };
@@ -51,16 +53,18 @@ export function buildIndexes(data: Dataset, today: string = todayISO(), places: 
       regions.set(e.region, r);
     }
     kindCount.set(e.type, (kindCount.get(e.type) || 0) + 1);
+    if (e.company) companyCount.set(e.company, (companyCount.get(e.company) || 0) + 1);
     countryCounts.set(e.country, (countryCounts.get(e.country) || 0) + 1);
   }
 
   const cities = [...cityMap.values()].sort((a, b) => b.count - a.count || a.city.localeCompare(b.city));
+  const companies = [...companyCount.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([value, count]) => ({ value, label: value, count }));
   const kinds = [...kindCount.entries()].sort((a, b) => b[1] - a[1]).map(([value, count]) => ({ value, label: kindLabel(value), count }));
 
   return {
     generatedOn: data.generated_on,
     places,
-    events, cities, regions, kinds, countryCounts,
+    events, cities, regions, kinds, companies, countryCounts,
     counts: {
       events: events.length,
       cities: cities.length,

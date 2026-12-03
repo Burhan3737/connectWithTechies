@@ -21,6 +21,10 @@ describe('buildIndexes', () => {
     expect(ix.regions.has('US & Canada')).toBe(false);
   });
 
+  it('lists the host companies by name, with their event counts', () => {
+    expect(ix.companies).toEqual([{ value: 'Acme', label: 'Acme', count: 2 }, { value: 'Globex', label: 'Globex', count: 1 }]);
+  });
+
   it('labels kinds for people, most common first', () => {
     expect(ix.kinds[0].count).toBeGreaterThanOrEqual(ix.kinds[1].count);
     expect(ix.kinds.find((k) => k.value === 'tech-week')!.label).toBe('Tech week');

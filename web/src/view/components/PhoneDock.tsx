@@ -121,7 +121,7 @@ export function PhoneDock({ search, children }: { search: ReactNode; children: R
   };
 
   const active = filters.cities.length + (filters.when !== 'upcoming' ? 1 : 0) +
-    (filters.type ? 1 : 0) + (filters.country ? 1 : 0) + (filters.region ? 1 : 0);
+    (filters.type ? 1 : 0) + (filters.company ? 1 : 0) + (filters.country ? 1 : 0) + (filters.region ? 1 : 0);
   const n = filters.view === 'calendar' ? calendar.grid.eventsInMonth : board.events.length;
   const openClass = deck === 'closed' ? '' : deck === 'full' ? ' deck-open deck-full' : ' deck-open';
 

@@ -71,7 +71,7 @@ Plain functions over plain data. Same input, same output, no React, no DOM.
 | `events.ts` | per-event rules: which date a row shows (`keyDate`), what Upcoming/Past mean, group headings |
 | `calendar.ts` | which days an event is on, a day's occurrence, the month grid, chip ranking |
 | `addToCalendar.ts` | Google / Outlook / Yahoo links and the `.ics` file |
-| `urlState.ts` | filters ⇄ query string, including the picked cities and the radius `r` |
+| `urlState.ts` | filters ⇄ query string, including the picked cities, the radius `r` and the `company` |
 | `places.ts` | loading `data/places.json`: city and metro positions. Optional — if it fails to load the table is empty, the Map control is absent and nothing else changes |
 | `geo.ts` | great-circle distance, `formatKm`, the ring drawn for a radius |
 | `mapGeometry.ts` | Web Mercator on a unit world, the view (centre and zoom), fitting and clamping |

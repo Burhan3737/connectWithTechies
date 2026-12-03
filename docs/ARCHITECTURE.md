@@ -203,7 +203,7 @@ The 1,474 marks made before the 2026-11-30 move were kept as they are.
 |---|---|---|
 | `data/events.json` | step 1 (`feeds/run.mjs`), the patch step (`apply-patches.mjs`), the AI tech pass (`tech-pass/apply.mjs`) | anyone by hand, any agent |
 | `data/feeds/organisers.json` | step 1 (from `sources-*.json`), `tech-pass/apply.mjs` (tallies and marks) | agents directly |
-| `data/feeds/cities.json`, `data/feeds/word-lists.json` | by hand, by the maintainer | agents |
+| `data/feeds/cities.json`, `data/feeds/word-lists.json`, `data/feeds/companies.json` | by hand, by the maintainer | agents |
 | `data/feeds/last-run.json` (local), `data/feeds/run-history.json` | step 1 | anyone else |
 | `data/review/<pass>-fixes.json`, `sources-<pass>.json`, `discover-<pass>.json` | curator agents | — |
 | `data/review/tech-batch-<date>[-r<k>]-b<n>.json` | `tech-pass/prepare.mjs` | agents |
@@ -235,7 +235,8 @@ The 1,474 marks made before the 2026-11-30 move were kept as they are.
 
 ```
 web/                         the site (React, MVVM) — see APP.md
-web/build/eventsData.ts      the shipped copy of data/events.json: tech_decision: true only
+web/build/eventsData.ts      the shipped copy of data/events.json: tech_decision: true only,
+                             with each event's host company from data/feeds/companies.json
 tests/e2e/                   the end-to-end contract the site must keep
 scripts/feeds/run.mjs        step 1: collect, tech check, merge, hand-checked refresh
 scripts/feeds/returning.mjs  past editions not back yet → RETURNING.tsv

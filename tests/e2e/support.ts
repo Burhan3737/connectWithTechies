@@ -12,7 +12,7 @@ export type Ev = {
   name: string; type: string; city: string; region: string; country: string;
   url: string; status: string; cadence?: string; month?: string;
   next_date?: string; next_date_end?: string; last_date?: string;
-  description?: string; venue?: string; topics?: string[]; feed_dates?: string[];
+  description?: string; venue?: string; topics?: string[]; feed_dates?: string[]; company?: string;
 };
 export type Dataset = { generated_on: string; event_count: number; city_count: number; events: Ev[] };
 
@@ -120,7 +120,7 @@ export async function params(page: Page) {
 }
 
 /** Choose an option in one of the drawn dropdowns by its visible label. */
-export async function choose(page: Page, id: 'type' | 'country' | 'region' | 'sort', label: string) {
+export async function choose(page: Page, id: 'type' | 'company' | 'country' | 'region' | 'sort', label: string) {
   await page.locator(`#${id}-dd`).click();
   const panel = page.locator(`#${id}-dd`).locator('..').locator('.dd__panel');
   await expect(panel).toBeVisible();

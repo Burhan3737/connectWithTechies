@@ -70,6 +70,18 @@ describe('radius', () => {
   });
 });
 
+describe('company', () => {
+  it('is set, and cleared by reset', () => {
+    const f = filtersReducer(start(), { type: 'company', company: 'Acme' });
+    expect(f.company).toBe('Acme');
+    expect(filtersReducer(f, { type: 'reset' }).company).toBe('');
+  });
+  it('a shared link naming a company with no events is dropped', () => {
+    expect(settleFilters(start({ company: 'Initech' }), known).company).toBe('');
+    expect(settleFilters(start({ company: 'Acme' }), known).company).toBe('Acme');
+  });
+});
+
 describe('settleFilters', () => {
   it('a shared province link gets its country', () => {
     expect(settleFilters(start({ region: 'Quebec' }), known)).toMatchObject({ region: 'Quebec', country: 'Canada' });

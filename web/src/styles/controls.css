@@ -7,8 +7,8 @@
   max-width: var(--maxw); margin: 0 auto;
   padding: .7rem var(--gutter) .5rem;
   display: grid;
-  grid-template-columns: minmax(12rem, 1.3fr) minmax(12rem, 1.3fr) auto minmax(9.5rem, .9fr) minmax(9rem, .8fr) minmax(12rem, 1fr);
-  gap: .5rem 1.25rem;
+  grid-template-columns: minmax(11rem, 1.3fr) minmax(11rem, 1.3fr) auto minmax(8.5rem, .9fr) minmax(8.5rem, .9fr) minmax(8rem, .8fr) minmax(10rem, 1fr);
+  gap: .5rem 1rem;
   align-items: end;
 }
 

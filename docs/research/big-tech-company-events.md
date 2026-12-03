@@ -315,8 +315,15 @@ silently.
 
 ## Decisions (maintainer, 2026-12-02) and what was built
 
-1. **No company filter (part 6 dropped).** Company events appear in their cities like
-   every other event.
+1. **No company filter at first (part 6 dropped), then built on 2026-12-03.** Company
+   events appear in their cities like every other event, and a Company dropdown narrows
+   the board to one company's events. As built: `data/feeds/companies.json` lists each
+   company's own calendars and adapters (`sources`) and its hand-checked flagships
+   (`events`); `web/build/eventsData.ts` stamps `company` on the shipped data rather than
+   step 1 on `data/events.json`, because step 1 refuses to save a hand-checked record
+   changed outside a fix, and so a registry edit ships without a refresh. A single-select
+   dropdown like Kind, not a multi-select like the city picker. Community groups (GDGs,
+   AWS Community Days, user groups) and Bevy chapters are not filed under a company.
 2. **Microsoft is in.** Its events API answers curl's own user agent (measured on
    2026-12-02), so no browser disguise is needed. Only events on a microsoft.com page are
    kept.

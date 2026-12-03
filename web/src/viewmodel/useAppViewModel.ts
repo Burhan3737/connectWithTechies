@@ -27,6 +27,8 @@ export interface AppViewModel {
   tally: Indexes['counts'] & { generatedOn: string };
   options: {
     kinds: KindOption[];
+    /** Host companies with events, by name. */
+    companies: KindOption[];
     countries: { value: string; label: string; count: number }[];
     /** Provinces and states, grouped by country, narrowed to the chosen country. */
     regionGroups: { country: string; regions: RegionOption[] }[];
@@ -55,7 +57,7 @@ export interface AppViewModel {
   actions: {
     setQuery(q: string): void;
     addCity(key: string): void; removeCity(key: string): void; popCity(): void; clearCities(): void; setRadius(r: Radius): void;
-    setWhen(w: When): void; setKind(k: string): void; setCountry(c: string): void; setRegion(r: string): void;
+    setWhen(w: When): void; setKind(k: string): void; setCompany(c: string): void; setCountry(c: string): void; setRegion(r: string): void;
     setSort(s: SortKey): void; setView(v: View): void;
     shiftMonth(by: number): void; goToday(): void; selectDay(iso: string): void;
     reset(): void;
@@ -140,6 +142,7 @@ export function useAppViewModel(indexes: Indexes, search: string = window.locati
     tally: { ...indexes.counts, generatedOn: indexes.generatedOn },
     options: {
       kinds: indexes.kinds,
+      companies: indexes.companies,
       countries: [{ value: 'United States', label: 'United States', count: countryCount('United States') },
         { value: 'Canada', label: 'Canada', count: countryCount('Canada') }],
       regionGroups,
@@ -166,6 +169,7 @@ export function useAppViewModel(indexes: Indexes, search: string = window.locati
       setRadius: (r) => dispatch({ type: 'radius', r }),
       setWhen: (when) => dispatch({ type: 'when', when }),
       setKind: (kind) => dispatch({ type: 'kind', kind }),
+      setCompany: (company) => dispatch({ type: 'company', company }),
       setCountry: (country) => dispatch({ type: 'country', country, regions: indexes.regions }),
       setRegion: (region) => dispatch({ type: 'region', region, regions: indexes.regions }),
       setSort: (sort) => dispatch({ type: 'sort', sort }),

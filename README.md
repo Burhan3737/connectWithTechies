@@ -378,6 +378,9 @@ Anything you physically go to, where you meet people and the subject is technolo
   Backspace on an empty box removes the last one
 - **When**: `Upcoming`, `Past`, or `All`
 - **Kind** and **Country**: narrow by event type or by US/Canada
+- **Company**: the events a company hosts itself (AWS, Microsoft, Google, NVIDIA, OpenAI,
+  Salesforce…): its own calendars and flagship conferences, listed in
+  `data/feeds/companies.json`. Community groups around a company are not filed under it
 - **Province / state**: every province and state with events, grouped by country and
   narrowed to the chosen one; picking a province sets its country
 - **Sort**: by date, city, or name

@@ -14,6 +14,7 @@ export function parseFilters(search: string): Filters {
   f.q = p.get('q') || '';
   f.when = pick(p.get('when'), ['upcoming', 'past', 'all'] as const) || 'upcoming';
   f.type = p.get('type') || '';
+  f.company = p.get('company') || '';
   f.country = p.get('country') || '';
   f.region = p.get('region') || '';
   f.sort = pick(p.get('sort'), ['date', 'city', 'name'] as const) || 'date';
@@ -33,6 +34,7 @@ export function serializeFilters(f: Filters): string {
   if (f.cities.length && f.r) p.set('r', String(f.r));
   if (f.when !== 'upcoming') p.set('when', f.when);
   if (f.type) p.set('type', f.type);
+  if (f.company) p.set('company', f.company);
   if (f.country) p.set('country', f.country);
   if (f.region) p.set('region', f.region);
   if (f.sort !== 'date') p.set('sort', f.sort);

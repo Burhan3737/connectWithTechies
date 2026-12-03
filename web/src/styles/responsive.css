@@ -2,6 +2,14 @@
 
 /* ---------- responsive --------------------------------------------------- */
 
+/* Seven fields do not fit one row here: search, cities and When above; the four lists below. */
+@media (min-width: 1081px) and (max-width: 1300px) {
+  .controls__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .field--search { grid-column: span 4; }
+  .field--city { grid-column: span 5; }
+  .field--when { grid-column: span 3; }
+  .field--type, .field--company, .field--country, .field--region { grid-column: span 3; }
+}
 @media (max-width: 1080px) {
   .controls__inner { grid-template-columns: 1fr 1fr; }
   .field--when { grid-column: 1 / -1; }

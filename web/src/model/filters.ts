@@ -16,6 +16,7 @@ export function applyFilters(events: readonly IndexedEvent[], f: Filters, today:
     (!f.country || e.country === f.country) &&
     (!f.region || e.region === f.region) &&
     (!f.type || e.type === f.type) &&
+    (!f.company || e.company === f.company) &&
     inWhen(e, when, today) &&
     (!needle || e.hay.includes(needle)));
   return sortEvents(out, f.sort, when, today);
@@ -44,4 +45,4 @@ export function sortEvents(list: IndexedEvent[], sort: Filters['sort'], when: Wh
 
 /** Has the person narrowed anything? (The empty state offers a reset only then.) */
 export const isFiltered = (f: Filters) =>
-  !!(f.q || f.cities.length || f.type || f.country || f.region || f.when !== 'upcoming');
+  !!(f.q || f.cities.length || f.type || f.company || f.country || f.region || f.when !== 'upcoming');

@@ -162,3 +162,10 @@ Not events, but step 1 reads them on every run:
   files already read, so each is read once.
 - `data/feeds/cities.json` — `{ _about, cities: [...] }`: the 47 cities where Luma,
   Meetup, Eventbrite and Guild.host are searched.
+- `data/feeds/companies.json` — `{ _about, companies: [{ name, sources?, events? }] }`:
+  who hosts an event, for the app's Company filter. A script-collected event is filed
+  under a company when its `feed_via` (or `feed_organiser_id`) is one of the company's
+  `sources`; a hand-checked one when its `id` is in `events`. Never guessed from titles.
+  Not written into `data/events.json`: `web/build/eventsData.ts` stamps `company` on the
+  shipped copy, so an edit here ships with the next deploy. Kept by hand; a test checks
+  every listed id and source exists.
