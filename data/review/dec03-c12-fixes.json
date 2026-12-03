@@ -1,0 +1,14 @@
+[
+  {
+    "action": "update",
+    "match": { "name": "North Forge FabLab Open House", "city": "Winnipeg" },
+    "reason": "Organiser's own pages, read 2026-12-03. northforge.ca/tours: 'Every Tuesday night 6 PM, 312 William Ave. *Registration is required', with an 'Upcoming Tours December 2026' calendar listing 'North Forge FabLab Open House (Public Tours)' at 6:00 p.m. on Dec 8, 15, 22 and 29 2026 (Wix event JSON-LD startDate 2026-12-08T23:00Z etc.). Event page northforge.ca/event-details/north-forge-fablab-open-house-public-tours-2026-12-08-18-00: 'Tue, Dec 08 | Winnipeg', 'Dec 08, 2026, 6:00 p.m. - 8:00 p.m. Winnipeg, 312 William Ave, Winnipeg, MB R3A 1P9', 'Other dates Tue, Dec 15 / Dec 22 / Dec 29'; RSVP registration (free), in person. Venue, weekly cadence and Tuesday 6pm match the record. Set next_date to the next session, Dec 8 2026 (a Tuesday), status upcoming; no elapsed next_date was held, so last_date stays empty. url/source moved from the homepage to the tours page, which carries the schedule.",
+    "set": {
+      "next_date": "2026-12-08",
+      "next_date_end": "2026-12-08",
+      "status": "upcoming",
+      "url": "https://www.northforge.ca/tours",
+      "source": "https://www.northforge.ca/tours"
+    }
+  }
+]

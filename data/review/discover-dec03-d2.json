@@ -1,0 +1,254 @@
+{
+ "pass": "dec03-d2",
+ "date": "2026-12-03",
+ "returning": [],
+ "reported": [],
+ "cities": [
+  {
+   "city": "Multiple cities",
+   "region": "Connecticut",
+   "queries": [
+    "Connecticut hackathon 2027",
+    "Connecticut statewide startup week OR demo day OR tech summit 2027",
+    "Connecticut capture the flag CTF competition in person 2026 college",
+    "Global Game Jam 2027 Connecticut jam site",
+    "Connecticut tech meetup monthly developers Hartford OR Stamford OR \"New Haven\" 2026",
+    "Connecticut Innovations \"Venture Fair\" OR \"CTNext\" OR \"Entrepreneur Innovation Awards\" 2026 2027",
+    "\"Connecticut PitchOff\" OR \"CT PitchOff\" 2026 2027",
+    "HackNewHaven 2026 University of New Haven hackathon",
+    "\"Hartford Innovation Week\" 2026",
+    "\"Connecticut Technology Summit\" 2026 \"AI Revolution\" date venue organizer",
+    "\"AI Day Hartford\" 2026 OR 2027 date venue"
+   ],
+   "found": [
+    {
+     "name": "Hartford Innovation Week",
+     "url": "https://hartfordinnovationweek.com/",
+     "verdict": "added",
+     "reason": "tech-week (Hartford). Organiser site: Oct 26-30 2026, 'a celebration of creativity, technology, and entrepreneurship ... Established in 2023'; editions in 2023, 2025 and 2026. Added as recurring-tbd, last_date 2026-10-26. The statewide multi-city week is CT Tech Week, already held."
+    },
+    {
+     "name": "AI Day Hartford",
+     "url": "https://ai-day-hartford.com/",
+     "verdict": "added",
+     "reason": "conference/summit (Hartford). Organiser site: '5th Annual AI DAY HARTFORD 2026', Apr 21-22 2026 at Infinity Hall and 10 Constitution Plaza, annual since 2022, tickets $75-$161, includes an AI startup pitch competition. Added as recurring-tbd."
+    },
+    {
+     "name": "Global Game Jam at Quinnipiac University",
+     "url": "https://mywebspace.quinnipiac.edu/jbwarren/ggj/",
+     "verdict": "added",
+     "reason": "game-jam (Hamden). games.qu.edu: GGJ site Jan 30-Feb 1 2026, 'as we have for 10+ years', with GameDevCT, 'All are welcome!'. The jam page is headed 'Global Game Jam 2027 at Quinnipiac University' but gives no 2027 dates, so recurring-tbd."
+    },
+    {
+     "name": "Connecticut Code & Coffee",
+     "url": "https://www.meetup.com/connecticut-code-coffee/",
+     "verdict": "added",
+     "reason": "meetup-series (Hartford area). Meets every two weeks in person at West Hartford Coworking; publishes on Meetup, so listed in sources-dec03-d2.json rather than added as a record."
+    },
+    {
+     "name": "HackUConn",
+     "url": "https://werth.institute.uconn.edu/events/hackuconn",
+     "verdict": "rejected",
+     "reason": "hackathon (Storrs). Organiser page: 'Who can participate? Undergraduate students of all majors at UConn are welcome to participate!' Closed to one institution's enrolment. 2026 edition Feb 27-28 in Werth Tower."
+    },
+    {
+     "name": "Hack New Haven",
+     "url": "https://hacknewhaven.newhaven.edu",
+     "verdict": "unresolved",
+     "reason": "hackathon (West Haven). University of New Haven's student hackathon, open to students from other schools; ran spring 2025 and Mar 28-29 2026 (CT State news, ASEE paper). The organiser site hacknewhaven.newhaven.edu returns 'Website Unavailable' (404) and has a certificate mismatch, so nothing could be confirmed on the organiser's own page and no 2027 edition was found."
+    },
+    {
+     "name": "CTF@CIT (University of New Haven)",
+     "url": "https://infosec-conferences.com/event/20260418-ctfcit-networking-event-2026/",
+     "verdict": "rejected",
+     "reason": "ctf. The 2025 and 2026 competitions were virtual, with only an in-person networking evening; not an in-person CTF."
+    },
+    {
+     "name": "CyberSEED (UConn)",
+     "url": "https://cacc.engr.uconn.edu/news-events/cyberseed",
+     "verdict": "rejected",
+     "reason": "ctf. The 2025 competition (Mar 8) was held online; no 2026 or later in-person edition found."
+    },
+    {
+     "name": "CBIA Connecticut Technology Summit: The AI Revolution",
+     "url": "https://www.cbia.com/?p=174020",
+     "verdict": "rejected",
+     "reason": "summit. A half-morning business-association programme (Feb 24 2026, DoubleTree Bristol) with no stated recurrence or earlier edition found; not added as a recurring event."
+    },
+    {
+     "name": "Stamford AI meetups (The AI Collective)",
+     "url": "https://luma.com/aic-st-8-19",
+     "verdict": "exists",
+     "reason": "meetup-series/demo-day. The AI Collective's Luma calendar (luma-cal:cal-E74MDlDKBaeAwXK) is already marked tech and followed; its Hartford and Stamford demo nights and micro-hackathons reach the data through step 1. No startup week or in-person CTF based in Connecticut beyond BSidesCT (held) turned up; 'Connecticut PitchOff' produced no results."
+    }
+   ]
+  },
+  {
+   "city": "Nashua",
+   "region": "New Hampshire",
+   "queries": [
+    "Nashua NH tech meetup OR hackathon OR conference 2026 2027",
+    "\"Northeast National Security Conference\" NH Tech Alliance Nashua 2025 OR 2026 OR 2027",
+    "\"Nashua\" meetup group cloud OR AI OR developers \"Nashua, NH\" in-person 2026",
+    "Rivier University OR \"Nashua Community College\" hackathon OR CTF OR \"pitch competition\" OR \"game jam\" 2026",
+    "Nashua NH startup pitch night OR demo day OR \"startup week\" OR \"tech week\" 2026"
+   ],
+   "found": [
+    {
+     "name": "Nashua CLOUD .NET User Group",
+     "url": "https://www.meetup.com/nashuaug/",
+     "verdict": "added",
+     "reason": "meetup-series. Monthly, 6-7:30 PM, in person at Akumina, 30 Temple St, Nashua (some sessions online); 2,632 members. Publishes on Meetup, so listed in sources-dec03-d2.json."
+    },
+    {
+     "name": "Northeast National Security Conference",
+     "url": "https://newhampshiretechallianceinc.growthzoneapp.com/events/details/northeast-national-security-conference-1582797",
+     "verdict": "unresolved",
+     "reason": "conference. NH Tech Alliance's defense-innovation conference: inaugural Jun 10 2025 at Saint Anselm College, Manchester; second edition Jun 3 2026 at the Event Center Nashua (DroneLife report, NHBR). The organiser's event page sits behind a Cloudflare challenge (403 to curl and WebFetch), no 2027 edition is announced, and having moved city once its next host city is unknown."
+    },
+    {
+     "name": "Southern NH GameDev Group",
+     "url": "https://www.meetup.com/southern-nh-gamedev-group/",
+     "verdict": "rejected",
+     "reason": "meetup-series. Held some meetings at Nashua Public Library (e.g. Mar 23 2026), but snhgamedev.github.io says the leadership stepped down on Sep 19 2026, and the remaining scheduled meetups (Oct 15, Dec 17 2026) are online only."
+    },
+    {
+     "name": "Rivier University Pitch Contest",
+     "url": "https://www.rivier.edu/?p=10690",
+     "verdict": "rejected",
+     "reason": "demo-day. The seventh annual contest (Apr 27 2026) is the closing pitch session of a Rivier undergraduate entrepreneurship course, not a public tech event."
+    },
+    {
+     "name": "AI in NH Community (Nashua chapter)",
+     "url": "https://www.meetup.com/ai-in-nh-community/",
+     "verdict": "rejected",
+     "reason": "meetup-series. A statewide group (71 members, 6 past Meetup events with 1-3 attendees) that rotates between towns; its Nashua talks are occasional, and its Eventbrite listings already reach us. Too thin to propose."
+    },
+    {
+     "name": "NH MedTech Lightning Showcase",
+     "url": "https://medtechcollab-website-o6jz5.kinsta.page/nh-medtech-lightning-showcase/",
+     "verdict": "rejected",
+     "reason": "demo-day. A May 27 2026 medtech-industry showcase at Resonetics in Nashua with no stated recurrence; not a tech event in this directory's sense. No hackathon, CTF, game jam, tech week or startup week based in Nashua was found."
+    }
+   ]
+  },
+  {
+   "city": "National Harbor",
+   "region": "Maryland",
+   "queries": [
+    "Gaylord National Resort National Harbor tech summit 2027",
+    "\"Gartner Security & Risk Management Summit\" 2027 National Harbor dates gartner.com",
+    "gartner.com \"Cybersecurity & Risk Management Summit\" \"June 14\" 2027 \"National Harbor\"",
+    "Gartner Security & Risk Management Summit 2026 National Harbor June dates",
+    "\"Defense TechConnect\" 2026 Innovation Summit Expo dates National Harbor",
+    "\"National Harbor\" hackathon OR CTF OR \"cybersecurity conference\" OR \"AI summit\" 2027 Maryland Gaylord",
+    "\"National Harbor, MD\" technology conference 2027 dates developers OR cloud OR data",
+    "\"ITW 2026\" OR \"ITW Global 2026\" National Harbor May 2026 dates"
+   ],
+   "found": [
+    {
+     "name": "Gartner Cybersecurity & Risk Management Summit",
+     "url": "https://www.gartner.com/en/conferences/na/security-risk-management-us",
+     "verdict": "unresolved",
+     "reason": "summit. Not added. The organiser site gartner.com (conference, session, venue-travel and newsroom pages) returned a Cloudflare 'Just a moment...' challenge (403) to curl, fetch-page.mjs and WebFetch, so no date could be read on it. Dates were seen only in search results: June 14-16 2027 at Gaylord National (also on Help Net Security's listing) and June 1-3 2026 for the last edition. Both are unconfirmed."
+    },
+    {
+     "name": "Defense TechConnect Innovation Summit & Expo",
+     "url": "https://events.techconnect.org/DTCFall/",
+     "verdict": "added",
+     "reason": "summit. Organiser site: 'OCTOBER 6-8, 2027 | NATIONAL HARBOR, MD', Gaylord National; 2026 edition Sep 22-24 at the same venue. A dual-use defense technology summit and expo."
+    },
+    {
+     "name": "ITW Global",
+     "url": "https://www.itwglobalevent.com/",
+     "verdict": "added",
+     "reason": "conference. Organiser site: 'Monday 10 May - Thursday 13 May 2027, Gaylord National Resort & Convention Centre, National Harbor, MD', 6,000 expected; 2026 edition May 18-21 at the same venue."
+    },
+    {
+     "name": "Smart Cities Connect Fall Conference and Expo",
+     "url": "https://events.techconnect.org/DTCFall/about/co-located.html",
+     "verdict": "rejected",
+     "reason": "conference. Co-located with Defense TechConnect on the same dates and venue by the same organiser; not given a separate record."
+    },
+    {
+     "name": "Air, Space & Cyber Conference (AFA)",
+     "url": "https://cantonfair.net/event/66636-air-space-cyber-conference",
+     "verdict": "rejected",
+     "reason": "conference. An Air & Space Forces Association defense and aerospace convention (Sep 2027 per an aggregator), not a tech event; not checked further."
+    },
+    {
+     "name": "National Data Center Investment Conference (Bisnow DICE)",
+     "url": "https://www.clocate.com/conferences-in+washington+2027/Y2ktMTgxODAreXI=/",
+     "verdict": "rejected",
+     "reason": "conference. A real-estate investment conference whose 2027 dates the only listing says are unconfirmed by the organiser. No hackathon, CTF, game jam, tech week, startup week, demo day or meetup series based in National Harbor turned up; it is a resort convention venue."
+    }
+   ]
+  },
+  {
+   "city": "New Westminster",
+   "region": "British Columbia",
+   "queries": [
+    "New Westminster BC tech hackathon OR conference OR meetup Douglas College 2026 2027",
+    "\"New Westminster\" tech meetup OR \"pitch night\" OR hackathon OR \"innovation week\" 2026",
+    "Douglas College hackathon OR \"pitch competition\" OR CTF OR \"innovation\" event 2026 students computing"
+   ],
+   "found": [
+    {
+     "name": "Global Game Jam Vancouver",
+     "url": "https://www.eventbrite.ca/e/2027-vancouver-global-game-jam-tickets-2003490177052",
+     "verdict": "exists",
+     "reason": "game-jam. Already a hand-checked record (New Westminster) with no next date; the organiser's Eventbrite gives Jan 29-31 2027 at Douglas College, so the record is updated in dec03-d2-fixes.json."
+    },
+    {
+     "name": "Hack Our City (New Westminster)",
+     "url": "https://www.hackathon.com/event/hack-our-city-2018-new-westminsters-2nd-annual-hack-a-thon-41721785985",
+     "verdict": "rejected",
+     "reason": "hackathon. The last edition found was 2018 at Douglas College; nothing since."
+    },
+    {
+     "name": "Grow UP! Game Jam",
+     "url": "https://www.douglascollege.ca/news-events/2025/nov/game-developers-team-positive-change-grow-game-jam-douglas-college",
+     "verdict": "rejected",
+     "reason": "game-jam. A single Nov 21-23 2025 jam at Douglas College; no 2026 edition or stated recurrence found."
+    },
+    {
+     "name": "Tech2Step Walk & Connect - New Westminster",
+     "url": "https://luma.com/gzgppx57",
+     "verdict": "rejected",
+     "reason": "meetup-series. Informal networking walks along New Westminster Quay for people in tech; no technical content and the listings found are past or undated. No hackathon, conference, summit, CTF, demo day, tech week or startup week based in New Westminster found; such events in the area are held in Vancouver or Burnaby (BCIT)."
+    }
+   ]
+  },
+  {
+   "city": "Newark",
+   "region": "Ohio",
+   "queries": [
+    "Newark Ohio tech conference OR hackathon OR summit Licking County 2026 2027",
+    "\"Ohio State Newark\" OR \"Central Ohio Technical College\" hackathon OR \"game jam\" OR CTF OR \"pitch competition\" 2026",
+    "\"Newark, Ohio\" OR \"Newark, OH\" tech meetup OR startup pitch OR \"innovation\" event Licking County 2026",
+    "newark.osu.edu hackathon OR \"satellite hackathon\" OR \"game jam\" OR cybersecurity competition Newark campus",
+    "Licking County Ohio tech summit OR \"AI summit\" OR \"cybersecurity summit\" OR \"startup week\" Newark 2026 2027"
+   ],
+   "found": [
+    {
+     "name": "Licking County TechTank",
+     "url": "https://www.meetup.com/licking-county-techtank/",
+     "verdict": "rejected",
+     "reason": "meetup-series. Was a monthly IT meetup in Newark (last event found May 28 2024 at Shipp Brothers Brewing); the Meetup group page now returns 'Group not found'. Lapsed."
+    },
+    {
+     "name": "Data Centers: Your Community, Your Decision (Sunday Creek Horizons)",
+     "url": "https://www.sundaycreekhorizons.com/event-details/data-centers",
+     "verdict": "rejected",
+     "reason": "summit. A Sep 17 2026 workshop at the Cherry Valley Hotel for local officials deciding on data-center siting; a policy event, not a tech event, with no stated recurrence."
+    },
+    {
+     "name": "Synchronized OHI/O Satellite Hackathon",
+     "url": "https://osumarion.osu.edu/event/2026/10/hackathon",
+     "verdict": "rejected",
+     "reason": "hackathon. The Oct 24 2026 HackOHI/O satellite was at Ohio State's Marion campus, not Newark; no Ohio State Newark or COTC hackathon, CTF or game jam was found. HackOHI/O itself (Columbus) is already held. No Newark tech week, startup week, summit, demo day or meetup series found; GDEX remains the city's one event."
+    }
+   ]
+  }
+ ]
+}

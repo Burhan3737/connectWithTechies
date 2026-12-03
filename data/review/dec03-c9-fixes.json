@@ -1,0 +1,216 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "No 2027 Raleigh edition published. SANS listing (sans.org/cyber-security-training-events, read 2026-12-03) first page shows Cyber Defense Initiative 2026, Nashville 2027 etc., no Raleigh; /raleigh-2027 returns 404 while future events such as /nashville-2027 return 200 (Feb 1-6, 2027). Web search finds only the Raleigh 2026 brochure (Nov 2-7, 2026, Embassy Suites Raleigh-Durham Research Triangle), matching last_date 2026-11-02. Record (recurring-tbd) still accurate."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AI Tinkerers Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "raleigh.aitinkerers.org JSON-LD and page text: \"AI Tinkerers Raleigh Technical Seminar with NVIDIA — December 17, 2026\", Thursday Dec 17 5:30-7:30 PM EST, eventAttendanceMode OfflineEventAttendanceMode, location 1070 Partners Way, Raleigh NC 27606 (already named in venue). Previous meetup Aug 12, 2026 stays last_date.",
+    "set": {
+      "next_date": "2026-12-17",
+      "next_date_end": "2026-12-17",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Techstars Startup Weekend Reno",
+      "city": "Reno"
+    },
+    "reason": "No next Reno edition announced: web search for Techstars Startup Weekend Reno 2027 finds nothing; the organiser Eventbrite listing (eventbrite.com/e/techstars-startup-weekend-reno-tickets-1981962007718) still shows the last edition Friday April 10, 2026 at University of Nevada, Reno, matching last_date. techstars.com/communities/startup-weekend is the generic programme page with no city dates. Record (recurring-tbd) accurate."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "rvatech/Women in Technology Conference",
+      "city": "Richmond"
+    },
+    "reason": "Record url now redirects to the generic rvatech.com/events/ listing, which shows no 2027 WIT conference date. rvatech.com/communities/women-in-tech/ names it as the community flagship: \"Women in Technology Conference ... Richmond's all-day conference ... every fall ... 500+ attendees 1 full day Nov in Richmond\". No 2027 date yet, so recurring-tbd and last_date 2026-11-17 kept; url/source moved to the page that names the event.",
+    "set": {
+      "url": "https://rvatech.com/communities/women-in-tech/",
+      "source": "https://rvatech.com/communities/women-in-tech/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "rvatech/Data + AI Summit",
+      "city": "Richmond"
+    },
+    "reason": "rvatech.com/events/data-ai-summit/: \"AI + ML In-person Conference Data + AI Summit Thursday, March 25, 2027 8:00 AM – 4:00 PM The Dewey Gottwald Center at the Science Museum of Virginia\"; also listed on rvatech.com/events/ as Mar 25, 2027. Old url redirected to the generic events page. last_date 2026-03-26 kept.",
+    "set": {
+      "next_date": "2027-03-25",
+      "next_date_end": "2027-03-25",
+      "status": "upcoming",
+      "venue": "Dewey Gottwald Center, Science Museum of Virginia",
+      "url": "https://rvatech.com/events/data-ai-summit/",
+      "source": "https://rvatech.com/events/data-ai-summit/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "CyberConVA",
+      "city": "Richmond"
+    },
+    "reason": "rvatech.com/events/cyberconva/ (old /rvatech-events/cyberconva-2026/ redirects there): \"Cybersecurity In-person Conference CyberConVA Thursday, February 25, 2027 9:00 AM – 5:00 PM The Dewey Gottwald Center at the Science Museum of Virginia, 2301 W Leigh St Richmond, VA 23220\". last_date 2026-02-12 kept.",
+    "set": {
+      "next_date": "2027-02-25",
+      "next_date_end": "2027-02-25",
+      "status": "upcoming",
+      "url": "https://rvatech.com/events/cyberconva/",
+      "source": "https://rvatech.com/events/cyberconva/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cutie Hack",
+      "city": "Riverside"
+    },
+    "reason": "cutiehack.com still shows \"Cutie Hack 2026 November 21, 2026 UC Riverside - Winston Chung\", the edition held as last_date; no 2027 date published yet. ACM at UCR 12-hour in-person hackathon. Record (recurring-tbd) accurate."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WiCHacks",
+      "city": "Rochester"
+    },
+    "reason": "wichacks.io is a React shell; its bundle (assets/index-BrMl1FnP.js) has \"Countdown to WiCHacks 2027\" with new Date(\"2027-02-27T12:00:00-05:00\") and FAQ \"The Hackathon will be in person only, at the RIT main campus\". The linked 2027 sponsorship packet (wichacks.io/2027WiCHacksSponsorshipPacket.pdf): \"24-hour in-person hackathon ... at Rochester Institute of Technology on February 27th & 28th, 2027\". Matches record."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "RIT University-Wide Career Fair",
+      "city": "Rochester"
+    },
+    "reason": "rit.edu/careerservices/university-wide-career-fair, \"Date and Time\": \"Fall 2026 Wednesday, September 23 10 a.m.-4 p.m. Gordon Field House\" and \"Spring 2027 Wednesday, February 24 10 a.m.-4 p.m. Gordon Field House\" (2027-02-24 is a Wednesday). The careerservices home page also carries a Sept 2026 news item on the Sept 23 fair. url/source moved from the career-services home page to the fair's own page.",
+    "set": {
+      "next_date": "2027-02-24",
+      "next_date_end": "2027-02-24",
+      "last_date": "2026-09-23",
+      "status": "upcoming",
+      "venue": "Gordon Field House, Rochester Institute of Technology",
+      "url": "https://www.rit.edu/careerservices/university-wide-career-fair",
+      "source": "https://www.rit.edu/careerservices/university-wide-career-fair"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Silicon Slopes Summit",
+      "city": "Salt Lake City"
+    },
+    "reason": "siliconslopes.com/summit is a shell that embeds an iframe titled \"Silicon Slopes SUMMIT 2027\" from silicon-slopes-summit-redesign.replit.app; that page (JSON-LD startDate 2027-03-18, endDate 2027-03-19) reads \"Salt Lake City, Utah / MARCH 18—19, 2027 ... Salt Palace\", Day 1 Thursday March 18, Day 2 Friday March 19, Salt Palace Convention Center 100 S W Temple St. Matches record."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Utah Tech Week",
+      "city": "Salt Lake City"
+    },
+    "reason": "utahtechweek.com: \"UTAH TECH WEEK FEB 1-6, 2027 ... free to host and free to attend\"; MON+TUE Utah County / Point of the Mountain, WED+THU Salt Lake County. last_date 2026-02-02 kept.",
+    "set": {
+      "next_date": "2027-02-01",
+      "next_date_end": "2027-02-06",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Utah Tech Calendar Community Meetups",
+      "city": "Salt Lake City"
+    },
+    "reason": "utahtechcalendar.com live, listing in-person Utah tech events from 2026-12-03 through Jan 2027 at venues in Salt Lake City, South Salt Lake, Provo, Park City (e.g. SLCPython, 1 Million Cups). Rolling series with no single date; record accurate."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Agile2027",
+      "city": "San Diego"
+    },
+    "reason": "agilealliance.org/event/agile2027/ (read via WebFetch; curl gets connection reset): \"Save the date! August 9-11, 2027 | San Diego, California, USA\". Matches record; venue not yet named."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers San Diego",
+      "city": "San Diego"
+    },
+    "reason": "san-diego.aitinkerers.org JSON-LD: top event \"Agents, Harnesses, and Software Factories\" startDate 2026-12-03T17:00-08:00, endDate 19:00, OfflineEventAttendanceMode, 6420 Sequence Drive San Diego (Google sponsor), matching next_date and venue note. Previous event 2026-11-17 matches last_date. The extra dates the flag saw (e.g. Dec 10) come from the site's other-cities navigation (e.g. \"Montreal Next: Dec 10\"), not this chapter."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "San Diego Startup Week",
+      "city": "San Diego"
+    },
+    "reason": "sandiegostartupweek.org returns Cloudflare 520 to curl but was read via WebFetch: \"SAN DIEGO • NOVEMBER 2-6, 2026\", five daily venues (Carlsbad, Mintz Carmel Mountain Rd, UCSD Design and Innovation Building, Cooley Science Center Dr, 55th St/SDSU). No 2027 mention. Matches last_date 2026-11-02, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Ignite",
+      "city": "San Francisco"
+    },
+    "reason": "ignite.microsoft.com/en-US/home page data: \"Mark your calendar: Microsoft Ignite in San Francisco, November 16–19, 2027.\" Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "tech-week.com returns a Vercel security checkpoint (429). Organiser help centre intercom.help/tech-week-by-a16z article \"What are the dates for Tech Week 2027?\" (Oct 21, 2026): \"San Francisco: Oct 4-10\". Matches record 2027-10-04..2027-10-10."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Build",
+      "city": "San Francisco"
+    },
+    "reason": "build.microsoft.com/en-US/home hero: \"Microsoft Build is back: June 9-10, 2027 ... Meet us in San Francisco\". Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ElasticON San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "elastic.co/events/elasticon city list: \"San Francisco Event has ended November 4, 2026\"; upcoming stops are London 25 Feb 2027, Singapore 23 Mar 2027, Washington DC 9 Mar 2027, no new San Francisco date. Record (recurring-tbd, last 2026-11-04) accurate."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "No 2027 San Francisco edition published: sans.org/cyber-security-training-events/san-francisco-2027 and /san-francisco-fall-2027 return 404 (future events such as /nashville-2027 return 200); web search finds only the 2026 brochure (Nov 2-7, 2026, Hilton Financial District) matching last_date. Record (recurring-tbd) accurate."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "GitHub Universe",
+      "city": "San Francisco"
+    },
+    "reason": "githubuniverse.com: \"GitHub Universe 2026 october 28–29 / san francisco, CA ... Thanks for joining us!\" and teaser \"october 2027 ... Be the first to get the details on Universe 2027! Get notified\" with no day or city for 2027. Record (recurring-tbd, last 2026-10-28, month October) accurate."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SREday San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "sreday.com edition links: 2026-san-francisco-q4 is the latest SF page (countdown 2026-10-02T09:00-07:00, matching last_date); 2027 pages exist only for London Q1, Warsaw Q1, Katowice Q2; /2027-san-francisco-q2/ and /2027-san-francisco/ return 404. Record (recurring-tbd) accurate."
+  }
+]

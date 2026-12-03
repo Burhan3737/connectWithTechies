@@ -1,0 +1,329 @@
+[
+  {
+    "action": "add",
+    "reason": "dev-mtl.ca (organiser's own React site; text read from its JS bundle main-DIyzreAm.js): '/dev/mtl 2026', 'November 27 · Concordia University Conference Centre', 'Schedule of November 27, 2026' (Friday), stats 1 day / 3 tracks / 19 talks / 160+ attendees, and the closing banner 'Thank you for a great 2026! We're doing it again in 2027. Leave your email to hear when tickets and the call for speakers open.' 2027 announced without a date, so recurring-tbd with last_date 2026-11-27 (the organiser's 2026 date; the row's 2025-11-28 was the previous edition). Cost not published: 'varies'. A script-collected 'Conférence /dev/mtl 2026' (devevents) is in events.json but no hand-checked record.",
+    "record": {
+      "name": "/dev/mtl",
+      "type": "conference",
+      "topics": [
+        "software-development",
+        "community",
+        "ai"
+      ],
+      "city": "Montreal",
+      "region": "Quebec",
+      "country": "Canada",
+      "venue": "Concordia University Conference Centre",
+      "cadence": "annual",
+      "month": "November",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-11-27",
+      "status": "recurring-tbd",
+      "attendance": "160",
+      "cost": "varies",
+      "audience": "developers and members of Montreal tech meetups",
+      "url": "https://www.dev-mtl.ca/",
+      "description": "A one-day bilingual conference where Montreal's tech meetup communities come together, with French, English and community tracks of talks and networking.",
+      "source": "https://www.dev-mtl.ca/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "roadmapforth.org (Forth's own conference site): home page 'Long Beach, CA | September 7-9, 2027 ... Join us in Long Beach for the nation's premier electric transportation conference.' The 2026 archive roadmapforth.org/2026/home has dates 2026-09-13 to 2026-09-15 (registration and partner tours Sep 13, main stage Sep 14-15) and says the tour 'will begin and end at the Seattle Convention Center - Summit'. So 2026 was in Seattle, not Washington DC: the dev.events row misread 'Washington'. 2027 venue inside Long Beach not named, so venue left empty; price not read: 'varies'. In scope as transportation tech (EV charging, fleet electrification, autonomous and micromobility tracks), like TransportationCamp already held.",
+    "record": {
+      "name": "Forth Roadmap Conference",
+      "type": "conference",
+      "topics": [
+        "electric-vehicles",
+        "transportation-tech",
+        "energy",
+        "policy"
+      ],
+      "city": "Long Beach",
+      "region": "California",
+      "country": "United States",
+      "venue": "",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "2027-09-07",
+      "next_date_end": "2027-09-09",
+      "last_date": "2026-09-13",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "utilities, automakers, charging companies, fleet operators, policymakers",
+      "url": "https://www.roadmapforth.org/",
+      "description": "Forth's annual electric transportation conference, with sessions, an exhibit hall and site tours on vehicle electrification, charging infrastructure and the grid.",
+      "source": "https://www.roadmapforth.org/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "disneydataconference.com/register (Disney's own site): 'DDAC 2027 is taking place July 26 - 28, 2027 at Disney's Coronado Springs Resort.' Home page: 'brings together over 2,500 executives, managers and analysts'. Last edition: Sep 14-16 2026 at Coronado Springs, from a search result quoting Disney's own origin host (ddac-origin.production.ddsi.disney.com) and agreeing with the EPAM and Amplitude sponsor pages and the row; that host now returns 404, so the 2026 date was not read directly. Coronado Springs is in Lake Buena Vista. City Orlando, as for the hand-checked Gartner IT Symposium at the Disney Swan and Dolphin. Early-bird registration pricing makes it paid.",
+    "record": {
+      "name": "Disney Data & Analytics Conference",
+      "type": "conference",
+      "topics": [
+        "data",
+        "analytics",
+        "data-science",
+        "ai"
+      ],
+      "city": "Orlando",
+      "region": "Florida",
+      "country": "United States",
+      "venue": "Disney's Coronado Springs Resort",
+      "cadence": "annual",
+      "month": "July",
+      "next_date": "2027-07-26",
+      "next_date_end": "2027-07-28",
+      "last_date": "2026-09-14",
+      "status": "upcoming",
+      "attendance": "2500",
+      "cost": "paid",
+      "audience": "data scientists, analysts, data engineers, analytics leaders",
+      "url": "https://disneydataconference.com/",
+      "description": "Disney-hosted conference on data and analytics in business, with keynotes, breakout sessions, a training day and networking for analytics professionals across industries.",
+      "source": "https://disneydataconference.com/register/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "dcstateofthestack.org/2026/: 'DC State of the Stack 2026 September 16-17, 2026 · American Red Cross, 1730 E St NW, Washington, DC', theme 'Shipping Software in the Age of AI'. Home page: 'Formerly DevOpsDays DC ... Brought to you by the same team that ran DevOpsDays DC for years.' The site now hosts the 2026 talk archive and has no 2027 date, so recurring-tbd with last_date 2026-09-16. No hand-checked DevOpsDays DC record exists. Ticket price not on the pages read: 'varies'.",
+    "record": {
+      "name": "DC State of the Stack",
+      "type": "conference",
+      "topics": [
+        "devops",
+        "platform-engineering",
+        "security",
+        "ai",
+        "cloud"
+      ],
+      "city": "Washington",
+      "region": "District of Columbia",
+      "country": "United States",
+      "venue": "American Red Cross, 1730 E St NW",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-09-16",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "engineers, operators, security and product practitioners",
+      "url": "https://dcstateofthestack.org/",
+      "description": "Community-run DC technology conference, formerly DevOpsDays DC, covering how modern systems are designed, built, operated and governed across DevOps, platform engineering, security and AI.",
+      "source": "https://dcstateofthestack.org/2026/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "healthinclimate.ai (organiser's React site; text read from its JS bundle): 'Climate x Health AI Hackathon' / 'September 19–20, 2026 · New York City' / 'Climate Week NYC 2026'; 'Presented by Health in Climate AI and the UN Climate Change Global Innovation Hub | September 19-20, 2026 | Cornell Tech, NYC'. Its city list also has 'New York, September 20–21, 2025, Inaugural Climate-Health Hackathon', so this is the second NYC edition, both during Climate Week. FAQ: 'there was no fee for participants'. No NYC 2027 date (Nashville is listed as 'coming soon, March 2027', a different city), so recurring-tbd with last_date 2026-09-19. Devpost health-in-climate-2026-nyc shows Sep 19-20 2026, New York, 70 participants.",
+    "record": {
+      "name": "Health in Climate AI Hackathon",
+      "type": "hackathon",
+      "topics": [
+        "ai",
+        "healthtech",
+        "climate",
+        "machine-learning"
+      ],
+      "city": "New York",
+      "region": "New York",
+      "country": "United States",
+      "venue": "Cornell Tech",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-09-19",
+      "status": "recurring-tbd",
+      "attendance": "70",
+      "cost": "free",
+      "audience": "technologists, clinicians, researchers, students",
+      "url": "https://www.healthinclimate.ai/hackathons",
+      "description": "Two-day AI hackathon at Cornell Tech during Climate Week NYC, where mixed teams build AI tools for climate-related health challenges.",
+      "source": "https://www.healthinclimate.ai/hackathons/nyc/2026"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "targetingquality.ca 301-redirects to kwsqa.org/conference/ (KWSQA, the Kitchener-Waterloo Software Quality Association). The page says Targeting Quality 2026 is 'returning to the Cambridge Hotel & Conference Centre on September 21st & 22nd, 2026', with Day 1 workshops and Day 2 keynote and talks, and mentions group rates. No 2027 edition, so recurring-tbd with last_date 2026-09-21. Read with WebFetch: curl on this machine fails the TLS renegotiation with kwsqa.org.",
+    "record": {
+      "name": "Targeting Quality",
+      "type": "conference",
+      "topics": [
+        "software-testing",
+        "quality",
+        "software-development"
+      ],
+      "city": "Cambridge",
+      "region": "Ontario",
+      "country": "Canada",
+      "venue": "Cambridge Hotel & Conference Centre",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-09-21",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "software testers, QA engineers, developers",
+      "url": "https://kwsqa.org/conference/",
+      "description": "KWSQA's annual software quality and testing conference: a day of workshops and a day of keynotes and talks.",
+      "source": "https://kwsqa.org/conference/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "uxyall.org: 'UX Y’all 2026 September 24-25, 2026 Raleigh, NC', 'A UX Conference for the North Carolina Triangle Area', run with TriUXPA. FAQ: 'UX Y’all will be in-person in 2026 at Marbles Kids Museum 201 E Hargett St, Raleigh'. A ticket refund policy makes it paid. The date has passed and no 2027 date is published, so recurring-tbd with last_date 2026-09-24.",
+    "record": {
+      "name": "UX Y'all",
+      "type": "conference",
+      "topics": [
+        "ux",
+        "design",
+        "research"
+      ],
+      "city": "Raleigh",
+      "region": "North Carolina",
+      "country": "United States",
+      "venue": "Marbles Kids Museum, 201 E Hargett St",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-09-24",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "UX designers, researchers, product designers",
+      "url": "https://www.uxyall.org/",
+      "description": "The Triangle area's community UX conference, with keynotes, lightning talks and workshops from local and national speakers.",
+      "source": "https://www.uxyall.org/faqs"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "chiwomenintech.com (presented by Women @ Enova): 'October 1, 2026 Chicago Women in Tech Conference', with a schedule dated 10/01/2026 and 'Venue The Old Post Office 433 W Van Buren St, Chicago, IL 60607'. The dev.events row's Sep 28-29 is wrong: the organiser's date is Oct 1. The footer links to past ChiWitCon conferences. No 2027 date, so recurring-tbd with last_date 2026-10-01. Ticket price not read: 'varies'.",
+    "record": {
+      "name": "Chicago Women in Tech Conference",
+      "type": "conference",
+      "topics": [
+        "women-in-tech",
+        "careers",
+        "ai",
+        "leadership"
+      ],
+      "city": "Chicago",
+      "region": "Illinois",
+      "country": "United States",
+      "venue": "The Old Post Office, 433 W Van Buren St",
+      "cadence": "annual",
+      "month": "October",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-10-01",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "women technologists and tech professionals; open to all genders",
+      "url": "https://www.chiwomenintech.com/",
+      "description": "ChiWitCon, a one-day conference with keynotes and tracks for women professionals, technologists and innovators in Chicago, hosted by Women @ Enova.",
+      "source": "https://www.chiwomenintech.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "gaiworld.com (GAI Insights): 'GAI World 2026 September 28-30 | Hynes Convention Center | Boston, MA ... the 4th annual GAI World'. The page now offers the Day 1 and Day 2 recordings, and no 2027 date is published. City is Boston: the row's Boulder is wrong. Search also places the 2025 edition in Boston (Sep 29-30 2025, anchoring Boston AI Week). Recurring-tbd with last_date 2026-09-28. Price not read: 'varies'.",
+    "record": {
+      "name": "GAI World",
+      "type": "conference",
+      "topics": [
+        "ai",
+        "generative-ai",
+        "enterprise"
+      ],
+      "city": "Boston",
+      "region": "Massachusetts",
+      "country": "United States",
+      "venue": "Hynes Convention Center",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-09-28",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "enterprise executives, AI practitioners, operators",
+      "url": "https://www.gaiworld.com/",
+      "description": "GAI Insights' enterprise AI conference in Boston, with case studies, peer discussions and hands-on training on getting measurable results from AI.",
+      "source": "https://www.gaiworld.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "cloudandaisummit.com (JSON-LD startDate 2026-09-30, endDate 2026-10-02): 'September 30 - October 2, 2026 · Ameristar Casino & Convention Center, St. Charles, MO ... Thank You for an Incredible Summit'. The footer reads 'Stay Updated Be the first to hear the 2027 dates', so 2027 is announced without dates. The city is St. Charles, not St. Louis as the row had: the summit started as a St. Louis gathering. Recurring-tbd with last_date 2026-09-30. Price not read: 'varies'.",
+    "record": {
+      "name": "The Cloud & AI Summit",
+      "type": "conference",
+      "topics": [
+        "azure",
+        "ai",
+        "cloud",
+        "microsoft"
+      ],
+      "city": "Saint Charles",
+      "region": "Missouri",
+      "country": "United States",
+      "venue": "Ameristar Casino & Convention Center",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-09-30",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "developers, cloud architects, IT professionals in the Microsoft ecosystem",
+      "url": "https://www.cloudandaisummit.com/",
+      "description": "Community-run, three-day St. Louis-area conference on Microsoft Azure, AI and the Microsoft technology ecosystem, with sessions, labs and an expo.",
+      "source": "https://www.cloudandaisummit.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "select.supabase.com: 'Select26 | Oct 2 | Supabase curated day of talks', 'October 2nd 555 20th Street San Francisco', now a recap page. Supabase's own Luma event luma.com/supabase-select-2026 (startDate 2026-10-02T09:00-07:00) is at 555 20th St, San Francisco, with 'Get Tickets' and a refund policy. Search found the 2025 edition was Supabase's first user conference, in SF. No 2027 date, so recurring-tbd with last_date 2026-10-02. Supabase Community Events is already a followed organiser, but Select 2026 itself is not in events.json.",
+    "record": {
+      "name": "Supabase Select",
+      "type": "conference",
+      "topics": [
+        "databases",
+        "postgres",
+        "ai",
+        "developer-tools"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "555 20th St",
+      "cadence": "annual",
+      "month": "October",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-10-02",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "developers, founders, Supabase users",
+      "url": "https://select.supabase.com/",
+      "description": "Supabase's one-day user conference of curated talks from the Supabase team and prominent builders on Postgres, agents and shipping AI-built apps.",
+      "source": "https://select.supabase.com/"
+    }
+  }
+]

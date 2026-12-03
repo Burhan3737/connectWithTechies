@@ -1,0 +1,225 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DrupalCon North America",
+      "city": "Orlando"
+    },
+    "reason": "events.drupal.org/orlando2027 serves a JS \"Client Challenge\" to curl (why step 1 could not read it); the same page read through WebFetch gives \"22 March 2027 - 25 March 2027\" and \"DrupalCon Orlando will take place at the Hyatt Regency Grand Cypress Resort\", and the organiser's Sessionize call for speakers (sessionize.com/drupalcon-orlando2027) gives 22-25 Mar 2027, Hyatt Regency Grand Cypress Resort, Orlando. Matches record; in person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "droidcon USA",
+      "city": "Orlando"
+    },
+    "reason": "usa.droidcon.com still shows the 2026 edition only: \"16-17 JULY, 2026 ... OCCC, WEST CONCOURSE ORLANDO, FLORIDA\", matching last_date 2026-07-16. Its letter-to-community page says only that 2027 will unite Android, Flutter, React Native, iOS and gaming developers \"under one roof in 2027\", with no date or place; droidcon.com lists droidCon USA July 16, 2026 as a past event. No 2027 date published; recurring-tbd stays correct."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Orlando Code Camp",
+      "city": "Orlando"
+    },
+    "reason": "orlandocodecamp.com: \"19th Annual Orlando Code Camp 2027 April 17th, 2027 - Seminole State College, Sanford, FL\", call for speakers closes February 28, 2027, free, in person. Previous edition (2026-04-11) already in last_date. City set to Sanford, where the Seminole State College Sanford/Lake Mary campus named on the page is (Sanford is in the Orlando metro in data/places.json).",
+    "set": {
+      "city": "Sanford",
+      "region": "Florida",
+      "next_date": "2027-04-17",
+      "next_date_end": "2027-04-17",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Orlando Game Jam",
+      "city": "Orlando"
+    },
+    "reason": "OCLS blog page for the 2026 jam (Feb 19-22, 2026, Melrose Center) still serves; melrose.ocls.org posted the 2026 \"Game Jam Winners\" on March 4, 2026, and the Luma listing (luma.com/a9jypuxw) shows the 2026 edition Feb 19-22 as past. No 2027 edition announced on ocls.org, melrose.ocls.org or in a web search (\"Orlando Game Jam 2027 Melrose Center\"). Record (last_date 2026-02-19, recurring-tbd) is correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "uOttaHack",
+      "city": "Ottawa"
+    },
+    "reason": "2027.uottahack.ca is a JS app (why the text read was empty); its meta description reads \"Applications are open! Apply by December 5, 2026 for uOttaHack 9, January 15-17, 2027 at the University of Ottawa.\" Matches record 2027-01-15 to 2027-01-17, in person in Ottawa."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SAAS NORTH",
+      "city": "Ottawa"
+    },
+    "reason": "saasnorth.com still advertises \"OTTAWA, CANADA, NOV 4-5 2026 - ROGERS CENTRE\", matching last_date 2026-11-04. No 2027 date on the site or in a web search (\"SAAS NORTH 2027 dates Ottawa\"). recurring-tbd stays correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CyberSci National Finals",
+      "city": "Ottawa"
+    },
+    "reason": "cybersecuritychallenge.ca now redirects to cybersci.ca, which reads \"Our Next Event Cyber*Sci National Finals: June 2027 ... 1 National Final in Ottawa!\" and reports the 2026/27 regionals held in person on November 21, 2026 in seven cities. Only a month is published, so next_date stays empty; month June and city Ottawa match."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Ottawa Innovation Week",
+      "city": "Ottawa"
+    },
+    "reason": "investottawa.ca/innovation-week/ still shows the 2026 edition, June 8-12, 2026, matching last_date 2026-06-08. No 2027 dates on the page or in a web search (\"Ottawa Innovation Week\" 2027). recurring-tbd stays correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jawn",
+      "city": "Philadelphia"
+    },
+    "reason": "The 2026 jam-site page reads (curl 200, title \"Global Game Jawn GGJ 2026\"; fetch-page got a Cloudflare 403). Global Game Jam 2027 runs 25-31 January 2027 (header on globalgamejam.org), and its 2027 jam-site list (all 4 pages, 193 sites on 2026-12-03) has no Philadelphia / Philly Game Mechanics site yet; the Philly Game Mechanics Meetup group lists no upcoming events. No 2027 site to point to yet; record stays recurring-tbd with last_date 2026-01-30."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Phoenix Technology Summit",
+      "city": "Phoenix"
+    },
+    "reason": "eitevents.com drops curl connections (curl exit 56), which is why step 1 could not read it; read through WebFetch the page header gives \"PHOENIX TECHNOLOGY SUMMIT 2027\", \"March 3, 2027\", Phoenix Convention Center, South Ballroom, 100 N 3rd St, Phoenix, with an exhibit hall (in person). The agenda section still shows 2026 sessions under \"2027 agenda is coming soon\". Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Venture Café Phoenix Thursday Gathering",
+      "city": "Phoenix"
+    },
+    "reason": "venturecafephoenix.org drops curl connections (exit 56); via WebFetch the Thursday Gathering page reads \"Every Thursday\" with a banner \"Closed for the Holidays - December 3rd\". The organiser's event page community.venturecafephoenix.org/events/257 reads \"Thursday Gathering - Founders Resource Night - Jan 7, 2027, 4:30 PM - 7:00 PM MST at 850 PBC\". Matches record next_date 2027-01-07."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "StartUP PGH",
+      "city": "Pittsburgh"
+    },
+    "reason": "startuppgh.com: \"Thank you to everyone who joined ... during StartUP PGH, September 14-18, 2026 ... Get updates when 2027 dates, event submissions, and opportunities to get involved are announced.\" Matches last_date 2026-09-14; no 2027 date yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "EXPLORE Pittsburgh Tech Week",
+      "city": "Pittsburgh"
+    },
+    "reason": "techweekpittsburgh.com still titled \"EXPlore Pittsburgh Tech Week | September 10-16, 2026\", matching last_date 2026-09-10. No 2027 date on the site or in a web search (\"EXPLORE Pittsburgh Tech Week 2027\"). recurring-tbd stays correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AlphaLab Demo Day",
+      "city": "Pittsburgh"
+    },
+    "reason": "alphalab.org drops curl connections (exit 56), which is why step 1 could not read it; via WebFetch the home page still has its \"AlphaLab Demo Day\" section (\"For the AlphaLab 2026 cohort, 21 startups presented their progress\" to 300+ attendees), footer Pittsburgh, PA, and no next Demo Day date. Record (last_date 2026-06-03, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pittsburgh Global Game Jam",
+      "city": "Pittsburgh"
+    },
+    "reason": "The 2026 jam-site page reads (Jan 30 - Feb 1, 2026, Sorrells Library, Wean Hall, CMU), matching last_date 2026-01-30; the site header now gives Global Game Jam 2027 as 25-31 January 2027. The 2027 jam-site list (all pages, 193 sites on 2026-12-03) has no Pittsburgh IGDA/CMU site yet (only University of Pittsburgh at Bradford, a different town). No 2027 site to point to yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Open Door Leadership Series",
+      "city": "Portland"
+    },
+    "reason": "The JSON-LD event on 2026-12-03 on roux.northeastern.edu/events/ is \"Roux Institute Partner Open House\", a different event; the other listed events (Venture Forward Rockland Dec 8, virtual info session Dec 9, application workshop Dec 15, Open House Jan 14 2027) are not Open Door Leadership Series either. No new edition listed; record (last_date 2026-10-28, recurring-tbd) holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Pacific NW Software Quality Conference",
+      "city": "Portland"
+    },
+    "reason": "pnsqc.org: \"Portland, Oregon - October 12-14, 2026\", \"The 44th Pacific Northwest Software Quality Conference will be held October 12-14, 2026\", venue \"University Place Hotel & Conference Center, 310 SW Lincoln St, Portland, OR 97201\". Matches last_date 2026-10-12; no 2027 date on the site or in a web search (\"PNSQC 2027 conference dates Portland\"). Venue filled and source moved from dev.events to the organiser's page.",
+    "set": {
+      "venue": "University Place Hotel & Conference Center, 310 SW Lincoln St",
+      "source": "https://pnsqc.org/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maine Blue Economy Week",
+      "city": "Portland"
+    },
+    "reason": "roux.northeastern.edu/event/maine-blue-economy-week/ JSON-LD startDate 2026-09-30, endDate 2026-10-02, \"This event has passed\", matching last_date 2026-09-30. No 2027 edition announced there or in a web search (\"Maine Blue Economy Week\" 2027, which found only 2026 coverage from GMRI, Bigelow and UMaine). recurring-tbd stays correct."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "devopsdays Portland",
+      "city": "Portland"
+    },
+    "reason": "The 2026 page now says \"This is a past event from 2026. Visit the 2027 event page\". devopsdays.org/events/2027-portland-or/welcome/ reads \"devopsdays Portland, OR September 7 - 8, 2027 Portland Smith Memorial Student Union, 1825 SW Broadway, Portland, OR 97201 ... Tuesday, Sep 7, 2027 - Wednesday, Sep 8, 2027\", registration coming soon. The 2026 edition (Sep 8-10) is already last_date 2026-09-08.",
+    "set": {
+      "next_date": "2027-09-07",
+      "next_date_end": "2027-09-08",
+      "status": "upcoming",
+      "url": "https://devopsdays.org/events/2027-portland-or/welcome/",
+      "venue": "Smith Memorial Student Union, 1825 SW Broadway",
+      "source": "https://devopsdays.org/events/2027-portland-or/welcome/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Calagator Portland Tech Calendar",
+      "city": "Portland"
+    },
+    "reason": "calagator.org is live: \"Calagator is a unified calendar for the technology community of Portland, Oregon\", listing in-person events on Dec 3, 5, 7, 8, 9, 12, 14 and 15, 2026. A rolling calendar with no single date, so next_date stays empty."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack@Brown",
+      "city": "Providence"
+    },
+    "reason": "hackatbrown.org: \"Hack@Brown 2027 COMING SOON! FEBRUARY 6-7, 2027 Stay in touch when hacker applications open! Major League Hacking\". Matches record 2027-02-06 to 2027-02-07."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "RIHub Pizza & Pitches",
+      "city": "Providence"
+    },
+    "reason": "rihub.org/event/pizza-pitches/: \"Pizza & Pitches Event Details Date: December 16, 2026 Time: 4:00PM - 6:00PM Location: Innovate Newport Address: 513 Broadway Newport, RI\"; rihub.org/events/ lists \"Dec 16 Pizza & Pitches ... Location: Innovate Newport\". The program page rihub.org/pizza-pitches/ also names the earlier session \"at Innovate Newport on February 18, 2026\" and describes one-on-one investor pitching at tables, \"No stage. No audience\". The record had it at RIHub's Providence office as a monthly showcase; the organiser shows it in Newport, two sessions ten months apart, so city, venue, cadence and description are corrected.",
+    "set": {
+      "city": "Newport",
+      "region": "Rhode Island",
+      "venue": "Innovate Newport, 513 Broadway",
+      "cadence": "rolling",
+      "next_date": "2026-12-16",
+      "next_date_end": "2026-12-16",
+      "status": "upcoming",
+      "url": "https://rihub.org/pizza-pitches/",
+      "source": "https://rihub.org/event/pizza-pitches/",
+      "description": "RIHub's speed-dating style pitch session: early-stage founders pitch for five minutes one-on-one to investors at tables over pizza and get direct feedback on their idea. Not a spectator event; recent sessions have been held at Innovate Newport."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SAINTCON",
+      "city": "Provo"
+    },
+    "reason": "saintcon.org JSON-LD startDate 2026-10-27, endDate 2026-10-30, \"OCT 27-30, 2026\", Utah Valley Convention Center, 220 W Center St, Provo: still the 2026 edition, matching last_date 2026-10-27. No 2027 date on the site or in a web search (\"SAINTCON 2027 dates\"). recurring-tbd stays correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hackfest CTF",
+      "city": "Quebec City"
+    },
+    "reason": "The JSON-LD 2027-10-18..2027-10-21 on hackfest.ca/en/ is \"Hackfest 2027 Trainings\" at Hotel Palace Royal, not the CTF; the conference itself is Hackfest 2027, 2027-10-21 to 2027-10-23 at the Quebec City Convention Centre. The CTF page hackfest.ca/en/ctfs/ says \"The CTFs shown here are from 2026. The 2027 lineup is coming up\" and still shows the 2026 Hackfest CTF Oct 29 6 PM - Oct 30 6 PM (last_date 2026-10-29). The 2027 CTF time is not published, so next_date stays empty rather than guessed from the conference dates."
+  }
+]

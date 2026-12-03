@@ -1,0 +1,22 @@
+[
+  { "action": "add",
+    "reason": "mitaiconference.org (organiser, MIT Alumni Startup Network / MITAS): FAQ 'Will there be an MIT AI Conference in 2027? Yes. The 11th Annual MIT AI Conference will explore the theme Beyond Intelligence: What Matters? Dates and venue will be announced soon'; nav button 'MITAI 2027' links to a 2027 interest form. The 2026 edition: JSON-LD Event startDate 2026-10-17T08:15-07:00, endDate 2026-10-17T19:00, eventAttendanceMode OfflineEventAttendanceMode, location Computer History Museum, 1401 N Shoreline Blvd, Mountain View CA; isAccessibleForFree false; '500+ executives, founders, researchers'. No 2027 date or venue yet, so next_date empty and venue left blank. Not in events.json under any name (only absent; no feed or hand-checked record).",
+    "record": { "name": "MIT AI Conference", "type": "conference", "topics": ["ai", "machine-learning", "startups", "ai-agents"],
+      "city": "Mountain View", "region": "California", "country": "United States", "venue": "",
+      "cadence": "annual", "month": "October", "next_date": "", "next_date_end": "",
+      "last_date": "2026-10-17", "status": "recurring-tbd", "attendance": "500", "cost": "paid",
+      "audience": "AI researchers, engineers, founders, executives, investors",
+      "url": "https://www.mitaiconference.org",
+      "description": "Annual one-day AI conference run by the MIT Alumni Startup Network, with keynotes, panels, workshops, an AI hackathon and live demos; the 2026 edition was held at the Computer History Museum in Mountain View.",
+      "source": "https://www.mitaiconference.org" } },
+  { "action": "add",
+    "reason": "awscommunitydaysoflo.com (organiser, Miami AWS User Group with the West Palm Beach, Orlando and Fort Lauderdale AWS User Groups and AWS Student Builder Group @ FIU): page title 'Miami 2026 Recap & Next Edition Updates', 'Stay informed about the next edition ... Be the first to know the next date and when tickets open'. /miami-2026 JSON-LD: startDate 2026-10-14T09:00-04:00, endDate 2026-10-14T18:00, OfflineEventAttendanceMode, Florida International University, 11200 SW 8th St, Miami FL; isAccessibleForFree true; 'FIU's Graham Center ... first AWS Community Day ever held in the state', 'Attendees 160+'. Next edition announced with no date, so next_date empty; venue blank because the 2026 one was billed as the 'Miami Edition' and the next host city is not stated. Not in events.json except the script-collected 2026 listing (meetup aws-west-palm-beach-user-group, past).",
+    "record": { "name": "AWS Community Day South Florida", "type": "conference", "topics": ["aws", "cloud", "ai", "devops"],
+      "city": "Miami", "region": "Florida", "country": "United States", "venue": "",
+      "cadence": "annual", "month": "October", "next_date": "", "next_date_end": "",
+      "last_date": "2026-10-14", "status": "recurring-tbd", "attendance": "160", "cost": "free",
+      "audience": "AWS builders, cloud engineers, developers, students",
+      "url": "https://awscommunitydaysoflo.com/",
+      "description": "Community-led, free one-day AWS conference organised by South Florida's AWS User Groups, with sessions, hands-on workshops and an AWS GameDay; the first edition was held at Florida International University in Miami.",
+      "source": "https://awscommunitydaysoflo.com/miami-2026" } }
+]

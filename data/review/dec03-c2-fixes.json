@@ -1,0 +1,229 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "New York State Innovation Summit",
+      "city": "Buffalo"
+    },
+    "reason": "nysinnovationsummit.com (FuzeHub) hero now reads 'October 26 & 27, 2027' and 'Turning Stone, Verona, NY' in the same date/venue list, with the countdown timer set to 1824552000 (2027-10-26) and 'Registration Opens Summer 2027'. A separate white-text line still says 'Buffalo, New York', the leftover from the Oct 2026 Buffalo Convention Center edition; the summit rotates host cities (Saratoga 2023, Syracuse Oncenter 2024, Rochester 2025, Buffalo 2026 per FuzeHub releases), so the 2027 edition is in Verona. City, region and venue moved to the 2027 host; last_date 2026-10-27 kept.",
+    "set": {
+      "city": "Verona",
+      "region": "New York",
+      "venue": "Turning Stone",
+      "next_date": "2027-10-26",
+      "next_date_end": "2027-10-27",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "43North Speaker Series",
+      "city": "Buffalo"
+    },
+    "reason": "luma.com/43north calendar is active with in-person Buffalo founder events: 'Hardware & Robotics Happy Hour' 2026-12-15 at Britesmith Brewing, 1250 Niagara St, and 'Data Room Best Practices' 2026-12-17 at 43North, Seneca One. Series record (no held date) still accurate; the JSON-LD date is just the next session."
+  },
+  {
+    "action": "remove",
+    "match": {
+      "name": "43North Finals",
+      "city": "Buffalo"
+    },
+    "reason": "Final edition already held: 43north.org reads 'At 43North Finals on Thursday, October 8th, five new startups earned a $1 million investment and a place in 43North's Year 12 cohort' under a 'The Final Finals' menu item. Empire State Development's release is titled 'Five Winners of Final 43North Startup Competition', and Spectrum News (May 27 2026) and WKBW report the $5M competition ends in 2026 as 43North winds down. No future edition will be held."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ODSC West",
+      "city": "Burlingame"
+    },
+    "reason": "odsc.ai/west/ (returns 520 to a Chrome User-Agent but 200 to a plain 'Mozilla/5.0' one) is titled 'ODSC AI West 2027' but only offers 'Join 2027 waitlist'; its ticket blocks still show the 2026 edition, 'Hyatt Regency, San Francisco | Tue-Wed | Oct 27-28'. No 2027 date published, which matches the record (last_date 2026-10-27, recurring-tbd)."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Product-Led Summit San Francisco",
+      "city": "Burlingame"
+    },
+    "reason": "world.productledalliance.com/location/sanfrancisco: 'September 14 & 15, 2027 Hyatt Regency San Francisco Airport 1333 Old Bayshore Highway Burlingame', with JSON-LD startDate 2027-09-14 and endDate 2027-09-15. Venue and city unchanged; the 2026 edition (Sep 22) stays as last_date.",
+    "set": {
+      "next_date": "2027-09-14",
+      "next_date_end": "2027-09-15",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Code Camp",
+      "city": "Burlington"
+    },
+    "reason": "bostoncodecamp.com blocks every client with a Cloudflare 403 (Chrome UA, plain UA and WebFetch). The record's own source, the organiser's Sessionize page sessionize.com/boston-code-camp-41/, reads 'Boston Code Camp 41 event date 21 Nov 2026 location Burlington, Massachusetts', matching last_date 2026-11-21; sessionize.com/boston-code-camp-42/ is a 404, so no next edition has been announced. Record holds as recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CyberSci Calgary Regional",
+      "city": "Calgary"
+    },
+    "reason": "cybersci.ca: 'That's a wrap on CyberSci Regionals 2026/27! Halifax, Montreal, Ottawa, Toronto, Winnipeg, Calgary, and Vancouver. On November 21...' and 'Winners - CyberSci Calgary Region - November 21, 2026', matching last_date. 'Our Next Event' is the National Finals in Ottawa (June 2027); no next Calgary regional date. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Code To Cloud Summit",
+      "city": "Calgary"
+    },
+    "reason": "codetocloud.io/summit/: 'Summit 2026 - Complete · May 23, 2026 - Calgary, Alberta' (JSON-LD startDate 2026-05-23), then 'Coming 2027 Summit 2027 - Stay Tuned ... Details on Summit 2027 are coming soon', with the call for speakers opening in February 2027. Matches the record (last_date 2026-05-23, recurring-tbd)."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Platform Calgary Community Connect",
+      "city": "Calgary"
+    },
+    "reason": "platformcalgary.com/events still lists 'Community Connect: A monthly networking lunch hosted by Platform Calgary', linking to show.ps/l/fed37a0d (Showpass 'Community Connect 2026 - Platform Calgary'), a multi-date listing at 407 9 Ave SE running 'Starts Thursday Apr 16th, 2026 @ 11:30 AM MT, Ends Tuesday Nov 10th, 2026 @ 1:30 PM MT', with a session on Wednesday, October 7 described. The series is active; last_date moved from 2026-02-19 to the listing's final session, 2026-11-10. No 2027 sessions published yet.",
+    "set": {
+      "last_date": "2026-11-10",
+      "source": "https://www.platformcalgary.com/events"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cambridge Science Festival",
+      "city": "Cambridge"
+    },
+    "reason": "cambridgesciencefestival.org (www host drops the TLS connection for a Chrome UA; served 200 to a plain UA) still reads 'CAMBRIDGE SCIENCE CARNIVAL Returns on Sunday October 4, 2026!', produced by MIT Museum. Matches last_date 2026-10-04; no 2027 date published. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackMIT",
+      "city": "Cambridge"
+    },
+    "reason": "hackmit.org is a Vite shell titled 'HackMIT 2027'; its bundle (assets/index-CtnLsUEq.js) renders 'HackMIT 2027' with the date 'Mid-September' and a notify-me signup. No day or exact date published. Record (last_date 2026-09-19, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Python User Group",
+      "city": "Cambridge"
+    },
+    "reason": "meetup.com/bostonpython (group city Cambridge, 10,200 members) is active: JSON-LD lists in-person 'Python Over Coffee' on 2026-12-06, 12-13 and 12-20 at Caffe Nero, 321 Broadway, Arlington MA (OfflineEventAttendanceMode) plus an online Monday office hour; the past events include a 'Project & Collaboration Night at Maven AGI'. Series record holds; the flagged date is just the next session."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides Charlotte",
+      "city": "Charlotte"
+    },
+    "reason": "bsidesclt.org (modified 2026-12-01) now promotes its December lightning-talk spin-off 'FrostCon 3 - When: December 2 - Where: Booth Playhouse' and calls for sponsors, volunteers and leadership roles; no 2027 BSides Charlotte date posted, and a web search found none. The organiser is active; record (last_date 2026-03-28, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HooHacks",
+      "city": "Charlottesville"
+    },
+    "reason": "hoohacks.io (title 'HooHacks 2027') meta description: 'Virginia's largest hackathon returns to the University of Virginia in 2027 ... Dates and theme to be announced.'; its bundle FAQ: 'When will the dates be announced? We do not have them yet.' No HooHacks entry on the MLH 2027 season listing read today (which ran to early February 2027). Record holds as recurring-tbd."
+  },
+  {
+    "action": "remove",
+    "match": {
+      "name": "Emergence Office Hours",
+      "city": "Charlottetown"
+    },
+    "reason": "Not a recurring in-person series. The only 'Emergence - Office Hours' ever on the PEI BioAlliance calendar is a single 40-minute presentation (peibioalliance.com/event/emergence-office-hours/: 'November 27, 2025 @ 1:00 pm - 1:40 pm', no venue given; its Eventbrite page 1967661928797 says 'Location TBD'). A past-events search for 'emergence' on peibioalliance.com/events returns only that one session, and the calendar's events since then are the Holiday Social (Dec 2025), the Summer Social (Jul 2026) and the Holiday Social (Dec 10 2026). Twelve months with no further session; the record's 'monthly' series is not supported."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Cybersecurity Summit Chicago",
+      "city": "Chicago"
+    },
+    "reason": "The record's URL cyberriskalliance.swoogo.com/Chicago2027 now returns 404. cybersecuritysummit.com/summits/ (CyberRisk Alliance) lists 'In-Person Summit Chicago Apr 27, 2027 | 8:00AM - 6:00PM CDT Hyatt Regency Chicago', linking to cyberriskalliance.swoogo.com/chicago-spring-2027, which reads 'Tuesday, April 27, 2027 8:00 AM - 6:00 PM CDT Hyatt Regency Chicago 151 E Wacker Drive Chicago, IL 60601'. Dates unchanged; URL, source and venue updated.",
+    "set": {
+      "url": "https://cyberriskalliance.swoogo.com/chicago-spring-2027",
+      "source": "https://cyberriskalliance.swoogo.com/chicago-spring-2027",
+      "venue": "Hyatt Regency Chicago, 151 E Wacker Drive"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Uncommon Hacks",
+      "city": "Chicago"
+    },
+    "reason": "uncommonhacks.com still shows 'Hack 24-hour college hackathon May 16 - 17, 2026 University of Chicago', matching last_date 2026-05-16; no 2027 date posted (the MLH 2027 season listing I could read runs only to early February 2027). Record holds as recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "DevOpsDays Chicago",
+      "city": "Chicago"
+    },
+    "reason": "devopsdays.org/events/2027-chicago/welcome/: 'devopsdays Chicago August 10 - 11, 2027 UIC Forum 725 West Roosevelt Road, Chicago, IL 60608 ... Dates Tuesday, Aug 10, 2027 - Wednesday, Aug 11, 2027'. The previous edition, devopsdays.org/events/2025-chicago/welcome/ ('This is a past event from 2025'), was March 18, 2025 (no 2026 Chicago event exists in the list). URL pointed at the generic devopsdays.org/events listing; now the city's own page. Description no longer says 'not yet dated'.",
+    "set": {
+      "url": "https://devopsdays.org/events/2027-chicago/welcome/",
+      "source": "https://devopsdays.org/events/2027-chicago/welcome/",
+      "venue": "UIC Forum, 725 West Roosevelt Road",
+      "next_date": "2027-08-10",
+      "next_date_end": "2027-08-11",
+      "last_date": "2025-03-18",
+      "status": "upcoming",
+      "description": "Chicago's chapter of the DevOpsDays network: two days of talks, ignites and open spaces for development, operations, security and leadership people."
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Chi Hack Night",
+      "city": "Chicago"
+    },
+    "reason": "The record described a weekly hybrid in-person night, but chihacknight.org/events/index.html shows that most Tuesdays are now online only: e.g. #708 Dec 8 'Online', #707 Dec 1 'Online', #705 Nov 10 'Online', and only about one Tuesday a month is 'In-person and Online' (#706 Nov 17, #703 Oct 20, #700 Sep 22, #696 Aug 25, #692 Jul 28 ...). The homepage says 'Join us remotely every Tuesday'. The next in-person night is #709, chihacknight.org/events/2026/12/15/govbot: 'Tuesday, December 15, 2026 i.c.stars 750 N Orleans Suite 500 (5th floor) Chicago ... This event will be in person, but you can also tune in via livestream.' Cadence, venue and description changed so nobody turns up on an online-only Tuesday; next_date set to the Dec 15 in-person night, last_date to the Nov 17 one.",
+    "set": {
+      "cadence": "monthly",
+      "venue": "Varies, host offices in Chicago",
+      "next_date": "2026-12-15",
+      "next_date_end": "2026-12-15",
+      "last_date": "2026-11-17",
+      "status": "upcoming",
+      "source": "https://chihacknight.org/events/index.html",
+      "description": "Chicago's civic tech hack night for designers, researchers, data journalists, policy people and developers using data and technology to improve the city. It meets online every Tuesday; about once a month the session is held in person at a host office in Chicago, with a livestream. Free, no coding required."
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Cincy AI Week",
+      "city": "Cincinnati"
+    },
+    "reason": "joinaiweek.com/cincy (ETA): 'Cincy AI Week 2027 ... June 8 to 10, 2027 Cincinnati · Venue coming soon', day list 'Day 1 Jun 8 Day 2 Jun 9 Day 3 Jun 10' with 'Community Day Tuesday, June 8'; JSON-LD startDate 2027-06-08, endDate 2027-06-10, location Cincinnati, OH. The 2026 edition (June 9 to 11, 2026) stays as last_date. Venue cleared because Union Hall was the 2026 venue and the 2027 one is not yet named.",
+    "set": {
+      "next_date": "2027-06-08",
+      "next_date_end": "2027-06-10",
+      "status": "upcoming",
+      "venue": ""
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Capture Ohio: OCRI Statewide CTF",
+      "city": "Cincinnati"
+    },
+    "reason": "uc.edu/news/articles/2026/02/ocri-ctf.html (University of Cincinnati / Ohio Cyber Range Institute) still describes the event with JSON-LD startDate '2026-04-11 11:00-0400', matching last_date; the page change is in related-article links. A web search found no 2027 Capture Ohio date. Record holds as recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "CUhackit",
+      "city": "Clemson"
+    },
+    "reason": "Organiser's own page now confirms the MLH-sourced dates: cuhack.it (title 'CUhackit 2027', MLH 2027 trust badge) renders 'location -> clemson university' and 'date -> february 20th and 21st' from its bundle (assets/index-zbuwORxB.js), the same days the record took from MLH (2027-02-20 to 02-21). Dates unchanged; source moved from the MLH listing to the organiser's site.",
+    "set": {
+      "source": "https://cuhack.it/"
+    }
+  }
+]

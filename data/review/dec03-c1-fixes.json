@@ -1,0 +1,223 @@
+[
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Blastoff Rails",
+   "city": "Albuquerque"
+  },
+  "reason": "Read 2026-12-03 with fetch-page (200; the step-1 read failure did not recur). blastoffrails.com: 'Blastoff Rails June 10 - 11, 2027 Get Tickets', script 'June 10-11, 2027'. The holding page names no city; the Rails Foundation listing rubyonrails.org/events reads 'Albuquerque, New Mexico / Blastoff Rails / June 10–11, 2027 / www.blastoffrails.com'. Record (next 2027-06-10..11, last 2026-06-11, Albuquerque, in person) matches; same finding as dec01-c1."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "HackUMass",
+   "city": "Amherst"
+  },
+  "reason": "hackumass.com (200): 'HackUMass XIV ... This hackathon has concluded, but stay tuned for HackUMass XV next year!', 'Nov 13–15 | 36 Hours | Amherst, MA', schedule Friday November 13 check-in at Campus Center Auditorium, hacking in the Integrative Learning Center. MLH 2027 season (mlh.com/seasons/2027/events) lists HackUMass 'ended', 2026-11-13..15, Amherst MA, In Person. last_date 2026-11-13 is right; HackUMass XV has no date yet, so the record stays recurring-tbd."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "The AI Pivot Conference",
+   "city": "Anaheim"
+  },
+  "reason": "theaipivot.ai (redirects to /home.aspx, 1105 Media) now shows only 'Check back for more information on the next AI Pivot Conference', so the event continues but no next date is published. The 2026 edition page esj.com/ecg/theaipivot/events/anaheim-2026/information/venue.aspx (200): 'September 25, 2026 Anaheim, CA', 'takes place at the JW Marriott Anaheim Resort, 1775 S Clementine St Anaheim, CA 92802'. last_date 2026-09-25 and venue match; in person. Nothing to change."
+ },
+ {
+  "action": "update",
+  "match": {
+   "name": "STARWEST",
+   "city": "Anaheim"
+  },
+  "reason": "starwest.techwell.com now redirects to starwestconf.com (TechWell/Coveros, 200). Title 'STARWEST Software Testing Conference | September 19–24, 2027 | Anaheim, CA & Virtual'; body 'STARWEST 2027 September 19 – 24, 2027 | #starwest Anaheim, CA + Online', 'Registration will be open in the spring!'; venue section 'STARWEST 2027 will be returning to the Disneyland® Hotel in Anaheim, California'. In person with an online option. Elapsed edition already held as last_date 2026-09-20, so nothing rolls over. Url and source moved from the dev.events listing / old redirecting host to the organiser's current domain.",
+  "set": {
+   "next_date": "2027-09-19",
+   "next_date_end": "2027-09-24",
+   "status": "upcoming",
+   "venue": "Disneyland Hotel",
+   "url": "https://starwestconf.com/",
+   "source": "https://starwestconf.com/"
+  }
+ },
+ {
+  "action": "update",
+  "match": {
+   "name": "Techstars Startup Weekend Anchorage",
+   "city": "Anchorage"
+  },
+  "reason": "The record's url is Techstars' generic Startup Weekend page (no Anchorage listing) and it held no edition at all. The most recent Anchorage edition I can confirm is on the organiser's own ticket page, eventbrite.com/e/techstars-startup-weekend-alaska-tourism-september-2025-tickets-1432642324759 (by Alaska Version 3): 'Techstars Startup Weekend - Alaska Tourism September 2025 ... Pioneer School House Anchorage, AK Friday, September 5-Sunday, September 7, 2025', JSON-LD startDate 2025-09-05T17:30-08:00; the partner post aksbdc.org/2025/08/techstars-startup-weekend-alaska-tourism-september-2025/ gives the same dates and venue. No Anchorage edition for 2026 found (web searches for 'Startup Weekend Anchorage 2026' and AKV3 2026 turned up only a Seward, AK listing on an aggregator for Oct 2-4 2026, not adopted). last_date, month and source set from the 2025 page; next stays empty.",
+  "set": {
+   "last_date": "2025-09-05",
+   "month": "September",
+   "source": "https://www.eventbrite.com/e/techstars-startup-weekend-alaska-tourism-september-2025-tickets-1432642324759"
+  }
+ },
+ {
+  "action": "update",
+  "match": {
+   "name": "GDG Ann Arbor",
+   "city": "Ann Arbor"
+  },
+  "reason": "gdg.community.dev/gdg-ann-arbor/ (200, 655 members) lists upcoming in-person sessions on 3 Dec 2026 (Replit Missions, today) and 14 Dec 2026 'Antigravity Live + Show and Tell', and past 24 Nov 2026 'Hacktober Redux: Open-weight models'. The chapter's Meetup pages confirm: meetup.com/gdg-a2/events/317522391/ JSON-LD 2026-12-14T18:00-05:00, 'Ann Arbor District Library: Downtown 343 South 5th Avenue', 3rd Floor Community Room 2; meetup.com/gdg-a2/events/317447826/ 2026-11-24T17:30-05:00 at Cahoots Coworking, 206 East Huron Street. Series is active and in person. next set to Dec 14 rather than today's Dec 3 session so it does not elapse at once; last_date set to the Nov 24 session.",
+  "set": {
+   "next_date": "2026-12-14",
+   "next_date_end": "2026-12-14",
+   "last_date": "2026-11-24",
+   "status": "upcoming"
+  }
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "HackUTA",
+   "city": "Arlington"
+  },
+  "reason": "hackuta.com -> www.hackuta.com (200 on 2026-12-03; step 1's read failure did not recur): 'HackUTA 2026 November 14–15, 2026 · UT Arlington, Arlington, Texas. A 24-hour hackathon for college students 18+.' MLH 2027 season lists HackUTA 'ended' 2026-11-14..15, Arlington, Texas. last_date 2026-11-14, venue and in-person all match; no 2027 edition announced."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "TAG Chairs' Gala",
+   "city": "Atlanta"
+  },
+  "reason": "tagonline.org is behind a Cloudflare challenge for curl (403 'Just a moment...'); read through WebFetch: the page gives 'Thursday, November 19, 2026' at 'Hotel Phoenix Atlanta | 5:30 PM – 10:00 PM' and says 'The next TAG Chairs' Gala will continue this tradition' with no 2027 date. last_date 2026-11-19 and venue match; no next edition dated."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "HashiConf",
+   "city": "Atlanta"
+  },
+  "reason": "hashicorp.com is behind a Vercel checkpoint for curl (429); read through WebFetch. The page is now the 'HashiConf at IBM TechXchange 2026' recap ('Thank you for joining HashiConf at IBM TechXchange', session replays, IBM press release dated 2026-10-27), consistent with last_date 2026-10-26 in Atlanta. It also carries 'Save the date: TechXchange 2027 November 8-11 | Atlanta, GA' (same line on ibm.com/community/ibm-techxchange-conference/), but that names TechXchange, not HashiConf, so I did not adopt it as HashiConf's next date. Record stays recurring-tbd; re-check when a HashiConf 2027 is named."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "HackGT",
+   "city": "Atlanta"
+  },
+  "reason": "hack.gt is a React shell (title 'HackGT 13'); its bundle hack.gt/assets/index-NUR18dE1.js reads 'HackGT is Georgia Tech's largest hackathon and will run from September 25th to September 27th, 2026 at the Klaus Center for Advanced Computing at Georgia Tech in Atlanta!' with a Friday September 25 schedule (check-in outside Ferst Center, Klaus Atrium). last_date 2026-09-25, venue and in-person match; no HackGT 14 date published."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "HackTX",
+   "city": "Austin"
+  },
+  "reason": "hacktx.com is a React shell ('HackTX 26 — Freetail Hackers'); bundle hacktx.com/assets/index-BIe85JXN.js: 'HackTX 26 starts at 8am on October 24, 2026 and ends at 5pm on October 25, 2026' and 'HackTX 26 will take place on the University of Texas at Austin campus! ... fully in-person'. last_date 2026-10-24 and venue match; no 2027 date published."
+ },
+ {
+  "action": "update",
+  "match": {
+   "name": "Lone Star Cyber Summit",
+   "city": "Austin"
+  },
+  "reason": "lonestar.cyberseries.io (200): hero 'September 28th – 29th, 2027 Austin, Texas', 'the 3rd Edition of the Lone Star Cyber Summit ... is returning to Austin on September 28th – 29th 2027'; /overview/ 'Event Details September 28th – 29th, 2027 // Austin, Texas'. /venue/ says 'Details on the venue of Lone Star Cyber Summit will be provided here soon', so the 2026 hotel is cleared rather than carried forward. The 2026 edition is already held as last_date 2026-10-20. Month moves from October to September to match the 2027 dates.",
+  "set": {
+   "next_date": "2027-09-28",
+   "next_date_end": "2027-09-29",
+   "status": "upcoming",
+   "month": "September",
+   "venue": ""
+  }
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Texas Game Jam",
+   "city": "Austin"
+  },
+  "reason": "itch.io/jam/texas-game-jam-2026 (Hosted by EGaDS!): 'This jam is now over. It ran from 2026-09-26 01:00:00 to 2026-09-28 02:00:00', 'Attend kickoff on Friday September 25th', hybrid with on-campus participation at UT Austin, 'You DO NOT have to be a UT student to participate'. last_date 2026-09-25 matches. itch.io/jam/texas-game-jam-2027 is 404, so no next edition yet. The page change is the jam closing and results posting."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Startup425 Eastside Summit",
+   "city": "Bellevue"
+  },
+  "reason": "Last edition confirmed on the organiser's Luma page luma.com/dftosyqq: 'Startup425 Eastside Summit 3 (Seattle Tech Week)', Bellevue City Hall, 450 110th Ave NE, JSON-LD 2026-07-29T13:00-07:00..16:30, past event. startup425.org (200) now lists only December 2026 coworking days, Accelerator Demo Day and a Renton workshop; no 2027 summit announced. Record (last 2026-07-29, Bellevue City Hall, recurring-tbd) holds."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "SecureWorld Twin Cities",
+   "city": "Bloomington"
+  },
+  "reason": "secureworld.io/events/twin-cities-mn-2026 (200) meta description: 'November 19, 2026, at JW Marriott Minneapolis' (the Mall of America hotel in Bloomington), matching last_date and venue. /events/twin-cities-mn-2027 is 404 and the secureworld.io/events schedule lists 2027 regionals only through Phoenix June 9 2027, with no Twin Cities date yet. Nothing to change."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Luddy Hackathon",
+   "city": "Bloomington"
+  },
+  "reason": "luddy.iu.edu/student-experience/academic-events/hackathon.html (200) still describes the 2026 edition: 'Join us April 17-18th for the fifth annual Luddy Hackathon', 'Where: Luddy Hall', schedule 'April 17th, 2026'. last_date 2026-04-17 and venue match. No 2027 date on the page, and Luddy is not in MLH's 2027 season list, so the record stays recurring-tbd."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Boise Code Camp",
+   "city": "Boise"
+  },
+  "reason": "boisecodecamp.com is a JS shell (step 1 saw no text); its bundle /assets/index-ggNff4SJ.js reads fullDate 'Saturday, May 2, 2026', venue 'CWI Pintail Building / ADA Campus', address '1360 S. Eagle Flight Way, Boise, ID 83709', appLink boise-code-camp-2026.sessionize.com. last_date 2026-05-02 and venue match; no 2027 date published."
+ },
+ {
+  "action": "update",
+  "match": {
+   "name": "ODSC East",
+   "city": "Boston"
+  },
+  "reason": "odsc.ai and odsc.com return Cloudflare 520 (origin down) to every client today, hence the flag. The organiser's own Meetup event (hosted by ODSC AI Boston) meetup.com/open-data-odsc/events/317595098/ 'ODSC AI East 2027': JSON-LD 2027-05-10T09:00-04:00 to 2027-05-12T17:00-04:00, 'Thomas M. Menino Convention & Exhibition Center 415 Summer St, Boston, MA 02210'. ODSC's blog opendatascience.com/odsc-ai-east-2027-boston-conference-guide/ (via WebFetch): 'scheduled for May 10–12 in Boston, Massachusetts'. Dates match the record. 415 Summer St is the building recorded as Boston Convention & Exhibition Center; venue updated to the name the organiser now uses. last_date 2026-04-28 confirmed by ODSC's Eventbrite page (JSON-LD 2026-04-28..30).",
+  "set": {
+   "venue": "Thomas M. Menino Convention & Exhibition Center, 415 Summer St"
+  }
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Tech Week Boston",
+   "city": "Boston"
+  },
+  "reason": "tech-week.com is behind a Vercel checkpoint (429) for non-browser clients, hence the flag. a16z's host portal hosts.tech-week.com (200): 'Tech Week countdowns Boston APRIL 26 – MAY 2, 2027 Upcoming ... Submission deadline: March 9, 5 PM ET', and city picker 'BOS Boston Apr 26 – May 2'. Record next 2027-04-26..05-02 matches."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Boston Globe Tech Innovation Summit",
+   "city": "Boston"
+  },
+  "reason": "events.bostonglobe.com returns 403 to curl and WebFetch alike (globe.com/techsummit redirects there), hence the flag. Boston Globe Media's own release bostonglobemedia.com/tech-innovation-summit/ (200, published 2026-06-04): 'Register for June 9 event at globe.com/techsummit', with the Tech Power Players 50 announced Tuesday June 9. The search snippet of events.bostonglobe.com/2026/tech-innovation gives 'June 9, 2026 ... The State Room, 60 State St., 33rd Floor'. last_date 2026-06-09 and venue match. Web search found no 2027 edition announced."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Boston Game Dev Global Game Jam",
+   "city": "Boston"
+  },
+  "reason": "globalgamejam.org/jam-sites/2026/boston-game-dev-ggj (200 via curl; Cloudflare challenge only to fetch-page): The NonProfit Center, 89 South Street Boston MA 02111, 'Jam Site Type In-Person Only', Jam Year 2026. GGJ 2027 runs 25-31 January 2027 (globalgamejam.org header; jammer registration opened 1 Dec 2026), but /jam-sites/2027/boston-game-dev-ggj is 404 and the 2027 jam-site list carries no Boston Game Dev site yet; bostongamedev.org mentions no 2027 jam. Record (last 2026-01-30, recurring-tbd) holds; no 2027 date until the site registers."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Boston TechJam",
+   "city": "Boston"
+  },
+  "reason": "mtlc.co drops the TLS connection for curl on this machine (schannel 'server closed abruptly'), which is likely why step 1 could not read it; read through WebFetch: 'TechJam was an annual event that featured the hottest companies, live music, delicious food, & attracted thousands of attendees' and 'Stay tuned for updates on TechJam's return – we can't wait to bring the excitement back!' with no date. Web search found no 2024-2027 edition. The record already says it was last held September 2023 and awaits a return; nothing to change. Note: dormant three years; a curator may want to mark it discontinued if MassTLC never brings it back."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "BSides Boulder",
+   "city": "Boulder"
+  },
+  "reason": "bsidesboulder.org (200): 'BSides Boulder 2026 Date: June 13th, 2026 Location: Wolf Law Building, 2450 Kittredge Loop Dr, Boulder, CO 80305 ... That's a wrap for 2026, see you next year!' last_date 2026-06-13 and venue match; the organiser promises a 2027 edition without a date."
+ },
+ {
+  "action": "resolve",
+  "match": {
+   "name": "Boulder Startup Week",
+   "city": "Boulder"
+  },
+  "reason": "boulderstartupweek.com (200): title 'Boulder Startup Week 2026 | May 4-8 | Free Conference for Entrepreneurs'; bundle /assets/index-DIB7NDdp.js 'May 4–8, 2026', 'Sessions hosted at iconic downtown Boulder venues'. last_date 2026-05-04 matches; no 2027 dates published yet."
+ }
+]

@@ -1,0 +1,224 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CAST",
+      "city": "Cocoa Beach"
+    },
+    "reason": "associationforsoftwaretesting.org drops our TLS connections (curl and Node: 'server closed abruptly'), and through WebFetch its /conference/ and /conference/cast-2026/ pages render no dates ('Check Out This Year's Event!' with no link, no 2027 mention). The organiser's own Sessionize call-for-speakers page (sessionize.com/association-for-software-testing-cast) reads 'Association for Software Testing - CAST 2026 event starts 3 Aug 2026 event ends 5 Aug 2026 location Cocoa Beach, Florida, United States website associationforsoftwaretesting.org/conference/cast-2026/'. A Qase blog recap says AST 'hosted its annual conference, CAST, in Cocoa Beach, Florida last week' with the author attending in person as a speaker. Matches last_date 2026-08-03; a search for CAST 2027 found nothing, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Midwest Tech Conference",
+      "city": "Columbia"
+    },
+    "reason": "mwtc.io (200): 'A tech conference for the people October 7th, 2026 8am to 5pm Stoney Creek Inn, Columbia, MO ... $10 Free for students', footer '© 2025 - 2026'. Matches last_date 2026-10-07 and venue; no 2027 date published, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TigerHacks",
+      "city": "Columbia"
+    },
+    "reason": "tigerhacks.dev is a JS shell titled 'TigerHacks 2026'; its bundle (static/js/main.352120b3.js) counts down to 2026-09-25. MLH 2027 season lists TigerHacks Sep 25-27 2026, Columbia, Missouri, In Person, ended, website tigerhacks.dev. Matches last_date 2026-09-25; no 2027 edition on the organiser's site or on MLH's 2027 season (all pages read), recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides CMH",
+      "city": "Columbus"
+    },
+    "reason": "bsidescolumbus.com still reads 'BSides Columbus Conference | November 4 - 6, 2026 ... a premier cybersecurity conference in Columbus, Ohio' and 'CFP for BSides Columbus is closed'. Matches last_date 2026-11-04; that edition has passed and no 2027 date is published, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "DataConnect Conference",
+      "city": "Columbus"
+    },
+    "reason": "dataconnectconf.com home: 'Columbus, Ohio | August 12 & 13, 2027' and 'Get your Round 1 Tickets for 2027'. /dataconnect/logistics: 'DataConnect Conference 2027 Logistics ... a two-day event on August 12 & 13, 2027. The Ohioan Hotel & Event Center 100 Green Meadows Dr S, Lewis Center, OH 43035' and FAQ 'DataConnect Conference will be located in Columbus, Ohio at The Ohioan Hotel & Event Center'. /dataconnect/register sells an in-person Conference Pass for those dates (a virtual pass exists too). The 2026 edition (Oct 29-30, 2026, still the page header) stays as last_date. The 2027 edition moves to August, so month changes; the venue is in the Lewis Center suburb, named so nobody goes downtown.",
+    "set": {
+      "next_date": "2027-08-12",
+      "next_date_end": "2027-08-13",
+      "status": "upcoming",
+      "month": "August",
+      "venue": "The Ohioan Hotel & Event Center, 100 Green Meadows Dr S, Lewis Center"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackOHI/O",
+      "city": "Columbus"
+    },
+    "reason": "hack.osu.edu/2026 'HackOHI/O 2026 ... OCTOBER 24–25, 2026'; hack.osu.edu home lists 'HackOHI/O Software Focused Innovation October 24 - 25, 2026' as the featured event. Matches last_date 2026-10-24; no 2027 date on the OHI/O site, and HackOHI/O is not on MLH's 2027 season (all pages read). recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Central Ohio InfoSec Summit",
+      "city": "Columbus"
+    },
+    "reason": "infosecsummit.com redirects to its own archived event page: 'Archived Event - 2026 Central Ohio InfoSec Summit June 8, 2026 – June 10, 2026 Hilton Columbus Downtown ... Interested in attending our upcoming events?'. Matches last_date 2026-06-08 and venue. A search for a 2027 edition found none (only 2024-2026 sponsor listings), so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MakeOHI/O",
+      "city": "Columbus"
+    },
+    "reason": "hack.osu.edu/make/ is a meta-refresh to /make/2026 (why it could not be read). /make/2026: 'The Ohio State University's annual makeathon. In-person @ Physics Research Building and online March 7 – 8, 2026'; hack.osu.edu home lists 'MakeOHI/O Hardware Focused Marathon March 7-8, 2026'. Matches last_date 2026-03-07 and venue; no 2027 date on the OHI/O site and not on MLH's 2027 season (all pages read). The /make/ URL is kept because it redirects to the current year."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack AI",
+      "city": "Columbus"
+    },
+    "reason": "hack.osu.edu/about-hack-ai/: 'This event has passed ... HackAI is a 2-day hackathon ... The event will be held in Fontana Labs'; hack.osu.edu home lists 'Hack AI ... Date February 21-22nd 2026'. Matches last_date 2026-02-21; no 2027 date on the OHI/O site and not on MLH's 2027 season. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Miami",
+      "city": "Coral Gables"
+    },
+    "reason": "sans.org's own event brochure (assets.contentstack.io .../Event_Brochure_Miami_2026.pdf, linking www.sans.org/miami-2026): 'October 26-31, 2026 Coral Gables, FL or Live Online (ET) ... Attend In-Person in Miami'. Matches last_date 2026-10-26; the miami-2026 page now 404s because the event has passed, and there is no miami-2027 page (404) or 2027 Miami listing, so recurring-tbd holds. The brochure does not name the hotel, so the held venue was not re-confirmed."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack Cupertino",
+      "city": "Cupertino"
+    },
+    "reason": "cupertino.gov returns 403 (Akamai) to curl; read via WebFetch: 'April 10 to April 11 2027', 'Quinlan Community Center (10185 North Stelling Road, Cupertino, CA 95014)', 'Registration will begin in February', with an overnight lock-in at the venue. Matches next_date 2027-04-10 to 2027-04-11, venue and in-person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Health Wildcatters Pitch Day",
+      "city": "Dallas"
+    },
+    "reason": "healthwildcatters.com/pitch-day only shows 'PITCH DAY 2026'; healthwildcatters.com/events lists 'Health Wildcatters Pitch Day Thursday, November 12, 2026 3:30 PM 8:00 PM Health Wildcatters' with two in-person pitch sessions and a networking reception (address 3000 Pegasus Park Drive in the footer). Matches last_date 2026-11-12 and venue; no 2027 date published, recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AI Tinkerers Dallas-Fort Worth",
+      "city": "Dallas"
+    },
+    "reason": "dallas-fort-worth.aitinkerers.org JSON-LD: 'AI Tinkerers X Walmart Dallas-Fort Worth: December Demo Night' 2026-12-02T18:30-06:00, OfflineEventAttendanceMode, 'Private venue', 2501 Coit Road, Plano TX. It ran yesterday, so it becomes last_date (was 2026-11-05). No later event is listed, so recurring-tbd holds. The same JSON-LD shows the venue moving each time (Dallas 9850 N Central Expwy in Nov, Plano libraries, Frisco, Richardson), so the venue no longer names a single site.",
+    "set": {
+      "last_date": "2026-12-02",
+      "venue": "Varies across Dallas-Fort Worth; address sent to accepted attendees"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Venture Dallas",
+      "city": "Dallas"
+    },
+    "reason": "venturedallas.org: '2026 Event 2026 Annual Conference October 22nd The Region's Largest Venture Capital and Technology Event'. Matches last_date 2026-10-22; nothing yet for 2027, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Techstars Startup Weekend Dayton",
+      "city": "Dayton"
+    },
+    "reason": "launchdayton.com/events/techstarsdyt/: 'Mark your calendars for the next Techstars Startup Weekend, November 6–8, 2026!'. Matches last_date 2026-11-06; that edition has passed and no 2027 date is published, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Launch Dayton Startup Week",
+      "city": "Dayton"
+    },
+    "reason": "launchdayton.com/events/startup-week/ (Cloudflare challenge to fetch-page, 200 to plain curl): 'The 2026 conference will take place from September 15–17 at The Hub Powered by PNC ... enter the conference through the Main Street entrance at 31 S. Main St', countdown 09/15/2026. Matches last_date 2026-09-15 and venue; no 2027 date, recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Ohio Information Security Conference",
+      "city": "Dayton"
+    },
+    "reason": "technologyfirst.wildapricot.org/Ohio-Information-Security-Conference: 'OISC 27: Think faster. defend smarter. Sinclair Conference Center | March 10, 2027' and 'At the 2027 Ohio Information Security Conference (OISC)...', keynote named, call for presentations open Nov 11 - Dec 11. One-day event, same venue as held. last_date 2026-03-11 stays.",
+    "set": {
+      "next_date": "2027-03-10",
+      "next_date_end": "2027-03-10",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Hack Dearborn",
+      "city": "Dearborn"
+    },
+    "reason": "hackdearborn.org now serves a Namecheap parking page: 'Domain registration has expired ... Renew this domain' (registry RDAP shows the record last changed 2026-11-29). The organiser, GDG on Campus University of Michigan-Dearborn, lists 'Hack Dearborn 5' on gdg.community.dev with JSON-LD 2026-10-03 to 2026-10-04 at the University Center, 4901 Evergreen Road, Dearborn; MLH's 2027 season lists 'Hack Dearborn 5: Conjure Reality' Oct 3-4 2026, Dearborn, In Person, ended. Matches last_date 2026-10-03 and venue; no 2027 edition announced. The url moves to the organiser's chapter page so the link no longer lands on a parked domain.",
+    "set": {
+      "url": "https://gdg.community.dev/gdg-on-campus-university-of-michigan-dearborn-dearborn-united-states/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SC Conference (Supercomputing)",
+      "city": "Denver"
+    },
+    "reason": "sc27.supercomputing.org/all-dates-deadlines/: 'Program Sunday–Friday 14–19 November 2027 Exhibits Tuesday–Thursday 16–18 November 2027'; home page: 'Host City Explore our host city, Denver' and 'CONFERENCE VENUE The Colorado Convention Center'. Matches next_date 2027-11-14 to 2027-11-19 and venue; the home page simply carries no date, which is what step 1 saw."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "SANS AI Cybersecurity Summit",
+      "city": "Denver"
+    },
+    "reason": "sans.org/cyber-security-training-events/ai-summit-spring-2027 (the record's source): title 'SANS AI Cybersecurity Summit Spring 2027', 'Summit: April 27-28 | Training: April 21...', countdown to 2027-04-27T08:00-06:00, location '1701 California Street, Denver, CO' (Hilton Denver City Center) & Virtual. Matches next_date 2027-04-27 to 2027-04-28 and venue. The url pointed at SANS's generic events listing, which does not show this event; it now points at the event's own page.",
+    "set": {
+      "url": "https://www.sans.org/cyber-security-training-events/ai-summit-spring-2027"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides Denver",
+      "city": "Denver"
+    },
+    "reason": "bsidesden.org: 'BSides Denver 2026 Conference Fri, Sep 11 | Void Studios', CFP closed, live streams of the 2026 tracks posted. Matches last_date 2026-09-11 (a Friday); no 2027 date yet, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Mile High Dreamin'",
+      "city": "Denver"
+    },
+    "reason": "milehighdreamin.com is a Salesforce LWR site (HTML text only 'Welcome to LWC Communities!'). Its home view bundle (/webruntime/view/ac9284c9.../home_view) carries 'August 26-27 - Mile High Dreamin' 2026', heading 'Denver, Colorado', and 'Thanks to everyone who helped make the 2026 conference an amazing success!'. Matches last_date 2026-08-26; no 2027 date, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "OWASP SnowFROC",
+      "city": "Denver"
+    },
+    "reason": "snowfroc.com is a JS shell titled 'SNOWFROC '26'; its bundle (assets/index-Ddh16oDn.js) gives April 16, 2026 and April 17, 2026, and 'Watch for SnowFROC 2027 — see you next year in the Rockies' / 'Be the first to hear about SnowFROC 2027 dates'. Matches last_date 2026-04-16; no 2027 date, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Fuse Des Moines",
+      "city": "Des Moines"
+    },
+    "reason": "techfusedsm.com is a JS shell; its bundle (assets/index-DfRwjIx-.js) gives 'Date: October 21–22, 2027', 'Address: 833 5th Ave, Des Moines, IA 50309', venue 'Community Choice Convention Center', and the past edition October 15–16, 2026. Matches next_date 2027-10-21 to 2027-10-22, last_date 2026-10-15 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Iowa Code Camp",
+      "city": "Des Moines"
+    },
+    "reason": "iowacodecamp.com (200): 'Iowa Code Camp November 7, 2026 Ankeny, IA', '©2026'. Matches last_date 2026-11-07 and the Ankeny venue held; no next date published, recurring-tbd holds."
+  }
+]

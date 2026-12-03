@@ -1,0 +1,133 @@
+{
+  "pass": "dec03-r1",
+  "date": "2026-12-03",
+  "returning": [
+    {
+      "name": "DataWeek 2025",
+      "verdict": "exists",
+      "reason": "dataweek.co still shows Sept 1-3 2026 Santa Clara but carries 'DataWeek is now part of Data Engineering World at DeveloperWeek 2027. Redirecting in 5...' and its script redirects to developerweek.com/data-engineering-world/. Covered by the hand-checked 'DeveloperWeek' (Santa Clara, next 2027-02-09 to 02-11; developerweek.com JSON-LD agrees)."
+    },
+    {
+      "name": "Hacks 2025",
+      "verdict": "exists",
+      "reason": "cgu-hacks.devpost.com is 'Hacks 2025', Nov 15 2025, Claremont, Claremont Graduate University: the 2025 edition of the hand-checked 'CGU Hacks' (Claremont, last_date 2026-11-13, research.cgu.edu/hackathon/)."
+    },
+    {
+      "name": "/dev/mtl 2025",
+      "verdict": "added",
+      "reason": "dev-mtl.ca bundle: '/dev/mtl 2026', 'November 27 · Concordia University Conference Centre', 'Thank you for a great 2026! We're doing it again in 2027.' Added '/dev/mtl', Montreal, recurring-tbd, last_date 2026-11-27."
+    },
+    {
+      "name": "ozge test",
+      "verdict": "rejected",
+      "reason": "Not an event: ozge-test.devpost.com is titled 'ozge test: Test registration flow', with $0 test prizes, 3 participants and the judge 'ozge tpm'. A Devpost test page."
+    },
+    {
+      "name": "MYHack: ISNA 2026 ",
+      "verdict": "exists",
+      "reason": "The Mafiq Foundation's MY Hackathon programme: mafiq.org lists 'MY Hackathon 2026' twice, on Jul 25-26 at the Islamic Center of Maryland, Gaithersburg and on Sep 5-6 at the ISNA Convention, Huntington Place, Detroit (the Devpost myhack-isna event). The series is held as the hand-checked 'MY Hackathon' (Gaithersburg, last_date 2026-07-25). The ISNA session follows the convention's host city, and no 2027 ISNA session is posted."
+    },
+    {
+      "name": "MAC-athon",
+      "verdict": "rejected",
+      "reason": "Closed to two institutions: pitt-macathon.devpost.com eligibility reads 'Who can participate: Pitt and CCAC students ... College students only'. A one-day beginner hackathon by the Minority Association in Computing @ Pitt (Sep 12 2026)."
+    },
+    {
+      "name": "2026 Forth Roadmap Conference",
+      "verdict": "added",
+      "reason": "roadmapforth.org: 'Long Beach, CA | September 7-9, 2027'. The 2026 edition (Sep 13-15) was at the Seattle Convention Center Summit per roadmapforth.org/2026/home, not in Washington DC. Added 'Forth Roadmap Conference', Long Beach, next 2027-09-07 to 09-09, last_date 2026-09-13."
+    },
+    {
+      "name": "Pivot Hack",
+      "verdict": "rejected",
+      "reason": "One-off Devpost-only event: pivot-hack.devpost.com is a 12-hour students-only hackathon (Sep 13 2026, Kitchener, 37 participants, $40 CAD in cash prizes) with no organiser named, no organiser site (only a Discord invite) and nothing found by web search ('\"Pivot Hack\" Kitchener hackathon 2026'). No series to follow."
+    },
+    {
+      "name": "Disney Data & Analytics Conference (DDAC)",
+      "verdict": "added",
+      "reason": "disneydataconference.com/register: 'DDAC 2027 is taking place July 26 - 28, 2027 at Disney's Coronado Springs Resort'. 2026 ran Sep 14-16 at the same resort. Added 'Disney Data & Analytics Conference', Orlando, upcoming."
+    },
+    {
+      "name": "DC State of the Stack 2026",
+      "verdict": "added",
+      "reason": "dcstateofthestack.org/2026/: Sep 16-17 2026, American Red Cross, 1730 E St NW, Washington DC (formerly DevOpsDays DC). No 2027 date. Added 'DC State of the Stack', recurring-tbd, last_date 2026-09-16."
+    },
+    {
+      "name": "Podcast Movement New York City",
+      "verdict": "rejected",
+      "reason": "Not a tech event: podcastmovement.com is a podcasting industry conference for creators, networks and advertisers ('PODCAST MOVEMENT 2027 Returning in 2027 New York City', no date; Evolutions March 2027 Austin). Judged outside a tech-event directory. If podcasting is wanted (PodCamp Toronto is held), it can be added as recurring-tbd, New York."
+    },
+    {
+      "name": "Health in Climate 2026 NYC Hackathon",
+      "verdict": "added",
+      "reason": "healthinclimate.ai: Climate x Health AI Hackathon, Sep 19-20 2026 at Cornell Tech during Climate Week NYC, after the inaugural NYC edition of Sep 20-21 2025. No NYC 2027 date. Added 'Health in Climate AI Hackathon', New York, recurring-tbd, last_date 2026-09-19."
+    },
+    {
+      "name": "Targeting Quality 2026",
+      "verdict": "added",
+      "reason": "targetingquality.ca redirects to kwsqa.org/conference/: Targeting Quality 2026, Sep 21-22 2026, Cambridge Hotel & Conference Centre. No 2027 date. Added 'Targeting Quality', Cambridge ON, recurring-tbd, last_date 2026-09-21."
+    },
+    {
+      "name": "2026 ACSA Women in School Leadership Forum",
+      "verdict": "rejected",
+      "reason": "Not a tech event: the Cvent page (bit.ly link) for the '2026 Women in School Leadership Forum' is the Association of California School Administrators' leadership forum for women educators (Sep 23-25 2026)."
+    },
+    {
+      "name": "Origin Weekend Fall 2026 (x Replit)",
+      "verdict": "unresolved",
+      "reason": "Origin Weekend is a USC startup sprint run by the Viterbi tiehub with the Greif Center. Editions: Sep 4-8 2025 (luma.com/jdp7zvjq), Jan 22 2026 'IMPACT' (luma.com/ggdoprw0), Sep 24-28 2026 (Devpost). The tiehub Luma calendar (luma.com/tiehub) shows no Spring 2027 edition. Devpost eligibility is 'Registered Origin Weekend Teams' (invite only), and the Luma copy addresses students 'across USC', with no explicit line saying a non-USC student cannot join. Left unresolved until a next edition is posted."
+    },
+    {
+      "name": "UX Y’all 2026",
+      "verdict": "added",
+      "reason": "uxyall.org: Sep 24-25 2026, Marbles Kids Museum, Raleigh (TriUXPA). No 2027 date. Added \"UX Y'all\", Raleigh, recurring-tbd, last_date 2026-09-24."
+    },
+    {
+      "name": "CSWN AI Build Challenge",
+      "verdict": "rejected",
+      "reason": "Closed to one institution: cswn-ai-build-challenge.devpost.com eligibility reads 'Who can participate: Purdue students ... College students only' (Sep 25 2026, Indianapolis, Purdue University)."
+    },
+    {
+      "name": "Hack Atlantic",
+      "verdict": "unresolved",
+      "reason": "hackatlantic.ca is now a recap of the Sep 26-27 2026 weekend at UNB Fredericton ('Atlantic Canada's largest student-run hackathon', 110+ hackers, 43 projects; Devpost hack-atlantic-2026). The recap names no 2027 edition. Web search ('\"Hack Atlantic\" hackathon UNB Fredericton') found no earlier edition, so it may be a first run. Recheck in mid-2027."
+    },
+    {
+      "name": "Chicago Women in Technology Conference 2026",
+      "verdict": "added",
+      "reason": "chiwomenintech.com: ChiWitCon was Oct 1 2026 (not the row's Sep 28-29) at The Old Post Office, Chicago. No 2027 date. Added 'Chicago Women in Tech Conference', recurring-tbd, last_date 2026-10-01."
+    },
+    {
+      "name": "GAI World",
+      "verdict": "added",
+      "reason": "gaiworld.com: 4th annual GAI World, Sep 28-30 2026, Hynes Convention Center, Boston (not Boulder). No 2027 date. Added 'GAI World', Boston, recurring-tbd, last_date 2026-09-28."
+    },
+    {
+      "name": "2026 ACSA Lead With Pride Summit",
+      "verdict": "rejected",
+      "reason": "Not a tech event: the Cvent page (cvent.me link) is ACSA's 'Lead With Pride', a conference for school administrators on LGBTQ+ student inclusion (next Mar 24-26 2027, Westin Long Beach)."
+    },
+    {
+      "name": "The Cloud & AI Summit 2026",
+      "verdict": "added",
+      "reason": "cloudandaisummit.com: Sep 30-Oct 2 2026 at Ameristar Casino & Convention Center, St. Charles MO; 'Be the first to hear the 2027 dates'. Added 'The Cloud & AI Summit', Saint Charles (the spelling existing records use), recurring-tbd, last_date 2026-09-30."
+    },
+    {
+      "name": "Gator Quant Hacks",
+      "verdict": "unresolved",
+      "reason": "gqhacks.com JSON-LD: 'Gator Quant Hacks 2026', Oct 2-4 2026, in person at the University of Florida, Gainesville (organisers QuantED and AlgoGators; open to students nationally). The site still shows only 2026. Web search ('\"Gator Quant Hacks\" 2025 OR 2027') found no other edition, so it is likely a first run with no next one announced. Recheck in 2027."
+    },
+    {
+      "name": "Supabase Select 26",
+      "verdict": "added",
+      "reason": "select.supabase.com: Select26, Oct 2 2026, 555 20th St, San Francisco (2025 was the first). No 2027 date. Added 'Supabase Select', recurring-tbd, last_date 2026-10-02."
+    },
+    {
+      "name": "Dublin Hacx",
+      "verdict": "unresolved",
+      "reason": "dublinhacx.com: 'Dublin's very first Dublin Hacx', Oct 3 2026, SAP Office, 3001 Bishop Dr, San Ramon. A 12-hour high-school hackathon run by the Emerald Hacking and Innovation Club at Emerald High, open to Bay Area students. events.json holds it only as a script-collected past one-off (hackclub). No second edition announced. Recheck in 2027."
+    }
+  ],
+  "cities": [],
+  "reported": []
+}

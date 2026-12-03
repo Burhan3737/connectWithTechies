@@ -1,0 +1,17 @@
+[
+ {
+  "url": "https://www.meetup.com/missoulatech/",
+  "name": "MissoulaTech",
+  "reason": "Missoula's software-development Meetup group (474 members, 179 past events), not in the registry. Its recent events are in-person 'Coffee & Code' mornings at downtown Missoula cafes (May 15, Jun 12, Jun 26, Jul 31 2026; Unravel Coffee, 420 W Broadway). Small and quiet since July, with no upcoming event, but it is the only local developer group with in-person sessions. Covers Missoula's missing meetup-series type."
+ },
+ {
+  "url": "https://www.meetup.com/montana-programmers/",
+  "name": "Montana Programmers",
+  "reason": "Statewide programmers' Meetup group (1,346 members, 1,157 past events, homed in Bozeman) with chapters in Missoula, Kalispell, Helena, Great Falls and Billings; montanaprogrammers.org. Ran Big Sky Dev Con '26 in person at MSU's Strand Union Building (Jul 24 2026). Many recent sessions are ONLINE (Claude certification study group, May 2026); the Meetup reader keeps only PHYSICAL events, so those drop out."
+ },
+ {
+  "url": "https://montgomerytechlab.com/wp-json/tribe/events/v1/",
+  "name": "Montgomery TechLab",
+  "reason": "Montgomery, AL tech nonprofit (Educate, Accelerate, Incubate) on The Events Calendar; robots.txt allows everything. In 2026 it ran a monthly MTL TechTalk series at the Eagle Institute in the Kress Building, the MTL Defense Accelerator kickoff and Demo Days (Cohort 3 Demo Day Aug 25 2026; a Winter 2027 cohort is announced on montgomerytechlab.com/accelerate/), The Founders Social, and the innovateDAFITC high-school hackathon. Some TechTalks are 'Virtual' and one entry is a registration deadline ('AI Academy | Fall 2026 Registration Deadline'). Those should not be shown: check that the tribe reader drops venue 'Virtual' and deadline entries. Covers Montgomery's missing meetup-series and demo-day types."
+ }
+]

@@ -1,0 +1,228 @@
+{
+ "pass": "dec03-d1",
+ "date": "2026-12-03",
+ "returning": [],
+ "reported": [],
+ "cities": [
+  {
+   "city": "Missoula",
+   "region": "Montana",
+   "queries": [
+    "Missoula hackathon 2026 OR 2027",
+    "Missoula Montana tech conference OR summit 2027",
+    "Missoula startup week OR tech meetup OR pitch competition MonTEC",
+    "\"Big Sky Cyber Summit\" 2027",
+    "\"Headwaters Tech Hub\" summit Missoula",
+    "\"Headwaters Tech Hub Summit\" 2025 OR 2027",
+    "University of Montana hackathon OR \"capture the flag\" OR CTF students Missoula 2026",
+    "Missoula tech meetup monthly developers OR \"AI\" OR \"cybersecurity\" group 2026"
+   ],
+   "found": [
+    {
+     "name": "Big Sky Cyber Summit",
+     "url": "https://www.lmgsecurity.com/lp/join-us-for-the-big-sky-cyber-summit/",
+     "verdict": "added",
+     "reason": "summit. LMG Security's inaugural one-day security conference, May 28 2026 at its HQ, 145 W Front St, Missoula. The founder's recap says 'can't wait to run Big Sky Cyber Summit again next year!'. Added as recurring-tbd."
+    },
+    {
+     "name": "Headwaters Tech Hub Summit",
+     "url": "https://www.headwaterstechhub.us/events/summit",
+     "verdict": "added",
+     "reason": "summit. Annual summit of the Headwaters Tech Hub. 2026 was Sept 9-11 at the University of Montana in Missoula. The organiser's October newsletter says it is 'planning for 2027's Summit in Bozeman', so it was added under Bozeman as recurring-tbd. Missoula still has no hand-checked summit of its own."
+    },
+    {
+     "name": "MissoulaTech (Meetup)",
+     "url": "https://www.meetup.com/missoulatech/",
+     "verdict": "added",
+     "reason": "meetup-series. A developer group with in-person Coffee & Code mornings, last on Jul 31 2026. It has a Meetup calendar, so it was proposed in sources-dec03-d1.json rather than added. Montana Programmers (statewide, homed in Bozeman) was proposed alongside it."
+    },
+    {
+     "name": "Missoula InfoSec (Meetup)",
+     "url": "https://www.meetup.com/missoula-infosec/",
+     "verdict": "rejected",
+     "reason": "meetup-series. Run by LMG Security, but it has had only 3 events, the last on Oct 12 2023. Dormant."
+    },
+    {
+     "name": "John Ruffatto Startup Challenge",
+     "url": "https://www.umt.edu/startup/business-startup-challenge/about.php",
+     "verdict": "rejected",
+     "reason": "demo-day. UM College of Business's annual student pitch contest (37th was Apr 17 2026). It is 'open to students attending select colleges or universities in Montana' and invites all business ideas, from products to social ventures. A general business-plan contest, not a tech event."
+    },
+    {
+     "name": "Hellgate Venture Network meetup",
+     "url": "https://www.missoulaevents.net/04/16/2026/hellgate-venture-network-april-meet-up/",
+     "verdict": "rejected",
+     "reason": "meetup-series. 'Networking for the Missoula area start-up and small business community'. A general small-business lunch, not tech."
+    },
+    {
+     "name": "Missoula Civic Hackathon",
+     "url": "https://hackathon.com/event/missoula-civic-hackathon-2016-21898542129",
+     "verdict": "rejected",
+     "reason": "hackathon. Only a 2016 edition exists. Defunct."
+    }
+   ]
+  },
+  {
+   "city": "Moncton",
+   "region": "New Brunswick",
+   "queries": [
+    "Moncton hackathon 2026 OR 2027",
+    "Moncton tech conference OR summit OR \"startup\" event 2027 Venn Innovation",
+    "Moncton tech meetup developers OR \"game jam\" OR CTF Université de Moncton 2026",
+    "\"Hack4Change\" Moncton Civic Tech hackathon winners OR 2027 OR annual",
+    "Neil Squire \"AT Summit\" Moncton assistive technology conference AT Challenge",
+    "\"Moncton Tech Hive\"",
+    "\"Venn Innovation Pitch\" VIP competition 2025 Bellavero",
+    "\"Global Game Jam\" Moncton OR Dieppe 2026 jam site"
+   ],
+   "found": [
+    {
+     "name": "AT Summit",
+     "url": "https://www.neilsquire.ca/at-summit/",
+     "verdict": "added",
+     "reason": "conference. Neil Squire's assistive technology conference and AT Challenge, May 26-28 2027 at the Crowne Plaza, Moncton. The first edition was Feb 18-19 2026 at the same hotel. In person with a virtual option."
+    },
+    {
+     "name": "Civic Tech Moncton Tech Tuesdays",
+     "url": "https://civictechmoncton.org/",
+     "verdict": "added",
+     "reason": "meetup-series. A weekly Tuesday 6-8 pm build night at Venn Innovation, 770 Saint George Blvd. Dec 8 and Dec 15 2026 are listed on both Venn's events page and civictechmoncton.org. It is published only on those two sites, not on Meetup or Luma."
+    },
+    {
+     "name": "Hack4Change",
+     "url": "https://www.eventbrite.com/e/hack4change-3-day-hackathon-tickets-1985063500366",
+     "verdict": "rejected",
+     "reason": "hackathon. A single edition, Mar 13-15 2026 at Venn Innovation, with Civic Tech Moncton and United Way. Its domain hack4change.ca now redirects to '/lander', which looks parked, and nothing says it will run again."
+    },
+    {
+     "name": "VIP: Venn Innovation Pitch Competition",
+     "url": "https://www.venninnovation.com/april-newsletter-26",
+     "verdict": "unresolved",
+     "reason": "demo-day. Venn's April 2026 newsletter covers the Mar 28 2026 edition (11 teams, $7,000) and names the previous year's winners (Bellavero), so it recurs. But its page venninnovation.com/en/vip now returns 404 and no 2027 edition is posted. Not added for lack of a live event page. Worth adding once Venn posts the 2027 edition."
+    },
+    {
+     "name": "Moncton Tech Hive",
+     "url": "https://www.venninnovation.com/en/events",
+     "verdict": "unresolved",
+     "reason": "meetup-series. Venn's April 2026 newsletter lists 'Moncton Tech Hive April 10, 2026 6:00PM-8:00 PM, The Junction NB - 770 St George Blvd', but no current event page, organiser site or schedule was found."
+    }
+   ]
+  },
+  {
+   "city": "Montgomery",
+   "region": "Alabama",
+   "queries": [
+    "Montgomery Alabama hackathon 2026 OR 2027",
+    "Montgomery Alabama tech conference OR tech week OR startup week 2027",
+    "Montgomery AL tech meetup OR \"BSides\" OR CTF OR \"pitch\" MGMWERX OR \"Montgomery Whitewater\" innovation 2026",
+    "TechMGM Montgomery events \"tech\" meetup OR \"demo day\" OR \"pitch competition\" Alabama 2026",
+    "Auburn University at Montgomery OR \"Alabama State University\" OR \"Huntingdon College\" hackathon OR \"game jam\" OR CTF",
+    "DAFITC 2027 Montgomery dates Department of the Air Force Information Technology Cyberpower"
+   ],
+   "found": [
+    {
+     "name": "Montgomery IT Summit",
+     "url": "https://afceamontgomery.wildapricot.org/event-6552385",
+     "verdict": "added",
+     "reason": "summit. AFCEA Montgomery's annual MITS, May 19-20 2026 at the Renaissance Montgomery. Government attendees free, industry paid. No 2027 date, so recurring-tbd. The chapter's afceamontgomery.org domain is now a casino page."
+    },
+    {
+     "name": "DAFITC (Department of the Air Force IT & Cyberpower)",
+     "url": "https://www.dafitc.com/",
+     "verdict": "rejected",
+     "reason": "conference. Annual, Aug 24-26 2026 at the Renaissance Montgomery, about 4,000 attendees. But dafitc.com/register/ says it 'is NOT open to the general public'."
+    },
+    {
+     "name": "Montgomery TechLab (TechTalks, Defense Accelerator Demo Day)",
+     "url": "https://montgomerytechlab.com/",
+     "verdict": "unresolved",
+     "reason": "demo-day / meetup-series. Not added as one-offs. The organiser publishes through The Events Calendar REST API and was proposed in sources-dec03-d1.json. Its Defense Accelerator Demo Day has run three times (Aug 2025 at the Kress Building, Cohort 3 on Aug 25 2026 on the DAFITC expo floor), and a Winter 2027 cohort is announced. Whether the public can attend a Demo Day held inside DAFITC is unclear, so no hand-checked demo-day record was added."
+    },
+    {
+     "name": "innovateDAFITC Hackathon & Cyber Challenge",
+     "url": "https://www.montgomerychamber.com/events/details/innovatedafitc-hackathon-cyber-challenge-13371",
+     "verdict": "rejected",
+     "reason": "hackathon. Open only to high school students from Montgomery, Autauga, Elmore and Macon counties. Not open to the public."
+    },
+    {
+     "name": "Montgomery.AI",
+     "url": "https://alasu.edu/administration/institutional-effectiveness/montgomery-ai.php",
+     "verdict": "rejected",
+     "reason": "conference. Alabama State University's free one-day AI event with a mini-hackathon, Mar 5 2026 at Abernathy Hall. A single edition, with no 2027 edition announced."
+    },
+    {
+     "name": "Montgomery Cyber Security for Control Systems (Meetup)",
+     "url": "https://www.meetup.com/montgomery-cyber-security-for-control-systems/",
+     "verdict": "rejected",
+     "reason": "meetup-series. A chapter of (CS)2AI whose listed events are national online network sessions. No in-person Montgomery meetings."
+    }
+   ]
+  },
+  {
+   "city": "Moon Township",
+   "region": "Pennsylvania",
+   "queries": [
+    "Robert Morris University Moon Township hackathon OR CTF OR \"game jam\" OR \"cyber\" competition 2026",
+    "\"Moon Township\" tech summit OR conference OR meetup 2027",
+    "\"Hacking4Humanity\" Pittsburgh hackathon 2027 host",
+    "Moon Township OR Coraopolis PA \"game jam\" OR hackathon OR \"startup\" OR \"tech meetup\" Robert Morris 2027",
+    "\"Red Chair Pittsburgh\" annual event 2026 women in technology"
+   ],
+   "found": [
+    {
+     "name": "RedChairPGH #sitwithme",
+     "url": "https://redchairpgh.org/events/",
+     "verdict": "added",
+     "reason": "Annual women-in-tech evening event. The 12th was Oct 20 2026 at the UPMC Events Center, 6001 University Blvd, Carnot-Moon. Added as recurring-tbd. The type is conference, which Moon Township already has, so none of its missing types is filled."
+    },
+    {
+     "name": "Hacking4Humanity",
+     "url": "https://www.duq.edu/research/centers-and-institutes/grefenstette-center/hacking4humanity.php",
+     "verdict": "added",
+     "reason": "hackathon, but in Pittsburgh: the 2027 in-person competition is Feb 19 2027 at Duquesne. Open to students from any Pittsburgh-area college. RMU students take part, but nothing is held in Moon Township."
+    },
+    {
+     "name": "ITAG TECH360",
+     "url": "https://www.eventbrite.com/e/itag-tech360-tickets-1991916905084",
+     "verdict": "rejected",
+     "reason": "Held in Malvern, PA (eastern PA), not the Pittsburgh area."
+    }
+   ]
+  },
+  {
+   "city": "Moscow",
+   "region": "Idaho",
+   "queries": [
+    "University of Idaho Moscow hackathon OR \"game jam\" OR CTF 2026 OR 2027",
+    "Moscow Idaho tech meetup OR startup OR pitch OR conference Palouse 2026 2027",
+    "\"Idaho Entrepreneurs Week\" 2026 Moscow \"Innovation & Tech Forum\" OR \"High-Tech Connect\" Idaho Technology Council"
+   ],
+   "found": [
+    {
+     "name": "CrimsonCode",
+     "url": "https://wsu-acm.github.io/crimsoncode/",
+     "verdict": "added",
+     "reason": "hackathon, but in Pullman, WA, 8 miles from Moscow: Feb 6-7 2027 at The Spark, WSU. Open to any high school or university student. Moscow still has no hand-checked hackathon."
+    },
+    {
+     "name": "Vandal Game Jam",
+     "url": "https://itch.io/jam/vandal-game-jam-7",
+     "verdict": "rejected",
+     "reason": "game-jam. Run by the U of I Game Developers club on itch.io (jams 3-7: Sep 2025 to Oct 2026), for 'students from the University of Idaho and Washington State University'. Not open to the public, and no page names an in-person venue."
+    },
+    {
+     "name": "Idaho Pitch",
+     "url": "https://www.uidaho.edu/business-economics/news-events/idaho-pitch",
+     "verdict": "rejected",
+     "reason": "demo-day. U of I College of Business's semester pitch contest for U of I student teams (spring 2026: Apr 30 at Lightcast, 232 N. Almon St). A general business competition limited to one institution's students; the public can only watch."
+    },
+    {
+     "name": "Idaho Innovation & Tech Forum / High-Tech Connect",
+     "url": "https://www.idahotechcouncil.org/making-connections-across-idaho-high-tech-connect-in-moscow",
+     "verdict": "unresolved",
+     "reason": "Idaho Technology Council sessions held in Moscow in 2025 (as part of Idaho Entrepreneurs Week, and at Lightcast). No 2026 or 2027 Moscow edition was found. The ITC's iTECH Summits rotate to Coeur d'Alene, Twin Falls and Idaho Falls."
+    }
+   ]
+  }
+ ]
+}

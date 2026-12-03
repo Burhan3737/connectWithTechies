@@ -1,0 +1,127 @@
+[
+  {
+    "action": "update",
+    "match": { "name": "Iowa Technology Summit", "city": "Des Moines" },
+    "reason": "technologyiowa.org/2027-iowa-technology-summit-call-for-speakers/ (Technology Association of Iowa's own page, linked from its homepage) reads: 'Event Date: April 5-6, 2027 (Sessions will be held on April 6 only.) Location: Community Choice Convention Center – Des Moines, Iowa'. The stored url, /iowa-technology-summit-2026/, still shows only April 6-7, 2026, and the generic /iowa-technology-summit/ redirects to the stale 2025 page, so url and source move to the 2027 page. last_date 2026-04-07 kept (no elapsed next_date was held).",
+    "set": { "next_date": "2027-04-05", "next_date_end": "2027-04-06", "status": "upcoming", "venue": "Community Choice Convention Center", "url": "https://www.technologyiowa.org/2027-iowa-technology-summit-call-for-speakers/", "source": "https://www.technologyiowa.org/2027-iowa-technology-summit-call-for-speakers/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Iowa Tech Week", "city": "Des Moines" },
+    "reason": "technologyiowa.org/techweek/ still reads 'Iowa Tech Week | April 6-9, 2026' (Des Moines venues), matching last_date 2026-04-06. No 2027 week dates are published: TAI's homepage, signature-events calendar and a web search show only the 2027 Summit (April 5-6, 2027), not the span of the 2027 week, so next_date stays empty rather than guessed."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Michigan DevFest", "city": "Detroit" },
+    "reason": "midevfest.com is a JS shell (hence 'could not be read'); its bundle /assets/index-BUHW-UNi.js reads 'Michigan DevFest 2026', 'November 13–14, 2026', 'Detroit · 2026', 'Hollywood Casino Hotel at Greektown', map link '555 E Lafayette St, Detroit, MI 48226'. Matches last_date 2026-11-13 and venue; no 2027 edition announced yet, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Michigan Tech Week", "city": "Detroit" },
+    "reason": "michigantechweek.com homepage: 'Michigan tech week May 25-27, 2027 Join us at Michigan Central in Detroit, MI — Full details to be released.' (JSON-LD startDate '2027-05'). Venue unchanged. last_date 2026-05-19 kept (no elapsed next_date was held).",
+    "set": { "next_date": "2027-05-25", "next_date_end": "2027-05-27", "status": "upcoming" }
+  },
+  {
+    "action": "remove",
+    "match": { "name": "DevOpsDays Detroit", "city": "Detroit" },
+    "reason": "Defunct. devopsdays.org/events lists Detroit under 'TBD' linking to /events/2025-detroit/, whose welcome page (devopsdays.org/events/2025-detroit/welcome/) reads: 'It is with great sadness that we share the news that DevOpsDays Detroit 2025 has been officially canceled ... we must also announce that the DevOpsDays Detroit non-profit organization will be formally dissolved.' /events/2026-detroit/ and /events/2027-detroit/ return 404. The record had no date of any edition."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "AI Tinkerers Durango", "city": "Durango" },
+    "reason": "durango.aitinkerers.org: chapter active ('Last: 5w ago'), no next event listed. Latest JSON-LD event 'AI Tinkerers Durango — Builder Meetup + Private Screening: AI Doc', startDate 2026-10-28T17:00-06:00, eventAttendanceMode Offline, location Durango, CO — matches last_date 2026-10-28. Earlier 2026 sessions Jan 12, Feb 23, Mar 23, May 4, Jun 10, Sep 15 confirm the rolling cadence."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Frontera Hacks", "city": "Edinburg" },
+    "reason": "The stored url fronteradevs.com is the Frontera Devs (UTRGV) club's React site; its bundle never mentions the hackathon, which is why step 1 cannot read it. The hackathon's own site, fronterahacksplaceholder.pages.dev (already the record's source), reads 'April 18th - 19th, 2026', 'the 3rd annual 24-hour hackathon hosted by Frontera Devs ... innovate in the RGV', with UTRGV CS branding — matches last_date 2026-04-18. No 2027 edition found on either site or by web search, so recurring-tbd holds. url moved to the hackathon's own page.",
+    "set": { "url": "https://fronterahacksplaceholder.pages.dev/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "QuackHacks", "city": "Eugene" },
+    "reason": "quackhacks.org is a JS shell; its constants chunk /assets/constants-DegIfCGT.js lists 'quackhacks 3', date 'May 30 - Jun 1, 2026', location 'Eugene, OR', '200+ hackers' (matches last_date 2026-05-30, attendance 200) and 'quackhacks 4', date 'Spring 2027', 'When: Spring 2027 · dates TBD', 'Where: Eugene, Oregon'. Next edition announced without dates, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "VentureCat", "city": "Evanston" },
+    "reason": "The record's source page venturecat.northwestern.edu/schedule-key-dates/ reads 'VentureCat 2027 ... Thursday, May 27, 2027: VentureCat Competition and Public Showcase' — matches next_date 2027-05-27. The homepage (the record url) carries no date, which triggered the flag; nothing has changed."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Prairie Capital Summit", "city": "Fargo" },
+    "reason": "emergingprairie.com/prairie-capital-summit/: 'Thank you to everyone who joined us on October 7th at the Synclaire Events Venue ... Save the date for next year's summit on October 6, 2027.' Single-day event. 2027 venue not stated, so venue left as is. last_date 2026-10-07 kept (no elapsed next_date was held).",
+    "set": { "next_date": "2027-10-06", "next_date_end": "2027-10-06", "status": "upcoming" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Cultivate Conference", "city": "Fargo" },
+    "reason": "grandfarm.com/cultivate/: 'THIS EVENT TOOK PLACE ON JUNE 11TH, 2026  2027 EVENT INFORMATION COMING SOON' — matches last_date 2026-06-11 and recurring-tbd. The page names no venue; Grand Farm's Eventbrite listing and the Fargo Underground calendar place the 2026 edition at Synclaire Events Venue, 613 1st Ave N, Fargo, so the city holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "StartupBREW Fargo", "city": "Fargo" },
+    "reason": "emergingprairie.com/startupbrew-fargo/: 'StartupBREW Fargo is a weekly networking event in Fargo held at the Prairie Den on Wednesday mornings from 8:00 AM - 9:30 AM ... Location: The Prairie Den 118 Broadway N Suite S1, Fargo, ND 58102.' Matches the record (weekly, venue, time); a weekly series holds no single date."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Mississippi Aerospace & Defense Symposium", "city": "Flowood" },
+    "reason": "The flagged JSON-LD date 2026-12-03 on innovate.ms/events belongs to 'CONNECT: Networking for Entrepreneurs', not this symposium; innovate.ms is a third-party calendar that no longer lists it. The organiser's own site, msaerodefense.org (Aerospace and Defense Alliance of Mississippi), confirms the 2026 edition: 'MADS 2026 ... Sept. 2-4, 2026 | Flowood, MS' and 'September 2-4, 2026, in the Jackson Metro area at the Sheraton Flowood The Refuge Hotel & Conference Center' — matches last_date 2026-09-02. Its symposium page also says 'MADS rotates between the state's different research institutions' (2024 Oxford, 2025 Biloxi, 2026 Flowood), and ADAM's 2027 co-host RFP gives only 'Target Event Date: Late Summer/Early Fall 2027', no host city. url/source moved to the organiser's pages; description now says the city rotates. Flowood is the most recent host, not a fixed home.",
+    "set": { "url": "https://www.msaerodefense.org/mississippi-aerospace-and-defense-symposium", "source": "https://www.msaerodefense.org/mississippi-aerospace-and-defense-symposium-mads-2026", "description": "Annual three-day symposium of panels, keynotes and facility tours for Mississippi's aerospace and defense technology community, co-hosted by ADAM and MSET. It rotates between host institutions and cities each year; the 2026 edition was in Flowood with Jackson State University as academic co-host." }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Hack Knight", "city": "Flushing" },
+    "reason": "hackknight.org is a JS shell; its bundle /assets/index-wwelBHt6.js reads 'HackKnight 2026', 'October 9th – 11th, 2026', countdown target '2026-10-09T00:00:00', location 'Queens College - CUNY', 'Hackathon In-Progress!' — matches last_date 2026-10-09 and venue. No 2027 edition announced, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Founders Retreat", "city": "Fort Ransom" },
+    "reason": "The organiser's own Eventbrite listing (the record's source, 'Founders Retreat 2026 By Emerging Prairie') reads 'Event ended', 'Stiklestad Lodge Fort Ransom, ND Wednesday, November 18-Friday, November 20', JSON-LD startDate 2026-11-18 — matches last_date 2026-11-18 and venue. No 2027 edition yet: emergingprairie.com homepage does not mention it, and its /founders-retreat/ page is stale (October 2-4, 2024, Friendly Resort), so it was not used as evidence."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "AI Tinkerers Fort Wayne", "city": "Fort Wayne" },
+    "reason": "fort-wayne.aitinkerers.org: chapter active ('Last: 6w ago'), no next event listed. Latest JSON-LD event 'AI Tinkerers Fort Wayne: October 2026 Meetup', startDate 2026-10-21T18:00-04:00, Offline attendance, 3201 Stellhorn Road, Fort Wayne — matches last_date 2026-10-21. Prior sessions Feb 21, May 16, Jul 25 2026 fit the quarterly cadence."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "SwampHacks", "city": "Gainesville" },
+    "reason": "swamphacks.com redirects to xii.swamphacks.com, a JS shell; its bundle reads 'SwampHacks XII', 'Oct 16 - 18, 2026', 'Reitz Union', 'SwampHacks is FULLY in-person', 'the University of Florida's flagship hackathon' — matches last_date 2026-10-16. xiii.swamphacks.com does not resolve; no next edition yet, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "MY Hackathon", "city": "Gaithersburg" },
+    "reason": "mafiq.org past events: 'MY Hackathon 2026 ... Date: Jul 25 - 26 2026 ... July 25–26 Islamic Center of Maryland (ICM), Gaithersburg Teams of 3–5 students (high school & above)' (JSON-LD startDate 2026-07-25) — matches last_date and venue. No future edition listed. (The page also lists a separate 'MY Hackathon 2026' run on Sep 5-6 2026 at the ISNA Convention, Huntington Place, Detroit; that is a different, convention-hosted edition and does not change this record.)"
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ProfHacks", "city": "Glassboro" },
+    "reason": "profhacks.rowanieee.org is a JS shell titled 'ProfHacks 2026 - Space Cowboys'; its bundle /assets/index-D5ULngZ2.js reads 'March 20–21, 2026', 'Check-in: 5:00 PM – 6:30 PM', sponsor 'Rowan IEEE' — matches last_date 2026-03-20. No 2027 edition announced, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BSidesOK", "city": "Glenpool" },
+    "reason": "bsidesok.com resets curl's TLS connection (hence 'could not be read') but reads via WebFetch: 'See you April 5-9, 2027!' with Student Day April 5, Training April 6-7, AI Security Summit April 8, Conference April 9, at the Glenpool Conference Center, Glenpool, OK — matches next_date 2027-04-05, next_date_end 2027-04-09 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Tech Week Greenville", "city": "Greenville" },
+    "reason": "techweekgreenville.com (title 'Tech Week Greenville | Sept 20 – Sept 26, 2026'); bundle /assets/index-Bqy2d6r2.js reads 'September 20th – 26th, 2026 • Greenville, SC' and 'a 7-day, 11-experience event taking place September 20–26, 2026' — matches last_date 2026-09-20. No 2027 dates yet, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Carolina Code Conference", "city": "Greenville" },
+    "reason": "carolina.codes/calendar/past: 'Friday, August 14, 2026 Carolina Code Conference 2026, day one Flywheel Coworking, Greenville, SC' and day two Aug 15 — matches last_date 2026-08-14 and venue. carolina.codes/calendar lists two alternative 2027 holds, 'Friday, August 6, 2027 ... Day 1 (HOLD)' and 'Friday, August 13, 2027 ... Day 1 (HOLD)', both at Flywheel Coworking; the homepage says 'Subscribe to be the first to know as things develop for 2027'. Neither date is confirmed, so next_date stays empty."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Dal Innovation Week", "city": "Halifax" },
+    "reason": "dalinnovates.ca/innovation-week/: 'Join us for the annual Dal Innovation Week October 5-9, 2026' / 'DAL INNOVATION WEEK EVENTS | OCT. 5-9, 2026', on Dalhousie's campus — matches last_date 2026-10-05. No 2027 dates published, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "H2O Conference", "city": "Halifax" },
+    "reason": "h2oconference.ca currently returns HTTP 500 to curl and WebFetch (also www. and http:). Co-presenter COVE's event page coveocean.com/event/h2o-home-to-overseas-conference-2026/ reads 'The H2O: Home to Overseas Conference returns to the Halifax Convention Centre on June 8–10', JSON-LD startDate 2026-06-08, 'This event has passed' — matches last_date 2026-06-08 and venue. No 2027 dates announced anywhere searched (OTCNS homepage, web search), so recurring-tbd holds. If the 500 persists, step 1 will flag it again."
+  }
+]

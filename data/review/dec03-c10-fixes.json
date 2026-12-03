@@ -1,0 +1,302 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "MCP Community Connect",
+      "city": "San Francisco"
+    },
+    "reason": "globalai.community/e/bay9vh24 (Global AI San Francisco's event page) reads 'In person MCP Community Connect - San Francisco Mon, 14 September 2026 · 14:00 - 20:30 (UTC-08:00) Pacific Time ... GitHub HQ San Francisco', registration closed; its .ics link gives LOCATION 'GitHub HQ, 88 Colin P. Kelly Junior Street 94107 San Francisco'. Matches last_date 2026-09-14. The series page globalai.community/events/mcp-connect lists only two past editions (San Francisco 14 Sep 2026, Bengaluru 26 Sep 2026) and says 'Upcoming events: No upcoming events right now. Check back soon.' No next edition announced. Venue was blank; filled from the event page.",
+    "set": {
+      "venue": "GitHub HQ, 88 Colin P. Kelly Jr. Street"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Figma Config",
+      "city": "San Francisco"
+    },
+    "reason": "config.figma.com (title 'Figma Config 2027 | May 25–27 in San Francisco') reads 'Figma's conference for people who build products May 25–27, 2027 In person & Virtual Pier 80 San Francisco, CA', and its FAQ 'Config will be held at Pier 80 in San Francisco from May 25–27, 2027'. In-person tickets ($600 early bird) are on sale; the virtual livestream is a free add-on, so the event is in person. It also shows 'Highlights from Config 2026', consistent with last_date 2026-06-23, which is kept. Venue moves from Moscone Center to Pier 80 and the month from June to May; source moved to the organiser's page.",
+    "set": {
+      "next_date": "2027-05-25",
+      "next_date_end": "2027-05-27",
+      "status": "upcoming",
+      "venue": "Pier 80",
+      "month": "May",
+      "source": "https://config.figma.com/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Nerd Nite San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "The stored url was Nerd Nite's global site (nerdnite.com), which only lists San Francisco among ~100 cities. The SF chapter's own site sf.nerdnite.com reads 'Welcome to Nerd Nite SF, 3rd Wednesdays at Rickshaw Stop!' and describes 'a monthly lecture-in-a-bar series'. Its latest post, 'Nerd Nite SF #165: Crypts Full of Skeletons, Freediving, and Fake Detectives', calls it 'the end of the Nerd Nite SF 2026 Season' and says 'It's all going down October 21st at Rickshaw Stop' (Oct 21, 2026 was a Wednesday). Nothing after that is posted, so there is no next date; last_date set to 2026-10-21, venue Rickshaw Stop, url and source moved to the chapter site.",
+    "set": {
+      "last_date": "2026-10-21",
+      "venue": "Rickshaw Stop",
+      "url": "https://sf.nerdnite.com/",
+      "source": "https://sf.nerdnite.com/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "San Francisco Python Meetup Group",
+      "city": "San Francisco"
+    },
+    "reason": "meetup.com/sfpython lists one upcoming event: 'December 9th SF Python @ Sentry, Wed, Dec 9 · 6:30 PM PST, Sentry, 45 Fremont Street, San Francisco' (event 317545400), JSON-LD OfflineEventAttendanceMode. Its JSON-LD startDate is 2026-12-10T02:30Z, which is UTC: the local date is Dec 9, as the title and the page say; the flag's 2026-12-10 is that UTC date. Past events: 'Ducks and Data - Sept SF Python at Sentry', Wed Sep 9 (2026) at the same address, then PyBay 2026 on Oct 3 (a separate conference); last_date set to the Sep 9 meetup.",
+    "set": {
+      "next_date": "2026-12-09",
+      "next_date_end": "2026-12-09",
+      "last_date": "2026-09-09",
+      "status": "upcoming",
+      "venue": "Sentry, 45 Fremont Street"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI & Big Data Expo North America",
+      "city": "San Jose"
+    },
+    "reason": "ai-expo.net returns 502 Bad Gateway (nginx) to curl on every URL tried (/northamerica/, /northamerica, root, techexevent.com), which is why step 1 could not read it. WebFetch read www.ai-expo.net/northamerica/: hero 'AI & Big Data Expo North America', 'June 16-17, 2027', 'San Jose McEnery Convention Center, CA', with '2026 AI & Big Data Headliners' and '2026 Sponsors' sections for the past edition and 250+ exhibitors. Matches next_date 2027-06-16..17 and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AGNTCon + MCPCon North America",
+      "city": "San Jose"
+    },
+    "reason": "events.linuxfoundation.org/agntcon-mcpcon-north-america/ reads 'AGNTCon + MCPCon North America: The AI Agents Conference April 28-29, 2027 | Moscone Center | San Francisco', JSON-LD startDate 2027-04-28, endDate 2027-04-29, and offers 2026 recordings ('Watch the Livestreams from AGNTCon + MCPCon North America 2026'). Its nav has 'Venue & Travel' and 'About San Francisco': the 2027 edition moves from San Jose (2026, last_date 2026-10-22, kept) to Moscone Center, San Francisco. City, venue, month and dates updated; no other hand-checked AGNTCon record in San Francisco.",
+    "set": {
+      "city": "San Francisco",
+      "region": "California",
+      "venue": "Moscone Center",
+      "month": "April",
+      "next_date": "2027-04-28",
+      "next_date_end": "2027-04-29",
+      "status": "upcoming",
+      "source": "https://events.linuxfoundation.org/agntcon-mcpcon-north-america/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "WeAreDevelopers World Congress",
+      "city": "San Jose"
+    },
+    "reason": "wearedevelopers.com/world-congress-north-america reads '28–30 September 2027 · San José, CA', '10,000+ Builders 500+ Speakers 3 Days', tickets on sale. Its venue page (title 'Venue · WeAreDevelopers World Congress · 28–30 Sep 2027 · San José, CA · North America') gives 'San José McEnery Convention Center, 150 W San Carlos St, San Jose, CA 95113'. Its 2026 schedule page (agenda/schedule) shows September 23, 2026 at the same convention center, matching last_date 2026-09-23, which is kept. Source moved from dev.events to the organiser's page.",
+    "set": {
+      "next_date": "2027-09-28",
+      "next_date_end": "2027-09-30",
+      "status": "upcoming",
+      "venue": "San José McEnery Convention Center",
+      "source": "https://www.wearedevelopers.com/world-congress-north-america"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "BayPIGgies (Bay Area Python Interest Group)",
+      "city": "San Jose"
+    },
+    "reason": "meetup.com/baypiggies lists one upcoming event: 'BayPiggies Dec 2026: Securing AI, CUDA-X Data Science, Thu, Dec 3 · 7:00 PM PST, West Valley Branch Library, 1243 San Tomas Aquino Rd, San Jose' (event 317138013), described as 'in-person!', JSON-LD OfflineEventAttendanceMode. The JSON-LD startDate 2026-12-04T03:00Z is UTC; the local date is Dec 3 (the flag's 2026-12-04 is the UTC date). The latest past event is 'BayPIGgies August 2026', Thu Aug 27 at the same library, matching last_date 2026-08-27.",
+    "set": {
+      "next_date": "2026-12-03",
+      "next_date_end": "2026-12-03",
+      "status": "upcoming",
+      "venue": "West Valley Branch Library, 1243 San Tomas Aquino Rd"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WordCamp Santa Clarita",
+      "city": "Santa Clarita"
+    },
+    "reason": "santaclarita.wordcamp.org/2027/ answers with HTTP 404 but serves a readable page (hence the flag): 'WordCamp Santa Clarita 2027 ... The decision has been made to postpone WordCamp Santa Clarita until the Spring of 2027. Please subscribe for updates.' The /2026/ and root paths redirect there. The 2026 edition (announced on the WordPress SCV Meetup for July 24-25, 2026 at College of the Canyons' University Center) was postponed, so there is no last_date to record. A season is not a date: record stays recurring-tbd with no next_date."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "The Montgomery Summit",
+      "city": "Santa Monica"
+    },
+    "reason": "montgomerysummit.com fails TLS for curl with a browser User-Agent (schannel 'server closed abruptly') but serves 200 without one. Home page: 'exclusive access March 9th & 10th, 2027 ... drawing 1,200+ ... to Santa Monica', 'The Montgomery Summit 2027 presented by March Capital'. Its FAQ: 'The Montgomery Summit 2027 presented by March Capital will be held from Tuesday, March 9th to Wednesday, March 10th at the Fairmont Miramar Hotel & Bungalows'; the travel page gives '101 Wilshire Blvd.' Dates match; venue was just 'Santa Monica', now the hotel.",
+    "set": {
+      "venue": "Fairmont Miramar Hotel & Bungalows, 101 Wilshire Blvd"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Product-Led Summit Seattle",
+      "city": "Seattle"
+    },
+    "reason": "world.productledalliance.com/location/seattle reads 'June 16 & 17, 2027 Grand Hyatt 721 Pine Street Seattle' (repeated three times) and its JSON-LD Place is 'Grand Hyatt, 721 Pine Street, 98101'. The other dates on the page (e.g. 'May 26 & 27, 2027 Product-Led Summit Amsterdam') come from its footer list of the alliance's other summits, which is what tripped step 1's decoy test. Dates and venue match; source moved from dev.events to the organiser's page.",
+    "set": {
+      "source": "https://world.productledalliance.com/location/seattle"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DubHacks NEXT Demo Day",
+      "city": "Seattle"
+    },
+    "reason": "next.dubhacks.co is a React shell (2 KB HTML, 'You need to enable JavaScript'). Its bundle (static/js/main.8a28d61b.js) shows the program is running: 'Batch 6 will be our 7th year running Next', Batch 6 applications opened Oct 19 and closed Nov 2 (2026), and the 16-week timeline ends 'WEEK 16 Demo Day: Present to investors'. No Batch 6 Demo Day date is published. The last Demo Day is confirmed on the organisers' Luma page luma.com/v5rj3a1w ('Demo Day 2026 - DubHacks NEXT Batch 5', JSON-LD startDate 2026-05-07T17:00-07:00, Kane Hall, University of Washington), matching last_date 2026-05-07 and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Puget Sound Programming Python (PuPPy)",
+      "city": "Seattle"
+    },
+    "reason": "meetup.com/psppython lists three upcoming in-person events (JSON-LD OfflineEventAttendanceMode): 'Project Hack Night & Social, Thu, Dec 3 · 6:00 PM PST, Stoup Brewing - Capitol Hill, 1158 Broadway, Seattle'; 'Python talk night at GitHub, Wed, Dec 16 · 5:30 PM PST, GitHub Bellevue'; and another hack night Dec 17. The flag's 2026-12-04 is the UTC date of the Dec 3 hack night (startDate 2026-12-04T02:00Z). Latest past events: Python talk night at F5 (801 5th Ave, Seattle) Wed Nov 18 and hack night Thu Nov 19. next_date set to Dec 3, last_date to Nov 19; venue left as Varies because sessions alternate between venues.",
+    "set": {
+      "next_date": "2026-12-03",
+      "next_date_end": "2026-12-03",
+      "last_date": "2026-11-19",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "SeattleJS",
+      "city": "Seattle"
+    },
+    "reason": "meetup.com/seattlejs lists 12 upcoming events. The next is 'Code Katas with Seattle JS Hackers, Tue, Dec 15 · 5:30 PM PST, AWS Skills Center, 1007 Stewart St, Seattle' (event 317588056), 'held in-person' (a separate virtual event carries the Zoom link), JSON-LD OfflineEventAttendanceMode; then Jan 19, Feb 16 and Mar 16, 2027 at the same place. The flag's 2026-12-16 is the UTC date (startDate 2026-12-16T01:30Z). The latest in-person past event is the Code Katas of Tue Nov 17 (2026) at AWS Skills Center (an Oct 25 hackathon was online).",
+    "set": {
+      "next_date": "2026-12-15",
+      "next_date_end": "2026-12-15",
+      "last_date": "2026-11-17",
+      "status": "upcoming",
+      "venue": "AWS Skills Center, 1007 Stewart St"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "SecureWorld St. Louis",
+      "city": "St. Louis"
+    },
+    "reason": "secureworld.io/events/st-louis-mo-2026 has the meta description 'SecureWorld St. Louis, 16th annual cybersecurity conference ... Clayton, Missouri, September 2, 2026', and SecureWorld's event detail page events.secureworld.io/details/st-louis-mo-2026 reads '16th Annual SecureWorld St. Louis 2026 September 2, 2026 | The Ritz-Carlton St. Louis, Clayton, MO ... This event has already passed.' SecureWorld News (Jul 27, 2026) says it 'returns to The Ritz-Carlton St. Louis on September 2nd'. Date matches last_date 2026-09-02. The venue is in Clayton, a separate city in St. Louis County, not St. Louis itself, so city set to Clayton. No 2027 edition yet: secureworld.io/events lists 2027 in-person dates only through June (Phoenix, Chicago, South Florida, Philadelphia, Boston, Kansas City, Houston, Charlotte), and st-louis-mo-2027 returns 404; St. Louis still appears among the regions in its event-director list.",
+    "set": {
+      "city": "Clayton",
+      "region": "Missouri",
+      "venue": "The Ritz-Carlton St. Louis"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "STL TechWeek",
+      "city": "St. Louis"
+    },
+    "reason": "techstl.com/techweek/ still shows the 2026 edition ('the 4th Annual STL TechWeek in St. Louis on April 13-17, 2026', matching last_date 2026-04-13). The organiser TechSTL has published the 2027 dates on its own Eventbrite organiser page (eventbrite.com/o/techstl-39058487853): 'STL TechWeek 2027 - Save the Date! By TechSTL ... The Post Building St. Louis, MO Monday, April 12-Saturday, April 17, 2027', 'Join us April 12–17, 2027 Downtown St. Louis for the 5th Annual STL TechWeek, hosted by TechSTL. For the first year, TechWeek will hosted primarily at the Post Building', 'In person', JSON-LD startDate 2027-04-12T09:00-05:00, endDate 2027-04-17T20:00-05:00. url kept as techstl.com; source is the organiser's Eventbrite event.",
+    "set": {
+      "next_date": "2027-04-12",
+      "next_date_end": "2027-04-17",
+      "status": "upcoming",
+      "venue": "The Post Building (primary), downtown St. Louis",
+      "source": "https://www.eventbrite.com/e/stl-techweek-2027-save-the-date-tickets-1988409072061"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "ROS By-The-Bay",
+      "city": "Sunnyvale"
+    },
+    "reason": "meetup.com/ros-by-the-bay lists one upcoming event: 'ROS By-The-Bay December Meetup: IEEE Humanoids After Party, Wed, Dec 9 · 6:30 PM PST, 650 Clyde Ct, Mountain View' ('at the Intrinsic office in Mountain View'; 'do not show up early'), JSON-LD OfflineEventAttendanceMode. The flag's 2026-12-10 is the UTC date (startDate 2026-12-10T02:30Z). Past events: October Meetup at Intrinsic, Thu Oct 22 (650 Clyde Ct, Mountain View), and September at Bosch USA, 384 Santa Trinita Ave, Sunnyvale, Thu Sep 3 (the old last_date). Venues rotate between the two, so city stays Sunnyvale and the venue names the next session's place.",
+    "set": {
+      "next_date": "2026-12-09",
+      "next_date_end": "2026-12-09",
+      "last_date": "2026-10-22",
+      "status": "upcoming",
+      "venue": "Intrinsic, 650 Clyde Ct, Mountain View (venues rotate; also Bosch USA, Sunnyvale)"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Wave BlueTech|X Pitch Night",
+      "city": "Tampa"
+    },
+    "reason": "tampabaywave.org/bluetechx-accelerator/ 'Key Dates' still lists the 2026 cohort ('check back for future dates May 4, 2026 Application Opens July 3, 2026 Application Closes Aug 3, 2026 Kickoff Week Sep 17, 2026 Pitch Night'), matching last_date 2026-09-17. The program page is live with a 'Notify Me' signup; no 2027 cohort dates are published."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "BSides Tampa",
+      "city": "Tampa"
+    },
+    "reason": "bsidestampa.net (title 'BSides Tampa 2027 | Conference Day, April 17, Tampa') reads 'BSides Tampa 2027 ... April 17, 2027 USF Marshall Student Center, Tampa; Sat Apr 17: conference day · Fri Apr 16: training day, registered trainees only'. A ticket 'covers Conference Day, Saturday, April 17'; tickets and the CFP are open. JSON-LD Event 'BSides Tampa 2027' startDate/endDate 2027-04-17, OfflineEventAttendanceMode, Place 'USF Marshall Student Center, 4103 USF Cedar Circle, Tampa, FL 33620'. The flag's 2027-04-16 is the separate EducationEvent 'BSides Tampa 2027 Training Day', open only to trainees, so next_date is the public conference day. Month moves from May to April; source moved from allbsides.com to the organiser's site.",
+    "set": {
+      "next_date": "2027-04-17",
+      "next_date_end": "2027-04-17",
+      "status": "upcoming",
+      "venue": "USF Marshall Student Center",
+      "month": "April",
+      "source": "https://bsidestampa.net/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Tampa Bay Wave Hall of Fame Awards",
+      "city": "Tampa"
+    },
+    "reason": "tampabaywave.org/events100/hall-of-fame/ describes the annual 'Tampa Bay Wave Hall of Fame Celebration' and names USF President Moez Limayem 'the 2026 Tampa Bay Tech Legend'; its 'Buy Tables & Tickets' button goes to Tampa Bay Wave's own ticket store, qtego.us/l/tampabaywave/tickets/event-tickets, whose event data reads 'Tampa Bay Wave Hall of Fame 2026', event_date 'December 10, 2026', event_time '6:00 pm', 'Centro Asturiano de Tampa', '1913 N Nebraska Ave, Tampa, FL 33602', attire 'Business/Cocktail', tickets $300 with seats remaining. The 2025 date 2025-12-18 stays as last_date. Venue moves from The Florida Aquarium rooftop to Centro Asturiano de Tampa.",
+    "set": {
+      "next_date": "2026-12-10",
+      "next_date_end": "2026-12-10",
+      "status": "upcoming",
+      "venue": "Centro Asturiano de Tampa, 1913 N Nebraska Ave",
+      "source": "https://qtego.us/l/tampabaywave/tickets/event-tickets"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Tech Community Events",
+      "city": "Tampa"
+    },
+    "reason": "tampa.dev is live: 'Tampa Bay Tech Events Calendar ... the community events index for developers, founders, and startup builders across Tampa Bay. Browse 24+ tech groups and 11+ upcoming events', with upcoming events from Tampa Hackerspace, Tampa Bay Designers, Tampa Bay AWS User Group (6th Annual End Of Year Tech Meetup, Dec 14, Embarc Collective) and others. The JSON-LD event in the flag (Dec 4, 'Less Artificial, More Iconic', Women in Tech & Entrepreneurship at Embarc Collective) is one group's event on a multi-group index, not a session of this record, so no date is set. The record is an index of many groups and keeps no next_date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Opportunity Hack ASU Fall Hackathon",
+      "city": "Tempe"
+    },
+    "reason": "ohack.dev/hack JSON-LD: 'ASU Fall Hackathon 2026 | Phoenix Hackathon for Nonprofits: Nov 14-15', startDate 2026-11-14T09:00, endDate 2026-11-15T18:00, Place 'Engineering Center G Wing, 501 E Tyler Mall Tempe, AZ 85281' (MixedEventAttendanceMode: in person plus an online page), url ohack.dev/hack/fall-2026. Matches last_date 2026-11-14 and venue. No later ASU edition is listed on the page."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ElleHacks",
+      "city": "Toronto"
+    },
+    "reason": "ellehacks.com is a Vite shell (476 bytes, no text), hence the flag. Its bundle (assets/index-BLxzYu-7.js) renders 'ElleHacks 2027', 'January 29th - 31st, 2027 . In-person event . MLH Official Member', 'ElleHacks will be hosted at York University (Keele Campus) in Toronto', 'Yes! ElleHacks will be in-person at York University in Toronto. There will be no option to participate in the event virtually', and 'Accolade East at York University, 4700 Keele St'. Matches next_date 2027-01-29..31 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CyberSci Toronto Regional",
+      "city": "Toronto"
+    },
+    "reason": "cybersci.ca: 'that's a wrap on CyberSci Regionals 2026/27! Halifax, Montreal, Ottawa, Toronto, Winnipeg, Calgary, and Vancouver on November 21' and 'Winners – CyberSci Toronto Region – November 21, 2026', matching last_date 2026-11-21. The next event listed is 'CyberSci National Finals: June 2027' in Ottawa, a different event; the next Toronto regional has no date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CIPS Ontario Women in Technology Conference",
+      "city": "Toronto"
+    },
+    "reason": "cips.ca/event/2026-cips-ontario-3rd-annual-women-in-technology-conference/: 'This event has passed. CIPS Ontario 3rd Annual Women in Technology Conference ... September 18th 2026 | 5:30 PM – 8:00 PM The Royal Canadian Military Institute, Toronto', JSON-LD startDate 2026-09-18T17:30-04:00. Matches last_date and venue. cips.ca/events lists no 2027 edition yet (upcoming items are other chapters' sessions)."
+  }
+]

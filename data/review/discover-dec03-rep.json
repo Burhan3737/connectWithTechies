@@ -1,0 +1,73 @@
+{
+  "pass": "dec03-rep",
+  "date": "2026-12-03",
+  "returning": [],
+  "cities": [],
+  "reported": [
+    {
+      "what": "AWS Summits (US/Canada stops beyond Toronto)",
+      "verdict": "added",
+      "reason": "Added AWS Summit New York City (Javits, Jun 17 2026), AWS Summit Washington, D.C. (Walter E. Washington CC, Jun 30-Jul 1 2026) and AWS Summit Los Angeles (LA Convention Center, Jun 10 2026), each recurring-tbd from its aws.amazon.com/events/summits/<city>/faqs/ page; no 2027 dates are published. 2026 had only four North American summits (Toronto, LA, NYC, DC — the sponsor Wiz's 'AWS North America Summits 2026' page agrees). /summits/chicago/ and /summits/atlanta/ redirect to the global index and /summits/dallas/, /boston/, /seattle/, /houston/, /vancouver/, /montreal/ are 404, so no Chicago, Atlanta or other stop was added. Step 1 missed them: summits live on per-city aws.amazon.com microsites, not on the AWS Builder Center feed it reads."
+    },
+    {
+      "what": "NVIDIA GTC DC",
+      "verdict": "added",
+      "reason": "nvidia.com/gtc/dc/ and /faq/: Nov 30-Dec 3 2026 (workshops Nov 30, conference Dec 1-3), Ronald Reagan Building hub; $899 pass. Added with the in-progress edition as next_date and last_date 2025-10-27 (Oct 27-29 2025 at Walter E. Washington CC). Step 1 missed it: a standalone microsite; NVIDIA's content hub was deliberately not built (third-party trade shows)."
+    },
+    {
+      "what": "Salesforce TDX",
+      "verdict": "added",
+      "reason": "salesforce.com/tdx/faq/: TDX 2027 at Moscone West, San Francisco, March 10-11 2027 (bootcamp Mar 7-9). last_date 2026-04-15 from moscone.com's TDX 2026 page (April 15-16). Step 1 missed it: Salesforce event microsites are on no feed it reads."
+    },
+    {
+      "what": "Salesforce World Tour NYC",
+      "verdict": "added",
+      "reason": "World Tour New York: salesforce.com/events/world-tour/nyc/ and /faq/, Thursday Dec 3 2026 (today), Javits Center, free; added as annual. Also added the one upcoming US stop, World Tour Essentials Atlanta (Dec 9 2026, Atlanta Marriott Marquis), cadence one-off. Not added: Salesforce also has 2026 pages for Toronto, Boston, Washington D.C., Dallas, Houston (Agentforce World Tour) and Seattle, Los Angeles, Philadelphia (Essentials), and a 2025 Chicago page, but every one is past and its page and FAQ give no date ('Explore our events page for future Agentforce World Tours'), and Chicago has no 2026 edition, so recurrence and dates could not be confirmed on Salesforce's pages. Step 1 missed them: salesforce.com event pages are on no feed; only community side events (Bevy, Luma) came through."
+    },
+    {
+      "what": "Datadog DASH",
+      "verdict": "added",
+      "reason": "Added as 'DASH by Datadog'. dash.datadoghq.com (dashcon.io redirects there) and /faqs/: DASH 2027 June 15-16 2027 at North Javits, NYC, pre-conference workshops June 14. last_date 2026-06-09 from Datadog's press release (June 9-10 2026, North Javits). The research note 'Jun 15-16 2027' matches; a search summary claiming 'June 15-17' was not used. Step 1 missed it: Datadog's events page is the unbuilt second-wave adapter."
+    },
+    {
+      "what": "Cloudflare Connect",
+      "verdict": "added",
+      "reason": "cloudflare.com/connect/faq/: Connect 2026 Oct 19-21 2026, Moscone West, San Francisco, $595 pass; the landing page says 'Connect returns in 2027' with no date or city. Added recurring-tbd, last_date 2026-10-19, city San Francisco (2027 city unannounced). Step 1 missed it: a cloudflare.com microsite; Cloudflare's Luma calendar carries only side events."
+    },
+    {
+      "what": "OpenAI DevDay",
+      "verdict": "added",
+      "reason": "openai.com/index/devday-2026/: 'Save the date for September 29th in San Francisco'; openai.com/devday/2026/ session stages are Fort Mason's Festival Pavilion and Cowell Theater; in-person by application. Added recurring-tbd, last_date 2026-09-29, cost invite-only. DevDay Exchange 2026 had no US/Canada stop of OpenAI's own; community DevDay Exchange meetups are already collected from Luma. Step 1 missed it: openai.com pages are on no feed."
+    },
+    {
+      "what": "Shopify DotDev",
+      "verdict": "added",
+      "reason": "dotdev.shopify.com title 'DotDev 2026 - Shopify's Developer Event in Toronto, July 21–22', 'Sign up so you don't miss the next one'; added recurring-tbd, last_date 2026-07-21. The site answers 403 to curl and fetch-page.mjs (bot check); it was read through WebFetch, so step 1 will probably flag it 'page could not be read'. Step 1 missed it: Shopify's microsite is on no feed; its Shopify Engineering Luma calendar carries other events."
+    },
+    {
+      "what": "Vercel Ship and Next.js Conf",
+      "verdict": "added",
+      "reason": "Vercel Ship: vercel.com/ship (Ship 26) save-the-date 'Ship 27 May 2027 San Francisco, CA' (month only) -> recurring-tbd, last_date 2026-10-15 (Ship SF 2026, Palace of Fine Arts, per Vercel's registration post and recap). The same block announces 'Open 27 September 14, 2027 San Francisco, CA' (vercel.com/open, 'a conference about building software'), added as 'Vercel Open', a dated one-off first edition. Next.js Conf not added: nextjs.org/conf still shows Next.js Conf 2025 (Oct 22 2025, SF), there was no 2026 edition, and it is not in Vercel's 2027 save-the-dates. Step 1 missed them: vercel.com event pages are on no feed; only side events (Ship afterparty on Luma) came through."
+    },
+    {
+      "what": "xAI Grokathon",
+      "verdict": "added",
+      "reason": "x.ai/grokathon -> grok.com/grokathon: 'Grokathon · August 8 · San Francisco', 12-hour in-person hackathon, by application, open to any builder. The page still shows the past Aug 8 2026 edition; added recurring-tbd, last_date 2026-08-08, cadence rolling (xAI also ran a 24-hour SF hackathon Dec 6-7 2025, per secondary reports). Step 1 missed it: an application page, not on Luma; the SpaceXSI Luma calendars carry only local community Grokathons (e.g. Georgia Tech)."
+    },
+    {
+      "what": "Anthropic Code with Claude / Founder House SF",
+      "verdict": "added",
+      "reason": "Code with Claude added: anthropic.com/events/code-with-claude and claude.com/code-with-claude, May 6-7 2026 San Francisco (also London, Tokyo), free with in-person seats by application; recurring-tbd, last_date 2026-05-06 (a 2025 edition also ran). Claude Founder House San Francisco (anthropic.com/events/claude-founder-house-san-francisco, Oct 6-8 2026, Terra Gallery, during SF Tech Week) not added: a first edition, past, with no 2027 announcement. Step 1 missed them: anthropic.com/events is not a feed it reads (only the Luma workshop calendars are followed)."
+    },
+    {
+      "what": "Hugging Face Open Source AI Week",
+      "verdict": "exists",
+      "reason": "Held as hand-checked 'Open Source AI Week' (San Jose, California; last_date 2026-10-16). It is the same week: events.linuxfoundation.org/open-source-ai-week/ 'October 16-25, 2026 Bay Area, CA', with PyTorch Conference and AGNTCon as flagships; Hugging Face's part was the Oct 16 2026 kickoff party 'Open Together' at The Midway, SF (secondary reports), one of 60+ community events, and Hugging Face's Luma calendar is already followed. Side note: the LF page says 'Bay Area' rather than San Jose, if a curator wants to revisit the record's city."
+    },
+    {
+      "what": "Meta LlamaCon",
+      "verdict": "rejected",
+      "reason": "Only one edition, April 29 2025 at Meta HQ, Menlo Park. No 2026 edition and no 2027 announcement found: llama.com now redirects to dev.meta.ai, which only tags 'LlamaCon 2025', and a search for LlamaCon 2026 returns only 2025 coverage. The brief said add only if 2027 is announced. Meta Connect is already hand-checked."
+    }
+  ]
+}

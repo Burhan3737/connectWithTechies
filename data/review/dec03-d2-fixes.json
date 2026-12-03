@@ -1,0 +1,164 @@
+[
+  {
+    "action": "add",
+    "reason": "Organiser TechConnect's site events.techconnect.org/DTCFall/ (home, /about/, /about/venue.html) heads every page 'OCTOBER 6-8, 2027 | NATIONAL HARBOR, MD'; the venue page reads 'The Innovation Conference will take place at the Gaylord National Resort & Convention Center in National Harbor, Maryland ... 201 Waterfront St'. The About page: 'unites the innovation community with the US Department of War ... With origins in 2012', '#DTC27'. techconnect.org/2027-defense-techconnect-innovation-summit-and-expo/ repeats 'OCTOBER 6-8, 2027 | National Harbor, MD, Gaylord National harbor convention center and hotel'. last_date from TechConnect's own 2026 co-located-events page (events.techconnect.org/MOSA_2026/co-located.html): 'September 22-24, 2026 | National Harbor, MD', listing Defense TechConnect Summit and Expo; DHA's event listing agrees (Sept. 22-24, 2026, Gaylord National). Paid registration (the 2026 register page refunds cancellations less a $150 fee). Co-located with the SBIR/STTR Innovation Conference and Smart Cities Connect. Not already held in events.json.",
+    "record": {
+      "name": "Defense TechConnect Innovation Summit & Expo",
+      "type": "summit",
+      "topics": [
+        "defense-tech",
+        "dual-use",
+        "sbir",
+        "innovation"
+      ],
+      "city": "National Harbor",
+      "region": "Maryland",
+      "country": "United States",
+      "venue": "Gaylord National Resort & Convention Center",
+      "cadence": "annual",
+      "month": "September-October",
+      "next_date": "2027-10-06",
+      "next_date_end": "2027-10-08",
+      "last_date": "2026-09-22",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "dual-use technology startups and companies, defense and government innovation leaders, investors",
+      "url": "https://events.techconnect.org/DTCFall/",
+      "description": "TechConnect's annual defense innovation summit and expo, connecting dual-use technology providers with Department of War, federal agency and SBIR/STTR programme leaders, co-located with the SBIR/STTR Innovation Conference and Smart Cities Connect.",
+      "source": "https://events.techconnect.org/DTCFall/about/venue.html"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Organiser site itwglobalevent.com (internationaltelecomsweek.com redirects there): JSON-LD startDate 2027-05-10, endDate 2027-05-13; page text 'Monday 10 May - Thursday 13 May 2027, Gaylord National Resort & Convention Centre, National Harbor, MD', '6,000 Decision-makers expected in 2027', and 'ITW 2026 brought thousands of the industry's sharpest minds to Gaylord National Harbor Convention Center'. last_date from the organiser's 2026 venue page as indexed: 'Monday, 18 May - Warm Up Day; Tuesday, 19 May - Thursday, 21 May' 2026 at the Gaylord National; the 2027 range likewise counts its Monday, so 2026-05-18. Run by techoraco (Capacity Media). In person, paid ($699 super early bird). Not already in events.json.",
+    "record": {
+      "name": "ITW Global",
+      "type": "conference",
+      "topics": [
+        "telecom",
+        "digital-infrastructure",
+        "data-centers",
+        "connectivity"
+      ],
+      "city": "National Harbor",
+      "region": "Maryland",
+      "country": "United States",
+      "venue": "Gaylord National Resort & Convention Center",
+      "cadence": "annual",
+      "month": "May",
+      "next_date": "2027-05-10",
+      "next_date_end": "2027-05-13",
+      "last_date": "2026-05-18",
+      "status": "upcoming",
+      "attendance": "6000",
+      "cost": "paid",
+      "audience": "carriers, data centre and cloud operators, subsea and fibre networks, connectivity executives",
+      "url": "https://www.itwglobalevent.com/",
+      "description": "International Telecoms Week: the global wholesale connectivity and digital infrastructure industry's annual meeting place, with an agenda on AI-era networks, data centres and subsea cables and thousands of pre-booked partner meetings.",
+      "source": "https://www.itwglobalevent.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Organiser site hartfordinnovationweek.com: title 'Hartford Innovation Week | October 26 - October 30, 2026', with a day-by-day schedule of hosted events across Hartford (The AI Collective Connecticut, InsurTech Hartford Connect & Protect at HSB, Insurtech America IC Challenge, MakerspaceCT, Women of Innovation Awards). About page: 'a celebration of creativity, technology, and entrepreneurship ... Established in 2023 ... Our mission is to showcase the latest advancements in technology and innovation, support the local entrepreneurial ecosystem', listing technology demonstrations, startup showcases, workshops and panels. Earlier editions Sep 26-29 2023 (UConn CCEI post) and Sep 29-Oct 3 2025 (Hartford Business calendar). The 2026 week has passed and no 2027 dates are published, so recurring-tbd with last_date 2026-10-26. Distinct from the statewide CT Tech Week (June). Some hosted events are paid, most free, so cost 'varies'.",
+    "record": {
+      "name": "Hartford Innovation Week",
+      "type": "tech-week",
+      "topics": [
+        "startups",
+        "innovation",
+        "ai",
+        "insurtech"
+      ],
+      "city": "Hartford",
+      "region": "Connecticut",
+      "country": "United States",
+      "venue": "Various venues across Hartford",
+      "cadence": "annual",
+      "month": "September-October",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-10-26",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "founders, tech professionals, investors, community leaders",
+      "url": "https://hartfordinnovationweek.com/",
+      "description": "A week of independently hosted events across Hartford celebrating technology and entrepreneurship: AI and insurtech panels, startup showcases, maker workshops and networking.",
+      "source": "https://hartfordinnovationweek.com/about/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Organiser site ai-day-hartford.com (presented by Launch-Hartford): '5th Annual AI DAY HARTFORD 2026 ... Date April 21-22, 2026, Location Hartford, Connecticut'; JSON-LD startDate 2026-04-21. 'What started as a small gathering of forward-thinking tech leaders in 2022 has grown into Connecticut's premier gathering'. Day 1 kickoff and keynotes at Infinity Hall, 32 Front Street; Day 2 forum of six tracks (skill-building, AI startups, research symposium, insurance, education, manufacturing) and an AI startup pitch competition at 10 Constitution Plaza. FAQ: 'Conference tickets range from $75 to $161', student discounts. CCAT's event page and the Eventbrite listing agree (Apr 21-22, 2026). No 2027 date yet, so recurring-tbd with last_date 2026-04-21. Not already in events.json.",
+    "record": {
+      "name": "AI Day Hartford",
+      "type": "conference",
+      "topics": [
+        "ai",
+        "startups",
+        "insurance",
+        "manufacturing",
+        "education"
+      ],
+      "city": "Hartford",
+      "region": "Connecticut",
+      "country": "United States",
+      "venue": "Infinity Hall and 10 Constitution Plaza",
+      "cadence": "annual",
+      "month": "April",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-04-21",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "business professionals, researchers, students, founders",
+      "url": "https://ai-day-hartford.com/",
+      "description": "Connecticut's annual two-day AI conference: an evening kickoff with keynotes, then a day of workshops and talks across startup, research, insurance, education and manufacturing tracks, with an AI startup pitch competition.",
+      "source": "https://ai-day-hartford.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Quinnipiac Game Design & Development events page (games.qu.edu/events.asp): 'January 30-February 1st, 2026 Global Game Jam 2026 - Quinnipiac University will host a site for the annual Global Game Jam, as we have for 10+ years. We will partner with GameDevCT ... The event starts Friday, January 30th at 5:00pm ... There will be pizza! All are welcome!' The jam page (mywebspace.quinnipiac.edu/jbwarren/ggj/, bit.ly/qu-ggj) is now headed 'Global Game Jam 2027 at Quinnipiac University', 'All are welcome!', with in-person kick-off in SITE 201 and recap in SITE 280, but its schedule is still the 2026 one and gives no 2027 dates, so recurring-tbd with last_date 2026-01-30. The SITE building is on Quinnipiac's Mount Carmel Campus in Hamden (qu.edu facilities page). No fee is mentioned on either page. No Connecticut GGJ site is in events.json.",
+    "record": {
+      "name": "Global Game Jam at Quinnipiac University",
+      "type": "game-jam",
+      "topics": [
+        "game-development",
+        "game-design"
+      ],
+      "city": "Hamden",
+      "region": "Connecticut",
+      "country": "United States",
+      "venue": "Quinnipiac University, The SITE (Mount Carmel Campus)",
+      "cadence": "annual",
+      "month": "January",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-01-30",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "free",
+      "audience": "game developers, artists, students, hobbyists",
+      "url": "https://mywebspace.quinnipiac.edu/jbwarren/ggj/",
+      "description": "Quinnipiac's Global Game Jam site, run for more than ten years with GameDevCT: a weekend where teams build a game from the worldwide theme, with a GameDevCT talks meetup and a Sunday showcase.",
+      "source": "https://games.qu.edu/events.asp"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Global Game Jam Vancouver",
+      "city": "New Westminster"
+    },
+    "reason": "The organiser's own Eventbrite listing, which ggjvancouver.ca links as its sign-up ('Sign up on Eventbrite'), organised by 'Global Game Jam Vancouver': '2027 Vancouver Global Game Jam ... Douglas College, New Westminster Campus, 700 Royal Avenue ... Friday, January 29-Sunday, January 31, 2027', JSON-LD startDate 2027-01-29T17:00-08:00, endDate 2027-01-31T21:00-08:00, 'In person'. Fits the GGJ 2027 week (Jan 25-31). ggjvancouver.ca itself still shows the 2026 edition (Jan 30-Feb 1, 2026), which is the record's last_date, so last_date is kept. Found while searching New Westminster; step 1 holds the same listing as a script-collected row.",
+    "set": {
+      "next_date": "2027-01-29",
+      "next_date_end": "2027-01-31",
+      "status": "upcoming"
+    }
+  }
+]

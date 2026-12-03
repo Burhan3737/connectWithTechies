@@ -1,0 +1,454 @@
+[
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02 (AWS Summits beyond Toronto). aws.amazon.com/events/summits/new-york/faqs/: 'The event will be held at the Javits Convention Center in New York City, 429 11th Ave ... on June 17, 2026'; 'Is there a price to attend? No.' The summit page now shows the 2026 keynote on demand ('On June 17, AWS leaders announced...'). No 2027 date published on aws.amazon.com/events/summits/ (index lists only past 2026 summits), so recurring-tbd with last_date 2026-06-17. Step 1 missed it: AWS Summits are on their own microsite, not on the Builder Center feed it reads.",
+    "record": {
+      "name": "AWS Summit New York City",
+      "type": "conference",
+      "topics": [
+        "cloud",
+        "aws",
+        "ai",
+        "devops"
+      ],
+      "city": "New York",
+      "region": "New York",
+      "country": "United States",
+      "venue": "Javits Convention Center",
+      "cadence": "annual",
+      "month": "June",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-06-17",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "free",
+      "audience": "cloud engineers, architects, developers, IT leaders",
+      "url": "https://aws.amazon.com/events/summits/new-york/",
+      "description": "Amazon Web Services' free one-day New York summit with a keynote of launches, 200+ technical sessions, walk-in labs, workshops and a partner expo.",
+      "source": "https://aws.amazon.com/events/summits/new-york/faqs/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02 (AWS Summits beyond Toronto). aws.amazon.com/events/summits/washington-dc/faqs/: 'The event will be held at the Walter E. Washington Convention Center ... 801 Allen Y. Lew Place NW Washington, DC 20001. The event is June 30 – July 1, 2026'; registration complimentary. Summit page schedule: June 29 pre-day badge pickup, June 30 and July 1 expo/sessions; 'this event has already concluded'. No 2027 date published, so recurring-tbd with last_date 2026-06-30. Public-sector focused but open registration.",
+    "record": {
+      "name": "AWS Summit Washington, D.C.",
+      "type": "conference",
+      "topics": [
+        "cloud",
+        "aws",
+        "ai",
+        "public-sector",
+        "security"
+      ],
+      "city": "Washington",
+      "region": "District of Columbia",
+      "country": "United States",
+      "venue": "Walter E. Washington Convention Center",
+      "cadence": "annual",
+      "month": "June",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-06-30",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "free",
+      "audience": "public sector technologists, cloud engineers, government IT leaders",
+      "url": "https://aws.amazon.com/events/summits/washington-dc/",
+      "description": "Amazon Web Services' free two-day public sector summit in Washington, D.C., with a keynote, 350+ breakout sessions, GameDay, workshops and an expo.",
+      "source": "https://aws.amazon.com/events/summits/washington-dc/faqs/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02 (AWS Summits beyond Toronto). aws.amazon.com/events/summits/los-angeles/faqs/: 'The event will be held at the LA Convention Center in Los Angeles, 1201 S Figueroa St ... on June 10, 2026'; registration free. Summit page: June 9 pre-day badge pickup, June 10 sessions/expo; 'The event has now concluded.' No 2027 date published, so recurring-tbd with last_date 2026-06-10.",
+    "record": {
+      "name": "AWS Summit Los Angeles",
+      "type": "conference",
+      "topics": [
+        "cloud",
+        "aws",
+        "ai",
+        "devops"
+      ],
+      "city": "Los Angeles",
+      "region": "California",
+      "country": "United States",
+      "venue": "Los Angeles Convention Center",
+      "cadence": "annual",
+      "month": "June",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-06-10",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "free",
+      "audience": "cloud engineers, architects, developers, IT leaders",
+      "url": "https://aws.amazon.com/events/summits/los-angeles/",
+      "description": "Amazon Web Services' free one-day Los Angeles summit with a keynote, 145+ sessions, GameDay, hands-on workshops and an expo.",
+      "source": "https://aws.amazon.com/events/summits/los-angeles/faqs/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. nvidia.com/gtc/dc/ title 'NVIDIA GTC Washington, D.C. Conference | Nov. 30–Dec. 3, 2026'; /gtc/dc/faq/: 'November 30–December 3, 2026, across a multi-venue GTC campus ... The Ronald Reagan Building and International Trade Center will serve as the central hub'; workshops Mon Nov 30, sessions and exhibits Dec 1-3. /gtc/dc/pricing/: Conference Pass $899. The edition is in progress today (ends Dec 3), so it is held as next_date for step 1 to roll over. Previous edition Oct 27-29 2025 at the Walter E. Washington Convention Center per nvidia.com/gtc/dc/sessions/ (title 'October 27-29, 2025 | Walter E. Washington Convention Center'), hence last_date 2025-10-27 and month October-December.",
+    "record": {
+      "name": "NVIDIA GTC Washington, D.C.",
+      "type": "conference",
+      "topics": [
+        "ai",
+        "gpu",
+        "public-sector",
+        "hpc"
+      ],
+      "city": "Washington",
+      "region": "District of Columbia",
+      "country": "United States",
+      "venue": "Ronald Reagan Building and International Trade Center",
+      "cadence": "annual",
+      "month": "October-December",
+      "next_date": "2026-11-30",
+      "next_date_end": "2026-12-03",
+      "last_date": "2025-10-27",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "AI developers, government and public sector technologists, researchers",
+      "url": "https://www.nvidia.com/gtc/dc/",
+      "description": "NVIDIA's Washington edition of GTC, with a CEO keynote, sessions on AI infrastructure, physical AI and agents, a workshop day and an exhibit floor across downtown D.C. venues.",
+      "source": "https://www.nvidia.com/gtc/dc/faq/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. salesforce.com/tdx/faq/: 'TDX 2027 takes place in downtown San Francisco at the Moscone West on March 10–11, 2027'; three-day TDX Bootcamp March 7-9 at Salesforce Tower; registration from $299, Full Conference pass $799. Previous edition: moscone.com/events/tdx-2026 'IN-PERSON | April 15-16 | Moscone Center | San Francisco' (Salesforce's own FAQ snippet in search agrees: Moscone West, April 15-16 2026), so last_date 2026-04-15. Month given as March-April because 2026 ran in April.",
+    "record": {
+      "name": "Salesforce TDX",
+      "type": "conference",
+      "topics": [
+        "salesforce",
+        "ai",
+        "agents",
+        "developer-tools"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "Moscone West",
+      "cadence": "annual",
+      "month": "March-April",
+      "next_date": "2027-03-10",
+      "next_date_end": "2027-03-11",
+      "last_date": "2026-04-15",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "Salesforce developers, admins, architects, AI builders",
+      "url": "https://www.salesforce.com/tdx/",
+      "description": "Salesforce's two-day developer conference (formerly TrailblazerDX) with 400+ technical sessions, build labs, a hackathon and direct access to Salesforce engineers; a three-day bootcamp runs beforehand.",
+      "source": "https://www.salesforce.com/tdx/faq/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. salesforce.com/events/world-tour/nyc/: 'Thursday, December 3, 2026 | 9:00 a.m.–5:00 p.m. ET | Javits Center and Salesforce+'; 'World Tour is back in New York'; free registration. /nyc/faq/: 'World Tour New York takes place in New York City at the Javits Center on December 3, 2026.' The event is today, so held as next_date for step 1 to roll over. No earlier New York date is published on Salesforce's pages, so last_date is empty.",
+    "record": {
+      "name": "Salesforce World Tour New York",
+      "type": "conference",
+      "topics": [
+        "salesforce",
+        "ai",
+        "crm",
+        "enterprise"
+      ],
+      "city": "New York",
+      "region": "New York",
+      "country": "United States",
+      "venue": "Javits Center",
+      "cadence": "annual",
+      "month": "December",
+      "next_date": "2026-12-03",
+      "next_date_end": "2026-12-03",
+      "last_date": "",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "free",
+      "audience": "Salesforce customers, admins, developers, business leaders",
+      "url": "https://www.salesforce.com/events/world-tour/nyc/",
+      "description": "Salesforce's free one-day New York stop of its World Tour, bringing Dreamforce launches to the Javits Center with keynotes, 160+ sessions, live demos and hands-on training.",
+      "source": "https://www.salesforce.com/events/world-tour/nyc/faq/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02 (other US World Tour stops). salesforce.com/events/ lists 'Atlanta World Tour Essentials Atlanta December 9, 2026 Register for free'; salesforce.com/events/world-tour/atlanta/: 'Wednesday, December 9, 2026 | 1:30–5:00 p.m. ET | Atlanta Marriott Marquis'; /atlanta/faq/: 'World Tour Essentials Atlanta takes place at the Atlanta Marriott Marquis on December 9, 2026.' Recurrence in Atlanta not shown on Salesforce's pages, so cadence one-off.",
+    "record": {
+      "name": "Salesforce World Tour Essentials Atlanta",
+      "type": "conference",
+      "topics": [
+        "salesforce",
+        "ai",
+        "crm"
+      ],
+      "city": "Atlanta",
+      "region": "Georgia",
+      "country": "United States",
+      "venue": "Atlanta Marriott Marquis",
+      "cadence": "one-off",
+      "month": "December",
+      "next_date": "2026-12-09",
+      "next_date_end": "2026-12-09",
+      "last_date": "",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "free",
+      "audience": "Salesforce customers, admins, developers",
+      "url": "https://www.salesforce.com/events/world-tour/atlanta/",
+      "description": "A free afternoon Salesforce World Tour Essentials stop with expert-led sessions, live demos and hands-on learning on the latest Dreamforce releases.",
+      "source": "https://www.salesforce.com/events/world-tour/atlanta/faq/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. dashcon.io redirects to dash.datadoghq.com, which reads 'June 15-16, 2027 New York, NY ... DASH 2027 is coming'; dash.datadoghq.com/faqs/: 'pre-conference on Monday, June 14, featuring hands-on workshops and Partner Summit. The main conference continues on Tuesday, June 15, and Wednesday, June 16'; 'DASH 2027 will be hosted at North Javits in New York City'; registration opens Feb 2027. Record holds the main conference days (June 15-16) as the site headline does. Previous edition: Datadog press release 'The event will take place June 9–10, 2026, at the North Javits Center' -> last_date 2026-06-09. '4K+ attendees' from the site's DASH 2026 at a glance. Paid: livestream registration page lists a $1099 regular pass (2026).",
+    "record": {
+      "name": "DASH by Datadog",
+      "type": "conference",
+      "topics": [
+        "observability",
+        "ai",
+        "devops",
+        "security",
+        "cloud"
+      ],
+      "city": "New York",
+      "region": "New York",
+      "country": "United States",
+      "venue": "North Javits",
+      "cadence": "annual",
+      "month": "June",
+      "next_date": "2027-06-15",
+      "next_date_end": "2027-06-16",
+      "last_date": "2026-06-09",
+      "status": "upcoming",
+      "attendance": "4000",
+      "cost": "paid",
+      "audience": "SREs, DevOps and platform engineers, security engineers, engineering leaders",
+      "url": "https://dash.datadoghq.com/",
+      "description": "Datadog's annual observability and AI conference in New York, with keynotes and launches, 60+ sessions, 20+ hands-on workshops on a pre-conference day, and a partner expo.",
+      "source": "https://dash.datadoghq.com/faqs/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. cloudflare.com/connect/ now shows 'Connect 2026 on demand' and 'Connect returns in 2027. Be the first to know when registration opens' (no 2027 date or city). cloudflare.com/connect/faq/: 'Cloudflare Connect 2026 is in San Francisco from October 19 – 21, 2026'; page metadata 'dates 2026-10-19 — 2026-10-21 venue Moscone West, San Francisco, CA'; Conference Pass $595; 'Join 5,000+ builders at Moscone West'. recurring-tbd with last_date 2026-10-19; city is the 2026 one, 2027 city not announced.",
+    "record": {
+      "name": "Cloudflare Connect",
+      "type": "conference",
+      "topics": [
+        "security",
+        "networking",
+        "ai",
+        "edge-computing",
+        "developer-tools"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "Moscone West",
+      "cadence": "annual",
+      "month": "October",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-10-19",
+      "status": "recurring-tbd",
+      "attendance": "5000",
+      "cost": "paid",
+      "audience": "security practitioners, developers, network and platform engineers",
+      "url": "https://www.cloudflare.com/connect/",
+      "description": "Cloudflare's annual customer and developer conference with keynotes, breakout and certification tracks, Cloudflare University and a partner summit; the 2027 city has not been announced.",
+      "source": "https://www.cloudflare.com/connect/faq/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. openai.com/index/devday-2026/: 'Announcing OpenAI DevDay 2026 Save the date for September 29th in San Francisco ... See everything announced at DevDay 2026'. openai.com/devday/ (redirects to /devday/2026/) lists sessions by stage: 'Festival Pavilion, Cowell Theater' (both at Fort Mason Center). Attendance is by application (OpenAI community post 'DevDay 2026 applications are now open'). No 2027 edition announced, so recurring-tbd, last_date 2026-09-29. 2025 edition was Oct 6 per devday.openai.com, hence month September-October. DevDay Exchange 2026 community events are already collected from Luma.",
+    "record": {
+      "name": "OpenAI DevDay",
+      "type": "conference",
+      "topics": [
+        "ai",
+        "llm",
+        "agents",
+        "developer-tools"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "Fort Mason Center",
+      "cadence": "annual",
+      "month": "September-October",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-09-29",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "invite-only",
+      "audience": "developers building on OpenAI models, AI engineers, founders",
+      "url": "https://openai.com/devday/",
+      "description": "OpenAI's annual developer conference: a keynote of API and model launches followed by technical sessions and live demos across several stages; in-person seats are by application, with a free livestream.",
+      "source": "https://openai.com/index/devday-2026/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. dotdev.shopify.com (403 to curl behind a bot check, read with WebFetch) title: 'DotDev 2026 - Shopify's Developer Event in Toronto, July 21–22'; 'Sign up so you don't miss the next one' (no 2027 date). Shopify staff post on community.shopify.dev (Apr 7 2026, 'Shopify DotDev tickets on sale now'): '2 full days', 'hosting you in Toronto'. Venue not stated on Shopify's pages (recaps say Automotive Building), left empty. recurring-tbd, last_date 2026-07-21. NOTE: the url answers 403 to scripts, so step 1 may flag it 'page could not be read'.",
+    "record": {
+      "name": "Shopify DotDev",
+      "type": "conference",
+      "topics": [
+        "ecommerce",
+        "shopify",
+        "developer-tools",
+        "ai"
+      ],
+      "city": "Toronto",
+      "region": "Ontario",
+      "country": "Canada",
+      "venue": "",
+      "cadence": "annual",
+      "month": "July",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-07-21",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "Shopify app and theme developers, partners, agencies",
+      "url": "https://dotdev.shopify.com/",
+      "description": "Shopify's two-day developer and partner conference in Toronto (formerly Editions.dev), with keynotes, product demos, breakouts and the Build Awards.",
+      "source": "https://dotdev.shopify.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. vercel.com/ship (redirects to /ship/2026, 'Vercel Ship 26') 'Save the date' block: 'Ship 27 ... May 2027 San Francisco, CA' (month only, so next_date empty). Previous SF edition: Vercel's own registration post on community.vercel.com lists 'San Francisco: [date=2026-10-15]' (also London Apr 17, Berlin Jun 25, New York Jun 30, Sydney Jul 30), and vercel.com/blog/vercel-ship-2026-recap: 'Thousands of builders came to Ship SF at the Palace of Fine Arts'. recurring-tbd, last_date 2026-10-15, month May (as announced for 2027). Cost not shown on Vercel's pages (tickets 'requested'), so 'varies'.",
+    "record": {
+      "name": "Vercel Ship",
+      "type": "conference",
+      "topics": [
+        "web",
+        "frontend",
+        "ai",
+        "developer-tools",
+        "cloud"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "",
+      "cadence": "annual",
+      "month": "May",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-10-15",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "web developers, frontend and platform engineers, AI builders",
+      "url": "https://vercel.com/ship",
+      "description": "Vercel's flagship product conference, with keynote launches, sessions and firesides on web and agent infrastructure; the 2027 San Francisco edition is set for May.",
+      "source": "https://vercel.com/ship/2026"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02 (Vercel Ship and Next.js Conf). Vercel's Ship page 'Save the date' block lists 'Open 27 September 14, 2027 San Francisco, CA' linking to vercel.com/open, whose page (title 'Open 27 | Vercel') reads 'Open 2027 Open is a conference about building software with great people, for great people ... September 14, 2027 in San Francisco, CA'. A first edition with no venue or price yet, so cadence one-off and cost varies. Next.js Conf itself is NOT added: nextjs.org/conf still shows 'Next.js Conf 2025 ... Streamed 10/22 from San Francisco', no 2026 edition was held, and it is absent from Vercel's 2027 save-the-dates.",
+    "record": {
+      "name": "Vercel Open",
+      "type": "conference",
+      "topics": [
+        "software-engineering",
+        "web",
+        "ai",
+        "developer-tools"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "",
+      "cadence": "one-off",
+      "month": "September",
+      "next_date": "2027-09-14",
+      "next_date_end": "2027-09-14",
+      "last_date": "",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "software developers and engineering teams",
+      "url": "https://vercel.com/open",
+      "description": "A new Vercel conference about building software, announced for September 14, 2027 in San Francisco; venue and programme not yet published.",
+      "source": "https://vercel.com/open"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02. x.ai/grokathon (redirects to grok.com/grokathon): 'Grokathon · August 8 · San Francisco ... A 12-hour hackathon with the team behind Grok ... Apply to attend ... Sat 9:00 AM → Sun 1:00 AM'; FAQ 'open to engineers, designers, researchers, and builders passionate about AI'. Aug 8 is a Saturday in 2026 and the page is (c) 2026; winners were reported Aug 2026, so last_date 2026-08-08 and the page is the past edition (no next date). xAI also ran a 24-hour hackathon in SF on Dec 6-7 2025 (secondary reports), so it recurs at irregular intervals: cadence rolling, month Varies. Venue not named on the page. In person, US: yes.",
+    "record": {
+      "name": "Grokathon",
+      "type": "hackathon",
+      "topics": [
+        "ai",
+        "llm",
+        "hackathon"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "",
+      "cadence": "rolling",
+      "month": "Varies",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-08-08",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "invite-only",
+      "audience": "engineers, designers, researchers building with AI",
+      "url": "https://grok.com/grokathon",
+      "description": "SpaceXAI's (xAI) in-person hackathon with the Grok team: builders accepted by application get a day of access to the latest Grok models and X APIs, office hours with the model teams and prizes.",
+      "source": "https://grok.com/grokathon"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "REPORTED 2026-12-02 (Anthropic Code with Claude / Founder House SF). anthropic.com/events/code-with-claude: 'May 6 - 7, 2026 Code with Claude San Francisco, CA Anthropic's developer conference'; claude.com/code-with-claude: 'apply for an in-person seat in San Francisco, London, or Tokyo. San Francisco May 06 ... Extended San Francisco May 07'; 'Is there a cost to attend? No, both in-person attendance and the livestream access are free.' A 2025 edition existed (anthropic.com/events/code-with-claude-2025). No 2027 edition announced: recurring-tbd, last_date 2026-05-06. Venue not named. Claude Founder House San Francisco (Oct 6-8 2026, Terra Gallery, during SF Tech Week) is not added: it was a first edition with no 2027 announcement.",
+    "record": {
+      "name": "Code with Claude",
+      "type": "conference",
+      "topics": [
+        "ai",
+        "llm",
+        "agents",
+        "developer-tools"
+      ],
+      "city": "San Francisco",
+      "region": "California",
+      "country": "United States",
+      "venue": "",
+      "cadence": "annual",
+      "month": "May",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-05-06",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "invite-only",
+      "audience": "developers, founders, technical leaders building with Claude",
+      "url": "https://claude.com/code-with-claude",
+      "description": "Anthropic's developer conference: a day of hands-on workshops, live demos and talks with the teams behind Claude, followed by an 'Extended' day for founders and builders; free, with in-person seats by application.",
+      "source": "https://www.anthropic.com/events/code-with-claude"
+    }
+  }
+]

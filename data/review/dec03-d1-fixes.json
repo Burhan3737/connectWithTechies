@@ -1,0 +1,237 @@
+[
+ {
+  "action": "add",
+  "reason": "DISCOVER Missoula (summit). Organiser LMG Security's own pages: lmgsecurity.com/lp/join-us-for-the-big-sky-cyber-summit/ reads 'Big Sky Cyber Summit May 28, 2026 | Missoula, Montana, Hosted by LMG Security, 145 West Front Street, Missoula, MT', a one-day in-person conference for security practitioners (CPE credits, keynote Deviant Ollam, CISA session; 'not a vendor expo'; 'Purchase ticket here'). The founder's recap lmgsecurity.com/big-sky-cyber-summit-2026/ (Jun 11 2026) calls it 'the inaugural Big Sky Cyber Summit', held at LMG World Headquarters in Missoula, and ends: 'can't wait to run Big Sky Cyber Summit again next year!'. Next edition promised but no 2027 date published, so recurring-tbd with last_date 2026-05-28.",
+  "record": {
+   "name": "Big Sky Cyber Summit",
+   "type": "summit",
+   "topics": [
+    "cybersecurity",
+    "ai",
+    "incident response"
+   ],
+   "city": "Missoula",
+   "region": "Montana",
+   "country": "United States",
+   "venue": "LMG Security, 145 West Front Street",
+   "cadence": "annual",
+   "month": "May",
+   "next_date": "",
+   "next_date_end": "",
+   "last_date": "2026-05-28",
+   "status": "recurring-tbd",
+   "attendance": "",
+   "cost": "paid",
+   "audience": "cybersecurity practitioners, IT leaders, public-sector partners",
+   "url": "https://www.lmgsecurity.com/lp/join-us-for-the-big-sky-cyber-summit/",
+   "description": "A one-day cybersecurity conference in downtown Missoula run by LMG Security for Montana's security practitioners and IT leaders, with talks from practitioners and agencies such as CISA, peer roundtables and a lockpicking table. First held in May 2026.",
+   "source": "https://www.lmgsecurity.com/big-sky-cyber-summit-2026/"
+  }
+ },
+ {
+  "action": "add",
+  "reason": "Found while searching Missoula (summit); its next edition is in Bozeman. Organiser's page headwaterstechhub.us/events/summit: 'Headwaters Tech Hub Summit 2026 ... September 9-11th | Missoula, MT' (registration on Eventbrite, venue University of Montana, 32 Campus Drive). Organiser's October 2026 newsletter (mailchi.mp/03d4392cecaa/hth-newsletter-october-edition, linked from headwaterstechhub.us/media-archive) calls it 'the Tech Hub's annual Summit', recaps 'an incredible Summit in Missoula, September 9-11', and says 'We're excited to be planning for 2027's Summit in Bozeman. Stay tuned for details.' The July newsletter mentions early-bird pricing, so paid. No 2027 date or venue yet: recurring-tbd, city Bozeman (where the next one is), last_date 2026-09-09. Not already held: no Headwaters event in data/events.json.",
+  "record": {
+   "name": "Headwaters Tech Hub Summit",
+   "type": "summit",
+   "topics": [
+    "photonics",
+    "sensors",
+    "deep tech",
+    "innovation ecosystem"
+   ],
+   "city": "Bozeman",
+   "region": "Montana",
+   "country": "United States",
+   "venue": "",
+   "cadence": "annual",
+   "month": "September",
+   "next_date": "",
+   "next_date_end": "",
+   "last_date": "2026-09-09",
+   "status": "recurring-tbd",
+   "attendance": "",
+   "cost": "paid",
+   "audience": "industry, researchers, founders, economic developers, government",
+   "url": "https://www.headwaterstechhub.us/events/summit",
+   "description": "The annual gathering of Montana's federally designated Headwaters Tech Hub (smart photonic sensing): keynotes, project updates, testbed demonstrations and breakouts on innovation, workforce and investment. 2026 was in Missoula; 2027 is planned for Bozeman.",
+   "source": "https://mailchi.mp/03d4392cecaa/hth-newsletter-october-edition"
+  }
+ },
+ {
+  "action": "add",
+  "reason": "DISCOVER Moncton (conference/summit). Organiser Neil Squire Society's page neilsquire.ca/at-summit/: 'AT Summit | Sommet TA 2027 ... Canada's leading Assistive Technology (AT) conference ... It takes place from May 26-28, 2027 in Moncton, New Brunswick ... What: AT Summit: Conference and AT Challenge When: May 26-28, 2027 Where: Crowne Plaza, Moncton'. Attend 'either in person or virtually' (in-person at the Crowne Plaza). Product demos, vendors and developers of assistive technology. The first edition was Feb 18-19 2026 at Crowne Plaza Moncton Downtown (organiser's Eventbrite listing, 'By Neil Squire', JSON-LD startDate 2026-02-18); Neil Squire reported over 160 attendees. Not in data/events.json.",
+  "record": {
+   "name": "AT Summit",
+   "type": "conference",
+   "topics": [
+    "assistive technology",
+    "accessibility"
+   ],
+   "city": "Moncton",
+   "region": "New Brunswick",
+   "country": "Canada",
+   "venue": "Crowne Plaza Moncton Downtown",
+   "cadence": "annual",
+   "month": "May",
+   "next_date": "2027-05-26",
+   "next_date_end": "2027-05-28",
+   "last_date": "2026-02-18",
+   "status": "upcoming",
+   "attendance": "160",
+   "cost": "paid",
+   "audience": "assistive technology professionals, vendors, developers, educators",
+   "url": "https://www.neilsquire.ca/at-summit/",
+   "description": "Neil Squire Society's assistive technology conference: talks from AT leaders, product demonstrations with vendors and developers, and the AT Challenge, a skills showcase for AT practitioners. In person in Moncton with a virtual option.",
+   "source": "https://www.neilsquire.ca/at-summit/"
+  }
+ },
+ {
+  "action": "add",
+  "reason": "DISCOVER Moncton (meetup-series). Venn Innovation's events page (venninnovation.com/en/events) lists 'Civic Tech Moncton Tech Tuesdays Meetup' on Tuesday Dec 1, Dec 8 and Dec 15 2026, 6:00-8:00 p.m.; the Dec 8 event page reads 'Join us every Tuesday at 6 PM at Venn Innovation (770 Saint George Blvd, Moncton). We work together on tech projects that make a difference in our community. No experience needed.' The group's own site civictechmoncton.org lists 'Upcoming Events December 8, 2026: Tech Tuesday ... December 15, 2026: Tech Tuesday' and says volunteers 'show up every week using technology', no membership fees. Free. Not on Meetup or Luma, which is why step 1 never saw it. Next 2026-12-08, last 2026-12-01.",
+  "record": {
+   "name": "Civic Tech Moncton Tech Tuesdays",
+   "type": "meetup-series",
+   "topics": [
+    "civic tech",
+    "open source",
+    "data",
+    "design"
+   ],
+   "city": "Moncton",
+   "region": "New Brunswick",
+   "country": "Canada",
+   "venue": "Venn Innovation, 770 Saint George Blvd",
+   "cadence": "weekly",
+   "month": "Varies",
+   "next_date": "2026-12-08",
+   "next_date_end": "2026-12-08",
+   "last_date": "2026-12-01",
+   "status": "upcoming",
+   "attendance": "",
+   "cost": "free",
+   "audience": "developers, designers, data people, anyone civic-minded",
+   "url": "https://civictechmoncton.org/",
+   "description": "Civic Tech Moncton's weekly volunteer build night at Venn Innovation, where coders, designers and data people work on open technology projects with local non-profits and civic organisations. Every Tuesday, 6-8 pm; beginners welcome.",
+   "source": "https://www.venninnovation.com/en/events/2026/12/1/civic-tech-moncton-tech-tuesdays-meetup-hwzxl"
+  }
+ },
+ {
+  "action": "add",
+  "reason": "DISCOVER Montgomery AL (conference). Organiser Montgomery AFCEA Chapter's event page afceamontgomery.wildapricot.org/event-6552385: '2026 Montgomery IT Summit Start 19 May 2026 ... End 20 May 2026 ... Location Renaissance Montgomery Hotel & Spa ... Montgomery IT Summit is an annual event hosted by the Montgomery Chapter of AFCEA International', with Government (free) and Industry (paid, AFCEAN and non-AFCEAN rates per govevents) registration, theme 'GenAI: From Prompt to Mission Success'. The chapter home page shows no upcoming events, so no 2027 date: recurring-tbd, last_date 2026-05-19. Note: afceamontgomery.org (the chapter's printed domain) now serves an online-casino page, so the wildapricot address is used. Not in data/events.json.",
+  "record": {
+   "name": "Montgomery IT Summit",
+   "type": "summit",
+   "topics": [
+    "it",
+    "ai",
+    "cybersecurity",
+    "government"
+   ],
+   "city": "Montgomery",
+   "region": "Alabama",
+   "country": "United States",
+   "venue": "Renaissance Montgomery Hotel & Spa at the Convention Center",
+   "cadence": "annual",
+   "month": "May",
+   "next_date": "",
+   "next_date_end": "",
+   "last_date": "2026-05-19",
+   "status": "recurring-tbd",
+   "attendance": "",
+   "cost": "varies",
+   "audience": "government IT staff, defense contractors, IT industry",
+   "url": "https://afceamontgomery.wildapricot.org/event-6552385",
+   "description": "AFCEA Montgomery's annual day-and-a-half IT summit (MITS), where Air Force Business and Enterprise Systems leaders at Maxwell-Gunter and industry discuss IT, AI and acquisition, with a small-business exchange. Free for government attendees, paid for industry.",
+   "source": "https://afceamontgomery.wildapricot.org/event-6552385"
+  }
+ },
+ {
+  "action": "add",
+  "reason": "DISCOVER Moon Township. Organiser's page redchairpgh.org/events/: '12th Annual RedChairPGH #sitwithme Event October 20th, 2026, 6:00-8:30PM ... Venue UPMC Events Center 6001 University Boulevard Carnot Moon, PA 15108 ... designed for women in tech and the allies, advocates, sponsors ... Ticket Price $35 General Admission $50 General Admission + VIP'. The 2025 edition was also at the UPMC Events Center (Oct 23 2025). No 2027 date yet: recurring-tbd, last_date 2026-10-20. City written as Moon Township to match the existing Pittsburgh TechFest record at the same venue. Its Eventbrite organiser (eventbrite:8482560165) is in organisers.json but unmarked ('no tech signal in organiser'), which is why step 1 never kept it.",
+  "record": {
+   "name": "RedChairPGH #sitwithme",
+   "type": "conference",
+   "topics": [
+    "women in tech",
+    "careers",
+    "diversity"
+   ],
+   "city": "Moon Township",
+   "region": "Pennsylvania",
+   "country": "United States",
+   "venue": "UPMC Events Center, Robert Morris University",
+   "cadence": "annual",
+   "month": "October",
+   "next_date": "",
+   "next_date_end": "",
+   "last_date": "2026-10-20",
+   "status": "recurring-tbd",
+   "attendance": "",
+   "cost": "paid",
+   "audience": "women in technology, allies, tech leaders",
+   "url": "https://redchairpgh.org/events/",
+   "description": "RedChairPGH's flagship annual evening event for women in Pittsburgh's computing and IT professions and their allies: a panel on a yearly theme plus networking, raising money for the non-profit's scholarships for mid-career women in tech.",
+   "source": "https://redchairpgh.org/events/"
+  }
+ },
+ {
+  "action": "add",
+  "reason": "Found while searching Moon Township (hackathon); the event is in Pittsburgh. Organiser's page duq.edu/research/centers-and-institutes/grefenstette-center/hacking4humanity.php: 'Hacking4Humanity 2027 February 5 - Zoom Kickoff February 19 - In-Person Competition Power Center Ballroom and Online ... culminating in an in-person competition at Duquesne University'. Open to 'Any undergraduate and graduate student currently enrolled at a college or university in the greater Pittsburgh area' (several institutions, not one). FAQ: hybrid, teams work apart and 'only come together for the day of competition', so the record carries only the in-person day, Feb 19 2027. Pitt Cyber's page (cyber.pitt.edu/hacking4humanity) says Pitt Cyber launched it in 2019 and lists 2026 winners. No fee is mentioned anywhere on either page; cost given as free. No 2026 date on either organiser page now, so last_date left empty. Not in data/events.json.",
+  "record": {
+   "name": "Hacking4Humanity",
+   "type": "hackathon",
+   "topics": [
+    "ai",
+    "ethics",
+    "policy",
+    "healthcare"
+   ],
+   "city": "Pittsburgh",
+   "region": "Pennsylvania",
+   "country": "United States",
+   "venue": "Duquesne University, Power Center Ballroom",
+   "cadence": "annual",
+   "month": "February",
+   "next_date": "2027-02-19",
+   "next_date_end": "2027-02-19",
+   "last_date": "",
+   "status": "upcoming",
+   "attendance": "",
+   "cost": "free",
+   "audience": "undergraduate and graduate students at Pittsburgh-area colleges",
+   "url": "https://www.duq.edu/research/centers-and-institutes/grefenstette-center/hacking4humanity.php",
+   "description": "A tech-and-policy hackathon run by Duquesne's Grefenstette Center, Pitt Cyber, CMU and CCAC: teams of Pittsburgh-area students spend two weeks on a social problem (2027: healthcare technology in the age of AI) and present at an in-person competition day with cash prizes. The Feb 5 kickoff is on Zoom.",
+   "source": "https://www.duq.edu/research/centers-and-institutes/grefenstette-center/hacking4humanity.php"
+  }
+ },
+ {
+  "action": "add",
+  "reason": "Found while searching Moscow ID (hackathon); the event is 8 miles away in Pullman, WA. Organiser WSU ACM's page wsu-acm.github.io/crimsoncode/ (title 'CrimsonCode 2027'): 'a free, 24-hour hackathon for high school and university students on February 6-7, 2027 at The Spark, Washington State University (Pullman, WA)'; FAQ: 'Is CrimsonCode in-person only? Yes ... The Spark, Washington State University (Pullman, WA), 1270 NE Washington St'; 'Any current high school or university student is welcome'. Registration, theme and prizes still TBD. No 2026 date on the page, so last_date empty. No Pullman or CrimsonCode record in data/events.json.",
+  "record": {
+   "name": "CrimsonCode",
+   "type": "hackathon",
+   "topics": [
+    "hackathon",
+    "software",
+    "students"
+   ],
+   "city": "Pullman",
+   "region": "Washington",
+   "country": "United States",
+   "venue": "The Spark, Washington State University, 1270 NE Washington St",
+   "cadence": "annual",
+   "month": "February",
+   "next_date": "2027-02-06",
+   "next_date_end": "2027-02-07",
+   "last_date": "",
+   "status": "upcoming",
+   "attendance": "",
+   "cost": "free",
+   "audience": "high school and university students",
+   "url": "https://wsu-acm.github.io/crimsoncode/",
+   "description": "Washington State University ACM's 24-hour in-person hackathon at The Spark on the Pullman campus, free and open to any high school or university student, first-timers included, with prizes.",
+   "source": "https://wsu-acm.github.io/crimsoncode/"
+  }
+ }
+]

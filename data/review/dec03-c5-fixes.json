@@ -1,0 +1,212 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "The Big DiF",
+      "city": "Hamilton"
+    },
+    "reason": "Flag was innovationfactory.ca JSON-LD for unrelated Dec 2026 office-hours/workshop events, not The Big DiF. The homepage's Big DiF promo still reads 'May 14, 2026 | 4:00pm - 8:00pm | Hamilton, Ontario', and the recap press release (innovationfactory.ca/innovation-factory-celebrates-...-16th-annual-big-dif-open-house/) is datelined May 15, 2026 in the past tense, so the 2026 edition ran May 14, not May 15 as held; correcting last_date. innovationfactory.ca/signature-events/ lists 'Big DiF - Open House & Networking, Annual event in May' with no 2027 date yet; stays recurring-tbd, in person in Hamilton.",
+    "set": {
+      "last_date": "2026-05-14"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Propelify Innovation Festival",
+      "city": "Hoboken"
+    },
+    "reason": "propelify.com cannot be read by curl/Node here (server drops the TLS connection), read via WebFetch: the page still carries a 'PROPELIFY 2026: THE AGENDA - Agenda coming soon' header, a stale 'You're on the list for Propelify 2024!' and '(c) 2017-2024', and gives no festival date. Patch (Sep 17, 2025) reports the festival 'will not return this year', with founder Aaron Price (TechUnited:NJ) saying 'We fully expect Propelify to return in the future'. Searches find no 2025 or 2026 edition. The record already shows recurring-tbd with last_date 2024-06-27 (Maxwell Place Park, Hoboken), which still matches: on hiatus, not confirmed ended. Nothing to change."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "PTC Annual Conference",
+      "city": "Honolulu"
+    },
+    "reason": "ptc.org homepage banner repeats 'PTC'27 -> 17-20 January 2027 | Honolulu, Hawai'i' (in text, not JSON-LD, which is why step 1 missed it); matches the stored 2027-01-17..20. ptc.org/ptc27/hotel-travel/ names the host venue 'Hilton Hawaiian Village Waikiki Beach Resort, 2005 Kalia Road, Honolulu'; adding the venue, which was blank.",
+    "set": {
+      "venue": "Hilton Hawaiian Village Waikiki Beach Resort"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AI Tinkerers Houston",
+      "city": "Houston"
+    },
+    "reason": "houston.aitinkerers.org JSON-LD: 'AI Tinkerers Houston: December 8, 2026', startDate 2026-12-08T17:00-06:00, endDate 20:00, OfflineEventAttendanceMode, EventScheduled, location 2339 Commerce Street, Houston TX 77002 ('Location shared with confirmed attendees only'). Previous session Nov 10, 2026 matches last_date. Setting the next monthly session.",
+    "set": {
+      "next_date": "2026-12-08",
+      "next_date_end": "2026-12-08",
+      "status": "upcoming",
+      "venue": "Rotating venues; Dec 8 meetup at 2339 Commerce St (exact venue sent to confirmed attendees)"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "H-Town Roundup",
+      "city": "Houston"
+    },
+    "reason": "houstonexponential.com/event-details/h-town-roundup-2026-2 still shows H-Town Roundup 2026, 'March 30 - April 3, 2026, Various Locations - See Schedule' (JSON-LD startDate 'March 30 - April 3, 2026'), matching last_date 2026-03-30. No 2027 edition announced on the page or in searches ('H-Town Roundup 2027'). Annual since 2020 (as Houston Tech Rodeo). Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Scrum Day Houston",
+      "city": "Houston"
+    },
+    "reason": "scrumday.org/event-details/scrum-day-houston-2026 now reads: 'Scrum Day Houston 2026 was cancelled for this year. We hope to see you in 2027! Tickets are not on sale' (was planned Oct 06, 2026, George R. Brown Convention Center). No earlier Houston edition found (scrumday.org's main event is Scrum Day Madison; search for 'Scrum Day Houston' 2025/2027 found nothing). Record already has no date and status recurring-tbd; updating the description so readers know the 2026 edition did not run.",
+    "set": {
+      "description": "A one-day Houston agile and Scrum practitioner conference from the Scrum Day organisers. The first Houston edition, planned for October 6, 2026 at the George R. Brown Convention Center, was cancelled; the organisers say they hope to return in 2027."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Business Value Builder Summit",
+      "city": "Huntington"
+    },
+    "reason": "marshall.edu news release (Jul 29, 2026): the iCenter's 'inaugural Business Value Builder Summit from noon to 6 p.m. Thursday, Sept. 17, at the Dutch Miller Deck at Joan C. Edwards Stadium' - matches last_date 2026-09-17 and venue. The event page marshall.edu/icenter/business-value-builder-summit/ now redirects to the iCenter homepage; no 2027 edition announced (search found only the 2026 pages). Stays recurring-tbd; note it has run only once, so its annual cadence is not yet proven."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AWS CloudHacks",
+      "city": "Irvine"
+    },
+    "reason": "meetup.com/aws-sbg-at-university-of-california-irvine-irvine-campus/ past events list '2026 AWS CloudHacks, Fri, Apr 17, 8:00 AM PDT, University of California Irvine, 112 attendees', matching last_date 2026-04-17; the group shows no upcoming events, so no 2027 date yet. In person at UCI. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BigRed//Hacks",
+      "city": "Ithaca"
+    },
+    "reason": "bigredhacks.com is a JS shell; its bundle (assets/index-RPG31Ylk.js) says 'BigRed//Hacks 2026 will take place October 2nd - 4th on Cornell University's Ithaca Campus', application deadline September 9, 2026. MLH 2027 season agrees (bigred-hacks-2026, OCT 02-04, Ithaca, In Person, status ended). Matches last_date 2026-10-02; no 2027 edition published yet. Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Silicon Couloir Pitch Day",
+      "city": "Jackson"
+    },
+    "reason": "Silicon Couloir's own events calendar (siliconcouloir.com/upcoming-events, item /upcoming-events/pitch-day-1, added Nov 18, 2026): 'Pitch Day', Thu Sep 23, 2027, 5:00 PM MDT, Center for the Arts, 240 South Glenwood Street, Jackson, Wyoming - 'Save the date for our 16th annual Pitch Day'. The 2026 item (/upcoming-events/pitch-day) is Thu Sep 24, 2026 at the same venue, matching last_date. The /pitch-day/ programme page says 'Dates for 2027 are still being confirmed' in its application-process section (applications open in June); the calendar save-the-date is the organiser's explicit event date, so taking it.",
+    "set": {
+      "next_date": "2027-09-23",
+      "next_date_end": "2027-09-23",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Silicon Couloir Chance Meetings",
+      "city": "Jackson"
+    },
+    "reason": "siliconcouloir.com/chance-meetings/: 'first Monday of most months from 5-7 pm ... Every first Monday since April 2012', free and open to all. The organiser's calendar (siliconcouloir.com/upcoming-events) lists the next 'Chance Meetings' on Mon Jan 4, 2027, 5-7 PM MST at The Virginian Saloon, 750 West Broadway, Jackson WY (December's first Monday is the Holiday Party instead), then Feb 1, Mar 1, May 3, Jun 7 2027 etc.",
+    "set": {
+      "next_date": "2027-01-04",
+      "next_date_end": "2027-01-04",
+      "status": "upcoming",
+      "venue": "Rotating Jackson venues; Jan 4, 2027 at The Virginian Saloon, 750 West Broadway"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Jersey City Entrepreneurs: The Venture Garden",
+      "city": "Jersey City"
+    },
+    "reason": "meetup.com/jersey-city-entrepreneurs/ JSON-LD: 'The Venture Garden, Jersey City (Entrepreneurs Welcome!)', Sat 2026-12-05 11:00-12:00 ET, OfflineEventAttendanceMode, Ko Cafe, 722 Grand Street, Jersey City (event 317441216); further sessions listed Jan 16, 23, 30, 2027 at the same cafe. Setting the next session.",
+    "set": {
+      "next_date": "2026-12-05",
+      "next_date_end": "2026-12-05",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesKC",
+      "city": "Kansas City"
+    },
+    "reason": "bsideskc.org drops curl/Node TLS connections here (server closes the connection), read via WebFetch: 'Coming Soon - April 24, 2027', location '7250 State Ave, Kansas City KS, 66112' (the Kansas City Kansas Community College address held as the venue). Matches the stored 2027-04-24 and Kansas City, Kansas."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevFest KC",
+      "city": "Kansas City"
+    },
+    "reason": "gdg.community.dev DevFest KC 2026 page JSON-LD startDate 2026-11-07T09:00-06:00, endDate 16:30, matching last_date 2026-11-07; the GDG Kansas City chapter page lists it under past events and says 'There are currently no upcoming events', so no 2027 date yet. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DataHacks",
+      "city": "La Jolla"
+    },
+    "reason": "datahacks.ds3ucsd.com title and meta description: 'DataHacks 2027: UC San Diego's student-run data science hackathon, January 16-17, 2027. Applications are open.'; bundle also has 2027-01-16. MLH 2027 season agrees (JAN 16-17, La Jolla, In-Person). Matches stored 2027-01-16..17."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "NetSuite SuiteWorld",
+      "city": "Las Vegas"
+    },
+    "reason": "netsuitesuiteworld.com: 'Already thinking about next year? So are we. SuiteWorld 2027 | October 18-21, 2027 | Las Vegas'. The other date step 1 saw, 'October 25-28, 2026', is the 2026 edition in a header block, matching last_date 2026-10-25 (step 1 misread 2026 as 2027-10-25). Matches stored 2027-10-18..21. The page does not name the 2027 venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "VMware Explore",
+      "city": "Las Vegas"
+    },
+    "reason": "vmware.com/explore is a JS shell with no dates. The organiser's blog blogs.vmware.com/explore/save-the-date-2027/ (revised Oct 20, 2026): 'VMware Explore 2027 in Las Vegas is moving to the new spring dates of May 10 - 13, 2027, hosted at the premier Resorts World Las Vegas'. Matches stored 2027-05-10..13, Resorts World; last_date 2026-08-31 is the 2026 edition."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "SANS Network Security",
+      "city": "Las Vegas"
+    },
+    "reason": "The held URL (network-security-2026) now redirects to SANS's generic events listing. sans.org/cyber-security-training-events/network-security-2027 (title 'SANS NETSEC27'): 'SANS Network Security 2027 (September 27 - October 2, 2027)', held at 'Caesars Palace in Las Vegas, in-person and online' (location 'Caesars Palace & Virtual (PT)'). last_date 2026-09-21 kept as the 2026 edition. Setting the 2027 dates and the 2027 page as url/source.",
+    "set": {
+      "next_date": "2027-09-27",
+      "next_date_end": "2027-10-02",
+      "status": "upcoming",
+      "url": "https://www.sans.org/cyber-security-training-events/network-security-2027",
+      "source": "https://www.sans.org/cyber-security-training-events/network-security-2027"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "HackKU",
+      "city": "Lawrence"
+    },
+    "reason": "DATE MOVED. hackku.org serves a Vercel 429 security checkpoint to curl and WebFetch. Its source repo, github.com/the-hackku/hackku27_website (repo homepage https://hackku.org, last push 2026-12-03), was changed in commit d51fbd5 'fixed dates' (2026-11-22): constants.ts went from 'April 9th - 11th, 2027' to dates 'April 2nd - 4th, 2027', startDate 2027-04-02T22:00Z ('5 PM CDT Friday'), endDate 2027-04-04T20:00Z ('3 PM CDT Sunday'), location 'The University of Kansas School of Engineering'; RegistrationForm.tsx says '{dates}, in-person'. MLH's 2027 season no longer lists HackKU at all (checked every page), so nothing now supports the held Apr 9-11. last_date was blank: MLH 2026 season lists HackKU 'APR 17 - 19' 2026, Lawrence KS, In Person (organiser's HackerDoc: hacking from 9pm April 17), so last_date 2026-04-17. Dates and venue from the organiser's repo; last edition from MLH.",
+    "set": {
+      "next_date": "2027-04-02",
+      "next_date_end": "2027-04-04",
+      "last_date": "2026-04-17",
+      "source": "https://github.com/the-hackku/hackku27_website/blob/main/constants.ts"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Kentucky Digital Government Summit",
+      "city": "Lexington"
+    },
+    "reason": "The held URL now redirects to the events.govtech.com listing. The organiser's 2026 page events.govtech.com/Kentucky-Digital-Government-Summit-2026 ('This Event is now Complete. Join us next year!') has JSON-LD startDate 2026-06-10T08:00 at Marriott Griffen Gate Golf Resort & Spa, 1800 Newtown Pike, Lexington KY. The listing's data has 'Kentucky Digital Government Summit 2027' with date_pending: 1 and a placeholder Apr 30, 2027 (tempURL), so no 2027 date yet. Filling last_date, venue, month and source; stays recurring-tbd.",
+    "set": {
+      "last_date": "2026-06-10",
+      "month": "June",
+      "venue": "Marriott Griffin Gate Golf Resort & Spa, 1800 Newtown Pike",
+      "source": "https://events.govtech.com/Kentucky-Digital-Government-Summit-2026"
+    }
+  }
+]

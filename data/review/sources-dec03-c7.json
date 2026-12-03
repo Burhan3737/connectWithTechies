@@ -1,0 +1,4 @@
+[
+  { "url": "https://www.meetup.com/hackerdojo/", "reason": "Hacker Dojo (now at 3200 Patrick Henry Dr #250, Santa Clara): community hackerspace whose Meetup group posts near-daily in-person tech events - DSA study group, Bay Area Voice AI paper nights, AI security talks, a Deep Learning book club. Not currently followed; only stray Luma events from it reach us." },
+  { "url": "https://aitinkerers.org/api/public/v1/events/blog_P6Ute9qBnuw/calendar.ics", "name": "AI Tinkerers - Nashville", "reason": "Public .ics linked from nashville.aitinkerers.org ('Calendar subscription'): in-person AI builder meetups in Nashville/Brentwood roughly every two months (Jan, Mar, May, Jul, Sep, Nov 2026). The feed carries upcoming events only and is empty between meetups." }
+]

@@ -741,5 +741,51 @@
   },
   "failed": 3,
   "written": 24074
+ },
+ {
+  "run_on": "2026-12-02",
+  "discover": false,
+  "bySource": {
+   "mlh": 48,
+   "devpost": 42,
+   "confstech": 145,
+   "devevents": 118,
+   "hackclub": 9,
+   "guild": 18,
+   "localist": 6,
+   "awsbuilder": 36,
+   "databricks": 1,
+   "microsoft": 10,
+   "luma": 7192,
+   "meetup": 3929,
+   "eventbrite": 533,
+   "tribe": 74,
+   "ical": 17
+  },
+  "failed": 3,
+  "written": 25013
+ },
+ {
+  "run_on": "2026-12-02",
+  "discover": false,
+  "bySource": {
+   "mlh": 48,
+   "devpost": 42,
+   "confstech": 145,
+   "devevents": 118,
+   "hackclub": 9,
+   "guild": 18,
+   "localist": 6,
+   "awsbuilder": 36,
+   "databricks": 1,
+   "microsoft": 10,
+   "luma": 7210,
+   "meetup": 3929,
+   "eventbrite": 533,
+   "tribe": 74,
+   "ical": 17
+  },
+  "failed": 3,
+  "written": 25015
  }
 ]

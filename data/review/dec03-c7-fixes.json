@@ -1,0 +1,164 @@
+[
+  {
+    "action": "update",
+    "match": { "name": "Hacker Dojo Events", "city": "Mountain View" },
+    "reason": "Hacker Dojo has moved out of Mountain View. hackerdojo.org (fetched 2026-12-03) carries the banner 'We've moved! | Opening Oct 12 Now at 3200 Patrick Henry Dr, Santa Clara | 11,000 sq ft'. The record's own url, meetup.com/hackerdojo, agrees: its JSON-LD (the 2026-12-04 event step 1 saw) lists in-person events (OfflineEventAttendanceMode) all at 'Hacker Dojo, 3200 Patrick Henry Dr #250, Santa Clara, CA 95054': DATA STRUCTURES & ALGORITHMS STUDY GROUP 2026-12-03 18:30 PT, Bay Area Voice AI Happy Hour 2026-12-03, Hacker's Book Club 2026-12-04, Breaking Models AI Security 2026-12-05. The series itself is still running near-daily and in person, so it stays recurring-tbd; only the place was wrong. Changed: city Mountain View -> Santa Clara (region California unchanged), venue 855 Maude Ave -> 3200 Patrick Henry Dr #250, and 'Mountain View' removed from the description. Note: the hand-checked 'Veteran Innovation Hackathon' (Mountain View) also names 'Hacker Dojo, 855 Maude Ave' and should be checked by whoever holds it.",
+    "set": {
+      "city": "Santa Clara",
+      "region": "California",
+      "venue": "Hacker Dojo, 3200 Patrick Henry Dr #250",
+      "description": "Hacker Dojo is a Silicon Valley community hackerspace, now in Santa Clara, running near-daily talks, workshops, study groups, DevHouses, demo nights and hackathons. Over 20,000 members and 135+ events on the calendar at any time; most sessions are free to attend."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "CT Tech Week", "city": "Multiple cities" },
+    "reason": "cttechweek.com returns 200 but is an empty React shell (<div id=root>), which is why step 1 read no text. Its <title> is 'CT Tech Week 2027 - Connecting Connecticut's Innovators' and its meta description 'CT Tech Week is Connecticut's biggest week in tech and innovation. June 7-11, 2027.' The JS bundle (assets/index-CRyoX0oa.js, fetched 2026-12-03) has the hero copy 'CT Tech Week, returning June 7-11, 2027', 'panels, workshops, networking, and more across the state', Event JSON-LD organiser Realist Lab, region CT, and the past 2026 edition 'June 1, 2026 - CoCreate, Stamford CT' among in-person venues. Matches the record: 2027-06-07..2027-06-11, last_date 2026-06-01, statewide. Step 1 will likely flag this SPA again."
+  },
+  {
+    "action": "update",
+    "match": { "name": "SANS NetWars Tournament", "city": "Multiple cities" },
+    "reason": "sans.org/cyber-ranges/upcoming-netwars-tournament (the record's source, fetched 2026-12-03) lists the upcoming Core NetWars tournaments: Amsterdam Nov 12-13, Frankfurt Dec 3-4, London Dec 10-11 (all outside North America) and 'SANS Cyber Defense Initiative 2026 Dates: December 17-18, 2026 Location: Washington, DC | US & Virtual'. The CDI 2026 event page (sans.org/cyber-security-training-events/cyber-defense-initiative-2026) gives 'Mon, Dec 14 - Sat, Dec 19, 2026 ... 1 NetWars Tournament ... Grand Hyatt Washington & Virtual (ET) 1000 H Street NW, Washington D.C. 20001', so the tournament is held in person at the Grand Hyatt with a virtual option. That is the next US/Canada edition. The ICS NetWars section says no upcoming tournaments. Set next_date to the DC tournament; last_date 2026-07-16 is kept (next_date was empty, nothing to roll over).",
+    "set": { "next_date": "2026-12-17", "next_date_end": "2026-12-18", "status": "upcoming" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Techstars Startup Weekend", "city": "Multiple cities" },
+    "reason": "techstars.com/communities/startup-weekend (fetched 2026-12-03) still describes the programme: 'Startup Weekend is a three-day event for aspiring founders to pitch their ideas, assemble a team, and bring a company to life. 7K+ Events Held ... 150+ Countries', 'Explore the full range of both in-person and online events'. The page change is its 'Startup Weekend Stories' list, now headed by 'Techstars Update: November 2026' (30 November 2026). The programme continues; individual editions (e.g. Startup Weekend Omaha, June 5-7 2026, openrange.org/startup-weekend) are held in person. The record is a rolling multi-city series with no single date, which still holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Techqueria", "city": "Multiple cities" },
+    "reason": "techqueria.org (fetched 2026-12-03) is live: '¡Hola! Techqueria is a nonprofit serving the largest global community of Latiné professionals in tech', '25,000+ members', links to chapters and events. Its events page techqueria.org/events shows no upcoming events, and as latest past events 'Nov 19 2026 ... Innovation Night, Dominican University, Pilsen Campus 1805 S Paulina St, Chicago' (Techqueria Chicago), 'Aug 28 2026 Adobe x TQ NYC: Networking Happy Hour, Adobe, Times Square 1540 Broadway, New York' and 'Aug 26 2026 Adios al Verano, Santa Salsa 234 Starr St, Brooklyn' - all in-person chapter events. The series continues; no next date published. Changed: last_date set to 2026-11-19 (the most recent in-person chapter event) and source to the events page.",
+    "set": { "last_date": "2026-11-19", "source": "https://techqueria.org/events" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Latinas in Tech", "city": "Multiple cities" },
+    "reason": "latinasintech.org returns 200 but is a Next.js shell whose content loads client-side, which is why step 1 read nothing ('page could not be read'). The organiser's own event pages are server-rendered: latinasintech.org/events/summer-of-conexiones-mixer carries in its __NEXT_DATA__ 'Summer of Conexiones Mixer', start_date '06-30-2026 18:00:00', event_type 'in-person', location 'Night Shift Brewing - Lovejoy Wharf', address '1 Lovejoy Wharf #101, Boston, MA 02114', chapter Boston, ticket 'General Inperson'; latinasintech.org/events/blooming-together-latinas-in-tech-mixer also serves (Boston chapter mixer, April 28 2026 per thebostoncalendar.com). So the chapter network is active in 2026 with in-person events. The record is a multi-city series with no single date, which still holds. Note: events.latinasintech.org (an old events subdomain still in search results) no longer resolves. Step 1 will likely flag the homepage again."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "WomenHack", "city": "Multiple cities" },
+    "reason": "womenhack.com (fetched 2026-12-03) is live after a redesign (the page change): 'Invite-only speed hiring with inclusive companies ... free for candidates', '220+ Cities hosting our events'. womenhack.com/events/ lists upcoming 'In Person' events including Montreal and Vancouver Tue Feb 16, New York, Ottawa and San Francisco Tue Feb 23, Winnipeg Tue Mar 9, Portland and Kitchener Tue Mar 16; the city pages carry JSON-LD with the year, e.g. womenhack.com/events/united-states/new-york/ 'The next is on February 23, 2027' (startDate 2027-02-23T18:00) and /events/canada/toronto/ 'April 13, 2027'. The series continues in person in US and Canadian cities. No next_date is set for this multi-city record: the city pages show a regular every-other-month Tuesday grid through December 2027, which reads as a planned calendar rather than confirmed events."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "AI Tinkerers Nashville", "city": "Nashville" },
+    "reason": "nashville.aitinkerers.org (fetched 2026-12-03) lists past meetups in JSON-LD: 2026-11-17 17:00-20:00 CST ('AI Tinkerers Nashville - November Builders Meetup, Tuesday, November 17th 5PM to 8PM', sponsored by Vaco and OpenRouter), 2026-09-29, 2026-07-21, 2026-05-21, 2026-03-25, 2026-01-29 - roughly every two months - and no upcoming event; the city menu shows 'Nashville Last: 2w ago'. Its public calendar feed (aitinkerers.org/api/public/v1/events/blog_P6Ute9qBnuw/calendar.ics) is currently empty. Matches the record: last_date 2026-11-17, next_date empty, recurring-tbd. The page change is the post-event recap of the November meetup."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BSides NOLA", "city": "New Orleans" },
+    "reason": "nolabsides.com redirects to bsidesnola.notion.site, a JS-only Notion page (why step 1 could not read it). Read through Notion's public page-chunk endpoint on 2026-12-03, it says 'BSidesNOLA May 11, 2027 tickets ON SALE NOW!' linking to events.ticketleap.com/tickets/bsidesnola/bsidesnola-2027-may-pre-release, 'Call for 2027 Papers is now Open!!', 'BSidesNOLA 2026 may be over', 'an all volunteer run Cybersecurity Event for the Silicon Bayou'. The Ticketleap page's own title is 'BSidesNOLA May 11th 2027 May Pre-Release - Checkout' (its JSON-LD dates 2026-05-14..2027-03-05 are the ticket sales window, not the event). Matches next_date 2027-05-11 (one day), New Orleans, last_date 2026-05-13."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Lesbians Who Tech + Allies Summit", "city": "New York" },
+    "reason": "lwtsquad.com redirects to lwtsquad.com/lwtsummit-2027/. With the long Chrome User-Agent the server drops the TLS connection ('schannel: server closed abruptly'), which is why step 1 could not read it; with a plain 'Mozilla/5.0' UA it serves 200. Page title 'LWTSUMMIT: June 7-9, 2027 | LWTSUMMIT', body 'June 7-9, 2027 - New York LWT Summit The 14th annual summit from Lesbians Who Tech & Allies', 'June 7th (Full Day stand alone experience) and multiple curated events on June 8 & 9', 'Pier 17, the venue for our LWT Summit'. Matches next_date 2027-06-07..2027-06-09, New York, last_date 2026-10-05. Step 1 will keep failing on this host until its fetcher's UA handling changes."
+  },
+  {
+    "action": "remove",
+    "match": { "name": "Tech Week New York", "city": "New York" },
+    "reason": "Duplicate of the hand-checked record 'New York Tech Week' (New York). Both are a16z's Tech Week in New York: this one points at tech-week.com/calendar, the other at tech-week.com/calendar/nyc; both hold next_date 2027-06-07..2027-06-13 and last_date 2026-06-01, the same edition. The organiser's host site hosts.tech-week.com reads 'New York JUNE 7-13, 2027' and its help-centre article 'What are the dates for Tech Week 2027?' (intercom.help/tech-week-by-a16z, Oct 21 2026) 'New York: June 7-13' - one event. 'New York Tech Week' is kept because its url is the city-specific calendar and its record is fuller (venue, attendance, description). tech-week.com itself returns a Vercel Security Checkpoint (429) to every fetcher."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "New York Tech Week", "city": "New York" },
+    "reason": "www.tech-week.com/calendar/nyc returns a Vercel Security Checkpoint (HTTP 429) to scripts, which is why step 1 could not read it. The organiser's own host site hosts.tech-week.com (fetched 2026-12-03) reads 'Get involved in 2027 New York JUNE 7-13, 2027 Upcoming ... Submission deadline: April 23, 5 PM ET' and its sign-up form lists 'NY New York Jun 7 - Jun 13'; its help centre (intercom.help/tech-week-by-a16z article 'What are the dates for Tech Week 2027?', October 21, 2026) says 'New York: June 7-13'. Matches next_date 2027-06-07..2027-06-13 and last_date 2026-06-01. The duplicate 'Tech Week New York' record is removed in this same file."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Open Source in Finance Forum New York", "city": "New York" },
+    "reason": "events.linuxfoundation.org/open-source-finance-forum-new-york/ (fetched 2026-12-03) now reads 'Open Source in Finance Forum New York Save the Date! Fall 2027 - Dates Coming Soon! New York, NY #OSinFinance #OSFF2027'. The 2026 edition (last_date 2026-11-04) has passed and the 2027 edition is announced for New York with no dates, so recurring-tbd with an empty next_date is right. The page change is the switch from the 2026 edition to this save-the-date."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ElasticON New York", "city": "New York" },
+    "reason": "elastic.co/elasticon redirects to elastic.co/events/elasticon (fetched 2026-12-03), 'Elastic{ON} Tour 2026/2027': 'New York Event has ended October 8, 2026', San Francisco ended November 4, 2026, upcoming London 25 February 2027, Singapore 23 March 2027 and 'Washington, DC Coming soon - Public Sector Summit March 9, 2027'. No 2027 New York stop is announced. Matches the record: last_date 2026-10-08, next_date empty, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Advertising Week New York", "city": "New York" },
+    "reason": "advertisingweek.com serves a Cloudflare 'Just a moment...' challenge (403) to curl, so it was read through WebFetch. advertisingweek.com/events/ lists as Upcoming only 'Advertising Week Europe 2027: March 22-24, 2027'; 'Advertising Week New York 2026' is in the Archive. The 2026 attendee FAQ (advertisingweek.com/awnewyork-2026/attendee-faq/) gives October 5-8, 2026 at The Penn District, Manhattan, in person with streaming for registered attendees. Matches the record: last_date 2026-10-05, no 2027 New York date published, recurring-tbd. A Digiday listing gives 'Advertising Week 2027' as September 27-30, 2027 but that is a third party, so no date is set."
+  },
+  {
+    "action": "update",
+    "match": { "name": "DevOpsCon New York", "city": "New York" },
+    "reason": "The record's source was dev.events, an aggregator; checked on the organiser's own site instead. devopscon.io/new-york/ (fetched 2026-12-03) still has the 2026 edition in its title and JSON-LD ('DevOpsCon New York | Sept 28 - Oct 2, 2026', New York Marriott at the Brooklyn Bridge, on-site and remote tickets), matching last_date 2026-09-28. The organiser's homepage devopscon.io lists its conferences as visible text: 'Munich Nov 30 - Dec 4, 2026 ... Amsterdam April 19 - 23, 2027 ... San Diego May 24 - 28, 2027 ... London June 07 - 11, 2027 ... Berlin June 14 - 18, 2027 ... New York Oct 4 - 8, 2027 Visit New York'; the same city/date pairs sit in the site's location config (display_date 'Oct 4 - 8, 2027', buttonLink devopscon.io/new-york/). Every other 2027 date in that list matches the city's own page (devopscon.io/london/ title 'June 7 - 11, 2027', /san-diego/ 'May 24 - 28, 2027'), so the list is maintained. One older post-event widget on the site still says 'Thank you, New York DevOps community - 2027 dates soon'; the dated conference list is the newer content. Set next_date 2027-10-04..2027-10-08; last_date 2026-09-28 kept (next_date was empty, nothing to roll over); source changed to devopscon.io. Venue not set: the 2027 venue is not published.",
+    "set": { "next_date": "2027-10-04", "next_date_end": "2027-10-08", "status": "upcoming", "source": "https://devopscon.io/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ETHGlobal New York", "city": "New York" },
+    "reason": "ethglobal.com (all of /events, /events/newyork2026, /events/newyork2027) returns a Cloudflare challenge (403) to curl and WebFetch, which is why step 1 could not read it. ETHGlobal's own Luma calendar (luma.com/ethglobal, fetched 2026-12-03) lists one upcoming event, 'ETHConf 2027 By ETHGlobal & Kartik Talwar, New York' (June 14-16, 2027, Javits Center; held separately as the hand-checked 'ETHConf'), and no 2027 New York hackathon. Web searches for 'ETHGlobal New York 2027 hackathon' found only the 2026 edition (June 12-14, 2026, Metropolitan Pavilion). Matches the record: last_date 2026-06-12, next_date empty, recurring-tbd. Step 1 will keep failing on ethglobal.com."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Nerd Nite New York", "city": "New York" },
+    "reason": "The record pointed at nerdnite.com, the global site, which lists 100+ cities and no New York dates. The NYC chapter's own site nyc.nerdnite.com (fetched 2026-12-03) reads 'Nerd Nite NYC Thursday December 3, 2026 at 7pm Caveat NYC: 21A Clinton Street (Lower East Side) $16 early bird ... $26 at the door' and 'tickets for the January 9, 2027 show are here: eventbrite.com/e/nerd-nite-nyc-tickets-2004751283054'. That Eventbrite page, linked by the chapter: 'Nerd Nite NYC Tickets, Saturday, January 9, 2027 - Starts at 7 PM', 'Join us back in Brooklyn at Littlefield for three fun-yet-informative presentations and TRIVIA!' (JSON-LD startDate 2027-01-09T19:00-05:00). Both in person, paid. The December 3 show is tonight, so next_date is set to the following show, January 9, 2027. Changed: url and source to nyc.nerdnite.com, venue to the two rotating venues, next_date 2027-01-09, status upcoming.",
+    "set": {
+      "url": "https://nyc.nerdnite.com/",
+      "source": "https://nyc.nerdnite.com/",
+      "venue": "Rotating: Caveat NYC (21A Clinton St) and Littlefield (Brooklyn)",
+      "next_date": "2027-01-09",
+      "next_date_end": "2027-01-09",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": { "name": "NY Tech Meetup", "city": "New York" },
+    "reason": "meetup.com/ny-tech (fetched 2026-12-03): 'NY Tech Meetup ... 52,234 members', 'NYTM is our signature event that has been a staple for the NYC tech ecosystem since 2004', run by NY Tech Alliance (nytech.org). The group's page data lists no upcoming event and as past events 'New Tech Meetup' 2026-11-09 18:00 ET, 'NY Tech Meetup' 2026-10-12 18:00, 2026-06-01 and 2026-05-11 - all PHYSICAL at 'Civic Hall, 124 E 14th St, New York, NY 10003', matching the record's venue. The series continues; no next date published. Changed: last_date set to 2026-11-09, the most recent edition.",
+    "set": { "last_date": "2026-11-09" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "Diamond Challenge", "city": "Newark" },
+    "reason": "The record placed the event at Horn Entrepreneurship's office address in Newark (132 E. Delaware Avenue), but the in-person finale is not held there. diamondchallenge.org/competition/ (fetched 2026-12-03) gives the '2027 Competition Timeline': 'September 16 | Submission Window Opens ... January 14 | Submission Deadline ... March 9 | Finalists Announced, April 29-30 | Limitless World Summit', and 'Student teams qualifying for the final round of competition at the Limitless World Summit will be required to attend in-person'. The 2026 summit was April 23-24 (so April 29-30 can only be 2027): horn.udel.edu/students-plant-seeds-for-change-at-the-2026-limitless-world-summit says 'Held between April 23 and 24 at the Chase Center on the Riverfront, the 2026 Limitless World Summit hosted by UD's Horn Entrepreneurship'. The 2025 agenda (diamondchallenge.org/summit-agenda/, May 1-2, 2025) also says 'Arrive at The Chase Center'. The Chase Center on the Riverfront is in Wilmington, Delaware. The 2027 venue is not yet published, so the venue text says where the last two summits were. Changed: city Newark -> Wilmington (region Delaware), venue, month April, next_date 2027-04-29..2027-04-30, last_date 2026-04-23, status upcoming, description, source.",
+    "set": {
+      "city": "Wilmington",
+      "region": "Delaware",
+      "venue": "Chase Center on the Riverfront (2025 and 2026 summits; 2027 venue not yet announced)",
+      "month": "April",
+      "next_date": "2027-04-29",
+      "next_date_end": "2027-04-30",
+      "last_date": "2026-04-23",
+      "status": "upcoming",
+      "description": "University of Delaware Horn Entrepreneurship's global high school venture competition, with business and social innovation tracks; finalists pitch in person at the two-day Limitless World Summit in Wilmington for $100,000+ in awards.",
+      "source": "https://diamondchallenge.org/competition/"
+    }
+  },
+  {
+    "action": "update",
+    "match": { "name": "The Newark Summit", "city": "Newark" },
+    "reason": "thenewarksummit.com redirects to thenewarksummit.com/2026/ (fetched 2026-12-03): 'Attending December 8th', 'Our Dec 2026 Presenting Sponsor', 'Our Dec 2026 Venue Partner Our Host @ 550 Broad Street, Newark'. The agenda page thenewarksummit.com/2026/2026-agenda/ reads 'The Newark Summit for Economic Development, Placemaking & Innovation 4th Annual Leadership Summit Tuesday, December 8th, 2026, 550 Broad Street, Newark, NJ 07102, 16th Floor - Panels & Fireside Discussions | 17th Floor - Receptions & Exhibiting 7:30 AM - 4:35 PM' (Dec 8 2026 is a Tuesday). In person. Changed: next_date/next_date_end 2026-12-08, status upcoming, month December, venue 550 Broad Street, source the agenda page.",
+    "set": {
+      "next_date": "2026-12-08",
+      "next_date_end": "2026-12-08",
+      "status": "upcoming",
+      "month": "December",
+      "venue": "550 Broad Street (16th and 17th floors)",
+      "source": "https://thenewarksummit.com/2026/2026-agenda/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Techlahoma Community Meetups", "city": "Oklahoma City" },
+    "reason": "meetup.com/oklahoma-city-techlahoma (fetched 2026-12-03), 'Part of Techlahoma Foundation - 17 groups', 1,437 members: no upcoming event on the foundation group itself; past events include '2026 ThunderPlains Developer Conference Wed, Oct 21' at Oklahoma City Convention Center and 'BSON Bash' Oct 23 at Will Rogers Theater, Oklahoma City. The user groups the record describes are live under the foundation's Meetup Pro network (meetup.com/pro/techlahoma, '17 Groups'): its JSON-LD lists e.g. 'Techmas' by OKC Open Source Hardware, 2026-12-05, in person at Cap City Coffee, 417 NW 23rd St, Oklahoma City. techlahoma.org still describes '~20 free user groups'. The series continues in Oklahoma City in person; no single next date for the network, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Startup Weekend Omaha", "city": "Omaha" },
+    "reason": "The record pointed at Techstars' generic Startup Weekend page, which has no Omaha dates; its page change was Techstars' blog list. The local organiser's page openrange.org/startup-weekend/ (fetched 2026-12-03): 'Startup Weekend, powered by Open Range and Techstars Omaha ... When June 5, 2026 5:30pm - 10:00pm, June 6, 2026 8:00am - 10:00pm, June 7, 2026 8:00am - 4:30pm, Where Catalyst Omaha 4601 Catalyst Court, Omaha, NE 68106'; Open Range's Luma event (luma.com/vuuro2vf) agrees (2026-06-05..06-07, Catalyst Omaha, registration closed). Matches last_date 2026-06-05 and venue Catalyst Omaha. No 2027 edition is announced (Open Range's Luma calendar has no upcoming events; a web search found only 2026 coverage), so recurring-tbd stays. Changed: url and source to the organiser's own Omaha page.",
+    "set": {
+      "url": "https://openrange.org/startup-weekend/",
+      "source": "https://openrange.org/startup-weekend/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Midwest Entrepreneurship Conference", "city": "Omaha" },
+    "reason": "The record's url on unomaha.edu (fetched 2026-12-03) still shows the 2026 edition: 'Midwest Entrepreneurship Conference (MWEC) April 17, 2026 Location: Venues at the Granary ... hundreds of college students and young professionals meet in Omaha', coordinated by UNO's Center for Innovation, Entrepreneurship & Franchising. mwecomaha.com returns 403 (a country blocker) and a web search for 'Midwest Entrepreneurship Conference MWEC Omaha 2027' found no 2027 date. Matches the record: last_date 2026-04-17, venue Venues at the Granary, next_date empty, recurring-tbd."
+  }
+]
