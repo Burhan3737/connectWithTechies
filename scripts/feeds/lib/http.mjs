@@ -102,6 +102,57 @@ export function get(url, { ttlMs = TTL_MS, gapMs = 0, trim = null } = {}) {
   return chain;
 }
 
+/**
+ * POST a JSON body and parse the JSON answer, for the few listings that are
+ * only served that way (Microsoft's events hub). Same cache, per-host queue,
+ * gap and 429/503 back-off as get(); the cache key is the URL and the body.
+ * It sends curl's own User-Agent, which Microsoft answers (measured 2026-12-02).
+ * -> { ok, status, data }. Never throws.
+ */
+export function postJSON(url, body, { ttlMs = TTL_MS, gapMs = 0 } = {}) {
+  const payload = JSON.stringify(body);
+  const p = cachePath(`POST ${url}\n${payload}`);
+  const parse = (status, text, fromCache) => {
+    if (status !== 200) return { ok: false, status, data: null };
+    try { return { ok: true, status, data: JSON.parse(text), fromCache }; } catch { return { ok: false, status, data: null }; }
+  };
+  if (existsSync(p) && Date.now() - statSync(p).mtimeMs < ttlMs) {
+    stats.cached++;
+    return Promise.resolve(parse(200, readFileSync(p, 'utf8'), true));
+  }
+  const host = new URL(url).hostname;
+  const once = async () => {
+    const gap = Math.max(gapMs || 0, HOST_GAP_MS[host] || GAP_MS);
+    const since = Date.now() - (lastHit.get(host) || 0);
+    if (since < gap) await sleep(gap - since);
+    lastHit.set(host, Date.now());
+    stats.requests++;
+    try {
+      const { stdout } = await run('curl', ['-sSL', '--max-time', '30', '-X', 'POST', '-H', 'Content-Type: application/json',
+        '--data-binary', payload, '-w', '\n@@STATUS:%{http_code}', url], { maxBuffer: 48 * 1024 * 1024 });
+      const i = stdout.lastIndexOf('\n@@STATUS:');
+      return { status: Number(stdout.slice(i + 10)) || 0, body: i < 0 ? stdout : stdout.slice(0, i) };
+    } catch {
+      stats.failed++;
+      return { status: 0, body: '' };
+    }
+  };
+  const chain = (hostQueue.get(host) || Promise.resolve()).then(async () => {
+    let res;
+    for (let attempt = 0; ; attempt++) {
+      res = await once();
+      if ((res.status !== 429 && res.status !== 503) || attempt >= BACKOFF_MS.length) break;
+      stats.throttled++;
+      await sleep(BACKOFF_MS[attempt]);
+    }
+    const out = parse(res.status, res.body, false);
+    if (out.ok) writeFileSync(p, res.body, 'utf8');
+    return out;
+  });
+  hostQueue.set(host, chain.catch(() => {}));
+  return chain;
+}
+
 export async function getJSON(url, opts) {
   const res = await get(url, opts);
   if (res.status !== 200) return { ok: false, status: res.status, data: null };

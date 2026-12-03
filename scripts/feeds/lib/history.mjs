@@ -1,3 +1,5 @@
+import { today } from '../../lib/today.mjs';
+
 /**
  * Carrying the feed forward: when an upcoming event missing from this run was
  * taken down, and when it was only not looked for.
@@ -22,4 +24,9 @@ export const takenDown = (record, seenSources) => !!record.feed_via && seenSourc
  * an empty read of a source that held upcoming events is treated as a failed
  * read: its events are kept, with their locks, not taken down.
  */
-export const emptyReadVouches = (source, count, previous) => count > 0 || !previous.some((r) => r.feed_via === source);
+//
+// Only events still to come count as held: a source whose last event has passed
+// (Databricks between tour seasons) lists nothing because there is nothing; its
+// past records are only kept for their 60 days.
+export const emptyReadVouches = (source, count, previous, on = today()) => count > 0
+  || !previous.some((r) => r.feed_via === source && (!r.next_date || (r.next_date_end || r.next_date) >= on));

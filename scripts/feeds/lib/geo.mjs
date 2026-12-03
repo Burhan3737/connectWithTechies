@@ -138,9 +138,11 @@ export function fromText(text) {
 // vouch for itself — a Devpost venue line, "iCode Shrewbury", became a "known
 // city" on the run after it first appeared.
 let knownIndex = null;   // "city|country" (lower-case) -> { city: proper spelling, region }
+let knownAll = null;     // "city|country" -> every { city, region } of that name (Portland, Oregon and Maine)
 function known() {
   if (!knownIndex) {
     knownIndex = new Map();
+    knownAll = new Map();
     try {
       const root = new URL('../../../', import.meta.url);
       const { events } = JSON.parse(readFileSync(new URL('data/events.json', root), 'utf8'));
@@ -148,10 +150,20 @@ function known() {
         if (e.hand_checked !== true || e.city === 'Multiple cities') continue;
         const k = `${fold(e.city)}|${e.country}`;
         if (!knownIndex.has(k)) knownIndex.set(k, { city: e.city, region: e.region });
+        const all = knownAll.get(k) || [];
+        if (!all.some((x) => x.region === e.region)) all.push({ city: e.city, region: e.region });
+        knownAll.set(k, all);
       }
     } catch { /* no dataset yet: no fallback */ }
   }
   return knownIndex;
+}
+
+/** Every city of this name the hand-checked events list in a country, each placed: [] when none. */
+export function knownCities(city, country) {
+  known();
+  return (knownAll.get(`${fold(String(city).trim())}|${country}`) || [])
+    .map((h) => finish(h.city, region(h.region, country))).filter(Boolean);
 }
 
 export function knownCity(city, countryHint = '') {
@@ -162,6 +174,60 @@ export function knownCity(city, countryHint = '') {
 
 /** True when a place is a city the curated data already lists. */
 export const isKnownPlace = (p) => !!p && known().has(`${fold(p.city)}|${p.country}`);
+
+/** A zone's UTC offset at an instant, as Intl writes it ("GMT-05:00"); '' when unknown. */
+function offsetAt(tz, instant) {
+  try {
+    const d = new Date(instant || Date.now());
+    if (Number.isNaN(d.getTime())) return '';
+    return new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'longOffset' })
+      .formatToParts(d).find((p) => p.type === 'timeZoneName')?.value || '';
+  } catch { return ''; }
+}
+
+/**
+ * Two zones keep the same clock at an instant: America/Detroit and
+ * America/New_York do, America/Chicago does not. Zone names differ within
+ * one clock, so names are never compared.
+ */
+export function sameOffset(tzA, tzB, instant) {
+  const a = offsetAt(tzA, instant);
+  return !!a && a === offsetAt(tzB, instant);
+}
+
+// Every zone the US and Canada use: the state and province defaults above, the
+// split-state cities, and the IANA zones that name a county or a town.
+const US_CA_ZONES = new Set([...Object.values(US), ...Object.values(CA)].map(([, tz]) => tz)
+  .concat(Object.values(CITY_TZ), ['America/Detroit', 'America/Juneau', 'America/Sitka', 'America/Nome',
+    'America/Yakutat', 'America/Metlakatla', 'America/Adak', 'America/Menominee', 'America/Montreal',
+    'America/Thunder_Bay', 'America/Nipigon', 'America/Rainy_River', 'America/Atikokan', 'America/Glace_Bay',
+    'America/Goose_Bay', 'America/Swift_Current', 'America/Dawson', 'America/Dawson_Creek', 'America/Fort_Nelson',
+    'America/Creston', 'America/Cambridge_Bay', 'America/Rankin_Inlet', 'America/Resolute', 'America/Inuvik',
+    'America/Blanc-Sablon', 'America/Los_Angeles', 'America/New_York', 'America/Chicago', 'America/Denver']));
+
+/** A time zone used in the US or Canada (not Mexico, the Caribbean or South America). */
+export function isUsCaZone(tz) {
+  const z = String(tz || '');
+  return US_CA_ZONES.has(z) || CA_ONLY_ZONES.has(z) || /^America\/(Indiana|Kentucky|North_Dakota)\//.test(z)
+    || /^(US|Canada)\//.test(z) || OLD_US_ZONES.has(z);
+}
+// Old IANA names still in use for US zones.
+const OLD_US_ZONES = new Set(['America/Indianapolis', 'America/Louisville', 'America/Fort_Wayne', 'America/Knox_IN',
+  'America/Shiprock', 'America/Atka']);
+
+// Zones only Canada uses. A Luma event's zone comes from its venue, so a Canadian zone means a Canadian venue.
+const CA_ONLY_ZONES = new Set([...Object.values(CA).map(([, tz]) => tz), 'America/Montreal', 'America/Thunder_Bay',
+  'America/Nipigon', 'America/Rainy_River', 'America/Atikokan', 'America/Glace_Bay', 'America/Goose_Bay',
+  'America/Swift_Current', 'America/Dawson', 'America/Dawson_Creek', 'America/Fort_Nelson', 'America/Creston',
+  'America/Cambridge_Bay', 'America/Rankin_Inlet', 'America/Resolute', 'America/Inuvik', 'America/Blanc-Sablon',
+  'Canada/Atlantic', 'Canada/Central', 'Canada/Eastern', 'Canada/Mountain', 'Canada/Newfoundland', 'Canada/Pacific',
+  'Canada/Saskatchewan', 'Canada/Yukon']);
+
+/** The country a US/Canadian time zone belongs to: 'Canada', 'United States', or '' outside both. */
+export function zoneCountry(tz) {
+  if (!isUsCaZone(tz)) return '';
+  return CA_ONLY_ZONES.has(String(tz)) ? 'Canada' : 'United States';
+}
 
 /** An instant as a calendar date in a given zone. */
 export function localDate(instant, tz) {

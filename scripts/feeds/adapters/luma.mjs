@@ -13,17 +13,64 @@
  * Taipei and San Francisco looks the same in iCal for all three.
  */
 import { getJSON } from '../lib/http.mjs';
-import { fromParts, localDate } from '../lib/geo.mjs';
+import { fromParts, fromText, knownCities, localDate, sameOffset, zoneCountry } from '../lib/geo.mjs';
 
 // A ceiling, not a target: a city's listing ends when Luma says it has no more.
 const PAGES = Number(process.env.LUMA_PAGES || 60);
 const CALENDAR_PAGES = Number(process.env.LUMA_CALENDAR_PAGES || 4);
 
+// Words that are city names in the hand-checked data but stand in titles for
+// something else as often: a university (Columbia), a person (Jackson, Lincoln),
+// a street (Wall), a plain word (Union, Liberty, Mission). Never read as a place.
+const NOT_A_PLACE = new Set(['columbia', 'union', 'wall', 'logan', 'sandy', 'troy', 'aurora', 'independence', 'liberty',
+  'commerce', 'normal', 'temple', 'mission', 'eureka', 'paradise', 'hope', 'jackson', 'lincoln']);
+
+/**
+ * The city named in a title, for an event whose address Luma hides until you
+ * register (geo_address_info is just {mode: 'obfuscated'}). Organisers put the
+ * city at one end: "Claude SMB Workshop with X - Austin", "Chicago | Build Day",
+ * "Workshop with Y: Los Angeles". Luma sets an event's zone from its venue, so:
+ *  - the zone must be a US or Canadian one, and the place must be in that zone's
+ *    country (a Toronto-zone "Cambridge | …" is never Massachusetts; a
+ *    Mexico City-zone "Durango | …" is never Colorado);
+ *  - the place must keep the event's own clock at its start ("Toronto | …" in
+ *    Pacific time is refused);
+ *  - a name is placed only as a "City, ST" address or as a city the hand-checked
+ *    events list, and only when exactly one such city fits (Portland in Pacific
+ *    time is Oregon; two same-clock Springfields would be refused).
+ * null when nothing fits: never a guess.
+ */
+export function titlePlace(title, tz, instant) {
+  const t = String(title || '');
+  const country = zoneCountry(tz);
+  if (!country) return null;
+  const at = (sep) => t.lastIndexOf(sep);
+  const cands = [];
+  if (at(' - ') > 0) cands.push(t.slice(at(' - ') + 3));
+  if (t.indexOf(' | ') > 0) cands.push(t.slice(0, t.indexOf(' | ')), t.slice(at(' | ') + 3));
+  if (at(': ') > 0) cands.push(t.slice(at(': ') + 2));
+  for (const raw of cands) {
+    const c = raw.trim().replace(/[.!]+$/, '');
+    // A city name, not a phrase: short, no digits, none of the marks titles join things with.
+    if (!c || c.length > 40 || /[\d/+&@#()]/.test(c)) continue;
+    if (NOT_A_PLACE.has(c.toLowerCase())) continue;
+    const full = fromText(c);
+    const options = (full ? [full] : knownCities(c, country))
+      .filter((p) => p.country === country && sameOffset(p.tz, tz, instant));
+    const distinct = new Set(options.map((p) => `${p.city}|${p.region}`));
+    if (distinct.size === 1) return options[0];
+  }
+  return null;
+}
+
 /** A Luma entry as a feed event; place is null when Luma gives no US/Canada city. */
 export function toEvent(x, cal) {
   const ev = x.event || {};
   const g = ev.geo_address_info || {};
-  const place = fromParts({ city: g.city, region: g.region, country: g.country }) || null;
+  const place = fromParts({ city: g.city, region: g.region, country: g.country })
+    // A hidden address names no city at all; the title often does.
+    || (!g.city && ev.location_type === 'offline' ? titlePlace(ev.name, ev.timezone, ev.start_at) : null)
+    || null;
   const tz = ev.timezone || place?.tz;
   return {
     feed: 'luma',
@@ -39,7 +86,9 @@ export function toEvent(x, cal) {
     end_date: ev.end_at ? localDate(ev.end_at, tz) : '',
     place,
     venue: g.address || '',
-    online: ev.location_type === 'online',
+    // Luma names the video service for a call: 'zoom' and 'meet' are online too.
+    online: /^(online|zoom|meet|google_meet|microsoft_teams|teams)$/.test(ev.location_type || ''),
+    tz: ev.timezone || '',
     cost: x.ticket_info?.is_free ? 'free' : (x.ticket_info ? 'paid' : 'varies'),
     // Context for the tech check, which the city search carries with every event
     // and a calendar read does not: the hosts and featured guests by name, the

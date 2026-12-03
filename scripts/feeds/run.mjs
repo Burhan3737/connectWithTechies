@@ -35,7 +35,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { today } from '../lib/today.mjs';
 import { canonPlace } from '../lib/places.mjs';
-import { fromParts } from './lib/geo.mjs';
+import { fromParts, isUsCaZone } from './lib/geo.mjs';
 import { stats, get, getJSON } from './lib/http.mjs';
 import { judge, countKey } from './lib/relevance.mjs';
 import { loadLists } from './lib/terms.mjs';
@@ -50,6 +50,7 @@ import { mlh, devpost, confsTech, developersEvents, hackClub } from './adapters/
 import { guild } from './adapters/guild.mjs';
 import { localist } from './adapters/localist.mjs';
 import { bevy } from './adapters/bevy.mjs';
+import { awsBuilder, databricks, microsoft } from './adapters/companies.mjs';
 import { needsDetails, fetchDetails, lockNotTech } from './lib/details.mjs';
 import { emptyReadVouches } from './lib/history.mjs';
 import { parseRunArgs, RUN_USAGE } from './lib/args.mjs';
@@ -84,7 +85,7 @@ const report = { run_on: TODAY, discover: DISCOVER, bySource: {}, dropped: {}, s
   // decided_sure is not a gate bucket: the events step 1 itself decided tech this
   // run on a sure title term (lib/merge.mjs), which skip the AI tech pass.
   counts: { board: 0, organiser: 0, title_sure: 0, title_hint: 0, title_mixed: 0, context: 0, context_mixed: 0, undecided: 0, dropped_title: 0, dropped_context: 0, decided_sure: 0 },
-  newOrganisers: [], warnings: [], failedSources: [], marked: [] };
+  newOrganisers: [], warnings: [], failedSources: [], marked: [], unplaced: [] };
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 
 /* ---- 1. collect -------------------------------------------------------- */
@@ -111,9 +112,10 @@ function take(list, flags) {
 // runs weekly with --discover, like Meetup and Eventbrite. Skipped, it is not
 // read at all: not in seenSources and not a failure, so its events are carried
 // forward until the next weekly read (lib/history.mjs).
-log(`Datasets: MLH, Devpost, confs.tech, developers.events, Hack Club, Guild.host, Localist${DISCOVER ? ', Bevy' : ' (Bevy weekly, with --discover)'}`);
+log(`Datasets: MLH, Devpost, confs.tech, developers.events, Hack Club, Guild.host, Localist, AWS Builder Center, Databricks, Microsoft${DISCOVER ? ', Bevy' : ' (Bevy weekly, with --discover)'}`);
 for (const [name, fn] of [['mlh', mlh], ['devpost', devpost], ['confstech', confsTech],
   ['devevents', developersEvents], ['hackclub', hackClub], ['guild', guild], ['localist', localist],
+  ['awsbuilder', awsBuilder], ['databricks', databricks], ['microsoft', microsoft],
   ...(DISCOVER ? [['bevy', bevy]] : [])]) {
   try {
     const list = await fn();
@@ -125,7 +127,9 @@ for (const [name, fn] of [['mlh', mlh], ['devpost', devpost], ['confstech', conf
     // listing read in full is taken down; a failed read throws and skips seenSources.
     // Bevy vouches the same way; its events carry sourceIsTech per site (Startup
     // Grind is judged, GDG is not), which flags must not override.
-    take(list, (name === 'guild' || name === 'localist' || name === 'bevy') ? { viaDataset: name } : { sourceIsTech: true });
+    // Microsoft's own events are partly business (a "Frontier Transformation Day"), so they are
+    // judged too; AWS Builder Center and Databricks events are for builders by construction.
+    take(list, (name === 'guild' || name === 'localist' || name === 'bevy' || name === 'microsoft') ? { viaDataset: name } : { sourceIsTech: true });
     if (!emptyReadVouches(name, list.length, previousEvents)) {
       report.failedSources.push(`${name}: returned no events; its held events are kept`);
       log(`  ${name.padEnd(10)} 0 (treated as a failed read)`);
@@ -293,6 +297,9 @@ const orgIdOf = (e) => (e.registryId || (e.feed === 'luma' ? (e.organiser?.id ? 
 const gated = [];
 for (const e of candidates) {
   const why = e.reviewDrop ? 'dropped on review'
+    // An event with no place in a time zone outside the US and Canada is abroad,
+    // not lost: kept apart so "no US/Canada location" counts only what we failed to place.
+    : !e.place && e.tz && !isUsCaZone(e.tz) ? 'abroad'
     : !e.place ? 'no US/Canada location'
     : e.online ? 'online'
     : !/^\d{4}-\d{2}-\d{2}$/.test(e.start_date || '') ? 'no date'
@@ -300,7 +307,16 @@ for (const e of candidates) {
     : (e.end_date || e.start_date) < TODAY ? 'already past'
     : !e.url ? 'no link'
     : '';
-  if (why) { bump(report.dropped, why); continue; }
+  if (why) {
+    bump(report.dropped, why);
+    // In person, in a US or Canadian time zone, and still unplaced: named, so the
+    // maintainer can place one by hand in data/feeds/place-overrides.json.
+    if (why === 'no US/Canada location' && !e.online && e.tz && report.unplaced.length < 300) {
+      report.unplaced.push({ title: e.title, feed: e.feed, organiser: e.organiser?.name || '', tz: e.tz,
+        start: e.start_date || '', url: e.url || '', feed_id: e.feed_id });
+    }
+    continue;
+  }
   const v = judge({ title: e.title, description: e.description, calendarDescription: e.calendarDescription, hosts: e.hosts },
     { sourceIsTech: e.sourceIsTech, organiserIsTech: e.organiserIsTech || followedIds.has(orgIdOf(e)), lists: LISTS });
   bump(report.counts, countKey(v));
@@ -320,7 +336,7 @@ for (const e of candidates) {
 // weekly, and carried-forward records are not de-duplicated again. Winning on the
 // weekly run, its copy would sit beside the Luma or iCal twin read fresh on every
 // daily run; losing, its copy never enters the feed (it is in also_on instead).
-const RANK = { mlh: 1, confstech: 2, devevents: 2, tribe: 3, luma: 3, guild: 4, meetup: 4, localist: 5, hackclub: 5, devpost: 5, ical: 5, eventbrite: 6, bevy: 7 };
+const RANK = { mlh: 1, confstech: 2, devevents: 2, tribe: 3, luma: 3, awsbuilder: 3, databricks: 3, microsoft: 3, guild: 4, meetup: 4, localist: 5, hackclub: 5, devpost: 5, ical: 5, eventbrite: 6, bevy: 7 };
 // Also compare without spaces: "BSidesAtlanta" and "BSides Atlanta" are one event.
 const nests = (a, b) => {
   const x = words(a), y = words(b);
@@ -410,7 +426,7 @@ const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', '
 const shortDate = (d) => `${MONTH[Number(d.slice(5, 7)) - 1].slice(0, 3)} ${Number(d.slice(8, 10))}`;
 const describe = (e) => {
   const base = e.description ||
-    `Listed on ${({ luma: 'Luma', meetup: 'Meetup', eventbrite: 'Eventbrite', tribe: e.organiser?.name, ical: e.organiser?.name })[e.feed] || e.feed}` +
+    `Listed on ${({ luma: 'Luma', meetup: 'Meetup', eventbrite: 'Eventbrite', awsbuilder: 'AWS Builder Center', databricks: 'Databricks', microsoft: 'Microsoft', tribe: e.organiser?.name, ical: e.organiser?.name })[e.feed] || e.feed}` +
     `${e.organiser?.name ? ` by ${e.organiser.name}` : ''}.`;
   if (!e.series) return base;
   const next = e.series.dates.slice(1, 5).map(shortDate).join(', ');
@@ -582,6 +598,7 @@ report.totals = {
 log(`\nGate:   ${candidates.length} candidates -> ${gated.length} in scope`);
 log(`Tech check: ${Object.entries(report.counts).map(([k, v]) => `${k} ${v}`).join(' · ')}`);
 for (const [k, v] of Object.entries(report.dropped).sort((a, b) => b[1] - a[1])) log(`          dropped ${String(v).padStart(5)}  ${k}`);
+if (report.unplaced.length) log(`          ${report.unplaced.length} in-person event(s) in a US/Canadian time zone could not be placed: listed under "unplaced" in data/feeds/last-run.json (place one with data/feeds/place-overrides.json)`);
 log(`Output: ${events.length} events — ${scriptOut.length} script-collected (${runRecords.length} from this run, ${carried} carried forward;` +
   ` ${report.totals.undecided} undecided, ${merged.unlocked.length} unlocked by a title change), ${events.length - scriptOut.length} hand-checked`);
 if (!NO_DETAILS) log(`Descriptions: ${detailsFetched} fetched, ${detailsFailed} failed (retried next run)`);

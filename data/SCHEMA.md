@@ -120,6 +120,7 @@ Written by step 1 (`scripts/feeds/run.mjs`) on every run, never by hand or by an
   "type": "meetup",                    // also allowed here: a single gathering
   "feed_source": "luma",               // which site it came from: luma | meetup | eventbrite | mlh | devpost
                                        //   | confstech | devevents | hackclub | guild | localist | bevy | tribe | ical
+                                       //   | awsbuilder | databricks | microsoft (companies' own listings)
   "feed_id": "luma:evt-abc123",        // the source's own id — stable across runs; "series:<hash>" for a series
   "feed_via": "luma-cal:cal-xyz",      // the followed calendar, city listing or dataset that vouches for it;
                                        //   "" if none

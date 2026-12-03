@@ -16,12 +16,13 @@ import { toEvent as guildEvent } from './adapters/guild.mjs';
 import { toEvent as localistEvent, merge as localistMerge, localistPageDone } from './adapters/localist.mjs';
 import { eventSitemaps as bevyMonths, sitemapEvents as bevySitemapEvents, readChapters as bevyChapters, chapterOf as bevyChapterOf,
   pastByUrl as bevyPastByUrl, notEnded as bevyNotEnded, plan as bevyPlan, tooMany as bevyTooMany, trimPage as bevyTrim, toEvent as bevyEvent } from './adapters/bevy.mjs';
+import { awsBuilderEvent, databricksEvent, microsoftEvent } from './adapters/companies.mjs';
 import { takenDown, emptyReadVouches } from './lib/history.mjs';
 import { typeOf } from './lib/type.mjs';
 import { coreName, coverageIndex, isCovered, decisions, usCaHint, returning, toTsv, genericCore } from './returning.mjs';
 import { today } from '../lib/today.mjs';
 import { parseIcal } from './lib/ical.mjs';
-import { fromText, fromParts, localDate } from './lib/geo.mjs';
+import { fromText, fromParts, localDate, sameOffset, isUsCaZone } from './lib/geo.mjs';
 import { judge, countKey } from './lib/relevance.mjs';
 import { assignedJson } from './lib/http.mjs';
 import { runEntry, health } from './lib/health.mjs';
@@ -77,6 +78,45 @@ console.log('\nLuma');
   const abroad = lumaEvent({ event: { api_id: 'evt-2', name: 'x', url: 'x', start_at: '2026-10-08T10:00:00Z',
     timezone: 'Europe/Dublin', geo_address_info: { city: 'Dublin', region: 'County Dublin', country: 'Ireland' } } }, {});
   ok(abroad.place === null, 'an event outside the US and Canada gets no place');
+  ok(abroad.tz === 'Europe/Dublin', 'the event keeps its own time zone, for the abroad check', abroad.tz);
+
+  // A hidden address: Luma sends {mode: 'obfuscated'} and no city. The city is
+  // taken from the title, only when it is in the event's own time zone.
+  const hidden = (name, tz, start = '2026-12-10T18:00:00Z', extra = {}) => lumaEvent({ event: { api_id: 'evt-h', name, url: 'h',
+    start_at: start, timezone: tz, location_type: 'offline', geo_address_info: { mode: 'obfuscated', ...extra } } }, {});
+  const at = (p) => (p ? `${p.city}, ${p.region}` : 'null');
+  ok(at(hidden('Claude SMB Workshop with International Founders Network - Austin', 'America/Chicago').place) === 'Austin, Texas',
+    'hidden address: "… - Austin" in Central time is Austin, Texas');
+  ok(at(hidden('Chicago | Fable 5.2 Build Day', 'America/Chicago').place) === 'Chicago, Illinois', 'hidden address: "Chicago | …"');
+  ok(at(hidden('Claude SMB Workshop with Being Ready: Los Angeles', 'America/Los_Angeles').place) === 'Los Angeles, California',
+    'hidden address: "…: Los Angeles"');
+  ok(at(hidden('Top Producer Real Estate Agent AI Panel + Claude Workshop | Largo', 'America/New_York').place) === 'Largo, Florida'
+    || hidden('Top Producer Real Estate Agent AI Panel + Claude Workshop | Largo', 'America/New_York').place === null,
+    'hidden address: "… | Largo" is Largo or nothing, never a guess elsewhere');
+  ok(at(hidden('Claude SMB Workshop with ASMR Automations - Vancouver', 'America/Vancouver').place) === 'Vancouver, British Columbia',
+    'hidden address: Vancouver in Pacific time on a Canadian zone is Vancouver, BC');
+  ok(hidden('Munich | Claude and Coffee', 'Europe/Berlin').place === null, 'hidden address: a European city stays unplaced');
+  ok(hidden('Paris | Claude Meetup', 'Europe/Paris').place === null, 'hidden address: Paris in Paris time is not Paris, Texas');
+  ok(hidden('Toronto | Claude Meetup', 'America/Los_Angeles').place === null, 'hidden address: a city in another zone than the event is refused');
+  ok(hidden('Building Frontier Products with Agents: A Workshop', 'America/Los_Angeles').place === null, 'hidden address: no city in the title, no place');
+  // Review findings 1-2: the clock alone does not tell countries apart, and a bare word is not always a city.
+  ok(hidden('Cambridge | AI Meetup', 'America/Toronto').place?.country !== 'United States', 'a Canadian zone never places in the US (Cambridge is not Massachusetts)');
+  ok(hidden('Durango | AI Meetup', 'America/Mexico_City', '2027-07-10T18:00:00Z').place === null, 'a Mexican zone is never placed, though its clock matches Colorado\'s');
+  ok(hidden('Toronto | x', 'America/Bogota').place === null, 'a South American zone is never placed, though its clock matches Toronto\'s');
+  ok(hidden('Kickoff: Columbia', 'America/New_York').place === null, 'an ordinary word ("Columbia") after a colon is not a city');
+  ok(hidden('Welcome Night | Columbia', 'America/New_York').place === null, '"Columbia" is refused in any position: a university as often as a city');
+  ok(at(hidden('AI Builders - Portland', 'America/Los_Angeles').place) === 'Portland, Oregon', 'a name in two states is settled by the clock (Portland in Pacific time is Oregon)');
+  ok(at(hidden('Workshop - Washington, DC', 'America/New_York').place) === 'Washington, District of Columbia', '"City, ST" in a title is placed from its own region');
+  const virtual = lumaEvent({ event: { api_id: 'evt-v', name: 'Claude SMB Workshop with Table Brick - Virtual', url: 'v',
+    start_at: '2026-12-10T18:00:00Z', timezone: 'America/Los_Angeles', location_type: 'zoom', geo_address_info: { mode: 'obfuscated' } } }, {});
+  ok(virtual.online === true, 'hidden address, online: stays online (dropped by the gate)');
+  ok(at(hidden('Claude Code Workshop - Washington, DC', 'America/New_York', undefined,
+    { city: 'Washington', region: 'District of Columbia', country: 'United States' }).place) === 'Washington, District of Columbia',
+    'obfuscated but with a city: Luma\'s own city is used');
+  ok(sameOffset('America/Detroit', 'America/New_York', '2026-12-10T18:00:00Z') && !sameOffset('America/Chicago', 'America/New_York', '2026-12-10T18:00:00Z'),
+    'sameOffset compares the clock, not the zone name');
+  ok(isUsCaZone('America/Indiana/Indianapolis') && isUsCaZone('America/Toronto') && !isUsCaZone('America/Mexico_City') && !isUsCaZone('Europe/Berlin'),
+    'US/Canadian time zones told from the rest of the Americas');
 
   // The city search carries hosts, featured guests, the host calendar's short
   // description and the number going with every event: kept as context for the tech check.
@@ -556,6 +596,78 @@ console.log('\nBevy');
   ok(!emptyReadVouches('mlh', 0, held), 'an empty read of a source that held events proves nothing: not counted as read');
   ok(emptyReadVouches('mlh', 3, held) && emptyReadVouches('mlh', 0, []), 'a read with events, or of a source that held none, counts');
   ok(!emptyReadVouches('luma-area:Toronto', 0, [{ feed_via: 'luma-area:Toronto' }]), 'an empty city search of a city that held events proves nothing either');
+  // Review finding 4: a source whose held events have all passed (Databricks after its last tour stop) is not failing when it lists none.
+  ok(emptyReadVouches('databricks', 0, [{ feed_via: 'databricks', next_date: '2026-01-02' }]), 'an empty read of a source holding only past events counts as read');
+}
+
+console.log('\nCompany event feeds (AWS Builder Center, Databricks, Microsoft)');
+{
+  // Shapes copied from the live payloads of 2026-12-02.
+  const aws = {
+    eventId: 'a3aca813-f831-3d04-8b6b-d4d59b3784f3', title: "NAMER Community Women's Summit", eventCategory: 'EVENT',
+    eventType: 'IN_PERSON', privacy: 'PUBLIC', status: 'PUBLISHED', isLoftEvent: true, tag: 'builder-loft-SF',
+    startTime: 1804527000000, endTime: 1804561200000, timezone: 'America/Los_Angeles',
+    location: { addressDetails: { addressVisibility: 'REGISTERED_ONLY', city: 'San Francisco', country: 'US', postalCode: '94105', state: 'CA' } },
+    description: "The North America Women's Summit will feature panels, workshops, and networking.\n\n Agenda TBC",
+  };
+  const a = awsBuilderEvent(aws);
+  ok(a?.place?.city === 'San Francisco' && a.place.region === 'California', 'AWS: place from the structured address', JSON.stringify(a?.place));
+  ok(a?.start_date === localDate(1804527000000, 'America/Los_Angeles') && a.feed === 'awsbuilder' && a.feed_id === `awsbuilder:${aws.eventId}`,
+    'AWS: local date, feed and id', `${a?.start_date} ${a?.feed_id}`);
+  ok(a?.url === `https://builder.aws.com/connect/event/${aws.eventId}` && a.venue === 'AWS Builder Loft' && a.online === false,
+    'AWS: its own event page, the Loft as venue');
+  ok(awsBuilderEvent({ ...aws, privacy: 'PRIVATE' }) === null, 'AWS: a private event is dropped');
+  ok(awsBuilderEvent({ ...aws, eventType: 'VIRTUAL' }) === null, 'AWS: a virtual event is dropped');
+  ok(awsBuilderEvent({ ...aws, eventType: 'HYBRID' }) !== null, 'AWS: a hybrid event is kept (there is a room to go to)');
+  ok(awsBuilderEvent({ ...aws, location: { addressDetails: { city: 'Berlin', country: 'DE' } } })?.place == null,
+    'AWS: an event abroad has no place');
+
+  const dbx = {
+    nid: 41001, title: 'Data + AI World Tour Government', entityUrl: { path: '/events/data-ai-world-tour-government-0' },
+    fieldCity: 'Washington, D.C.', fieldCountry: null, fieldEventRegions: [{ entity: { name: 'North America' } }],
+    fieldDateTimeTimezone: { startDate: '2026-12-02 07:28:42 UTC', endDate: '2026-12-02 07:28:42 UTC', timezone: 'America/Los_Angeles' },
+    fieldEventType: { entity: { name: 'In-Person Event' } },
+    fieldEventUrl: { uri: 'https://dataaisummit.databricks.com/flow/db/wt26dca/reg/page/landing' },
+    body: { value: '<p>Join data and AI leaders across government.</p>' },
+  };
+  const d = databricksEvent(dbx);
+  ok(d?.place?.city === 'Washington' && d.place.region === 'District of Columbia', 'Databricks: "Washington, D.C." is Washington, DC', JSON.stringify(d?.place));
+  ok(d?.start_date === '2026-12-02' && d.end_date === '', 'Databricks: the date as written, not shifted by the placeholder time', `${d?.start_date}|${d?.end_date}`);
+  ok(d?.url === 'https://www.databricks.com/events/data-ai-world-tour-government-0' && d.description === 'Join data and AI leaders across government.',
+    'Databricks: its own events page, the body as text');
+  ok(databricksEvent({ ...dbx, fieldCity: 'Toronto' })?.place?.region === 'Ontario', 'Databricks: a bare "Toronto" is Toronto, Ontario');
+  ok(databricksEvent({ ...dbx, fieldEventType: { entity: { name: 'DevConnect' } } }) !== null, 'Databricks: DevConnect kept');
+  ok(databricksEvent({ ...dbx, fieldEventType: { entity: { name: 'Workshop' } } }) === null, 'Databricks: "Workshop" (a webinar page) dropped');
+  ok(databricksEvent({ ...dbx, fieldEventType: { entity: { name: 'Virtual Event' } } }) === null, 'Databricks: virtual dropped');
+  ok(databricksEvent({ ...dbx, title: 'Databricks at Microsoft Ignite' }) === null, 'Databricks: a trade-show booth dropped');
+  ok(databricksEvent({ ...dbx, fieldEventRegions: [{ entity: { name: 'Europe/Middle East and Africa' } }] }) === null, 'Databricks: outside North America dropped');
+  ok(databricksEvent({ ...dbx, fieldDateTimeTimezone: { startDate: '0026-12-02 07:28:42 UTC' } }) === null, 'Databricks: a year typed "0026" dropped');
+
+  const ms = { content: { id: 'c1', title: 'Microsoft Frontier Tour - Toronto', format: 'In person',
+    location: { city: 'Toronto', state: 'Ontario', country: 'Canada' },
+    eventDates: { startDate: '2027-01-13T13:00:00.0000000Z', endDate: '2027-01-13T22:00:00.0000000Z' },
+    action: { href: 'https://aitour.microsoft.com/flow/microsoft/toronto27/citylanding/page/cityhome' }, description: 'The tour comes to Toronto.' } };
+  const m = microsoftEvent(ms);
+  ok(m?.place?.city === 'Toronto' && m.start_date === '2027-01-13' && m.end_date === '' && m.feed === 'microsoft',
+    'Microsoft: place, local date, one-day event', JSON.stringify([m?.place?.city, m?.start_date, m?.end_date]));
+  ok(m?.url === ms.content.action.href && m.feed_id === 'microsoft:c1', 'Microsoft: its own page and id');
+  const nyc = microsoftEvent({ content: { ...ms.content, id: 'c2', location: { city: 'New York City', state: 'New York', country: 'United States' },
+    action: { href: 'https://msevents.microsoft.com/event?id=2567148180' } } });
+  ok(nyc?.place?.city === 'New York', '"New York City" is the New York the rest of the data uses', nyc?.place?.city);
+  // Review finding 3: the feed carries real instants. GTC's end, 2027-03-19T00:00Z, is 5pm Pacific on the 18th.
+  const gtc = microsoftEvent({ content: { ...ms.content, id: 'c3', location: { city: 'San Jose', state: 'California', country: 'United States' },
+    eventDates: { startDate: '2027-03-15T15:00:00.0000000Z', endDate: '2027-03-19T00:00:00.0000000Z' } } });
+  ok(gtc?.start_date === '2027-03-15' && gtc.end_date === '2027-03-18', 'Microsoft: midnight UTC is the evening before on the west coast', `${gtc?.start_date}..${gtc?.end_date}`);
+  ok(microsoftEvent({ content: { ...ms.content, id: undefined } }) === null, 'Microsoft: a card with no id is skipped, not filed as microsoft:undefined');
+  ok(awsBuilderEvent({ ...aws, status: undefined }) === null, 'AWS: no status is not PUBLISHED');
+  const tzWrong = awsBuilderEvent({ ...aws, timezone: 'America/New_York', startTime: Date.parse('2027-01-15T05:30:00Z') });
+  ok(tzWrong?.start_date === '2027-01-14', 'AWS: the date is read in the venue\'s zone (a Loft event mislabelled Eastern stays on its Pacific day)', tzWrong?.start_date);
+  let threw = false;
+  try { awsBuilderEvent({ ...aws, timezone: 'Not/AZone', location: {} }); } catch { threw = true; }
+  ok(!threw, 'AWS: an invalid zone with no place does not throw (one bad record must not fail the source)');
+  ok(microsoftEvent({ content: { ...ms.content, action: { href: 'https://www.gartner.com/en/conferences/na/data-analytics-us' } } }) === null,
+    'Microsoft: a third-party show it only attends is dropped');
+  ok(microsoftEvent({ content: { ...ms.content, format: 'Digital' } }) === null, 'Microsoft: a digital event is dropped');
 }
 
 console.log('\nEmbedded JSON');

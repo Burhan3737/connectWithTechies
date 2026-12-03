@@ -75,6 +75,7 @@ Full list, access details and candidates under review: [SOURCES.md](SOURCES.md).
 | **Guild.host** | keyless JSON of upcoming community-group events | civic tech, maker nights, dev meetups |
 | **Localist** | keyless JSON of university event calendars | campus hackathons, entrepreneurship talks |
 | **Bevy** | event sitemaps → each event page's JSON-LD | weekly: GDG, Salesforce/Atlassian user groups, Startup Grind, CNCF |
+| **AWS Builder Center, Databricks, Microsoft** | each company's own event listing (JSON) | every run: Builder Loft and Skills Center events, Data + AI World Tour and DevConnect stops, Microsoft's own in-person events |
 | **BSides & other WordPress event sites** | The Events Calendar REST API | security cons, community calendars |
 | **GeekWire and any public .ics** | the calendar file | city tech calendars, small groups |
 

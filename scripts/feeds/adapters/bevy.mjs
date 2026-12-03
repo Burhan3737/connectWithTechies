@@ -41,7 +41,7 @@ import { today as todayIso } from '../../lib/today.mjs';
  *    its fireside chats and holiday mixers go through the relevance gate, which
  *    keeps "AI Founders Night" and "Founder Signal" and drops a bare "Mixer".
  * Also on Bevy per the source research, not probed and so not included yet
- * (one line each once their /chapters/ page is confirmed): Tableau, Snowflake,
+ * (one line each once their /chapters/ page is confirmed): Tableau,
  * UiPath and Figma user groups (Figma is design: tech: false).
  */
 export const SITES = [
@@ -49,6 +49,9 @@ export const SITES = [
   { host: 'trailblazercommunitygroups.com', name: 'Salesforce Trailblazer Community', chapters: true, tech: true },
   { host: 'ace.atlassian.com', name: 'Atlassian Community Events', chapters: true, tech: true },
   { host: 'www.startupgrind.com', name: 'Startup Grind', chapters: true, tech: false },
+  // Snowflake's user groups (CNAME snowflake.bevylabs.com): 107 chapters, 35 in
+  // the US/Canada; every event's JSON-LD says Offline (checked 2026-12-02).
+  { host: 'usergroups.snowflake.com', name: 'Snowflake User Groups', chapters: true, tech: true },
   // community.cncf.io redirects here; read it directly rather than through the redirect.
   { host: 'community2.cncf.io', name: 'CNCF Community Groups', chapters: false, tech: true },
 ];
