@@ -1,0 +1,111 @@
+{
+  "pass": "dec06-d1",
+  "date": "2026-12-06",
+  "returning": [],
+  "reported": [],
+  "cities": [
+    {
+      "city": "Cambridge",
+      "region": "Ontario",
+      "queries": [
+        "Cambridge Ontario hackathon 2027",
+        "Cambridge Ontario tech meetup OR summit OR pitch competition 2027",
+        "Conestoga College Cambridge campus hackathon OR ideathon 2027",
+        "Idea Exchange Cambridge Ontario makerspace OR \"game jam\" OR hackathon OR tech event",
+        "Cambridge Ontario tech community meetup \"Cambridge, ON\" AI OR developers OR startups 2026 Luma OR Meetup",
+        "\"Cambridge, Ontario\" (\"game jam\" OR \"tech week\" OR \"startup week\" OR \"demo day\" OR CTF OR conference) technology 2026",
+        "Waterloo Region tech event held in Cambridge Ontario 2026 venue Communitech OR Waterloo EDC OR Cambridge Chamber"
+      ],
+      "found": [
+        { "name": "Conestoga Experience Ventures Hackathon/Ideathon", "url": "https://research.conestogac.on.ca/conestoga-entrepreneurship-collective/programs/experience-ventures/ideathon", "verdict": "rejected", "reason": "hackathon. A 16-hour student program with a $350 honorarium. 'Detailed program dates and schedules will be shared with accepted applicants', so no public date. The location varies: the Winter 2026 round was at GHD's Waterloo office. Not a public Cambridge event." },
+        { "name": "Aero Expo 2026 (Waterloo Tech Week)", "url": "https://acceleratorcentre.com/event-page/aero-expo-2026", "verdict": "rejected", "reason": "expo. The Cambridge Chamber of Commerce is a co-presenter, but the organiser's page gives the venue as 'Catalyst 137, 137 Glasgow St. Kitchener'. Not in Cambridge; it sits within Waterloo Tech Week, which we already hold." },
+        { "name": "Electronics and Computer Engineering Technology capstone demo day (Conestoga Cambridge Fountain St)", "url": "https://blogs1.conestogac.on.ca/events/2026/04/electronics_and_computer_engin_4.php", "verdict": "rejected", "reason": "demo-day. A program's year-end capstone showcase (Apr 16 2026), not a standalone public tech event." },
+        { "name": "PEO Grand River Chapter Technical Symposium / AI Day with Toyota", "url": "https://www.eventbrite.ca/e/peo-grand-river-chapter-technical-symposium-oct-2026-tickets-1996765575588", "verdict": "rejected", "reason": "Both are already in events.json as script-collected Eventbrite events in Cambridge. The PEO one is a general professional-engineers morning; AI Day with Toyota is a plant visit with lean white-belt certification. Neither is a recurring tech event worth hand-checking." },
+        { "name": "Cambridge Public Library (Idea Exchange) makerspace", "url": "https://ideaexchange.libnet.info/", "verdict": "rejected", "reason": "Only drop-in makerspace sessions, retro gaming nights and kids' 3D-modelling classes; no hackathon, game jam or tech meetup found." }
+      ]
+    },
+    {
+      "city": "Clayton",
+      "region": "Missouri",
+      "queries": [
+        "Clayton Missouri tech conference OR summit 2027",
+        "\"Clayton, MO\" summit 2027 technology OR cybersecurity OR AI \"Ritz-Carlton\"",
+        "\"Clayton, MO 63105\" tech event 2027 OR 2026 hackathon OR meetup OR \"demo day\" OR \"pitch\"",
+        "Clayton Missouri cybersecurity OR AI summit 2026 \"Clayton\" St. Louis County conference venue",
+        "meetup OR luma \"Clayton\" St. Louis AI OR developers OR founders monthly meetup 2026",
+        "\"Clayton, Missouri\" OR \"Clayton, MO\" hackathon OR \"pitch competition\" OR \"startup week\" OR \"game jam\" 2026 OR 2027"
+      ],
+      "found": [
+        { "name": "St. Louis CIO Executive Summit (Evanta / Gartner)", "url": "https://www.evanta.com/cio", "verdict": "rejected", "reason": "summit. Held at the Ritz-Carlton in Clayton in 2025, but St. Louis is no longer one of the 24 North American Gartner CIO or CISO communities. The old summit URL redirects to the generic community page, so the series appears to have ended. It was invite-only for CIOs anyway." },
+        { "name": "The Official Cybersecurity Summit: St. Louis (Cyber Risk Alliance)", "url": "https://cyberriskalliance.swoogo.com/st-louis-june-2026", "verdict": "rejected", "reason": "summit. 5th annual, Jun 9 2026, at the Marriott St. Louis Grand, 800 Washington Ave, downtown St. Louis, not Clayton. Not pursued as a St. Louis add in this pass." },
+        { "name": "SecureWorld CISO Connect Dinner St. Louis", "url": "https://info.secureworld.io/ciso-connect-dinner-2026-st-louis", "verdict": "rejected", "reason": "An invitation-style CISO dinner (Mar 5 2026, Cafe Napoli, Clayton), not a public event. SecureWorld St. Louis in Clayton is already hand-checked." },
+        { "name": "STL Ruby 'Developing with AI Show and Tell' at the Center of Clayton", "url": "https://www.meetup.com/stlruby/events/306367417", "verdict": "rejected", "reason": "A single 2025 session at a Clayton venue. The group meets around St. Louis, and its Meetup is a city-wide group that step 1's St. Louis searches already cover." },
+        { "name": "HMG Strategy St. Louis C-Level Technology Leadership Summit", "url": "https://web.cvent.com/event/b22309f2-5c28-4707-8f9f-638fd4c2de65/summary", "verdict": "rejected", "reason": "summit. Held at the Hilton St. Louis Frontenac (Frontenac, not Clayton). An invite-oriented executive event; not pursued." }
+      ]
+    },
+    {
+      "city": "Hamden",
+      "region": "Connecticut",
+      "queries": [
+        "Quinnipiac University hackathon Hamden",
+        "Quinnipiac hackathon 2026 Computing Club spring OR fall",
+        "Hamden Connecticut tech meetup OR conference OR startup 2027",
+        "Quinnipiac University conference 2027 technology OR AI OR cybersecurity Hamden OR \"North Haven\" open to public",
+        "Hamden CT capture the flag OR CTF OR \"startup week\" OR \"pitch competition\" Quinnipiac 2026",
+        "\"NorthEast Annual Cybersecurity Summit\" 2026 Quinnipiac North Haven November"
+      ],
+      "found": [
+        { "name": "NorthEast Annual Cybersecurity Summit", "url": "https://cxosecurityforum.com/event/northeast-annual-cybersecurity-summit/", "verdict": "added", "reason": "summit. Held at Quinnipiac's North Haven campus on Nov 13 2025. The organiser (CxO Security Forum) now lists the next edition on Wednesday 13 January 2027 at the University of New Haven, 300 Boston Post Rd, West Haven CT, so it was added under West Haven. Practitioners only, $25 early registration. Hamden still has no hand-checked conference. The organiser's .ics feed was proposed in sources-dec06-d1.json." },
+        { "name": "QCC Hackathon (Quinnipiac Computing Club semi-annual hackathon)", "url": "https://www.qu.edu/events-calendar/fall-2025-hackathon-2025-11-08-09-00-am", "verdict": "rejected", "reason": "hackathon. Quinnipiac's calendar listing describes it as an event where 'students in the computing major compete to fulfill a challenge given to them in a short period of time' (CCE 118, Nov 8 2025). That limits it to Quinnipiac's own students. No 2026 edition found, and the listing URLs now redirect to calendar.qu.edu." },
+        { "name": "Quinnipiac / Girl Scouts RHoK Jr hackathon", "url": "https://www.hackathon.com/event/2020-rhok-jr-girl-scouts-at-qu-85130265917", "verdict": "rejected", "reason": "A youth (grades 4-8) Girl Scouts event; no edition found since 2020." },
+        { "name": "Quinnipiac Global Supply Chain Forum", "url": "https://hartfordbusiness.com/event/global-supply-chain-forum-2026-building-resilient-inclusive-and-technology-enabled-supply-chains-from-local-operations-to-global-networks/", "verdict": "rejected", "reason": "A School of Business supply-chain forum (Apr 2026); a business event, not a tech one." }
+      ]
+    },
+    {
+      "city": "Newport",
+      "region": "Rhode Island",
+      "queries": [
+        "Newport Rhode Island cybersecurity conference OR summit 2027",
+        "Opal Group Cyber Security Summit Newport RI 2027",
+        "Pell Center Salve Regina cybersecurity conference Newport 2026",
+        "SENEDIA Defense Innovation Days Newport 2027",
+        "\"Forum at Newport\" artificial intelligence national security 2026 OR 2027",
+        "Newport RI tech meetup OR hackathon OR \"startup\" event Salve Regina OR \"RIHub\" 2026",
+        "Newport RI 2027 \"Tech Bridge\" OR \"Undersea Technology Innovation Consortium\" OR \"blue tech\" pitch OR hackathon OR summit Newport",
+        "Salve Regina University hackathon OR \"capture the flag\" OR \"cyber competition\" Newport 2026",
+        "BlueTIDE 2026 Polaris Tech Bridge Sail Newport Fort Adams August 27",
+        "\"Blue Innovation Symposium\" 2027 Blue Venture Forum Newport"
+      ],
+      "found": [
+        { "name": "Defense Innovation Days", "url": "https://senedia.org/defense-innovation-days/", "verdict": "added", "reason": "conference. SENEDIA's 12th annual defense-tech convening, Aug 31-Sep 2 2026 per the organiser's agenda PDF, at the Newport Marriott. 2027 has only a notification sign-up, so it was added as recurring-tbd." },
+        { "name": "BlueTIDE", "url": "https://polaristechbridge.org/bluetide/", "verdict": "added", "reason": "expo. Polaris Tech Bridge's annual live maritime tech demonstration with NUWC Division Newport, Aug 27 2026 at Sail Newport, Fort Adams Dr, with 1,000 attendees. 2027 has only an interest form, so it was added as recurring-tbd." },
+        { "name": "Blue Innovation Symposium", "url": "https://blueinnovationsymposium.com/", "verdict": "added", "reason": "conference. Blue Venture Forum's 12th marine-tech symposium, Mar 8-10 2027, at the Wyndham Newport Hotel, 240 Aquidneck Ave. That address is in Middletown RI, so it was added under Middletown, not Newport." },
+        { "name": "Cyber & Innovation Policy Institute Summer Workshop (U.S. Naval War College)", "url": "https://usnwc.edu/News-and-Events/Events/2026-Cyber-Innovation-Policy-Institute-Summer-Workshop", "verdict": "rejected", "reason": "workshop. The organiser's page reads 'This event is not open to the general public. This event is by invite only.' (May 27-29 2026)." },
+        { "name": "Forum at Newport (Pell Center / Naval War College AI & national security forum)", "url": "https://salve.edu/news/news-listing/pell-center-partners-us-naval-war-college-host-forum-artificial-intelligence-national-security", "verdict": "rejected", "reason": "summit. A policy forum (third edition Sept 2025); no 2026 or 2027 edition or public registration found. A national-security policy event rather than a tech event." },
+        { "name": "Pell Center cybersecurity awareness conference", "url": "https://www.pellcenter.org/?p=11903", "verdict": "rejected", "reason": "conference. An October half-day cyber-awareness event, last found in about 2019. pellcenter.org/events returns 404, and nothing current was found." },
+        { "name": "Opal Group Cyber Security Summit (Newport)", "url": "https://www.biometricupdate.com/201902/cyber-security-summit-2", "verdict": "rejected", "reason": "summit. The last edition found was July 2019 at Gurney's Newport. Nothing since." },
+        { "name": "CCRI Cyber Saturdays (Newport campus Cyber Range)", "url": "https://www.ccri.edu/comp/cybersecurity/cyber-sat.html", "verdict": "rejected", "reason": "ctf. National Cyber League practice sessions for CCRI's own students ('Coaches will coordinate NCL registration and CCRI team enrollment'). The fall 2026 run ended Dec 5." },
+        { "name": "Innovate Newport programmes (Blue Tech Talks, Industry Spotlight Series, Innovation Crawl)", "url": "https://www.newportchamber.com/innovation-entrepreneurship/", "verdict": "rejected", "reason": "The Newport Chamber's page lists only 2025 dates. The Spotlight series covers mixed industries (design, health, climate), and the 2026 Blue Tech Talks listing on Eventbrite is in Providence. Not a dated, consistently tech series." },
+        { "name": "NWN Newport Summit", "url": "https://nwn.ai/news-room/press-release/nwn-third-annual-newport/", "verdict": "rejected", "reason": "A vendor's (NWN) customer event (3rd annual, 2025); no public 2026 or 2027 edition found." }
+      ]
+    },
+    {
+      "city": "North Little Rock",
+      "region": "Arkansas",
+      "queries": [
+        "North Little Rock Arkansas tech conference OR hackathon 2027",
+        "Forge Institute North Little Rock events 2027 cyber",
+        "Arkansas Regional Innovation Hub North Little Rock hackathon OR \"startup weekend\" OR pitch 2026",
+        "\"North Little Rock\" tech meetup OR \"game jam\" OR CTF OR hackathon Argenta OR \"UA-PTC\" OR \"Pulaski Tech\" 2026",
+        "\"AWS Arkansas Public Sector Innovation Day\" North Little Rock"
+      ],
+      "found": [
+        { "name": "AI Hackathon & HealthTech Startup Week", "url": "https://ualr.edu/news/2026/04/24/students-invited-to-build-compete-and-innovate-at-ua-little-rock-ai-hackathon/", "verdict": "added", "reason": "hackathon. UA Little Rock's second annual week-long AI hackathon, Jun 8-12 2026, open to students aged 16-26 from Arkansas and surrounding states. It is held in Little Rock, not North Little Rock, so it was added under Little Rock as recurring-tbd. North Little Rock still has no hand-checked hackathon." },
+        { "name": "Project Phoenix Demo Day (Forge Institute)", "url": "https://www.forge.institute/event-blog/phoenix-demo-day-2026", "verdict": "rejected", "reason": "demo-day. The organiser's page says 'Project Phoenix Demo Day (Private Briefing) ... Attendance is limited to accredited investors, defense primes, and government stakeholders.' Closed-door. Forge Summit, the institute's open event in North Little Rock, is already hand-checked." },
+        { "name": "AWS Arkansas Public Sector Innovation Day", "url": "https://carahevents.carahsoft.com/Event/Details/779357-govevents", "verdict": "rejected", "reason": "Aug 4 2026, 3-6pm, at Dickey-Stephens Park, North Little Rock. A vendor (AWS/Carahsoft) sales afternoon for Arkansas public-sector organisations, followed by a ballgame. No recurring schedule is published." },
+        { "name": "Arkansas Regional Innovation Hub", "url": "https://arhub.org/", "verdict": "unresolved", "reason": "A makerspace and nonprofit at 201 E. Broadway, North Little Rock, which once hosted Make48 and a 'Jolt Hackathon'. arhub.org now serves a TLS certificate for displays.nlrlibrary.org and could not be read. No current events were found by search." },
+        { "name": "Jolt Cyber Challenge (UA Little Rock ACM)", "url": "https://ualr.acm.org/JOLTCC.html", "verdict": "rejected", "reason": "ctf. Reported Apr 24-26 2026 at The Venture Center, Little Rock (not North Little Rock). The chapter's page now returns 404, so it could not be confirmed on the organiser's site." }
+      ]
+    }
+  ]
+}

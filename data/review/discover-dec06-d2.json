@@ -1,0 +1,260 @@
+{
+  "pass": "dec06-d2",
+  "date": "2026-12-06",
+  "returning": [],
+  "reported": [],
+  "cities": [
+    {
+      "city": "Oceanside",
+      "region": "California",
+      "queries": [
+        "Oceanside California tech meetup OR startup week OR hackathon 2026",
+        "MiraCosta College hackathon OR game jam OR CTF Oceanside",
+        "\"Startup Grind\" Oceanside OR Carlsbad North County 2026 event",
+        "\"North County Coders\" Oceanside meetup",
+        "Oceanside CA tech summit OR demo day OR pitch competition 2027 North County San Diego innovation",
+        "\"Oceanside\" \"Global Game Jam\" OR \"game jam\" 2026 OR 2027 site",
+        "\"1 Million Cups\" Oceanside OR \"North County\" San Diego",
+        "Offensive AI Con Oceanside 2027",
+        "GTDC Summit North America 2027 Seabird Oceanside February",
+        "HackCC MiraCosta hackathon 2026 OR 2027 date",
+        "globalgamejam.org/jam-sites/2027?city=Oceanside"
+      ],
+      "found": [
+        {
+          "name": "North County Coders Happy Hour",
+          "url": "https://www.meetup.com/north-county-coders/",
+          "verdict": "added",
+          "reason": "meetup-series (Oceanside). Weekly Tuesday 6 PM in-person coders' meetup at Belching Beaver Brewery Oceanside, 523 members, 191 past events; publishes on Meetup, so listed in sources-dec06-d2.json rather than added as a record."
+        },
+        {
+          "name": "DEVx (co routine / Weekend Function)",
+          "url": "https://luma.com/DEVxNetwork",
+          "verdict": "added",
+          "reason": "meetup-series. San Diego developer community whose monthly 'co routine' co-working mornings are often in Oceanside (Communal, Pannikin, Camp Coffee). Publishes on Luma; calendar listed in sources-dec06-d2.json. Its events already reach us via the San Diego Luma area search, but the calendar was not followed."
+        },
+        {
+          "name": "HackCC",
+          "url": "https://www.hackcc.org/",
+          "verdict": "rejected",
+          "reason": "hackathon. The 2025 edition was at MiraCosta College, Oceanside (Devpost, Nov 8 2025), but the organiser site shows HackCC 2026 moved to Orange Coast College, Costa Mesa, Nov 21-22 2026; it rotates around California community colleges and is not an Oceanside event. No 2027 host announced."
+        },
+        {
+          "name": "GTDC Summit North America 2027",
+          "url": "https://gtdc.org/events/gtdc-summit-north-america/",
+          "verdict": "rejected",
+          "reason": "An ad-network listing (sharedaudiences.com) put it at The Seabird, Oceanside, Feb 10-11 2027. The organiser's own page says Feb 10-11 2027 at the Omni Scottsdale Resort & Spa Montelucia, Scottsdale, Arizona: the aggregator's venue was wrong. A distributor/vendor executive trade summit, not an Oceanside event."
+        },
+        {
+          "name": "Startup Grind Carlsbad (Oceanside events)",
+          "url": "https://www.startupgrind.com/carlsbad/",
+          "verdict": "rejected",
+          "reason": "Chapter covering Carlsbad, Oceanside, San Marcos and Temecula; one Oceanside event (Jul 23 2026, Frontwave Arena), no upcoming events listed. Publishes on Startup Grind's own Bevy platform and on the chapter director's personal Eventbrite; the director's Meetup group (the-startup-architect-san-diego-founders-operators) is already marked tech."
+        },
+        {
+          "name": "Offensive AI Con",
+          "url": "https://www.offensiveaicon.com/",
+          "verdict": "exists",
+          "reason": "Already held as a hand-checked record in Oceanside."
+        },
+        {
+          "name": "Global Game Jam 2027 site",
+          "url": "https://globalgamejam.org/jam-sites/2027",
+          "verdict": "rejected",
+          "reason": "No GGJ 2027 jam site registered in Oceanside (site search by city, Dec 6; jammer registration opened Dec 1)."
+        }
+      ]
+    },
+    {
+      "city": "Otis",
+      "region": "Oregon",
+      "queries": [
+        "Otis Oregon tech event OR hackathon OR conference OR retreat 2026 2027",
+        "Lincoln City Oregon coast tech meetup OR hackathon OR game jam OR unconference Camp Westwind",
+        "globalgamejam.org/jam-sites/2027?city=Otis and ?city=Lincoln City"
+      ],
+      "found": [
+        {
+          "name": "Rails Camp West",
+          "url": "https://west.railscamp.us/",
+          "verdict": "exists",
+          "reason": "The only tech event found in or near Otis (Camp Westwind); already held as a hand-checked record. Otis is a small Oregon-coast community: no hackathon, meetup, game jam or other tech event turned up there or in nearby Lincoln City."
+        }
+      ]
+    },
+    {
+      "city": "Overland Park",
+      "region": "Kansas",
+      "queries": [
+        "Overland Park Kansas hackathon 2026 OR 2027",
+        "OzCon Overland Park cybersecurity conference 2027",
+        "Johnson County Community College hackathon OR \"game jam\" OR CTF 2026 2027 Overland Park",
+        "Overland Park convention center tech summit 2027 OR \"Overland Park\" startup week OR demo day 2026",
+        "\"Kansas City IT Symposium\" 2027",
+        "Kansas City \"Global Game Jam\" 2027 site Overland Park OR Johnson County",
+        "\"Kansas City Cyber Security Symposium\" EFM Overland Park",
+        "\"Kansas City\" \"tech week\" OR \"startup week\" 2026 OR 2027 Overland Park Johnson County",
+        "globalgamejam.org/jam-sites/2027?city=Overland Park and ?city=Kansas City"
+      ],
+      "found": [
+        {
+          "name": "OzCon",
+          "url": "https://theozcon.com/",
+          "verdict": "added",
+          "reason": "conference (one-day hacking and infosec con). Organiser site: Monday, May 17, 2027, Marriott Hotel & Conference Center, 10800 Metcalf Ave, Overland Park; first edition May 18, 2026."
+        },
+        {
+          "name": "SecureWorld Kansas City",
+          "url": "https://www.secureworld.io/events/kansas-city-ks-2027",
+          "verdict": "added",
+          "reason": "conference. Organiser schedule: 2027-04-15, Overland Park Convention Center, 15th annual; 2026 edition May 13 at the same venue; passes $50-$630."
+        },
+        {
+          "name": "Kansas City IT Symposium",
+          "url": "https://www.kcitsymposium.com/",
+          "verdict": "added",
+          "reason": "conference (IT executive single-day event, 20+ years, 500+ attendees). Organiser page: April 9, 2026 at Overland Park Convention Center; no 2027 date yet, added recurring-tbd."
+        },
+        {
+          "name": "Kansas City Cyber Security Symposium (EFM Events)",
+          "url": "https://opconventioncenter.com/events/kc-cyber-security-symposium-2026/",
+          "verdict": "unresolved",
+          "reason": "Only the venue's listing (Nov 4 2026, Overland Park Convention Center, organiser EFM Events) was found; efmevents.com shows no city pages and the only organiser page found (events.bizzabo.com/205599) is for the Dec 7 2017 edition. Earlier editions were described as invitation-only executive events. Not added without an organiser page for a current edition."
+        },
+        {
+          "name": "FutureCon Kansas City 2027",
+          "url": "https://futureconevents.com/",
+          "verdict": "unresolved",
+          "reason": "An infosec-conferences.com listing gives June 10 2027, hybrid, Marriott Kansas City Overland Park; futureconevents.com has no Kansas City 2027 page (404 at the obvious paths), so nothing could be confirmed on the organiser's site."
+        },
+        {
+          "name": "DevOpsDays Kansas City",
+          "url": "https://devopsdays.org/events/2026-kansas-city/welcome/",
+          "verdict": "exists",
+          "reason": "Already held as a hand-checked record in Overland Park."
+        },
+        {
+          "name": "Energy & Data Center Innovation Summit",
+          "url": "https://www.kctechcouncil.com/edci-2026/",
+          "verdict": "exists",
+          "reason": "Startland News placed an edition at Aspiria, Overland Park; the organiser page puts the 2026 edition (Nov 13) at Sporting Park, Kansas City, Kansas, matching the hand-checked record. No change."
+        },
+        {
+          "name": "Hack Midwest",
+          "url": "https://hackmidwest.com",
+          "verdict": "exists",
+          "reason": "A Luma listing named JCCC, Overland Park as a venue; the event is held as a hand-checked Kansas City, Missouri record and its site reads 'KC'. No hackathon, game jam or CTF of Overland Park's own was found (JCCC's last CodeDay was 2022; no GGJ 2027 site in Overland Park or Kansas City)."
+        },
+        {
+          "name": "Overland Park meetups (KC .NET User Group, PythonKC, AWS KC User Group, KCTech Cafe and others)",
+          "url": "https://www.meetup.com/kc-net-user-group/",
+          "verdict": "exists",
+          "reason": "Overland Park's recurring tech meetups already reach us through followed Meetup/Eventbrite organisers (20 script-collected Overland Park events held); nothing new to propose."
+        }
+      ]
+    },
+    {
+      "city": "Palatine",
+      "region": "Illinois",
+      "queries": [
+        "Palatine Illinois hackathon OR tech summit OR game jam Harper College 2026",
+        "Palatine IL tech meetup developers OR AI OR cybersecurity monthly meetup 2026",
+        "Harper College Techapalooza IT networking event 2027",
+        "pro.meetup.com/find/us--il--palatine/networking",
+        "globalgamejam.org/jam-sites/2027?city=Palatine and ?city=Harper"
+      ],
+      "found": [
+        {
+          "name": "Harper College AI Azure hackathon / Innovation & Tech Event Series",
+          "url": "https://www.harpercollege.edu/innovation/innovationandtechevents.php",
+          "verdict": "rejected",
+          "reason": "Harper's Emerging Tech team ran one Azure ML hackathon for Harper and local high-school students ('More events like this are in the works'); no date, recurrence or open registration published. The Fall 2026 series is student career talks (FBI, internships)."
+        },
+        {
+          "name": "AI Without the Hype: Practical Implementation for Employers (Harper College)",
+          "url": "https://www.harpercollege.edu/business/ai-summit.php",
+          "verdict": "rejected",
+          "reason": "A free half-day executive summit, Feb 19 2026, Wojcik Conference Center; a single edition with no stated recurrence or earlier edition found."
+        },
+        {
+          "name": "Techapalooza (Harper College)",
+          "url": "https://ides.illinois.gov/resources/calendar/we-invite-you-to-attend-techapalooza.html",
+          "verdict": "rejected",
+          "reason": "An IDES-listed IT hiring/networking event, Mar 18 2026 at Harper's Learning and Career Center; no organiser page and no 2027 edition found."
+        },
+        {
+          "name": "AI Builders Circle Chicago Chapter",
+          "url": "https://luma.com/t501trw5",
+          "verdict": "rejected",
+          "reason": "Met once at Palatine Library (Aug 6 2025); its Luma calendar (cal-TBEAJBdn176YrjN) holds no other event, so it is not an active series."
+        },
+        {
+          "name": "Data Saturday Chicago",
+          "url": "https://datasaturdaychicago.com/",
+          "verdict": "exists",
+          "reason": "Already held as a hand-checked record in Palatine. Nothing else found: no hackathon, game jam, CTF, demo day or tech meetup meets in Palatine itself."
+        }
+      ]
+    },
+    {
+      "city": "Peoria",
+      "region": "Illinois",
+      "queries": [
+        "Peoria Illinois hackathon 2026 OR 2027",
+        "Peoria startup week OR demo day OR tech summit Distillery Labs 2026",
+        "Bradley University hackathon OR \"game jam\" Peoria 2026",
+        "Peoria Illinois tech meetup developers monthly 2026 Meetup",
+        "\"1 Million Cups\" Peoria",
+        "Peoria Illinois AI summit OR cybersecurity summit OR innovation summit 2026 2027",
+        "\"gBETA Distillery Labs\" showcase pitch Peoria cohort 2025",
+        "gBETA Distillery Labs Showcase free open to the public Peoria",
+        "pro.meetup.com/find/us--il--peoria/networking",
+        "globalgamejam.org/jam-sites/2027?city=Peoria and ?title=Bradley"
+      ],
+      "found": [
+        {
+          "name": "gBETA Distillery Labs Showcase",
+          "url": "https://www.gener8tor.com/gbeta/distillery-labs",
+          "verdict": "added",
+          "reason": "demo-day. Distillery Labs' own events calendar: 'gBETA Showcase @ Distillery Labs', August 19th, 2026; earlier showcases Sep 2024 and 2022. Next cohort 'To be announced soon!' on gener8tor's page, so recurring-tbd."
+        },
+        {
+          "name": "The AI Collective Peoria (Vibe Coding Lounge)",
+          "url": "https://luma.com/aic-pe-2-13",
+          "verdict": "exists",
+          "reason": "Peoria chapter sessions at Distillery Labs (Feb-Apr 2026) are published on The AI Collective's main Luma calendar (cal-E74MDlDKBaeAwXK), which organisers.json already follows as tech. No Peoria session appears in that feed since April 2026."
+        },
+        {
+          "name": "IEEE World Technology Summit Peoria",
+          "url": "https://wts.ieee.org/peoria2025",
+          "verdict": "rejected",
+          "reason": "Held Oct 7 2025 at Distillery Labs, but WTS rotates between cities; the organiser's 2026-2027 line-up (Sapporo, Taichung, Las Vegas, Rio, Detroit, Boston) has no Peoria edition."
+        },
+        {
+          "name": "IoT Peoria Illinois",
+          "url": "https://www.meetup.com/IoT-Peoria-Illinois",
+          "verdict": "rejected",
+          "reason": "Meetup now answers 'Group not found': the group is gone."
+        },
+        {
+          "name": "Midwest Cyber Alliance Summit",
+          "url": "https://pearltechnology.com/2026/03/pearl-technology-participates-in-the-midwest-cyber-alliance-summit/",
+          "verdict": "rejected",
+          "reason": "An inaugural FBI Springfield / Peoria InfraGard summit (early 2026) known only from a sponsor's blog post; no organiser page, no public registration and no second edition found."
+        },
+        {
+          "name": "Bradley University game jams",
+          "url": "https://www.bradley.edu/news-articles/global-game-jam-brings-together-im-alums-and-students-with-a-passion-for-game-design/",
+          "verdict": "rejected",
+          "reason": "Past Global Game Jam and a Jan 2024 departmental jam only; no Peoria or Bradley site is registered for GGJ 2027, and no 2026 jam was found."
+        },
+        {
+          "name": "BSides Peoria",
+          "url": "https://www.bsidespeoria.com/",
+          "verdict": "exists",
+          "reason": "Already held as a hand-checked record in Peoria (2027-10-23). No hackathon, CTF, tech week or developer meetup series found in Peoria; 1 Million Cups Peoria appears only in an undated launch article."
+        }
+      ]
+    }
+  ]
+}

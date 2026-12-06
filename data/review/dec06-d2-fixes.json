@@ -1,0 +1,102 @@
+[
+  {
+    "action": "add",
+    "reason": "Found searching 'Overland Park hackathon 2026' (press coverage of OzCon). Organiser site theozcon.com home page: 'Monday, May 17, 2027 Overland Park, KS | Marriott', 'THE Kansas Hacking & InfoSec Conference ... a one-day, no-nonsense information security event', venue block 'Marriott Hotel & Conference Center ... 10800 Metcalf Avenue, Overland Park, KS 66210', '2027 Sponsors'; About page repeats '05.17.2027'. last_date from the same site's meta description: 'Join us May 18, 2026 in Overland Park, Kansas' (the first edition; press release on PR Newswire agrees, May 18 2026 at the Overland Park Marriott). Paid: the Attend page offers student pricing ('Contact us for more information + pricing') and 'book tickets'. Single day, so next_date_end = next_date. Not in events.json under any name (only MozCon, New York, matched the search).",
+    "record": {
+      "name": "OzCon",
+      "type": "conference",
+      "topics": ["cybersecurity", "infosec", "hacking"],
+      "city": "Overland Park",
+      "region": "Kansas",
+      "country": "United States",
+      "venue": "Overland Park Marriott Hotel & Conference Center, 10800 Metcalf Avenue",
+      "cadence": "annual",
+      "month": "May",
+      "next_date": "2027-05-17",
+      "next_date_end": "2027-05-17",
+      "last_date": "2026-05-18",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "security professionals, system administrators, developers, IT leaders, cybersecurity students",
+      "url": "https://theozcon.com/",
+      "description": "Kansas's own one-day hacking and information security conference, with live hacks and talks from ethical hackers and security practitioners on real-world attacks and practical defences.",
+      "source": "https://theozcon.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Organiser SecureWorld: secureworld.io/events/kansas-city-ks-2027 meta description 'SecureWorld Kansas City, 15th annual cybersecurity conference ... Overland Park, Kansas, April 15, 2027'; secureworld.io/events schedule row 'Kansas City, KS 2027 2027-04-15 2027-04-15 Overland Park Convention Center'. last_date from events.secureworld.io/details/kansas-city-ks-2026/: 'SecureWorld Kansas City May 13, 2026 Overland Park Convention Center 6000 College Blvd Overland Park, KS 66211'. Cost from SecureWorld's own 'Conference Registration Types Kansas City & Houston 2026' PDF linked from that page: Open Sessions Pass $50, Conference Pass $225, PLUS Pass $630. In person; the FAQ reserves attendance for 'qualified IT security practitioners'. Not in events.json (SecureWorld Twin Cities and St. Louis are held, not Kansas City).",
+    "record": {
+      "name": "SecureWorld Kansas City",
+      "type": "conference",
+      "topics": ["cybersecurity", "infosec"],
+      "city": "Overland Park",
+      "region": "Kansas",
+      "country": "United States",
+      "venue": "Overland Park Convention Center",
+      "cadence": "annual",
+      "month": "April-May",
+      "next_date": "2027-04-15",
+      "next_date_end": "2027-04-15",
+      "last_date": "2026-05-13",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "security practitioners, CISOs, IT leaders",
+      "url": "https://www.secureworld.io/events/kansas-city-ks-2027",
+      "description": "The Kansas City region's one-day SecureWorld cybersecurity conference, in its 15th year, with keynotes, panels, CPE-earning sessions and an exhibit hall for local security practitioners.",
+      "source": "https://www.secureworld.io/events/kansas-city-ks-2027"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Organiser site kcitsymposium.com (EFM Events, on Bizzabo): JSON-LD startDate 2026-04-09T08:30-05:00; page 'Kansas City IT Symposium April 9, 2026 Join Us in Person Overland Park Convention Center ... 6000 College Blvd, Overland Park, KS 66211', 'has been around for over 20 years and is the largest executive level conference in Kansas City with over 500 IT leaders that attend every year', 'Registration is open to all IT practitioners from local companies. Vendors ... who are not sponsoring the event are not eligible'. The previous edition's Bizzabo page (events.bizzabo.com/496509) reads March 20, 2024, same venue. No 2027 date published, so recurring-tbd with last_date 2026-04-09. Cost: the organiser page shows no price; the venue's own listing (opconventioncenter.com/events/kansas-city-it-symposium-2026/, organiser 'Kansas City IT Symposium', website kcitsymposium.com) gives 'Cost $300.00', so paid. Not in events.json.",
+    "record": {
+      "name": "Kansas City IT Symposium",
+      "type": "conference",
+      "topics": ["it leadership", "cybersecurity", "enterprise it"],
+      "city": "Overland Park",
+      "region": "Kansas",
+      "country": "United States",
+      "venue": "Overland Park Convention Center",
+      "cadence": "annual",
+      "month": "March-April",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-04-09",
+      "status": "recurring-tbd",
+      "attendance": "500",
+      "cost": "paid",
+      "audience": "IT executives and practitioners from Kansas City-area companies",
+      "url": "https://www.kcitsymposium.com/",
+      "description": "A single-day conference for the Kansas City region's IT executive community, running for over 20 years, with local IT leaders and national keynote speakers, breakouts and a sponsor exhibit.",
+      "source": "https://www.kcitsymposium.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Organiser Distillery Labs' own events calendar (distillerylabs.org/events, served at distillerylabs.proximity.app/events) lists 'gBETA Showcase @ Distillery Labs, August 19th, 2026' ('Do you secretly dream of pitching an investor and building a startup one day? Then this is the event for you! Celebrate an evening...'), event page distillerylabs.proximity.app/events/19-aug-2026-gbeta-showcase-distillery-labs. Distillery Labs is at 201 SW Adams St, Peoria (its own listings and Luma events held there). gener8tor's program page gener8tor.com/gbeta/distillery-labs: free seven-week accelerator 'for early-stage companies with local roots in the Greater Peoria area', next programme 'To be announced soon!'. Earlier showcases: Sep 12 2024 (peoria.org listing) and 2022 at the Scottish Rite Theatre (WCBU), so it recurs; no next date, recurring-tbd. Cost: the 2026 page gives no admission price; the 2022 showcase's organisers said attendance, food and drinks were free, matching the sister gBETA showcase already held (Huntington, cost free). Not in events.json; Peoria had no demo-day.",
+    "record": {
+      "name": "gBETA Distillery Labs Showcase",
+      "type": "demo-day",
+      "topics": ["startups", "accelerator", "pitch"],
+      "city": "Peoria",
+      "region": "Illinois",
+      "country": "United States",
+      "venue": "Distillery Labs, 201 SW Adams St",
+      "cadence": "annual",
+      "month": "August-September",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-08-19",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "free",
+      "audience": "founders, investors, Greater Peoria startup community",
+      "url": "https://www.gener8tor.com/gbeta/distillery-labs",
+      "description": "Evening pitch showcase where the startups of the latest gBETA Distillery Labs cohort, gener8tor's free seven-week accelerator for Greater Peoria companies, present to investors and the local community.",
+      "source": "https://distillerylabs.proximity.app/events/19-aug-2026-gbeta-showcase-distillery-labs"
+    }
+  }
+]

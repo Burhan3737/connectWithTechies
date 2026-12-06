@@ -1,0 +1,28 @@
+[
+  { "action": "resolve",
+    "match": { "name": "Manufacturing Day at WSU Tech", "city": "Wichita" },
+    "reason": "wsutech.edu/wsutechevents/ (200, read 2026-12-06) lists only Middle School Days (Nov 11-12 2026 past; Feb 25 and Mar 2 2027) and 'December 2026 No Events / January 2027 No Events'; Manufacturing Day is past and no 2027 edition is posted. The organiser's registration page apply.wsutech.edu/register/manufday26 (200) still reads 'Manufacturing Day 2026 Friday, October 2, 2026 at 9:00 AM until 2:00 PM', 'Location: NCAT Campus | 4004 N Webb Rd, Wichita Kansas', 'This FREE event for high school students'; apply.wsutech.edu/register/manufday27 returns 404. Record (last_date 2026-10-02, next_date empty, recurring-tbd, National Center for Aviation Training, free) matches. The page change is the events list moving on, not the event."
+  },
+  { "action": "resolve",
+    "match": { "name": "MasseyHacks", "city": "Windsor" },
+    "reason": "masseyhacks.ca returns 200 (title 'MasseyHacks XII') but is an empty React shell, which is why step 1 could not read it. Its JS bundle /assets/index-GjSRo0x4.js (read 2026-12-06) carries the copy: 'MasseyHacks XII has concluded! See you at MasseyHacks XIII in 2027!', schedule days 'Saturday, May 9' / 'Sunday, May 10', FAQ 'MasseyHacks will be held at Vincent Massey Secondary School at 1800 Liberty St, Windsor, ON', MLH 2026 season badge. The organiser names only the year 2027, no month; mlh.com/seasons/2027/events (read 2026-12-06) has no MasseyHacks and no Windsor entry, so there is no date to take. Record (last_date 2026-05-09, next_date empty, recurring-tbd, Vincent Massey Secondary School) matches. Step 1 will likely flag this JS-only page again."
+  },
+  { "action": "resolve",
+    "match": { "name": "WEtech Alliance Community Events", "city": "Windsor" },
+    "reason": "wetech-alliance.com/events/ (200, read 2026-12-06) is still the rolling community calendar the record describes ('12 events found', Dec 7-18). The 2026-12-07 JSON-LD date step 1 saw is 'Futurpreneur General Info Session (virtual)', an online session and one entry of the calendar, not a date for this record. In-person entries continue: DOSember at Hackforge, 300 Ouellette Ave. (Dec 11), Black Boys Code Windsor at University of Windsor, 401 Sunset Ave. (Dec 12), Border City Data at Hackforge (Dec 16). Record (rolling, no date held, recurring-tbd, venues including Hackforge, 300 Ouellette Ave.) holds."
+  },
+  { "action": "resolve",
+    "match": { "name": "North Forge FabLab Open House", "city": "Winnipeg" },
+    "reason": "The stored date is on the organiser's pages (read 2026-12-06). northforge.ca/tours: 'Every Tuesday night 6 PM, 312 William Ave. *Registration is required', with the 'Upcoming Tours December 2026' calendar showing 'North Forge FabLab Open House (Public Tours)' at 6:00 p.m. on Dec 8, 15, 22, 29, and Wix event JSON-LD startDate 2026-12-08T23:00:00Z (the calendar grid shows only day numbers, which is likely why step 1 missed it). Event page northforge.ca/event-details/north-forge-fablab-open-house-public-tours-2026-12-08-18-00 (200): 'Dec 08, 2026, 6:00 p.m. - 8:00 p.m. Winnipeg, 312 William Ave, Winnipeg, MB R3A 1P9', 'Other dates Tue, Dec 15 / Dec 22 / Dec 29', RSVP. Record (next_date 2026-12-08, weekly, 312 William Ave, free) matches."
+  },
+  { "action": "update",
+    "match": { "name": "Tech Thursday Winnipeg", "city": "Winnipeg" },
+    "reason": "eventbrite.com/cc/winnipeg-tech-thursday-1500409 (the organiser's Winnipeg Tech Thursday collection, 200, read 2026-12-06) lists one upcoming session: 'Who to Watch in 2027', JSON-LD startDate 2026-12-10T16:00, endDate 19:00, OfflineEventAttendanceMode. Its event page eventbrite.ca/e/who-to-watch-in-2027-tickets-2004498906188 (200): 'Date: Thursday, December 10, 2026 Time: 4:00 - 7:00 PM Venue: 8th Floor 423 Main St', 'our year-end celebration ... join us for one last Tech Thursday of 2026', online_event false. This session is NOT at the usual Saddlery on Market (the Dec 3 and earlier sessions' JSON-LD give Saddlery on Market, 114 Market Avenue), so the venue now says both, to avoid sending people to Market Ave on Dec 10. last_date 2026-12-03 (already rolled by step 1) is kept. After Dec 10 the series breaks for the holidays; no 2027 session is posted yet.",
+    "set": { "next_date": "2026-12-10", "next_date_end": "2026-12-10", "status": "upcoming",
+             "venue": "Saddlery on Market, 114 Market Avenue (Dec 10, 2026 year-end session: 8th Floor, 423 Main St)" }
+  },
+  { "action": "resolve",
+    "match": { "name": "Bioscience Association Manitoba AI Summit", "city": "Winnipeg" },
+    "reason": "The 2026-12-09 date in biomb.ca/events/ JSON-LD (read 2026-12-06) is a different event: 'Workforce Connect Quarterly Meeting - Clinical Trials and AI: Building Manitoba's Talent Hub', Dec 9 8:30-9:30 am. The calendar's other entries run to Dec 2027 (Workforce Connect Mar 3, Bioscience Hill Day Mar 8, Life Sciences Policy Summit and Industry Celebration Dinner Mar 10, Summer Mixer Jun 16, AGM Oct 14, Holiday Party Dec 1 2027) with no 2027 AI Summit. The summit's day page biomb.ca/events/2026-07-22/ (200): 'AI Summit - AI as a tool, not a strategy, July 22 @ 8:15 am - 4:15 pm, The Metropolitan Enterainment Centre by Canad Inns 281 Donald St., Winnipeg', $200-$300. Record (last_date 2026-07-22, recurring-tbd, The Metropolitan Entertainment Centre, paid) matches."
+  }
+]

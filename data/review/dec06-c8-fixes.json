@@ -1,0 +1,213 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "Silicon Prairie Startup Week",
+      "city": "Omaha"
+    },
+    "reason": "The 2025 SPN page (record url) is stale and SPN has handed the week to Open Range. Organiser page openrange.org/suwk/ reads 'NOVEMBER 16-21, 2026 Startup Week A week-long celebration of startups and entrepreneurship happening across Nebraska', with key events Nov 16 launch party (Ashland), Nov 17 Techstars showcase, Nov 18 NMotion showcase, Nov 19 Women's Entrepreneurship Day, Nov 21 tailgate; it lists recurring Omaha events. SPN newsletters of Nov 11 and Nov 18 2026 (siliconprairienews.com/2026/11/...) confirm 'Startup Week running Nov. 16-21' across Omaha, Lincoln and Ashland, link 'Learn more' to openrange.org/suwk/, and the Nov 18 issue says 'Happy Startup Week!'; the Luma calendar luma.com/nesuwk says the same dates. So the 2026 edition ran Nov 16-21 2026 (elapsed): last_date moved from 2025-10-06 to 2026-11-16, url/source moved to the organiser's page. No 2027 date announced. Name kept as held (the organiser now calls it just 'Startup Week'). Description updated: 2026 pitch prize was up to $2,500, not $10,000.",
+    "set": {
+      "last_date": "2026-11-16",
+      "month": "October-November",
+      "url": "https://openrange.org/suwk/",
+      "source": "https://openrange.org/suwk/",
+      "description": "Week-long Nebraska celebration of startups and entrepreneurship across Omaha, Lincoln and Ashland, begun by Silicon Prairie News in 2024 and run by Open Range since 2026, with accelerator showcases, the JumpStart Challenge, a Women's Entrepreneurship Day and networking events."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Gartner IT Symposium/Xpo",
+      "city": "Orlando"
+    },
+    "reason": "gartner.com/en/conferences/na/symposium-us read with curl (200): JSON-LD startDate 2027-10-18, endDate 2027-10-21, location 'Walt Disney World Swan and Dolphin Resort, 1500 Epcot Resorts Boulevard, Lake Buena Vista, Florida'; heading '18 - 21 October 2027 Orlando, FL'. Matches record dates and venue; the 'could not be read' was a transient fetch failure."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DrupalCon North America",
+      "city": "Orlando"
+    },
+    "reason": "events.drupal.org/orlando2027 serves a JS 'Client Challenge' to curl; read via WebFetch: '22 March 2027 - 25 March 2027', 'Orlando, FL, USA', 'DrupalCon Orlando will take place at the Hyatt Regency Grand Cypress Resort.' Matches record dates and venue; in person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HPE Nonstop Technology and Business Conference",
+      "city": "Orlando"
+    },
+    "reason": "nonstoptbc.com still advertises the 2026 edition: title 'Nonstop Technology & Business Conference 2026 - Orlando, Florida | September 15-17 | September 14 HPE Education Day', matching last_date 2026-09-15. No 2027 date or location on the page, on connect-community.org, or in a web search. Record stays recurring-tbd. Note: the conference moves city (The Woodlands, TX in 2025, Orlando in 2026), so the 2027 edition may not be in Orlando."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "droidcon USA",
+      "city": "Orlando"
+    },
+    "reason": "usa.droidcon.com still shows the 2026 edition as past: '16-17 JULY 2026 ORLANDO', 'OCCC, WEST CONCOURSE', 'Thank you all for being at droidCon USA 2026'. Matches last_date 2026-07-16. No 2027 dates on the page or in search; usa.droidcon.com/letter-to-community says only that 2027 will unite Android, Flutter, React Native, iOS and gaming developers 'under one roof', with no dates or city. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "flutterCon USA",
+      "city": "Orlando"
+    },
+    "reason": "flutterconusa.dev still shows the 2026 edition as past: '16-17 JULY 2026 ORLANDO', 'OCCC, WEST CONCOURSE', 'Thank you all for being at flutterCon USA 2026'. Matches last_date 2026-07-16. No 2027 dates on the page or in search. The droidcon letter-to-community says 2027 will become a multi-platform event combining Android, Flutter and others; recheck whether flutterCon keeps its own name. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "uOttaHack",
+      "city": "Ottawa"
+    },
+    "reason": "2027.uottahack.ca is a JS app; its meta description reads 'Apply by December 20, 2026 for uOttaHack 9, January 15–17, 2027 at the University of Ottawa.' The app bundle says 'Premiering Jan 15th - Jan 17th', 'In Person @ The University Of Ottawa', and 'Learning Crossroads (CRX), University of Ottawa'. Matches record dates and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "CyberSci National Finals",
+      "city": "Ottawa"
+    },
+    "reason": "cybersecuritychallenge.ca/en/ now redirects to cybersci.ca. The organiser's homepage reads 'Our Next Event Cyber*Sci National Finals: June 2027', '1 National Final in Ottawa!', and 'Regional winners travel to Ottawa for nationals'. The 2026/27 regionals ran Nov 21 2026 in seven regions (Halifax, Montreal, Ottawa, Toronto, Winnipeg, Calgary, Vancouver). Only a month is published, so next_date stays empty and the record stays recurring-tbd. url/source moved to the redirect target; description updated from six regions to seven.",
+    "set": {
+      "url": "https://cybersci.ca/",
+      "source": "https://cybersci.ca/",
+      "description": "Canada's national student cybersecurity competition. Seven in-person regional CTFs (Atlantic Canada, Montreal, Ottawa, Toronto, Winnipeg, Calgary and Vancouver) feed an in-person national final in Ottawa, from which teams are selected to represent Canada at the ECSC and ICC."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Ottawa Innovation Week",
+      "city": "Ottawa"
+    },
+    "reason": "investottawa.ca/innovation-week/ still advertises the 2026 edition: 'Ottawa Innovation Week June 8-12, 2026', 'Join us June 8-12, 2026'. Matches last_date 2026-06-08. No 2027 date published. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevOpsDays Kansas City",
+      "city": "Overland Park"
+    },
+    "reason": "devopsdays.org/events/2026-kansas-city/welcome/ shows the 2026 edition 'May 28-29, 2026', matching last_date. The devopsdays.org/events listing has no 2027 Kansas City entry (it lists 2027 Atlanta, Baltimore, Chicago, Nashville, Portland, Raleigh and others), and /events/2027-kansas-city/welcome/ returns 404. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pennovation Accelerator Pitch Day",
+      "city": "Philadelphia"
+    },
+    "reason": "pennovation.upenn.edu/news/2026-pennovation-accelerator still describes the 2026 programme: 'Program: September 16th through October 15th Pitch Day: October 21st', matching last_date 2026-10-21; 'The Pennovation Accelerator concludes with Pitch Day'. No 2027 cohort or Pitch Day date published. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "devopsdays Philadelphia",
+      "city": "Philadelphia"
+    },
+    "reason": "devopsdays.org/events/2026-philadelphia/welcome/ shows the 2026 edition 'October 1 - 2, 2026', matching last_date 2026-10-01. The devopsdays.org/events listing has no 2027 Philadelphia entry, and /events/2027-philadelphia/welcome/ returns 404. Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "PennApps",
+      "city": "Philadelphia"
+    },
+    "reason": "pennapps.com (organiser) title 'PennApps XXVII | February 5-7, 2027'; FAQ: 'When and where is PennApps XXVII? Join us February 5-7, 2027, at the University of Pennsylvania in Philadelphia, Pennsylvania!'; 'a 36 hour hackathon held annually at the University of Pennsylvania'; 'Any high school, undergraduate, or graduate student is eligible to apply.' Applications open (priority close Dec 6 2026). In person. Next date set and status changed to upcoming; audience widened to match the eligibility line.",
+    "set": {
+      "next_date": "2027-02-05",
+      "next_date_end": "2027-02-07",
+      "status": "upcoming",
+      "month": "February",
+      "audience": "high school, undergraduate and graduate students"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Phoenix Technology Summit",
+      "city": "Phoenix"
+    },
+    "reason": "eitevents.com resets curl connections; read via WebFetch. The event-pages/phoenix-technology-summit-2027 header reads 'PHOENIX TECHNOLOGY SUMMIT 2027', 'March 3, 2027', 'Phoenix Convention Center | South Ballroom', '100 N 3rd St Phoenix AZ 85004', and the site's events sidebar says 'March 3rd, 2027'. Matches record. The agenda block on the page is a stale template still dated 'March 3, 2026' (also on the 2026 page, whose header reads March 19, 2026, matching last_date); the page says '2027 agenda is coming soon'."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Venture Café Phoenix Thursday Gathering",
+      "city": "Phoenix"
+    },
+    "reason": "venturecafephoenix.org resets curl connections; WebFetch reads 'Every Thursday' and the banner 'NEXT GATHERING > Closed for the Holidays'. The organiser's event platform shows community.venturecafephoenix.org/events/251-256 titled 'Closed for the Holidays' on every Thursday from Nov 26 to Dec 31 2026, and /events/257 'Founders Resource Night', Thursday Gathering, Jan 7, 2027, 4:30-7:00 PM MST at 850 PBC. Matches next_date 2027-01-07 and last_date 2026-11-19 (Nov 19 is /events/250)."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Steel City AI Innovators Meetup",
+      "city": "Pittsburgh"
+    },
+    "reason": "The record url was the November session page (pghtech.org/events/Steel_City_AI_11_1, 'Wednesday, November 11, 2026'). pghtech.org/events now lists the December session at /events/Steel_City_AI_11_1_1: 'Steel City AI Innovators Community & Monthly Meetup When: Wednesday, December 09, 2026 Where: Pittsburgh Technology Council', '2nd Wednesday of every month, 5:30-7:00 PM', 'Always free'. next_date 2026-12-09 is confirmed; url/source moved to the December page.",
+    "set": {
+      "url": "https://www.pghtech.org/events/Steel_City_AI_11_1_1",
+      "source": "https://www.pghtech.org/events/Steel_City_AI_11_1_1"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pittsburgh Tech 50 Awards",
+      "city": "Pittsburgh"
+    },
+    "reason": "pghtech.org/events/Tech50_2026_1 still shows the 2026 edition, 'November 19, 2026' at 'The Event Center @ Rivers Casino', matching last_date and venue. The pghtech.org/events listing has no 2027 Tech 50 entry yet. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "StartUP PGH",
+      "city": "Pittsburgh"
+    },
+    "reason": "startuppgh.com: 'Thank you to everyone who joined... during StartUP PGH, September 14-18, 2026' (matches last_date 2026-09-14) and FAQ 'Have 2027 dates been announced? StartUP PGH 2027 dates have not been announced, and event submissions are not yet open.' Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AlphaLab Demo Day",
+      "city": "Pittsburgh"
+    },
+    "reason": "alphalab.org resets curl connections; read via WebFetch: 'Demo Day is the culmination of six months...', 'For the AlphaLab 2026 cohort, 21 startups presented their progress to an audience of more than 300 founders'; no 2027 date. The organiser's Luma event luma.com/93ikh8xk 'AlphaLab AL26 Demo Day' has JSON-LD startDate 2026-06-03 at the Stephen Foster Memorial, Pittsburgh, matching last_date. A web search found no 2027 Demo Day date. Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Code & Supply",
+      "city": "Pittsburgh"
+    },
+    "reason": "codeandsupply.co is live: 'Code & Supply hosts events in Pittsburgh monthly' (/events). Its Meetup group meetup.com/pittsburgh-code-supply (linked from the site, 4,596 members) lists past in-person events: Build Night Mon Nov 30 2026 at Avenu: Meyran, 122 Meyran Ave; Global Day of Coderetreat Sat Nov 14 2026 at 601 Local; Build Nights Oct 26 and Sep 28 2026. Monthly cadence continues; no upcoming event posted yet. last_date filled with the latest session; source set to the Meetup group.",
+    "set": {
+      "last_date": "2026-11-30",
+      "source": "https://www.meetup.com/pittsburgh-code-supply/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Open Door Leadership Series",
+      "city": "Portland"
+    },
+    "reason": "The flagged JSON-LD date 2026-12-08 on roux.northeastern.edu/events/ belongs to another event, 'Venture Forward Rockland: Showcase'. The other listed events are Application Workshops, a virtual information session and an Open House on 2027-01-14. None is an Open Door session. The Roux past-events search for 'open door' lists sessions through 'Open Door with Mary Allen Lindemann, Owner of Coffee by Design', startDate 2026-10-28, matching last_date (before it: Glenn Prickett 2026-09-30, Kaveri Subbarao Nauhaus 2026-06-03). No next session is listed. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pacific NW Software Quality Conference",
+      "city": "Portland"
+    },
+    "reason": "pnsqc.org still advertises the 2026 edition: 'Portland, Oregon - October 12-14, 2026' and 'The 44th Pacific Northwest Software Quality Conference will be held October 12-14, 2026', matching last_date. No 2027 dates published. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maine Blue Economy Week",
+      "city": "Portland"
+    },
+    "reason": "roux.northeastern.edu/event/maine-blue-economy-week/ says 'This event has passed', with JSON-LD startDate 2026-09-30 and endDate 2026-10-02, matching last_date 2026-09-30. No 2027 edition is listed on the Roux events page. Stays recurring-tbd."
+  }
+]

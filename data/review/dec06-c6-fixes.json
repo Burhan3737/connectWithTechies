@@ -1,0 +1,149 @@
+[
+  {
+    "action": "resolve",
+    "match": { "name": "Meeting in the Millyard", "city": "Manchester" },
+    "reason": "armiusa.org/event/meeting-in-the-millyard-2027-mitm27/ (200): JSON-LD startDate 2027-05-18, endDate 2027-05-20; text 'May 18–20, 2027 | Manchester, New Hampshire' and 'Save the Date: May 18–20, 2027'; Venue block '150 Dow Street, Manchester, NH 03101'. In person (tours, demonstrations, 'welcoming you to Manchester'). Matches the record's dates and venue. The extra dates step 1 saw (Jan 11-14, Jan 18-21, Jun 15-18 2027) belong to the page's 'Related Events' sidebar (JPM Week, Advanced Therapies Week, ISSCR 2027), not to this event."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "HackMerced", "city": "Merced" },
+    "reason": "hackmerced.com now serves 200 (a React shell titled 'HackMerced XI'); its JS bundle (static/js/main.30ce8b49.js) carries no date and still shows the 2026 MLH trust badge, i.e. the site still describes the edition that ran. hackmerced-xi.devpost.com (organiser's Devpost) gives startDate 2026-03-06 at UC Merced, 5400 N Lake Rd, matching last_date. No next edition is announced: hackmerced-xii.devpost.com is 404, and MLH's 2027 season list (mlh.com/seasons/2027/events, all upcoming pages) has no HackMerced. recurring-tbd with no next_date holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Refresh Miami", "city": "Miami" },
+    "reason": "refreshmiami.com/organizer/refresh-miami/ (200) lists 'There were no results found' for upcoming events by this organiser; the December 3-5 2026 dates on the page are news article datelines. Its past-events view (?eventDisplay=past) shows the most recent own event as 'Founder Journeys: From Inception to Exit', startDate 2026-11-12T09:30-05:00 at The LAB Miami, in person (OfflineEventAttendanceMode). Matches last_date 2026-11-12; no new event scheduled, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Adobe MAX", "city": "Miami Beach" },
+    "reason": "max.adobe.com and adobe.com/max.html return 403 to scripts, but max.adobe.com/faq serves 200: title 'FAQ | Adobe MAX 2026 Creativity Conference', JSON-LD startDate 2026-11-10, endDate 2026-11-12, 'Attend in person in Miami Beach or join us online', location Miami Beach Convention Center, 1901 Convention Center Drive. Matches last_date 2026-11-10 and city. Adobe has published no MAX 2027 date or city; third-party listings (cxtoday, gracker.ai) claim Los Angeles in October 2027 but disagree with each other and are not Adobe's. Kept recurring-tbd. MAX moves cities, so when 2027 is announced the city will need checking, not just the date."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Ekoparty Miami", "city": "Miami Beach" },
+    "reason": "The 2027 edition is announced, and it moves to Fort Lauderdale. ekoparty.org/miami/ (organiser, 200): 'Latin America's Leading Hacking & Cybersecurity Conference Returns to Miami May 14–15, 2027', with the venue block 'Broward County Convention Center 1950 Eisenhower Blvd, Fort Lauderdale, FL 33316'. The organiser's call for speakers it links (sessionize.com/ekoparty-security-conference-miami-2027) reads 'event starts 14 May 2027, event ends 15 May 2027, location Broward County Convention Center, Fort Lauderdale, Florida' and 'second Miami edition'; its ticket page (luma.com/ekopartymiami2027) gives startDate 2027-05-14, endDate 2027-05-15 at the same Fort Lauderdale address. The 2026 edition (last_date 2026-05-21) was at the Loews Miami Beach, which is why the record said Miami Beach. Name kept as the organiser brands it ('Ekoparty Miami'); city and venue set to where the 2027 event physically happens.",
+    "set": {
+      "city": "Fort Lauderdale",
+      "region": "Florida",
+      "venue": "Broward County Convention Center, 1950 Eisenhower Blvd",
+      "next_date": "2027-05-14",
+      "next_date_end": "2027-05-15",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Midwest Gaming Classic", "city": "Milwaukee" },
+    "reason": "midwestgamingclassic.com serves a Cloudflare JavaScript challenge ('Just a moment...', 403) to curl, Node and WebFetch, which is why step 1 cannot read it; I did not try to get around the challenge. Web search of the organiser's own pages (its Game Center registration page midwestgamingclassic.com/?p=42036, as indexed) gives 2027 hours Friday April 23 2027 (setup and Preview Night) through Sunday April 25 2027, and CBS 58's report on the 2026 show's last day says 'the Midwest Gaming Classic will be back at the Baird Center April 23-25 in 2027'. Matches the record (2027-04-23 to 2027-04-25, Baird Center); last_date 2026-04-24 matches the 2026 show (April 24-26 at the Baird Center)."
+  },
+  {
+    "action": "update",
+    "match": { "name": "BSides MKE", "city": "Milwaukee" },
+    "reason": "bsidesmke.org drops script TLS connections here (curl: 'server closed abruptly'), so it was read through WebFetch: 'BSidesMKE 2027', 'When: Friday, March 26, 2027', 'Where: Milwaukee, WI · venue announced soon', ticket box 'Fri · Mar 26, 2027 · Milwaukee, WI' (the 'Sept 2027' placeholder earlier curators saw is gone). Date matches the record. The organiser says the 2027 venue is not yet announced, and the word 'Baird' no longer appears on the page, so the stored venue (Baird Center, the 2026 venue) is cleared rather than left to send someone there unconfirmed.",
+    "set": { "venue": "" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "CypherCon", "city": "Milwaukee" },
+    "reason": "cyphercon.com drops script TLS connections here, so it was read through WebFetch: 'March 24–25, 2027 · Wed & Thu', 'Registration open/Mar 24–25, 2027/Baird Center, Milwaukee', venue section 'Baird Center 400 W Wisconsin Ave, Milwaukee, WI 53203', and a Nov 2 2026 news post 'As we get ready for CypherCon 10, March 24–25, 2027, at the Baird Center in Milwaukee'. Matches the record's dates, city and venue. The page title still reads '...Wisconsin Hacker Conference 2026', stale metadata only."
+  },
+  {
+    "action": "update",
+    "match": { "name": "First Look Forum", "city": "Milwaukee" },
+    "reason": "today.marquette.edu/calendar/first-look-forum-2/ (200): 'Date: Thursday, April 16, 2026, Time: 4:00 p.m. - 7:00 p.m., Location: Quarles & Brady', JSON-LD startDate 2026-04-16; in person, free registration. Matches last_date 2026-04-16. No 2027 edition is posted (web search for First Look Forum 2027 finds only past years). The venue changes every year: 2024 at WE Energies, 2025 at the Lemonis Center on Marquette's campus (UWM Research Foundation flyer), 2026 at Quarles & Brady. A recurring-tbd record showing the last venue would point someone at the wrong building, so venue is cleared until the 2027 venue is announced.",
+    "set": { "venue": "" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BSides TC", "city": "Minneapolis" },
+    "reason": "bsidestc.org is still down (WebFetch: 'connect ECONNREFUSED 69.61.38.245:443'; curl gets no answer on 80 or 443), as at the dec01 check. The organiser's own ticket page events.humanitix.com/bsidestc-2026 (host 'BSides Twin Cities', 200) gives JSON-LD startDate 2026-10-23T09:00-0500, 'Open Book, 1011 Washington Ave S, Minneapolis, MN 55415', in person. Matches last_date and venue. No 2027 edition found: events.humanitix.com/bsidestc-2027 is 404 and a web search finds nothing. recurring-tbd holds. The url was not moved to Humanitix because that is a ticket platform and the page is 2026-specific; if bsidestc.org never returns, the event may have lapsed."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Minneapolis Technology Summit", "city": "Minneapolis" },
+    "reason": "eitevents.com drops script connections here, so read through WebFetch: event date 'October 22, 2026', venue 'Hyatt Regency Minneapolis | Great Lakes Ballroom (4th Floor)'. Matches last_date 2026-10-22 and venue. The page's upcoming list has 2027 summits for Phoenix (Mar 3), Tampa (Apr 14), Houston (May 13), Dallas (Jun 11), Denver (Jul 21), Kansas (Sep 16) and Seattle (Oct 21), but no Minneapolis 2027, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BearHacks", "city": "Mississauga" },
+    "reason": "bearhacks.com (200, title 'BearHacks 2027') is a React shell; its bundle assets/index-BZlfp2ef.js has the hero line 'April 23-25, 2027 · Sheridan HMC Campus' and the FAQ 'BearHacks takes place at Sheridan College's Hazel McCallion Campus in Mississauga, Ontario' and 'we welcome students from all post-secondary institutions'. Matches the record's dates (2027-04-23 to 2027-04-25), city and venue. last_date 2026-04-24 matches MLH's 2026 season entry 'BearHacks 2026' (starts 2026-04-24, Mississauga)."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Global Game Jam - University of Montana", "city": "Missoula" },
+    "reason": "The 2027 site is registered: globalgamejam.org/jam-sites/2027/ggj27-university-montana (200), 'GGJ27 University of Montana', McGill Hall 223, 32 Campus Dr, Missoula, MT 59812, Jam Site Type Hybrid; 'Welcome to the third annual Global Game Jam at the University of Montana! The jam begins Friday, January 29th at 5pm and runs until Sunday, January 31st at 5pm ... hosted in the Games Lab in McGill Hall, Room 223 for in-person participants'; Event Start 'Friday, January 29, 2027 - 17:00', End 'Sunday, January 31, 2027 - 17:00'; Who Can Participate 'Anyone', 18+, Entrance Fee None. Inside GGJ's global window (25-31 January 2027, globalgamejam.org). The 2026 edition (Jan 30 2026) stays as last_date. url and source move to the 2027 page.",
+    "set": {
+      "next_date": "2027-01-29",
+      "next_date_end": "2027-01-31",
+      "status": "upcoming",
+      "url": "https://globalgamejam.org/jam-sites/2027/ggj27-university-montana",
+      "source": "https://globalgamejam.org/jam-sites/2027/ggj27-university-montana"
+    }
+  },
+  {
+    "action": "update",
+    "match": { "name": "Alabama Public Sector Cybersecurity Summit", "city": "Montgomery" },
+    "reason": "events.govtech.com/Alabama-Public-Sector-Cybersecurity-Summit (organiser GovTech / e.Republic, 200): title 'Alabama Public Sector Cybersecurity Summit 2027', 'Apr 29, 2027 Montgomery, AL', JSON-LD startDate 2027-04-29T08:00, 'Event Date: 4/29/2027'; venue 'Embassy Suites by Hilton Montgomery 300 Tallapoosa Street Montgomery, AL 36104'; 'Open to Public Sector only. Registration - Free.' A one-day, in-person summit. Record had no date and no venue; audience narrowed to say registration is limited to the public sector.",
+    "set": {
+      "next_date": "2027-04-29",
+      "next_date_end": "2027-04-29",
+      "status": "upcoming",
+      "month": "April",
+      "venue": "Embassy Suites by Hilton Montgomery, 300 Tallapoosa Street",
+      "audience": "public sector security and IT staff (registration open to the public sector only)"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ALL IN", "city": "Montreal" },
+    "reason": "allinevent.ai (200 this time): title 'ALL IN 2027 | Canada's Largest AI and Tech Event', banner 'SEPT2027 22-23', 'Join us for ALL IN in Montreal September 22-23, 2027'. allinevent.ai/pages/2027-tickets: 'Join us for ALL IN 2027 on September 22–23 at the Palais des congrès de Montréal'. Matches the record's dates, city and venue; last_date 2026-09-16 unchanged."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "MariHacks", "city": "Montreal" },
+    "reason": "Organiser's page names the month; days are MLH's. marihacks.com is a React shell; its bundle (assets/index-29e2ddfb.js) reads 'April, 2027 — Marianopolis College | In-person Hackathon', 'join us for a memorable hackathon experience in April 2027', 'the entire event will be held in-person at Marianopolis', and carries the MLH 2027-season trust badge. The same page also says 'MariHacks 10.0 is coming in 2027! The exact dates and full schedule will be announced soon'. MLH's 2027 season (mlh.com/seasons/2027/events) lists 'MariHacks', Montreal, Quebec, In Person, dateRange 'APR 09 - 10', websiteUrl marihacks.com, status 'pending'. So: month (April 2027), city and in-person from the organiser; days (Apr 9-10) from MLH, per the MLH rule. Matches the record. Caveat for the next curator: MLH's start timestamp is a placeholder-looking 01:11:11Z and the entry is 'pending'; recheck when MariHacks posts its own days."
+  },
+  {
+    "action": "update",
+    "match": { "name": "AAAI Conference on Artificial Intelligence", "city": "Montreal" },
+    "reason": "aaai.org/conference/aaai/aaai-27/ (200): 'The 41st Annual AAAI Conference on Artificial Intelligence February 16 - February 23, 2027 | Montréal, Canada' and 'AAAI-27 ... will be held at the Palais des congrès de Montréal in Montréal, Canada, from February 16 to February 23, 2027'. Matches the record's dates (2027-02-16 to 2027-02-23) and city; the other dates step 1 saw are the paper-submission timetable. The venue was blank and is filled from the same sentence.",
+    "set": { "venue": "Palais des congrès de Montréal" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "/dev/mtl", "city": "Montreal" },
+    "reason": "dev-mtl.ca (200) is a React shell; its bundle assets/main-DIyzreAm.js still reads '/dev/mtl 2026', 'November 27 · Concordia University Conference Centre', 'Schedule of November 27, 2026', and the closing banner 'Thank you for a great 2026! We're doing it again in 2027. Leave your email to hear when tickets and the call for speakers open.' Matches last_date 2026-11-27 and venue; 2027 announced without a date, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Gina Cody School Innovation Fund Demo Day", "city": "Montreal" },
+    "reason": "The Innovation Fund page (concordia.ca/ginacody/.../innovation-fund.html, 200) describes the programme and team but gives no Demo Day date. Concordia's news story of June 15 2026 (the record's source, 200): 'Three student-led startups received a $20,000 Judges' Award at the Gina Cody School Innovation Fund Demo Day on May 25', 'Participants gathered at Concordia for Demo Day on May 25'. Matches last_date 2026-05-25. No 2027 Demo Day posted, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "C2 Montreal", "city": "Montreal" },
+    "reason": "c2montreal.com (200) reads in full: 'C2 Montréal is evolving. In 2026, C2 Montréal will be taking a pause from its annual May gathering. We are currently exploring a new format and look forward to sharing more soon.' No new date and no end announced, which is what the record (recurring-tbd, no next_date) and its description already say."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Pittsburgh TechFest", "city": "Moon Township" },
+    "reason": "pghtech.org/events/2026TechFest_1 (200): 'Pittsburgh TechFest 2026 When: Friday, October 30, 2026 Where: Robert Morris University | UPMC Event Center, 6001 University Boulevard, Moon Township'. Matches last_date 2026-10-30 and venue. The Council's upcoming events list (pghtech.org/events) runs into 2027 (CES, TRETC, Think!AI Summit, CIO Insights) but has no 2027 TechFest, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "KCD SF Bay Area", "city": "Mountain View" },
+    "reason": "community2.cncf.io/events/details/cncf-kcd-sf-bay-area-presents-kcd-san-francisco-bay-area-2026/ (200): 'KCD San Francisco Bay Area 2026, Sep 1, 9:00 AM – 7:00 PM (PDT), Computer History Museum, Mountain View, CA, In-person event', JSON-LD startDate 2026-09-01. Matches last_date and venue. The page now adds: 'we will also be hosting another KCD SF Bay Area in H1 2027. Keep an eye out for a date to be announced soon! Join Us in H1 2027 - Date TBA Soon!' The chapter page lists no upcoming event. The next edition is therefore not in September; month changed to the first half of the year the organiser names. No date or venue for 2027 yet, so recurring-tbd holds.",
+    "set": { "month": "January-June" }
+  },
+  {
+    "action": "update",
+    "match": { "name": "Vintage Computer Festival West", "city": "Mountain View" },
+    "reason": "vcfed.org (the organiser, Vintage Computer Federation) now shows in its 'Upcoming Events' box on every page, including vcfed.org/events/vintage-computer-festival-west/ (200): 'VCF West = Jul 31-Aug 1, 2027'. The same page's 2026 block reads 'Saturday, August 1, 2026 ... Sunday, August 2, 2026 ... WHERE: Computer History Museum, Mountain View, CA', matching last_date 2026-08-01. The 2027 line names no venue; VCF West has been held at the Computer History Museum every year (2024, 2025, 2026), so the venue is kept, but it is not restated for 2027. Jul 31 2027 is a Saturday, consistent with the usual Saturday-Sunday format.",
+    "set": {
+      "next_date": "2027-07-31",
+      "next_date_end": "2027-08-01",
+      "status": "upcoming"
+    }
+  }
+]

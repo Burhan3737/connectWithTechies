@@ -1,0 +1,195 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Calagator Portland Tech Calendar",
+      "city": "Portland"
+    },
+    "reason": "calagator.org (200, read 2026-12-06): \"Calagator is a unified calendar for the technology community of Portland, Oregon\", listing in-person events on Dec 7, 8, 9, 10, 12, 14, 15 and 17, 2026 (e.g. at 1945 NW Quimby St, Portland). A live rolling calendar with no single date, so next_date stays empty; the page change is its event list moving on."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack@Brown",
+      "city": "Providence"
+    },
+    "reason": "hackatbrown.org (200, title \"Hack@Brown 2027\"): \"HACK@BROWN COMING SOON! FEBRUARY 6-7, 2027 Stay in touch when hacker applications open! Major League Hacking ... prev: Hack@Brown 2026\". Matches record 2027-02-06..2027-02-07; step 1 failed to read it this run but it reads normally now."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "GDG Providence",
+      "city": "Providence"
+    },
+    "reason": "gdg.community.dev/gdg-providence/ (200): \"Upcoming events: There are currently no upcoming events.\" About text: \"Our monthly sessions are practical and built on Google Cloud ... Everything is free and most of it is virtual ... A few times a year we gather in person for local Rhode Island events.\" Past events: DevFest Providence 2026 \"Build for Good: AI Lab for Housing\", Oct 16 2026 9:00 AM-5:00 PM EDT at Rhode Island College, Gaige Hall, 600 Mount Pleasant Avenue, Providence (in person, 72 RSVPs); the Aug 13, Jul 16 and Jul 14 sessions are 1-hour online sessions. The monthly cadence belongs to the virtual sessions, so the in-person cadence is set to rolling, and last_date to the most recent in-person event. No next date published; stays recurring-tbd.",
+    "set": {
+      "cadence": "rolling",
+      "last_date": "2026-10-16"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Triangle Game Jam",
+      "city": "Raleigh"
+    },
+    "reason": "entrepreneurship.ncsu.edu/trianglegamejam/ (organiser, 200): \"Triangle Game Jam 2027 ... Key Details: Saturday, February 13: Kickoff event at Duke University; Sunday, February 14: Work day and workshops at UNC-Chapel Hill; Saturday, February 20: Work day at NC State University; Sunday, February 21: Showcase at NC State! ... Showcase and Award Ceremony ... Sunday, February 21 at NC State's Hunt Library at Duke Energy Hall\"; registrations close Friday, February 5, 2027. The Feb 20 the flag saw is a work day inside the event (the schedule is now internally consistent; weekdays match 2027). Record 2027-02-13..2027-02-21 and venue hold."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "raleigh.aitinkerers.org JSON-LD and text: \"AI Tinkerers Raleigh Technical Seminar with NVIDIA - December 17, 2026\", Thursday 5:30-7:30 PM EST, startDate 2026-12-17T17:30-05:00, OfflineEventAttendanceMode, 1070 Partners Way, Raleigh NC 27606. Matches record. The extra date the flag saw (Jan 21, 2027) is the site-wide city menu (\"Tenerife Next: Jan 21\"), not a Raleigh event."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "No 2027 Raleigh edition published. sans.org/cyber-security-training-events (read 2026-12-06): the Americas location filter lists Alexandria, Austin, Baltimore, Bethesda, Denver, Las Vegas, Nashville, Orlando, Washington DC and Virtual; no Raleigh. /raleigh-2027/ returns 404 while /nashville-2027/ returns 200. Record (recurring-tbd, last_date 2026-11-02) still accurate."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Reactor Redmond",
+      "city": "Redmond"
+    },
+    "reason": "The flagged JSON-LD event on 2026-12-08 is on meetup.com/microsoft-reactor-redmond, whose current and recent events (Dec 2-9, 2026) are all eventType ONLINE, so it is not an in-person date and is not taken. The physical space still runs in-person events: Microsoft's own Reactor pages developer.microsoft.com/en-us/reactor/events/27843/ (\"Seattle AI Tinkerers: Eastside Demo Night\", January 29, 2027 1:00-4:00 AM UTC, i.e. Jan 28 evening Pacific) and /27840/ (\"Building Digital Teammates in Microsoft Teams\", January 29, 2027) both read \"Location: Redmond Address: 3709 NE 39th Street, Redmond WA 98052 Format: In person (Redmond)\". Rolling record with no date held; nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "rvatech/Women in Technology Conference",
+      "city": "Richmond"
+    },
+    "reason": "rvatech.com/communities/women-in-tech/ (200): \"Flagship event Women in Technology Conference ... Richmond's all-day conference ... every fall ... 500+ attendees 1 full day Nov in Richmond\". The only upcoming Women in Tech item is the Women in Tech Awards, Apr 7, 2027 (a different event); rvatech.com/events/ lists no 2027 conference. No 2027 date published, so the record (recurring-tbd, last_date 2026-11-17) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WiCHacks",
+      "city": "Rochester"
+    },
+    "reason": "wichacks.io is a React shell; its bundle assets/index-BrMl1FnP.js has \"Countdown to WiCHacks 2027\" with new Date(\"2027-02-27T12:00:00-05:00\"), FAQ \"The Hackathon will be in person only, at the RIT main campus\". The linked organiser packet wichacks.io/2027WiCHacksSponsorshipPacket.pdf: \"Women in Computing at RIT is proud to host the 13th anniversary of our annual 24-hour in-person hackathon, WiCHacks, that will take place at Rochester Institute of Technology on February 27th & 28th, 2027.\" Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Silicon Slopes Summit",
+      "city": "Salt Lake City"
+    },
+    "reason": "siliconslopes.com/summit embeds an iframe titled \"Silicon Slopes SUMMIT 2027\" from silicon-slopes-summit-redesign.replit.app; that page (JSON-LD startDate 2027-03-18, endDate 2027-03-19): \"Salt Lake City, Utah / MARCH 18-19, 2027 ... Salt Palace. Salt Lake City, Utah\", Day 1 Thursday March 18, Day 2 Friday March 19, footer \"Convention Center 100 S W Temple St Salt Lake City, UT 84101\". Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Utah Tech Calendar Community Meetups",
+      "city": "Salt Lake City"
+    },
+    "reason": "utahtechcalendar.com (200): \"Utah tech events. In-person startup, AI, developer and hard tech meetups and conferences across Salt Lake City, Lehi, Provo, Ogden and Silicon Slopes ... updated nightly\", 131 entries for December 2026 (e.g. Dec 7 Silicon Slopes Lehi, Dec 9 1 Million Cups Salt Lake City). A live rolling calendar with no single date; next_date stays empty."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam San Antonio",
+      "city": "San Antonio"
+    },
+    "reason": "The 2026 jam-site page (curl 200; fetch-page gets a Cloudflare 403) reads \"San Antonio GGJ26 Hosted by GGS\", Shenanigans Gaming, 5251 Timberhill Dr Ste 104, San Antonio TX, event Jan 26 - Feb 1, 2026, presentations in person Feb 1; matches last_date 2026-01-26 and venue. The site header gives Global Game Jam 2027 as 25-31 January 2027, but the 2027 jam-site list (all 5 pages, 229 sites on 2026-12-06) has no San Antonio site yet. Record stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Agile2027",
+      "city": "San Diego"
+    },
+    "reason": "agilealliance.org/event/agile2027/ (curl connection fails; read via WebFetch): \"Save the date! August 9-11, 2027 | San Diego, California, USA\", \"Agile2027 will bring the Agile communities together in San Diego, California\"; CFP and registration not yet open, no venue named. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers San Diego",
+      "city": "San Diego"
+    },
+    "reason": "san-diego.aitinkerers.org (200): city menu reads \"San Diego Last: 1w ago\" and no upcoming meetup is listed; JSON-LD's latest event is \"Agents, Harnesses, and Software Factories\" 2026-12-03T17:00-08:00 (OfflineEventAttendanceMode), which step 1 already rolled into last_date. No next meetup announced, so recurring-tbd is right."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "San Diego Startup Week",
+      "city": "San Diego"
+    },
+    "reason": "sandiegostartupweek.org returns Cloudflare 520 to curl; read via WebFetch: \"SAN DIEGO - NOVEMBER 2-6, 2026\", five day venues (New Village Arts Carlsbad, Mintz 3580 Carmel Mountain Rd, UCSD Design and Innovation Building, Cooley 10265 Science Center Dr, SDSU Parma Payne Goodall Alumni Center), no mention of 2027. Matches last_date 2026-11-02, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Ignite",
+      "city": "San Francisco"
+    },
+    "reason": "ignite.microsoft.com/en-US/home (200): announcement \"Mark your calendar: Microsoft Ignite in San Francisco, November 16-19, 2027. Get early updates.\" Matches record 2027-11-16..2027-11-19."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "tech-week.com returns a Vercel Security Checkpoint (429) to scripts and WebFetch. The organiser's help centre article \"What are the dates for Tech Week 2027?\" (intercom.help/tech-week-by-a16z, October 21, 2026): \"San Francisco: Oct 4-10\". Matches record 2027-10-04..2027-10-10."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Build",
+      "city": "San Francisco"
+    },
+    "reason": "build.microsoft.com/en-US/home (200) hero: \"Microsoft Build is back: June 9-10, 2027 ... Meet us in San Francisco to get hands on with Microsoft developer tools ... Sign up below for 2027 updates.\" Matches record."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "QCon San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "QCon has announced its 2027 San Francisco dates. qconsf.com (organiser, 200) footer conference list: \"QCon San Francisco Nov 15-19, 2027 - San Francisco\"; the organiser's portfolio page qconferences.com: \"Upcoming conferences ... In-person Nov 15-19, 2027 QCon San Francisco San Francisco, CA\". Nov 15, 2027 is a Monday, the same Mon-Fri shape as 2026 (Nov 16-20). qconsf.com's main page still describes the 2026 edition (Nov 16-20, 2026), which stays as last_date 2026-11-16 (next_date was empty, so no edition is lost). The 2027 venue is not yet named; the venue field (Hyatt Regency San Francisco, the 2026 venue) is left as it was.",
+    "set": {
+      "next_date": "2027-11-15",
+      "next_date_end": "2027-11-19",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "No 2027 San Francisco edition published. sans.org/cyber-security-training-events (read 2026-12-06): the Americas location filter has no San Francisco (Alexandria, Austin, Baltimore, Bethesda, Denver, Las Vegas, Nashville, Orlando, Washington DC, Virtual); /san-francisco-2027/, /san-francisco-fall-2027/, /san-francisco-winter-2027/, /san-francisco-spring-2027/ and /san-francisco-summer-2027/ return 404 while /nashville-2027/ returns 200. Record (recurring-tbd, last_date 2026-11-02) accurate."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Nerd Nite San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "sf.nerdnite.com (200): \"Welcome to Nerd Nite SF, 3rd Wednesdays at Rickshaw Stop!\"; latest post \"Nerd Nite SF #165 ... the end of the Nerd Nite SF 2026 Season ... It's all going down October 21st at Rickshaw Stop\". No later event announced. Matches last_date 2026-10-21, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TechCrunch Disrupt",
+      "city": "San Francisco"
+    },
+    "reason": "techcrunch.com/events/techcrunch-disrupt/ (200) still shows \"TechCrunch Disrupt 2026 October 13-15, 2026 - San Francisco\" (JSON-LD startDate 2026-10-13) with \"Join the Disrupt 2027 waitlist\"; no 2027 dates published. Matches last_date 2026-10-13, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SREday San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "sreday.com edition links (read 2026-12-06): 2026-san-francisco-q2 and 2026-san-francisco-q4 are the latest SF pages (q4 = Oct 2, 2026, matching last_date); 2027 pages exist only for London Q1, Warsaw Q1 and Katowice Q2; /2027-san-francisco/, -q1, -q2 and -q3 return 404. Record (recurring-tbd) accurate."
+  }
+]

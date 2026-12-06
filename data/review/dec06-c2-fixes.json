@@ -1,0 +1,126 @@
+[
+  {
+    "action": "update",
+    "match": { "name": "HackBeanpot", "city": "Boston" },
+    "reason": "hackbeanpot.com (redirects to www.hackbeanpot.com, 200) is now the 2027 site: heading 'HackBeanpot 2027', FAQ 'When is the hackathon? HackBeanpot is a three day long event, beginning on Friday, February 19th and ending on Sunday, February 21st', 'The hackathon runs over a weekend in February 2027', and 'HackBeanpot 2027 will be held in-person at Klaviyo, 125 Summer Street, Boston, MA 02111'. Feb 19 2027 is a Friday and Feb 21 a Sunday, so the days fit 2027 (the 2026 edition was Feb 13-15). Dates and venue come from the organiser's own page, not MLH. The 2026 edition stays as last_date.",
+    "set": { "next_date": "2027-02-19", "next_date_end": "2027-02-21", "status": "upcoming", "venue": "Klaviyo, 125 Summer Street", "source": "https://www.hackbeanpot.com/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Boston Game Dev Global Game Jam", "city": "Boston" },
+    "reason": "globalgamejam.org/jam-sites/2026/boston-game-dev-ggj (200) still shows the 2026 site: The NonProfit Center, 89 South Street, Boston MA 02111, 'Jam Site Type In-Person Only', Event Start Time Friday January 30 2026 16:00, End Sunday February 1 2026 16:30, matching last_date 2026-01-30. The site header gives GGJ 2027 as '25 - 31 January 2027', but the 2027 jam-site directory has no Boston site yet (globalgamejam.org/jam-sites/2027?city=Boston: 'there are no results'; the US list of 50 registered 2027 sites has no Boston entry) and bostongamedev.org mentions no 2027 jam. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Boston TechJam", "city": "Boston" },
+    "reason": "mtlc.co drops the connection to curl with a Chrome User-Agent (why step 1 could not read it) but serves 200 to a plain 'Mozilla/5.0' one. mtlc.co/all-events/boston-tech-jam/ (JSON-LD dateModified 2025-05-07) still reads 'TechJam was an annual event that featured the hottest companies, live music, delicious food, & attracted thousands of attendees from the Massachusetts tech sector! ... Stay tuned for updates on TechJam's return – we can't wait to bring the excitement back!' with no date. The record already says it was last held September 2023 and awaits a return; nothing to change. Note for the maintainer: no edition in 2024, 2025 or 2026."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BSides Boulder", "city": "Boulder" },
+    "reason": "bsidesboulder.org (200 today): 'BSides Boulder 2026 Date: June 13th, 2026 Location: Wolf Law Building, 2450 Kittredge Loop Dr, Boulder, CO 80305 ... Call For Papers: CLOSED Tickets: CLOSED That's a wrap for 2026, see you next year!' Matches last_date 2026-06-13 and venue; no 2027 date posted. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Boulder Startup Week", "city": "Boulder" },
+    "reason": "boulderstartupweek.com (200, React shell): title 'Boulder Startup Week 2026 | May 4-8 | Free Conference for Entrepreneurs'; its bundle assets/index-DIB7NDdp.js carries only 'May 4-8, 2026' (and 2026 session dates May 5-7), no 2027 date. Matches last_date 2026-05-04; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "UB Hacking", "city": "Buffalo" },
+    "reason": "curl fails TLS to ubhacking.cse.buffalo.edu (schannel SEC_E_UNTRUSTED_ROOT; WebFetch also rejects the certificate), which is why step 1 could not read it. Node's fetch reads it (200): title 'UB Hacking 2026', og:description '... Join us from November 7th to November 8th!'. MLH's 2027 season listing has 'UB Hacking', status 'ended', 2026-11-07 to 2026-11-08, Buffalo, In Person. Matches last_date 2026-11-07; no 2027 edition posted."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "43North Speaker Series", "city": "Buffalo" },
+    "reason": "luma.com/43north ('43North Events', 200) is active: upcoming 'Hardware & Robotics Happy Hour' (JSON-LD 2026-12-15 17:00-19:00 ET, Buffalo) and 'Data Room Best Practices' (2026-12-17 11:30-13:30 ET, Buffalo), both hosted by 43North. The record is a series with no held date; the flagged JSON-LD date is just the next session. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Product-Led Summit San Francisco", "city": "Burlingame" },
+    "reason": "world.productledalliance.com/location/sanfrancisco: hero 'September 14 & 15, 2027 Hyatt Regency San Francisco Airport 1333 Old Bayshore Highway Burlingame', JSON-LD startDate 2027-09-14 / endDate 2027-09-15, and the page's event config dateFrom 1820905200000 (2027-09-14) / dateTo 2027-09-15. The other dates on the page are PLA's other summits (cards for Chicago, London, Austin, etc.); the 2027-09-21/22 date step 1 saw is the countdown widget's leftover customCountdownDate (1821596400000 = 2027-09-22, last year's Sep 22 bumped a year). Matches the record's 2027-09-14 to 09-15."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ODSC West", "city": "Burlingame" },
+    "reason": "odsc.ai/west/ returns 520 to a Chrome User-Agent but 200 to a plain 'Mozilla/5.0'. Title 'ODSC AI West 2027 - California', calls to action 'Join 2027 waitlist', no 2027 date; the keynote list still references the 2026 edition 'Day 1 (October 27)' and 'Day 2 (October 28)'. Matches last_date 2026-10-27, recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Chief Product Officer Summit San Francisco", "city": "Burlingame" },
+    "reason": "world.productledalliance.com/location/cposanfrancisco (organiser, Product-Led Alliance) now announces the next edition: hero 'September 24, 2027 San Francisco', JSON-LD startDate/endDate 2027-09-24 with location 'TBA', and the page's event config dateFrom 1821769200000 (2027-09-24, 8:00 AM PT). PLA's network schedule embedded on the Product-Led Summit page lists the same San Francisco 2027-09-24 entry next to slug 'cposanfrancisco'. Its countdown widget still points at the 2026 edition (2026-09-24), which is why it reads 0 days. 2027 venue is 'TBA', so the 2026 venue (Hyatt Regency SFO) is cleared; city kept as Burlingame from the 2026 edition, since PLA calls Burlingame 'San Francisco' for its sister summit too, and a curator should re-check once the venue is named. The page also says 'Attendance is by invitation only - request your complementary pass', so cost moves from paid to invite-only. The 2026 edition (2026-09-24) stays as last_date.",
+    "set": { "next_date": "2027-09-24", "next_date_end": "2027-09-24", "status": "upcoming", "venue": "", "cost": "invite-only" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Boston Code Camp", "city": "Burlington" },
+    "reason": "bostoncodecamp.com serves a Cloudflare 'Sorry, you have been blocked' 403 to every client tried (why step 1 could not read it). The organiser's Sessionize page, sessionize.com/boston-code-camp-41/ (the record's source), reads 'Boston Code Camp 41 event date 21 Nov 2026 location Burlington, Massachusetts, United States website bostoncodecamp.com', matching last_date 2026-11-21; sessionize.com/boston-code-camp-42/ is a 404, so no next edition is announced. Record holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "LaunchVT Demo Night", "city": "Burlington" },
+    "reason": "lccvermont.org/launchvt (Lake Champlain Chamber, the organiser) offers 'Watch Demo Night 2026' and says the accelerator 'runs 12 weeks in the spring from April to June', ending with Demo Night, 'Vermont's largest pitch competition'; no 2027 Demo Night date yet. The record had no last_date. The Chamber's own posts give the 2026 edition: lccvermont.org/blog/launchvt-demo-night-returns-to-hula-on-june-16 (May 28, 2026) 'This year's event will be held on Tuesday, June 16', at Hula; lccvermont.org/blog/launchvt-demo-night-celebrates-entrepreneurs-awards-cash-and-services (June 17, 2026) 'Hundreds of community members gathered at Hula to support LaunchVT's 2026 cohort at Demo Night'. June 16 2026 is a Tuesday. last_date filled; recurring-tbd stands.",
+    "set": { "last_date": "2026-06-16", "source": "https://lccvermont.org/blog/launchvt-demo-night-celebrates-entrepreneurs-awards-cash-and-services" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "CyberSci Calgary Regional", "city": "Calgary" },
+    "reason": "cybersci.ca (200): 'That's a wrap on CyberSci Regionals 2026/27! Halifax, Montreal, Ottawa, Toronto, Winnipeg, Calgary, and Vancouver. On November 21, university and college students competed across seven regions' and 'Winners - CyberSci Calgary Region - November 21, 2026'. 'Our Next Event' is the National Finals (June 2027); no next Calgary regional date. Matches last_date 2026-11-21."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Swift Rockies", "city": "Calgary" },
+    "reason": "swiftrockies.com (200, title 'Swift Rockies 2027 | The iOS Retreat in the Wild'): JSON-LD still 2026-07-22 to 2026-07-23 (the 2026 recap), and 'Returning July 2027 ... same 180 seats, same venue, new lineup ... Get Notified When Tickets Drop ... Date reveal' with 'Jul 2027 Calgary, Alberta'. No 2027 day published. Matches last_date 2026-07-22, recurring-tbd; month July and Wilder Institute Calgary Zoo venue unchanged."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Global Game Jam YYC", "city": "Calgary" },
+    "reason": "globalgamejam.org/jam-sites/2026/cgda (200): CGDA site at 'Platform Innovation Center, 407 9 Ave SE Calgary AB', 'Jam Site Type In-Person Only', Event Start Time Friday January 30 2026 16:00, ending Sunday February 1, matching last_date 2026-01-30. GGJ 2027 runs '25 - 31 January 2027', but /jam-sites/2027/cgda is a 404, the 2027 directory filtered to city Calgary returns 'there are no results', and the Canadian 2027 list (Ottawa, Edmonton, Barrie, Toronto, Vancouver, Windsor) has no Calgary site. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "DevOpsDays Boston", "city": "Cambridge" },
+    "reason": "devopsdays.org/events/2026-boston/welcome/ (200): 'devopsdays Boston October 19 - 20, 2026 Microsoft NERD Center 1 Memorial Drive, Cambridge MA 02142', matching last_date 2026-10-19 and venue. /events/2027-boston/welcome/ is a 404 whose all-events list (Dec 2026 through Oct 2027 plus TBD cities) has no Boston 2027. Record holds as recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Cambridge Science Festival", "city": "Cambridge" },
+    "reason": "www.cambridgesciencefestival.org fails TLS to curl with a Chrome User-Agent (why step 1 could not read it) but serves 200 to a plain 'Mozilla/5.0'. It still reads 'CAMBRIDGE SCIENCE CARNIVAL Returns on Sunday October 4, 2026! Find out more on the Cambridge Science Carnival website', matching last_date 2026-10-04; no 2027 date published. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Targeting Quality", "city": "Cambridge" },
+    "reason": "kwsqa.org/conference/ fails to curl with a Chrome User-Agent (why step 1 could not read it) but serves 200 to a plain 'Mozilla/5.0'. Title 'Targeting Quality 2026 - KWSQA': 'The KWSQA Board wants to extend a heartfelt THANK YOU ... for making Targeting Quality 2026 an amazing event' and 'Targeting Quality 2026 is scheduled for Sep 21 - 22, 2026 at the Cambridge Hotel & Conference Centre'. Matches last_date 2026-09-21; no 2027 edition announced."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "HackMIT", "city": "Cambridge" },
+    "reason": "hackmit.org (200) is a Vite shell titled 'HackMIT 2027'; its bundle assets/index-CtnLsUEq.js renders 'HackMIT 2027' with the date 'Mid-September' and a 'Notify me' signup. The only exact dates in the bundle (2027-01-31 to 2027-02-11) gate the banner 'Team applications are now open until 2/11!', not the event. No day published; record (last_date 2026-09-19, recurring-tbd) holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Reality Hack at MIT", "city": "Cambridge" },
+    "reason": "realityhackatmit.com/faqs: 'Reality Hack at MIT will take place in person on January 28 to February 1, 2027 at MIT in Cambridge, MA, USA. There will be no online or remote participation option', applications open, closing December 24, 2026; the homepage hero reads 'Jan. 28 to Feb. 1, 2027'. The record's last_date (2025-01-23) missed the 2026 edition: the organiser's 2026 Schedule page (realityhackatmit.com/january-22-2026) covers 'January 22 | January 23 | January 24 | January 25 | January 26', starting January 22, 2026 at MIT (32 Vassar St and 84 Massachusetts Ave, Cambridge). last_date moves to 2026-01-22.",
+    "set": { "next_date": "2027-01-28", "next_date_end": "2027-02-01", "last_date": "2026-01-22", "status": "upcoming", "source": "https://www.realityhackatmit.com/faqs" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Boston Python User Group", "city": "Cambridge" },
+    "reason": "meetup.com/bostonpython ('The Boston Python User Group', 200) is active: upcoming 'Python Over Coffee' sessions on 2026-12-06, 12-13 and 12-20 (eventType PHYSICAL) plus an online Monday session, with past in-person sessions Nov 15 and Nov 22. Series record with no held date; the flagged JSON-LD date is just the next session. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Global Game Jam - College of Charleston", "city": "Charleston" },
+    "reason": "globalgamejam.org/jam-sites/2026/2026-college-charleston-global-game-jam (200): Harbor Walk East, 2nd Floor Innovation Center, 360 Concord Street, Charleston SC; 'Jam Site Type Hybrid'; Event Start Time Friday January 30 2026 17:00, End Sunday February 1 2026 15:00; 'Open for entire 48 hours to students'. Matches last_date 2026-01-30. GGJ 2027 runs '25 - 31 January 2027' but the 2027 directory filtered to city Charleston returns 'there are no results'. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "DevFest Charlotte", "city": "Charlotte" },
+    "reason": "meetup.com/gdg-charlotte (200) lists 'GDG Charlotte DevFest 2025: AI, Go Concurrency, and Next-Gen Cloud Security - UN...' on November 6, 2025 (matching last_date) and later events 'Build with AI 2026 - CHARLOTTE' (Apr 2), 'Accelerators and Google Play at Google' (Jun 17) and 'Spooktacular Mixer 2026' (Oct 30), but no DevFest 2026. sessionize.com/devfest-charlotte-2026 and gdg.community.dev/gdg-charlotte/ are 404, and a web search found no Charlotte 2026 edition (Google's 2026 DevFest season runs to Dec 31). Record holds as recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "HooHacks", "city": "Charlottesville" },
+    "reason": "hoohacks.io (200, title 'HooHacks 2027'), meta description: 'Virginia's largest hackathon returns to the University of Virginia in 2027. 24 hours of building, free for every student, open to any major. Dates and theme to be announced.' The bundle (assets/index-BEXZ4tIm.js) has no date. Not on the part of MLH's 2027 season listing read today. Record (last_date 2026-03-21, recurring-tbd) holds."
+  }
+]

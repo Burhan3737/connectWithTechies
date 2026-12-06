@@ -374,6 +374,35 @@
     "hidden: judged not tech": 4
    },
    "relisted": 46
+  },
+  {
+   "base": "6b0bab4",
+   "built_on": "2026-12-05",
+   "before": 21057,
+   "after": 21286,
+   "added": {
+    "total": 424,
+    "curated": 10,
+    "feed": 414
+   },
+   "removed": {
+    "total": 195,
+    "curated": 3,
+    "feed": 192
+   },
+   "redated": {
+    "total": 51,
+    "curated": 0,
+    "feed": 51
+   },
+   "removed_by_reason": {
+    "aged out": 145,
+    "no longer listed": 39,
+    "hidden: judged not tech": 6,
+    "hand-checked record removed": 3,
+    "now a hand-checked record": 2
+   },
+   "relisted": 21
   }
  ]
 }

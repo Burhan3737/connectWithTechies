@@ -1,0 +1,238 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Iowa Tech Week",
+      "city": "Des Moines"
+    },
+    "reason": "technologyiowa.org/techweek/ (read 2026-12-06) still shows the 2026 week \"April 6-9, 2026 | Des Moines\" (opening party Apr 6 at Krause Gateway Center, Iowa Technology Summit Apr 7 at Community Choice Convention Center), matching last_date 2026-04-06; the change is a new banner linking the 2027 Summit call for speakers. That page gives the 2027 Summit as April 5-6, 2027 (already held by the separate Iowa Technology Summit record) but no 2027 Tech Week dates are published, so next_date stays empty. In person, Des Moines."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Michigan DevFest",
+      "city": "Detroit"
+    },
+    "reason": "midevfest.com is a JS shell (why step 1 could not read it); its bundle index-BUHW-UNi.js gives \"November 13-14, 2026\" and \"hosted at the conference center at Hollywood Casino Hotel at Greektown\", matching last_date 2026-11-13 and the venue. No 2027 edition announced yet; in person in Detroit."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Durango",
+      "city": "Durango"
+    },
+    "reason": "durango.aitinkerers.org (read 2026-12-06): no upcoming event; most recent is \"Builder Meetup + Private Screening: AI Doc\", Wednesday October 28th 5PM-8:30PM (JSON-LD startDate 2026-10-28), matching last_date. City list shows \"Durango Last: 5w ago\". Chapter is active with seven in-person meetups in 2026; next date not yet posted."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "North American Games Industry Summit (NAGIS)",
+      "city": "Edmonton"
+    },
+    "reason": "nagis.ca still shows the 2026 inaugural edition (Nolan Bushnell keynote \"June 18\", Edmonton EXPO Centre catering, 2026 event report), matching last_date 2026-06-18; no 2027 date on nagis.ca. Sister event Game Con Canada (gameconcanada.com) now gives June 25-27 2027 at the Edmonton EXPO Centre, and a CTV News report says NAGIS runs June 23-25 2027, but the organiser has not published NAGIS 2027 dates, so next_date stays empty."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "QuackHacks",
+      "city": "Eugene"
+    },
+    "reason": "quackhacks.org is a JS shell (why step 1 could not read it); its constants bundle lists \"quackhacks 3\", date \"May 30 - Jun 1, 2026\", location \"Eugene, OR\" (matches last_date 2026-05-30), and \"quackhacks 4\", date \"Spring 2027\", Eugene, OR, \"Registration Open Now!\". Only a season is published and QuackHacks is not in the MLH 2027 season list, so next_date stays empty."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AgTech Week",
+      "city": "Fargo"
+    },
+    "reason": "agtechweekfargo.com (read 2026-12-06) hero: \"JUNE 7-11, 2027 | FARGO, ND - AGTECH WEEK 2027\", anchored by three conferences and dozens of events across Fargo-Moorhead. last_date 2026-06-08 already holds the 2026 week.",
+    "set": {
+      "next_date": "2027-06-07",
+      "next_date_end": "2027-06-11",
+      "status": "upcoming",
+      "source": "https://www.agtechweekfargo.com/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Mississippi Aerospace & Defense Symposium",
+      "city": "Flowood"
+    },
+    "reason": "msaerodefense.org MADS 2026 announcement: \"scheduled for September 2-4, 2026, in the Jackson Metro area at the Sheraton Flowood The Refuge Hotel & Conference Center in Flowood\", matching last_date 2026-09-02 and venue. The main symposium page still shows a stale 2025 block (Oct 22-24, 2025). For 2027 the site only has a \"Featured Co-Host\" RFP (msaerodefense.org/rfps, deadline May 1 2026); no 2027 date or host city published. The event rotates city each year, so the city will need updating when 2027 is announced."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Hack Knight",
+      "city": "Flushing"
+    },
+    "reason": "hackknight.org is a JS shell (why step 1 could not read it); its bundle index-wwelBHt6.js reads \"October 9th - 11th, 2026\", \"Queens College - CUNY\", \"a 48-hour hackathon\", matching last_date 2026-10-09 and venue. Source moved from the MLH registry to the organiser's own page. No 2027 edition announced.",
+    "set": {
+      "source": "https://hackknight.org/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Founders Retreat",
+      "city": "Fort Ransom"
+    },
+    "reason": "Emerging Prairie's own Eventbrite listing (organizer \"Emerging Prairie\") for \"Founders Retreat 2026\": JSON-LD startDate 2026-11-18T17:00 to 2026-11-20T11:00, matching last_date 2026-11-18. emergingprairie.com homepage (read 2026-12-06) lists 1 Million Thanks 2027 (Jan 28) and StartupBREW but no 2027 retreat yet; the homepage change is that new content."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Fort Wayne",
+      "city": "Fort Wayne"
+    },
+    "reason": "fort-wayne.aitinkerers.org (read 2026-12-06): no upcoming event; most recent is \"AI Tinkerers Fort Wayne: October 2026 Meetup\", Wednesday October 21st 6PM-8PM (JSON-LD 2026-10-21), matching last_date. Earlier 2026 meetups Feb 21, May 16, Jul 25 confirm the quarterly in-person cadence; next date not posted."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "SwampHacks",
+      "city": "Gainesville"
+    },
+    "reason": "swamphacks.com redirects to xii.swamphacks.com, a JS shell (why step 1 could not read it); its bundle index-CvlCc8ya.js gives \"Oct 16 - 18, 2026\", \"University of Florida's flagship hackathon\", \"SwampHacks is FULLY in-person\", venue J. Wayne Reitz Student Union, matching last_date 2026-10-16. Source moved from the MLH registry to the organiser's page. No next edition announced.",
+    "set": {
+      "source": "https://xii.swamphacks.com/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MY Hackathon",
+      "city": "Gaithersburg"
+    },
+    "reason": "mafiq.org (read 2026-12-06) lists under Past Events \"MY Hackathon 2026\", July 25-26 at the Islamic Center of Maryland (ICM), Gaithersburg (JSON-LD 2026-07-25), matching last_date; \"Upcoming Events: No event found\". The change is a second 2026 run listed (Sept 5-6 at the ISNA Convention, Huntington Place, Detroit), a separate one-off. No 2027 date yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ProfHacks",
+      "city": "Glassboro"
+    },
+    "reason": "profhacks.rowanieee.org is a JS shell titled \"ProfHacks 2026 - Space Cowboys\" (why step 1 could not read it); its bundle index-D5ULngZ2.js gives \"March 20-21, 2026\" with Rowan IEEE, matching last_date 2026-03-20. No 2027 edition announced and ProfHacks is not in the MLH 2027 season list."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesOK",
+      "city": "Glenpool"
+    },
+    "reason": "bsidesok.com fails in curl (TLS renegotiation, why step 1 could not read it) but loads in WebFetch: \"See you April 5-9, 2027!\" - Apr 5 Student Day, Apr 6-7 Training, Apr 8 AI Security Summit, Apr 9 main conference, at the Glenpool Conference Center, Glenpool, OK. Matches the record exactly."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week Greenville",
+      "city": "Greenville"
+    },
+    "reason": "techweekgreenville.com is a JS shell (why step 1 could not read it); page title \"Tech Week Greenville | Sept 20 - Sept 26, 2026\" and bundle index-Bqy2d6r2.js \"September 20-26, 2026\", meta \"Seven days. Eleven experiences. Talks, workshops, networking\", matching last_date 2026-09-20. No 2027 dates published."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Carolina Code Conference",
+      "city": "Greenville"
+    },
+    "reason": "carolina.codes (read 2026-12-06): \"Home of the Carolina Code Conference at Flywheel Coworking in Greenville, SC every August. Subscribe to be the first to know as things develop for 2027!\"; the change is a new Advent of Code banner offering 2027 tickets. Still shows 2026 speakers/sponsors; no 2027 date, so next_date stays empty and last_date 2026-08-14 stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Dal Innovation Week",
+      "city": "Halifax"
+    },
+    "reason": "dalinnovates.ca/innovation-week/ (read 2026-12-06) still reads \"Join us for the annual Dal Innovation Week October 5-9, 2026\" on the Dalhousie campus, matching last_date 2026-10-05; changes are new news items. No 2027 dates."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevOpsDays Halifax",
+      "city": "Halifax"
+    },
+    "reason": "devopsdays.org/events/2026-halifax/welcome/ still reads \"September 29, 2026, Trade Centre Office Tower 1800 Argyle St Unit 801, Halifax\", 3rd annual, matching last_date 2026-09-29 and venue. devopsdays.org/events/2027-halifax/welcome/ returns 404 and the events index lists only 2026-halifax, so no 2027 edition yet."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Halifax Indie Devs Play and Tell",
+      "city": "Halifax"
+    },
+    "reason": "meetup.com/halifax-indie-devs-play-and-tell (read 2026-12-06): upcoming \"Indie Devs Half and Half - Play & Tell + Demo Floor\", Sat Dec 12, 1:00 PM AST, Halifax Central Library, 5440 Spring Garden Rd, Room 301 (JSON-LD 2026-12-12), in person. Past-events list shows the same meetup monthly through 2026 (Apr 25, May 15, Jun 21, Jul 19, Aug 30, Sep 20, Oct 11, Nov 15), so cadence is monthly not quarterly, and the most recent was Nov 15 2026. Venue varies month to month, left blank.",
+    "set": {
+      "next_date": "2026-12-12",
+      "next_date_end": "2026-12-12",
+      "last_date": "2026-11-15",
+      "cadence": "monthly",
+      "status": "upcoming",
+      "source": "https://www.meetup.com/halifax-indie-devs-play-and-tell/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "The Big DiF",
+      "city": "Hamilton"
+    },
+    "reason": "The JSON-LD event on 2026-12-08 is an unrelated Innovation Factory calendar item. innovationfactory.ca homepage still promotes \"The Big DiF! ... May 14, 2026 | 4:00pm - 8:00pm | Hamilton, Ontario\"; the event page innovationfactory.ca/events/the-big-dif/ gives \"16th Annual The BIG DiF\", Thursday May 14 2026 4-8PM, \"Cost $28.25\", \"Location McMaster Innovation Park 175 Longwood Road South, Hamilton\". last_date 2026-05-14 correct; record cost said free, corrected to paid; venue filled in; url pointed at the event page. No 2027 date yet.",
+    "set": {
+      "cost": "paid",
+      "venue": "McMaster Innovation Park, 175 Longwood Road South",
+      "url": "https://innovationfactory.ca/events/the-big-dif/",
+      "source": "https://innovationfactory.ca/events/the-big-dif/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "InsurTech America Symposium",
+      "city": "Hartford"
+    },
+    "reason": "insurtechamericasymposium.com (read 2026-12-06): title \"InsurTech America Symposium 2027 | Connecticut Convention Center\", hero \"APRIL 27-28, 2027 CONNECTICUT CONVENTION CENTER HARTFORD\", JSON-LD startDate 2027-04-27 endDate 2027-04-28, agenda Tuesday April 27 / Wednesday April 28. last_date 2026-04-13 already holds the 2026 edition.",
+    "set": {
+      "next_date": "2027-04-27",
+      "next_date_end": "2027-04-28",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Propelify Innovation Festival",
+      "city": "Hoboken"
+    },
+    "reason": "propelify.com fails in curl (TLS renegotiation, why step 1 could not read it); via WebFetch it is the real festival site but stale: a \"PROPELIFY 2026: THE AGENDA ... Agenda coming soon\" heading with no date, footer \"(c) 2017-2024\", \"You're on the list for Propelify 2024!\" popup. Patch (Sep 17 2025, \"After 9 Years, Major Tech Festival Won't Return To North Jersey This Year\") reports TechUnited:NJ skipped 2025 in favour of monthly AI events at Stevens and \"fully expect[s] Propelify to return in the future\"; searches found no 2026 or 2027 edition. Last held 2024-06-27 (City of Hoboken). Kept as recurring-tbd (paused, not declared ended); description updated to say so.",
+    "set": {
+      "description": "Billed as the SXSW of the Northeast and run by TechUnited:NJ, an outdoor festival on the Hoboken waterfront with keynotes, panels and startup demos. Paused after the 2024 edition; the organiser says it expects the festival to return."
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "PTC Annual Conference",
+      "city": "Honolulu"
+    },
+    "reason": "ptc.org homepage only links the conference, so step 1 could not find the date there. The edition page ptc.org/ptc27/ is titled \"PTC'27 | Honolulu, Hawaii | Jan 17-20, 2027\" and ptc.org/ptc27/hotel-travel/ reads \"Hawai'i, 17-20 January 2027 ... Hilton Hawaiian Village Waikiki Beach Resort, 2005 Kalia Road, Honolulu\", matching next_date 2027-01-17..2027-01-20 and venue. url and source pointed at the PTC'27 page so step 1 can read the date.",
+    "set": {
+      "url": "https://www.ptc.org/ptc27/",
+      "source": "https://www.ptc.org/ptc27/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Hawaii Tech Week",
+      "city": "Honolulu"
+    },
+    "reason": "hawaiitechweek.com (read 2026-12-06): title \"Hawaii Tech Week 2027 | Aug 30 - Sep 5 in Honolulu\", JSON-LD startDate 2027-08-30 endDate 2027-09-05, \"Explore 2026 report\". In-person events hosted independently across Honolulu venues. last_date 2026-08-31 already holds the 2026 week.",
+    "set": {
+      "next_date": "2027-08-30",
+      "next_date_end": "2027-09-05",
+      "status": "upcoming",
+      "source": "https://hawaiitechweek.com/"
+    }
+  }
+]
