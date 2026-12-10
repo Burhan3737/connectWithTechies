@@ -1,0 +1,27 @@
+[
+  {
+    "action": "add",
+    "reason": "Returning-list row 'BSides Birmingham 2026'. Organiser's own pretalx (info@bsidesbham.org): pretalx.com/api/events/bsides-birmingham-2026 date_from/date_to 2026-12-05, timezone US/Central; CFP page: 'BSides Birmingham 2026 which will be held December 5th at UAB'; schedule export lists 13 talks in Ballroom C/D, a CTF room and villages, so it was held in person. Earlier editions on the same organiser's pretalx: 2023-10-28 (bsides-birmingham-2023) and 2024-10-12 'at UAB' (bsides-bham-2024); none found for 2025. bsides.org lists it as 'BSides Birmingham (USA)', Dec 5 2026, Birmingham AL, OfflineEventAttendanceMode. No 2027 edition announced, so recurring-tbd with last_date 2026-12-05. url is the 2026 pretalx because the organiser's site bsidesbham.org resolves but returns an empty reply (curl rc 52). Cost is not published on any page read, so 'varies'.",
+    "record": {
+      "name": "BSides Birmingham",
+      "type": "conference",
+      "topics": ["cybersecurity", "infosec", "ctf"],
+      "city": "Birmingham",
+      "region": "Alabama",
+      "country": "United States",
+      "venue": "University of Alabama at Birmingham (UAB)",
+      "cadence": "annual",
+      "month": "October-December",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-12-05",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "security practitioners, students, researchers",
+      "url": "https://pretalx.com/bsides-birmingham-2026/",
+      "description": "Birmingham, Alabama's community-run Security BSides conference: a one-day event at UAB with two talk tracks, a CTF, villages and mock interviews.",
+      "source": "https://pretalx.com/bsides-birmingham-2026/cfp"
+    }
+  }
+]

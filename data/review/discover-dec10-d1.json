@@ -1,0 +1,97 @@
+{
+  "pass": "dec10-d1",
+  "date": "2026-12-10",
+  "returning": [],
+  "cities": [
+    {
+      "city": "Long Branch",
+      "region": "New Jersey",
+      "queries": [
+        "Long Branch NJ tech meetup OR conference OR hackathon 2027",
+        "\"Ocean Place Resort\" Long Branch technology conference OR summit OR expo 2026 OR 2027",
+        "Monmouth University hackathon West Long Branch",
+        "Jersey Shore tech meetup Long Branch Monmouth County developers OR startups"
+      ],
+      "found": [
+        { "name": "MU's High School Hawk Hack", "url": "https://www.monmouth.edu/department-of-csse/department-of-computer-science-and-software-engineering-monmouth-university/high-school-hawk-hack", "verdict": "rejected", "reason": "Monmouth University page: 2027 edition Friday Feb. 12, 2027, 11:30-3:00, School of Science building, West Long Branch (a separate borough from Long Branch). Not a public event: a 90-minute Java contest for high-school teams entered by their schools - 'Each school can send up to two - three person teams'. Not attendable by an individual." },
+        { "name": "Jersey Shore Tech & Design", "url": "https://luma.com/jersey-shore-tech", "verdict": "added", "reason": "Recurring Luma community (since 2010, events numbered past #211) meeting at Monmouth University's Bey Hall, West Long Branch, and in Asbury Park; proposed in sources-dec10-d1.json rather than as an add." },
+        { "name": "Clocate / Eventbrite 'Long Branch' listings", "url": "https://www.clocate.com/conferences-in+long-branch+2027/Y2ktMTk3ODQreXI=/", "verdict": "rejected", "reason": "Aggregator city tags only: every 2027 'Long Branch' listing seen gives New York City, Jersey City, Edison or Newark as the location. No tech event held in Long Branch itself was found." }
+      ]
+    },
+    {
+      "city": "Miami Beach",
+      "region": "Florida",
+      "queries": [
+        "Miami Beach hackathon 2027",
+        "Miami Beach Convention Center tech summit 2027",
+        "\"Miami Beach\" \"Venture Week\" 2026 OR 2027 tech",
+        "Miami Beach tech week OR startup week OR demo day 2027",
+        "Fontainebleau Miami Beach 2027 AI OR fintech OR crypto summit conference",
+        "\"Miami Beach\" summit 2027 technology startups investors dates",
+        "Miami Beach game jam OR CTF OR cybersecurity capture the flag 2026 2027"
+      ],
+      "found": [
+        { "name": "Consensus", "url": "https://consensus.coindesk.com/", "verdict": "added", "reason": "consensus.coindesk.com: 'May 4-6, 2027 Miami Beach Convention Center'; 2026 edition May 5-7 2026 at the same venue per CoinDesk's announcement." },
+        { "name": "Fintech Americas Miami", "url": "https://www.fintechamericas.co/en/conference-miami", "verdict": "added", "reason": "fintechamericas.co: 'March 16-18, 2027 | Miami Beach Convention Center', 2,400+ participants; last_date left blank (2026 date only from press listings)." },
+        { "name": "eMerge Americas", "url": "https://emergeamericas.com/", "verdict": "exists", "reason": "Held as hand-checked 'eMerge Americas', city Miami, venue Miami Beach Convention Center, next_date 2027-03-02; emergeamericas.com shows 'Join Us in Miami, FL | March 2-4, 2027'. The organiser writes Miami, so the record was left as it is." },
+        { "name": "Health Tech Flock", "url": "https://luma.com/healthtechflock", "verdict": "added", "reason": "Monthly in-person health tech happy hour at Rum Room, 2100 Washington Ave, Miami Beach; proposed in sources-dec10-d1.json." },
+        { "name": "Miami Bitcoin Events (South Beach Bitcoin Happy Hour)", "url": "https://www.meetup.com/miamibitcoinevents/", "verdict": "added", "reason": "Monthly 3rd-Tuesday happy hour at Monty's, 300 Alton Rd, Miami Beach, among other recurring Bitcoin meetups; proposed in sources-dec10-d1.json." },
+        { "name": "The Sovereign Summit", "url": "https://pay.zaprite.com/pl_wIAImtY5wz", "verdict": "unresolved", "reason": "Zaprite ticket page reads 'February 4-7, 2027 Fontainebleau Miami Beach' (JSON-LD 2027-02-04 to 2027-02-07; Bitcoin Fundamentals Feb 4, after-party Feb 6, brunch Feb 7). No organiser website found (only Coinpedia/Dealroom listings naming 'Bitcoin Alive'); its Luma pre-event page now 404s. A payment link is not an official event site, so not added." },
+        { "name": "Velric x The Foundry: Miami Beach Hackathon", "url": "https://refreshmiami.com/event/velric-x-the-foundry-miami-hackathon-venture-week-2026/", "verdict": "rejected", "reason": "One-off Venture Week Miami side event, Feb 27 2026; no 2027 edition announced." },
+        { "name": "AI World Conference America Digital 2027", "url": "https://capital.com/en-eu/news/miami-to-host-ai-world-conference-2027-live-the-trends", "verdict": "unresolved", "reason": "Only press releases and a LinkedIn post (May 11-12, MBCC); no organiser page found to confirm dates or venue." }
+      ]
+    },
+    {
+      "city": "Middletown",
+      "region": "Rhode Island",
+      "queries": [
+        "Middletown Rhode Island tech event hackathon OR summit 2027",
+        "Newport Middletown RI hackathon OR \"demo day\" OR \"pitch\" OR \"tech week\" 2026 Aquidneck Island",
+        "RIHub \"Newport Investor Summit\""
+      ],
+      "found": [
+        { "name": "Newport Investor Summit", "url": "https://newportinvestorsummit.com/", "verdict": "added", "reason": "newportinvestorsummit.com (RIHub): 'Save the date: September 10, 2027'; 2026 edition 25 September 2026 at the Newport Wyndham Hotel, 240 Aquidneck Ave, Middletown RI." },
+        { "name": "Rhode Island Digital Government Summit", "url": "https://events.govtech.com/Rhode-Island-Digital-Government-Summit", "verdict": "rejected", "reason": "Held in Warwick RI (Apr 20 2027), not Middletown; public-sector only." },
+        { "name": "Hack@URI", "url": "https://web.uri.edu/cs/news-hackuri-to-hold-hackathon-weekend/", "verdict": "rejected", "reason": "Held at URI in Kingston, not Middletown." }
+      ]
+    },
+    {
+      "city": "Petaluma",
+      "region": "California",
+      "queries": [
+        "Petaluma tech meetup OR hackathon OR startup 2027",
+        "AI Northbay meetup RBP Co-Work Petaluma",
+        "Petaluma conference 2027 technology OR AI OR software OR summit"
+      ],
+      "found": [
+        { "name": "AI NorthBay", "url": "https://www.meetup.com/ai-northbay/", "verdict": "rejected", "reason": "Meetup group homed in Petaluma (RBP Co-Work, 1318 Redwood Way) restarted Oct 2025 but last met Nov 19 2025 (5 attendees); page shows 'Currently no organizer' and no upcoming events." },
+        { "name": "North Bay Code & Cocktails", "url": "https://www.eventbrite.com/e/north-bay-code-cocktails-tickets-1977232698226", "verdict": "rejected", "reason": "Eventbrite listing is a private, password-protected event (Jan 12 2026, ended); no location or recurring public page." },
+        { "name": "Hack Sonoma County", "url": "https://www.meetup.com/hack-sonoma-county/", "verdict": "rejected", "reason": "Sebastopol group; last own meetups were online in 2021, the only 2026 post is a pass giveaway for a San Francisco conference." },
+        { "name": "Sonoma AI", "url": "https://luma.com/sonoma-ai", "verdict": "added", "reason": "Recurring in-person North Bay AI meetup, but held in Rohnert Park (SOMO Cowork), not Petaluma; proposed in sources-dec10-d1.json rather than as an add." }
+      ]
+    },
+    {
+      "city": "Portsmouth",
+      "region": "New Hampshire",
+      "queries": [
+        "Portsmouth NH hackathon 2027",
+        "Portsmouth New Hampshire tech conference 2027",
+        "Seacoast New Hampshire startup week OR pitch night OR demo day Portsmouth 2026",
+        "UNH Digital Marketing Conference Portsmouth 2026 OR 2027",
+        "Portsmouth NH summit 2027 cybersecurity OR AI OR technology NH Tech Alliance",
+        "Global Game Jam OR game jam Portsmouth New Hampshire OR Seacoast",
+        "\"New Hampshire\" \"startup week\" OR \"tech week\" 2026 Portsmouth",
+        "IAPP Navigate Portsmouth New Hampshire 2026 OR 2027 dates"
+      ],
+      "found": [
+        { "name": "IAPP Navigate: Digital Policy Leadership Summit", "url": "https://iapp.org/conference/iapp-navigate-leadership-summit", "verdict": "added", "reason": "iapp.org: 'Navigate 2026 Digital Policy Leadership Summit Portsmouth, NH, US 24-25 June', sessions at The Music Hall; no 2027 date yet, added as recurring-tbd." },
+        { "name": "UNH Digital Marketing Conference", "url": "https://training.unh.edu/UNHDMC", "verdict": "rejected", "reason": "Listed on the Portsmouth chamber calendar but held in Durham (Memorial Union Building, UNH), and a marketing rather than tech conference." },
+        { "name": "Hack New Hampshire (UNH-IOL)", "url": "https://hackathon.iol.unh.edu", "verdict": "rejected", "reason": "Held on the UNH campus in Durham, not Portsmouth." },
+        { "name": "NH Tech Alliance Cybersecurity Summit", "url": "http://nhtechalliance.org/cybersecurity-summit", "verdict": "exists", "reason": "Already hand-checked under Manchester, New Hampshire (held at Manchester Community College)." },
+        { "name": "TEDxPortsmouth", "url": "https://www.ted.com/tedx/events/70630", "verdict": "rejected", "reason": "General-interest TEDx talks (May 14 2027), not a tech event." },
+        { "name": "Port City Makerspace Open Hack Night", "url": "https://www.eventbrite.com/e/open-hack-night-tickets-1264496616419", "verdict": "exists", "reason": "Organiser eventbrite:2639222132 is already followed and marked tech; its Open Hack Night is script-collected." }
+      ]
+    }
+  ],
+  "reported": []
+}

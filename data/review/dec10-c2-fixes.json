@@ -1,0 +1,228 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "GOVIT Leadership Summit & Symposium",
+      "city": "Bloomington"
+    },
+    "reason": "fusionlp.org/govit-2026 redirects to fusionlp.org/govit-2026-awards/ (200, Fusion Learning Partners, the organiser): 'November 8-10, 2026', DoubleTree by Hilton, Bloomington, MN. Matches last_date 2026-11-08 and venue. fusionlp.org/govit-2027 is a 404, the site menu still lists only '2026 GOVIT Leadership Summit & Symposium', and the homepage names no 2027 edition. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boise Code Camp",
+      "city": "Boise"
+    },
+    "reason": "boisecodecamp.com is a Vue shell (step 1 sees no text). Its bundle boisecodecamp.com/assets/index-ggNff4SJ.js (unchanged since last check) still holds the 2026 config: fullDate 'Saturday, May 2, 2026', venue 'CWI Pintail Building / ADA Campus', '1360 S. Eagle Flight Way, Boise, ID 83709'. Matches last_date 2026-05-02 and venue. sessionize.com/boise-code-camp-2027 is a 404 and a web search ('\"Boise Code Camp\" 2027') found no 2027 date. recurring-tbd stands."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Idaho Technology Council Trade Show & Conference",
+      "city": "Boise"
+    },
+    "reason": "idahotechcouncil.org/trade-show-and-conference---boise (200, the organiser) still carries the banner 'This event has been postponed. Please reach out to us with questions.' above copy for 'the 1st Annual Explore Idaho Tech Trade Show & Conference', 'The Boise Centre, located in the heart of downtown Boise'. No new date anywhere: the council's Events menu (Bi-Annual Member Meeting, Tech Job Fair, WiTECH Summit 2026, Spark Series) and idahotechcouncil.org/events no longer list the trade show. The search-index title of idahotechcouncil.org/attend reads 'February 25, 2025, Boise Center', i.e. the inaugural edition was planned for then and never held. Venue filled from the page and description corrected so it no longer calls this an established annual show. Note for the maintainer: postponed since at least Aug 2026 (verified.json) with no date; a candidate for removal if still postponed next season.",
+    "set": {
+      "venue": "Boise Centre",
+      "description": "The Idaho Technology Council's planned Explore Idaho Tech Trade Show & Conference at Boise Centre, meant to connect the state's technology companies, buyers and talent; the inaugural edition was postponed and no new date has been announced."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ODSC East",
+      "city": "Boston"
+    },
+    "reason": "odsc.ai returns Cloudflare 520 to a Chrome User-Agent (hence the flag) but 200 to a plain 'Mozilla/5.0'. odsc.ai/east/ (dateModified 2026-12-09): 'BOSTON 🗓️ MAY 10–12, 2027', 'Boston, May 10–12', 'New Venue Boston Convention and Exhibition Center 📍415 Summer Street, Boston, MA 02210', in-person and virtual passes. Matches next_date 2027-05-10..12 and venue (415 Summer St, the Menino centre)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week Boston",
+      "city": "Boston"
+    },
+    "reason": "tech-week.com serves a Vercel Security Checkpoint (429) to non-browser clients, hence the flag. a16z's Tech Week host portal hosts.tech-week.com (200) today: 'Tech Week countdowns Boston APRIL 26 – MAY 2, 2027 Upcoming ... Submission deadline: March 9, 5 PM ET' and city picker 'BOS Boston Apr 26 – May 2'. Matches next_date 2027-04-26..05-02."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Startup Boston Week",
+      "city": "Boston"
+    },
+    "reason": "startupbos.org serves a 403 'Checking Your Request' to browser User-Agents (hence the flag) but 200 to a curl one. startupbos.org/sbw2026: 'September 14 - 18 Boston, MA', 'WHERE IS SBW2026? ... Boston University on Monday–Wednesday (September 14–16), then ... Downtown Crossing on Thursday–Friday (September 17–18)'. Matches last_date 2026-09-14 and venue. startupbos.org/sbw2027 is a 404 and the homepage still shows the 2026 dates. recurring-tbd stands."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Laracon US",
+      "city": "Boston"
+    },
+    "reason": "laracon.us now redirects to laravel.com/laracon (Laravel, the organiser), titled 'Laracon 2027': 'Dates Sep 21–22, 2027 City Nashville, TN Early bird tickets available ... $599'; schedule 'Day 0 Sep 20 ... Community event / Pre-party, Day 1 Sep 21 All day Talks ... Keynote: Taylor Otwell, Day 2 Sep 22 All day Talks'; venue 'The Truth Nashville's newest music hall ... One room, one stage, two days. Address 440 Chestnut St The Neighborhood Wedgewood-Houston'. The page's event list JSON gives 'Laracon 2027' startDate 2027-09-21 endDate 2027-09-22, location 'Nashville, US', alongside the separate Laracon EU (Amsterdam) and Laracon India (Goa), so this is the US flagship that laracon.us points to (Laravel now brands it plain 'Laracon'). City, region, venue, month and url moved to the 2027 edition; the 2026 Boston edition (2026-07-28) stays as last_date. Dates are the two conference days; Day 0 (Sep 20) is a community pre-event.",
+    "set": {
+      "city": "Nashville",
+      "region": "Tennessee",
+      "venue": "The Truth, 440 Chestnut St (Wedgewood-Houston)",
+      "month": "September",
+      "next_date": "2027-09-21",
+      "next_date_end": "2027-09-22",
+      "status": "upcoming",
+      "url": "https://laravel.com/laracon",
+      "source": "https://laravel.com/laracon"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Globe Tech Innovation Summit",
+      "city": "Boston"
+    },
+    "reason": "events.bostonglobe.com returns 403 to every client tried (Chrome UA, plain UA, curl UA), hence the flag. Boston Globe Media's own release bostonglobemedia.com/tech-innovation-summit/ (200, posted June 4, 2026): 'Register for June 9 event at globe.com/techsummit', Tech Power Players 50 announced Tuesday June 9. Matches last_date 2026-06-09. events.bostonglobe.com/2027/tech-innovation is also 403, and a web search ('Boston Globe Tech Innovation Summit 2027') found no 2027 edition. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston TechJam",
+      "city": "Boston"
+    },
+    "reason": "mtlc.co drops the connection for a Chrome User-Agent (hence the flag) but serves 200 to 'Mozilla/5.0'. mtlc.co/all-events/boston-tech-jam/ (JSON-LD dateModified 2025-05-07, unchanged): 'TechJam was an annual event that featured the hottest companies, live music, delicious food ... Stay tuned for updates on TechJam's return – we can't wait to bring the excitement back! Keep Me Posted', no date. The record already says last held September 2023 and awaiting a return. Note for the maintainer: still no edition in 2024, 2025 or 2026."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides Boulder",
+      "city": "Boulder"
+    },
+    "reason": "bsidesboulder.org (200): 'BSides Boulder 2026 Date: June 13th, 2026 Location: Wolf Law Building, 2450 Kittredge Loop Dr, Boulder, CO 80305 Call For Papers: CLOSED Tickets: CLOSED That's a wrap for 2026, see you next year!' Matches last_date 2026-06-13 and venue; no 2027 date posted."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boulder Startup Week",
+      "city": "Boulder"
+    },
+    "reason": "boulderstartupweek.com (200, React shell): title 'Boulder Startup Week 2026 | May 4-8 | Free Conference for Entrepreneurs'; its bundle assets/index-DIB7NDdp.js carries only 'May 4–8, 2026' and 2026 session dates (May 5-7), no 2027 date. Matches last_date 2026-05-04; recurring-tbd stands."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "BSides Bozeman",
+      "city": "Bozeman"
+    },
+    "reason": "bsidesbozeman.com serves a 403 'Checking Your Request' to browser User-Agents (hence the flag) but 200 to a curl one. Homepage: 'Exploring the Uncharted: The Spirit of Security Saturday, October 3, 2026 9:00 AM - 5:00 PM Bozeman, Montana', matching last_date 2026-10-03; no 2027 date. Its venue page bsidesbozeman.com/venue: 'a modern venue in the heart of Montana State University's Campus in Bozeman, MT ... holds up to 400 attendees ... BSides Bozeman is located at Strand Union Building'. Empty venue filled with the 2026 venue.",
+    "set": {
+      "venue": "Strand Union Building, Montana State University"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "INTERFACE Montana",
+      "city": "Bozeman"
+    },
+    "reason": "F2F Events (organiser) has posted the next edition: f2fevents.com/event/mnt27/ (200), title 'INTERFACE Montana | July 28th, 2027', 'INTERFACE Montana 2027 Save the Date: Wednesday, July 28th, 2027', 'AT A GLANCE July 28th, 2027 8:30am – 4:30pm Montana State University Strand Union Building 751 W Grant Street Bozeman, MT 59715'. F2F's homepage schedule agrees: 'Montana • July 28th'. Same venue as recorded. url and source moved from the 2026 page (mnt26) to mnt27; the 2026 edition (2026-07-29) stays as last_date.",
+    "set": {
+      "next_date": "2027-07-28",
+      "next_date_end": "2027-07-28",
+      "status": "upcoming",
+      "url": "https://f2fevents.com/event/mnt27/",
+      "source": "https://f2fevents.com/event/mnt27/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "UB Hacking",
+      "city": "Buffalo"
+    },
+    "reason": "curl and fetch-page fail TLS to ubhacking.cse.buffalo.edu (untrusted root under schannel), hence the flag. Node's fetch reads it (200): title 'UB Hacking 2026', og:description 'UB Hacking is a yearly hackathon event hosted at the University at Buffalo ... Join us from November 7th to November 8th!'. Matches last_date 2026-11-07; no 2027 edition posted."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Women in Tech WNY",
+      "city": "Buffalo"
+    },
+    "reason": "info.techbuffalo.org/witwny (200, TechBuffalo / 43North Foundation, the organiser): 'Save the Date: Thursday, March 25 2027 Golisano Institute for Business & Entrepreneurship Buffalo, NY ... Women in Tech WNY is back Thursday, March 25, 2027. And it's moving! ... For its sixth year, the conference heads to Golisano Institute in downtown Buffalo', 'situated right downtown on Washington Street', 'registration details coming soon', 'Free admission is made possible by our sponsors'. March 25, 2027 is a Thursday. The 2026 edition (2026-03-26) stays as last_date.",
+    "set": {
+      "next_date": "2027-03-25",
+      "next_date_end": "2027-03-25",
+      "status": "upcoming",
+      "venue": "Golisano Institute for Business & Entrepreneurship, Washington Street"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "43North Speaker Series",
+      "city": "Buffalo"
+    },
+    "reason": "luma.com/43north ('43North Events', 200) is active: JSON-LD lists 'Hardware & Robotics Happy Hour' (2026-12-15 17:00-19:00 ET, Britesmith Brewing, Buffalo, offline) and 'Data Room Best Practices' (2026-12-17 11:30-13:30 ET, at 43North, Buffalo, offline). The record is a rolling series with no held date; the flagged 2026-12-15 is simply its next session. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Product-Led Summit San Francisco",
+      "city": "Burlingame"
+    },
+    "reason": "world.productledalliance.com/location/sanfrancisco (200): hero 'September 14 & 15, 2027', venue Hyatt Regency San Francisco Airport (1333 Old Bayshore Highway, Burlingame), JSON-LD startDate 2027-09-14 / endDate 2027-09-15, and the event config dateFrom 1820905200000 (2027-09-14) / dateTo 1820991600000 (2027-09-15), isOnline false. The other dates on the page are Product-Led Alliance's other summits; the 2027-09-21/22 date step 1 saw is the countdown widget's leftover customCountdownDate 1821596400000 (2027-09-22). Matches the record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ODSC West",
+      "city": "Burlingame"
+    },
+    "reason": "odsc.ai/west/ returns 520 to a Chrome User-Agent (hence the flag) but 200 to 'Mozilla/5.0'. Title 'ODSC AI West 2027 - California', call to action 'Join 2027 waitlist', no 2027 date; the page still shows the 2026 edition 'Hyatt Regency, San Francisco | Tue-Wed | Oct 27-28', 'Hyatt Regency | Burlingame' and keynotes 'Day 2 (October 28)'. Matches last_date 2026-10-27, recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Boston Code Camp",
+      "city": "Burlington"
+    },
+    "reason": "bostoncodecamp.com serves a Cloudflare 'Attention Required' 403 to every client tried, hence the flag. The organiser's Sessionize page sessionize.com/boston-code-camp-41/ (the record's source, 200): 'Boston Code Camp 41 event date 21 Nov 2026 location Burlington, Massachusetts, United States website bostoncodecamp.com', matching last_date 2026-11-21; sessionize.com/boston-code-camp-42/ is a 404, so no next edition is announced. Description's 'the 41st edition is in November 2026' rewritten in the past tense now that it has run.",
+    "set": {
+      "description": "All-volunteer, free, all-day multi-track developer conference for the Greater Boston technical community, held twice a year; the 41st edition ran in November 2026."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "LaunchVT Demo Night",
+      "city": "Burlington"
+    },
+    "reason": "lccvermont.org/launchvt (200, Lake Champlain Chamber): 'Watch Demo Night 2026', recent posts 'LaunchVT Demo Night celebrates entrepreneurs ... Hundreds of community members gathered at Hula to support LaunchVT's 2026 cohort' and 'LaunchVT Demo Night Returns to Hula on June 16'; FAQ 'The accelerator runs 12 weeks in the spring from April to June', 'Applications usually open in January'. Matches last_date 2026-06-16 and venue; no 2027 Demo Night date yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Generator Makerspace Workshops",
+      "city": "Burlington"
+    },
+    "reason": "generatorvt.com (200) and generatorvt.com/workshops/: 'Generator's Workshops are open to the general public ... View Upcoming Workshops', 40 Sears Ln, Burlington. The linked Glue Up calendar (app.glueup.com/org/generatormakerspace, Generator's own ticketing) lists upcoming sessions on Dec 12, 13, 15, 16, 17, 22, 23, 30 2026 and Jan 5-12 2027. Rolling series still active; record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CyberSci Calgary Regional",
+      "city": "Calgary"
+    },
+    "reason": "cybersci.ca (200): 'That's a wrap on CyberSci Regionals 2026/27!', 'Winners – CyberSci Calgary Region – November 21, 2026' (CGY-1st MacEwan, 2nd uAlberta, 3rd uCalgary). 'Our Next Event: Cyber*Sci National Finals: June 2027'; no next Calgary regional date. Matches last_date 2026-11-21."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Platform Calgary Community Connect",
+      "city": "Calgary"
+    },
+    "reason": "platformcalgary.com/events (200) still lists 'Community Connect: A monthly networking lunch hosted by Platform Calgary', linking to show.ps/l/fed37a0d -> showpass.com/community-connect-2026: 'Multiple Dates Starts Thursday Apr 16th, 2026 @ 11:30 AM MT ... Ends Tuesday Nov 10th, 2026 @ 1:30 PM MT', Platform Calgary, 407 9 Ave SE. Series active; last_date 2026-11-10 matches; no 2027 sessions published yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Swift Rockies",
+      "city": "Calgary"
+    },
+    "reason": "swiftrockies.com (200, title 'Swift Rockies 2027 | The iOS Retreat in the Wild'): JSON-LD still the 2026 edition (2026-07-22 to 2026-07-23); 'Returning July 2027 ... 2027 will sell out too - same 180 seats, same venue, new lineup', 'Jul 2027 Calgary, Alberta', 'Get Notified When Tickets Drop ... Date reveal'. Only a month for 2027, no day. Matches last_date 2026-07-22, recurring-tbd; month July and Wilder Institute Calgary Zoo venue unchanged."
+  }
+]

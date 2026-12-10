@@ -1,0 +1,214 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Phoenix Technology Summit",
+      "city": "Phoenix"
+    },
+    "reason": "eitevents.com still drops curl connections (curl fails with no body), which is why step 1 could not read it. Read through WebFetch on 2026-12-10, the event page header reads 'PHOENIX TECHNOLOGY SUMMIT 2027', 'March 3, 2027', 'Phoenix Convention Center | South Ballroom', '100 N 3rd St Phoenix AZ 85004', with an Exhibit Hall and floor plan (in person). Matches the record. The agenda block still shows 2026 sessions under '2027 agenda is coming soon'."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Venture Café Phoenix Thursday Gathering",
+      "city": "Phoenix"
+    },
+    "reason": "venturecafephoenix.org still drops curl connections; through WebFetch the Thursday Gathering page reads 'Every Thursday' with banner 'NEXT GATHERING > Closed for the Holidays - December 10th'. The organiser's event platform community.venturecafephoenix.org/events/257 (200) reads 'Thursday Gathering - Founders Resource Night - Jan 7, 2027, 4:30 PM - 7:00 PM MST at 850 PBC', an in-person evening with Main Stage fast pitches. Matches next_date 2027-01-07."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Steel City AI Innovators Meetup",
+      "city": "Pittsburgh"
+    },
+    "reason": "The record's page pghtech.org/events/Steel_City_AI_11_1_1 showed the December session (Wednesday, December 09, 2026) when the last curator read it on Dec 6. That session has now taken place and the same page has moved on: 'Steel City AI Innovators Community & Monthly Meetup When: Wednesday, January 13, 2027 Where: Pittsburgh Technology Council', with '2nd Wednesday of every month, 5:30-7:00 PM, Where: Pittsburgh Tech Council & Fortyx80, Cost: Always free'. Jan 13, 2027 is the second Wednesday. The held Dec 9 date moves to last_date in this op so the edition is not lost.",
+    "set": {
+      "next_date": "2027-01-13",
+      "next_date_end": "2027-01-13",
+      "last_date": "2026-12-09"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "EXPLORE Pittsburgh Tech Week",
+      "city": "Pittsburgh"
+    },
+    "reason": "techweekpittsburgh.com sends scripts a bot check page ('Checking Your Request', 403), which is why step 1 could not read it. Through WebFetch the page title is 'Home | EXPlore Pittsburgh Tech Week | September 10-16, 2026' and the hero reads 'Pittsburgh, PA Sept 10-16 2026'. That matches last_date 2026-09-10. No 2027 edition is mentioned. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AlphaLab Demo Day",
+      "city": "Pittsburgh"
+    },
+    "reason": "alphalab.org still closes curl connections; through WebFetch the home page reads 'For the AlphaLab 2026 cohort, 21 startups presented their progress' to more than 300 people, footer Pittsburgh, PA, and gives no upcoming Demo Day date. Consistent with last_date 2026-06-03 (the AL26 Demo Day, confirmed in earlier passes on AlphaLab's Luma event). No 2027 date is published. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pittsburgh Global Game Jam",
+      "city": "Pittsburgh"
+    },
+    "reason": "globalgamejam.org sits behind Cloudflare, which lets scripts through only some of the time. fetch-page read the 2026 jam-site page on 2026-12-10 (200, 'Pittsburgh Global Game Jam 2026 | Global Game Jam'): January 30 - February 1, 2026 at Wean Hall, Room 4400, Carnegie Mellon, with 'the 2026 Pittsburgh Global Game Jam' announced by the CMU host. This matches last_date 2026-01-30 and the venue. Web searches ('\"Global Game Jam 2027\" Pittsburgh') found no 2027 Pittsburgh site. GGJ 2027 runs in late January 2027, so no next date is held. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Open Door Leadership Series",
+      "city": "Portland"
+    },
+    "reason": "The flagged JSON-LD date 2026-12-15 on roux.northeastern.edu/events/ belongs to a different event, 'Application Workshop'. The page's only other events are 'Application Workshops' (virtual) and 'Open House at The Roux Institute' on 2027-01-14. Neither is an Open Door session. The Roux past-events search for 'open door' lists 'Open Door with Mary Allen Lindemann, Owner of Coffee by Design', 2026-10-28 08:00, as the latest session, which matches last_date (before it: Glenn Prickett 2026-09-30, Kaveri Subbarao Nauhaus 2026-06-03). No next session is listed. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pacific NW Software Quality Conference",
+      "city": "Portland"
+    },
+    "reason": "pnsqc.org (200, read 2026-12-10) still leads with 'Announcing The 44th ANNUAL PNSQC Portland, Oregon - October 12-14, 2026' at University Place Hotel & Conference Center, 310 SW Lincoln St, which matches last_date 2026-10-12. The upcoming items on the page are community events: a 2026 Holiday Meetup on Dec 15 in Beaverton, plus a 'PNSQC 2027 Quality Jam' on Jan 28 and a free workshop day on Jan 29 at the DoubleTree Portland, both kicking off the 2027 Call for Papers. The 2027 conference dates are not announced. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maine Blue Economy Week",
+      "city": "Portland"
+    },
+    "reason": "roux.northeastern.edu/event/maine-blue-economy-week/ (200, read 2026-12-10) reads 'This event has passed', Start September 30, End October 2, venue Holiday Inn, Portland, ME, $200, presented with GMRI, the University of Maine and Bigelow Laboratory. JSON-LD startDate 2026-09-30, endDate 2026-10-02 match last_date. There is no 2027 mention on the page, and a web search for '\"Maine Blue Economy Week\" 2027' found only 2026 coverage. Press calls 2026 the inaugural edition, grown out of GMRI's earlier Blue Economy Investment Summit. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Calagator Portland Tech Calendar",
+      "city": "Portland"
+    },
+    "reason": "calagator.org (200, read 2026-12-10, title 'Calagator: Portland's Tech Calendar') lists in-person Portland tech events on Dec 10, 12, 14, 15, 17, 21 and 22, 2026, for example at 1945 NW Quimby St, Portland. It is a live rolling calendar with no single date, so next_date stays empty. The page change is just its event list moving on."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackPrinceton",
+      "city": "Princeton"
+    },
+    "reason": "www.hackprinceton.com still returns Vercel 404 'DEPLOYMENT_NOT_FOUND', which is why step 1 could not read it. It was already down on Dec 3. The MLH 2027 season page (mlh.com/seasons/2027/events, read 2026-12-10) lists 'HackPrinceton Fall 2026', status ended, startsAt 2026-11-13, endsAt 2026-11-15, Princeton, New Jersey, In Person. A search-engine copy of the organiser's site reads 'HackPrinceton will take place in person at Princeton University from November 13 through November 15, 2026'. Both match last_date 2026-11-13. A web search for 'HackPrinceton Spring 2027' found no spring date. The record holds as recurring-tbd. If the site stays down, step 1 will flag it again and a later curator should consider whether the url has moved."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack@Brown",
+      "city": "Providence"
+    },
+    "reason": "hackatbrown.org (200, read 2026-12-10, title 'Hack@Brown 2027'): 'HACK@BROWN COMING SOON! FEBRUARY 6-7, 2027 Stay in touch when hacker applications open! Major League Hacking ... prev: Hack@Brown 2026'. Matches the record (2027-02-06 to 2027-02-07). The MLH season page also lists 'Hack@Brown 2027', Providence, RI, In Person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "GDG Providence",
+      "city": "Providence"
+    },
+    "reason": "gdg.community.dev/gdg-providence/ (200, read 2026-12-10): 'Upcoming events: There are currently no upcoming events.' The About text says monthly sessions are mostly virtual and 'A few times a year we gather in person for local Rhode Island events'. The latest past event is 'DevFest Providence 2026 - Build for Good: AI Lab for Housing' on 16 Oct 2026, which matches last_date 2026-10-16 (the in-person event set on Dec 6). No next in-person date. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "No 2027 Raleigh edition is published. sans.org/cyber-security-training-events/raleigh-2027/ returns 404. The SANS events listing (200, read 2026-12-10) gives Americas locations Alexandria, Austin, Baltimore, Bethesda, Dallas, Denver, Las Vegas, Nashville, Orlando, Washington DC and Virtual, with no Raleigh. Record (last_date 2026-11-02, recurring-tbd) still accurate."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Digital Summit Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "The record pointed at the series home page digitalsummit.com, which lists 2027 dates only for Tampa (Mar 23-24), Chicago (Apr 19-20), Seattle (May 17-18), Denver (Jul 14-15) and Minneapolis (Aug 11-12), with no Raleigh. The organiser's Raleigh page digitalsummit.com/raleigh/ (200, title 'Digital Summit Raleigh | November 2-3, 2026', JSON-LD startDate 2026-11-02, endDate 2026-11-03) reads 'RALEIGH CONVENTION CENTER RALEIGH, NC NOVEMBER 2-3, 2026' and 'SEE YOU NEXT YEAR'. That matches last_date 2026-11-02 and supplies the in-person venue, which was blank. url and source move to the Raleigh page so the next edition is caught there. No 2027 Raleigh date yet; stays recurring-tbd.",
+    "set": {
+      "venue": "Raleigh Convention Center",
+      "url": "https://www.digitalsummit.com/raleigh/",
+      "source": "https://www.digitalsummit.com/raleigh/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Reactor Redmond",
+      "city": "Redmond"
+    },
+    "reason": "The flagged JSON-LD event on 2026-12-10 is on meetup.com/microsoft-reactor-redmond. It is 'VS Code Live: Release Recap', OnlineEventAttendanceMode / VirtualLocation, and every event on the page (Dec 10-11) has eventType ONLINE, so no in-person date is taken from it. The physical Reactor still hosts in-person events: Microsoft's own pages developer.microsoft.com/en-us/reactor/events/27843/ and /27840/ (read 2026-12-10) both give January 29, 2027 with 'Format: In person (Redmond)'. A rolling record with no date held; nothing to change."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Reno Startup Week",
+      "city": "Reno"
+    },
+    "reason": "renostartupweek.com sends scripts a bot check page ('Checking Your Request', 403), which is why step 1 could not read it. Read through WebFetch twice on 2026-12-10, the hero reads verbatim 'Save the date: RSW2027 is September 27 to October 1, 2027' and 'Be the first to hear what's coming for RSW2027', with 'In 2027, we will come together in person to honor and highlight the flourishing entrepreneurial ecosystem in Northern Nevada'. Sep 27, 2027 is a Monday and Oct 1 a Friday, the same Monday-to-Friday week as 2026: UNR's Nevada Today ('Ozmen Center for Entrepreneurship helps power Reno Startup Week for a fourth year') gives 2026 as Sept. 28 through Oct. 2, which matches last_date 2026-09-28. next_date was empty, so no elapsed date is overwritten.",
+    "set": {
+      "next_date": "2027-09-27",
+      "next_date_end": "2027-10-01",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Techstars Startup Weekend Reno",
+      "city": "Reno"
+    },
+    "reason": "No next Reno edition is announced. The organiser's Eventbrite listing (eventbrite.com/e/techstars-startup-weekend-reno-tickets-1981962007718, 200) still shows the last edition, Friday April 10, 2026, 4:30 PM, University of Nevada, Reno (JSON-LD startDate 2026-04-10), matching last_date. techstars.com/communities/startup-weekend is the generic programme page with no Reno listing. A web search for 'Techstars Startup Weekend Reno 2027' found nothing. Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "WEHack",
+      "city": "Richardson"
+    },
+    "reason": "The record's April 10-11, 2027 dates came from the MLH season registry, and MLH still gives them (mlh.com/events/wehack-36.md: \"Dates: Apr 10 - 11, 2027, Richardson, TX, In Person\", linking to wehackutd.com). The organiser's own site wehackutd.com (200, read 2026-12-10) disagrees, and says the same thing in several places: page title \"WEHack 2027 - A Trip to WEMart\", meta description \"A Trip to WEMart - WEHack 2027 (April 17-18, 2027)\", hero \"A Trip to WEMart April 17-18\", countdown image (Countdown-Updated.png) alt \"Countdown to WEHack April 17, 2027\", team section \"04/17 - 04/18 2027\", and the countdown code in its JS bundle targets new Date(\"2027-04-17T09:00:00-05:00\"). This is the 2027 site (\"2027 Sponsors Coming Soon\"), not a stale page, and the updated countdown asset suggests the date was moved after the MLH submission. April 17-18, 2027 is a Saturday and Sunday. The organiser page wins over MLH. The bundle FAQ (\"A 24-hour hackathon\"; bring a student ID, laptop and something to sleep in) makes it in person, but it answers \"Where is it?\" with \"Venue details coming soon\". The venue therefore stays as the organising UT Dallas campus (Richardson) and is not reconfirmed for 2027. source moves from MLH to the organiser page.",
+    "set": {
+      "next_date": "2027-04-17",
+      "next_date_end": "2027-04-18",
+      "source": "https://www.wehackutd.com/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TexSAW",
+      "city": "Richardson"
+    },
+    "reason": "texsaw.org and www.texsaw.org both return Cloudflare 522 (origin unreachable), which is why step 1 could not read them. The organiser's own Eventbrite event '[FREE] TexSAW 2026: 3-Day Cybersecurity Capture-the-Flag (CTF)' (200, read 2026-12-10) gives Friday, February 27, 2026 (JSON-LD startDate 2026-02-27), which matches last_date. CTFtime's TexSAW page (ctftime.org/ctf/926) lists 'TexSAW 2026' as the latest of the annual series. A web search for 'TexSAW 2027' found no 2027 edition. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WiCHacks",
+      "city": "Rochester"
+    },
+    "reason": "wichacks.io is a React shell (469 bytes), which is why step 1 sees nothing. Its current bundle assets/index-DnaCfPUP.js (read 2026-12-10) has the hero heading 'Feburary 27-28, 2027' (sic) with 'Registration Coming Soon', 'Countdown to WiCHacks 2027' with new Date(\"2027-02-27T12:00:00-05:00\"), the FAQ 'The Hackathon will be in person only, at the RIT main campus', and a link to the 2027 information packet. Matches the record (2027-02-27 to 2027-02-28, RIT, Rochester)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Sacramento Summer Startup Party",
+      "city": "Sacramento"
+    },
+    "reason": "startupsac.com (200) is live, but its home page does not name the party, so step 1 finds no date there. The co-organiser's page for the 2026 edition, startupgrind.com/events/details/startup-grind-sacramento-presents-startup-summer-party-3/ (200, read 2026-12-10), gives JSON-LD startDate 2026-08-20T17:30-07:00 to 20:00, 'August 20, 2026', with StartupSac named as a partner, at The Urban Hive, 730 I Street. This matches last_date 2026-08-20 and the venue. No 2027 party is announced. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Silicon Slopes Summit",
+      "city": "Salt Lake City"
+    },
+    "reason": "siliconslopes.com/summit (200, read 2026-12-10) gives 'March 18-19, 2027' and embeds silicon-slopes-summit-redesign.replit.app (200, title 'SUMMIT 2027 | Silicon Slopes', JSON-LD startDate 2027-03-18, endDate 2027-03-19), which reads 'March 18-19, 2027 Salt Palace. Salt Lake City, Utah.' Matches the record. Step 1's read failure was transient."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Utah Tech Calendar Community Meetups",
+      "city": "Salt Lake City"
+    },
+    "reason": "utahtechcalendar.com (200, read 2026-12-10): 'Utah tech events. In-person startup, AI, developer and hard tech meetups and conferences across Salt Lake City, Lehi, Provo, Ogden and Silicon Slopes ... updated nightly', with 147 entries for December 2026 (e.g. Dec 10 Utah Tech, Data, AI Low Key Happy Hour at Fisher Brewing, Salt Lake City). A live rolling calendar with no single date; next_date stays empty."
+  }
+]

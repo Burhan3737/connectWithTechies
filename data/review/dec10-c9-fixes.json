@@ -1,0 +1,129 @@
+[
+  {
+    "action": "resolve",
+    "match": { "name": "New York Tech Week", "city": "New York" },
+    "reason": "tech-week.com returns a Vercel Security Checkpoint (429) to scripts, which is why the page could not be read. The organiser's own help centre, intercom.help/tech-week-by-a16z article 'What are the dates for Tech Week 2027?' (dated October 21, 2026), lists 'New York: June 7-13'. This matches the record's 2027-06-07..2027-06-13. Citywide, in person; nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "NY Tech Meetup", "city": "New York" },
+    "reason": "meetup.com/ny-tech shows 'Events 0' upcoming. The latest past event is 'New Tech Meetup, Mon, Nov 9 · 6:00 PM EST, Civic Hall, 124 E 14th St, New York', which matches last_date 2026-11-09 and the venue. Earlier ones were Oct 12, Jun 1 and May 11, 2026, all at Civic Hall. nytech.org (NY Tech Alliance, now Civic Hall's programming arm) is live and lists no dated next meetup. Nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Advertising Week New York", "city": "New York" },
+    "reason": "advertisingweek.com's 'Upcoming Advertising Week events' lists AWEurope '22-24 March, 2027' and AWLATAM '3-5 November, 2026'. Its nav still links 'AWNEWYORK 2026'. newyork.advertisingweek.com redirects to newyork2026.advertisingweek.com ('Advertising Week NY 2026', 'October 5-8, 2026'), which matches last_date 2026-10-05. No 2027 New York dates are published, and newyork2027.advertisingweek.com does not resolve. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Health in Climate AI Hackathon", "city": "New York" },
+    "reason": "healthinclimate.ai/hackathons is a React shell, hence the failed read. Its bundle /assets/index-CeIgEefT.js gives the NYC 2026 hackathon as 'September 19–20, 2026 · New York City' at Cornell Tech, now concluded ('Seventeen teams built sustainable health care solutions at Cornell Tech', with a 'View winners' link). This matches last_date 2026-09-19. The 'What's next' link points to 'Groundwork', a cohort programme, not a hackathon. No NYC 2027 hackathon is listed, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "AWS Summit New York City", "city": "New York" },
+    "reason": "aws.amazon.com/events/summits/new-york/ is a client-rendered page with no date in its HTML. The FAQ page (aws.amazon.com/events/summits/new-york/faqs/) still answers 'When and where is AWS Summit New York City?' with 'Javits Convention Center in New York City, 429 11th Ave, New York, NY 10001 on June 17, 2026'. This matches last_date 2026-06-17 and the venue. No 2027 date is published, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ETHGlobal New York", "city": "New York" },
+    "reason": "ethglobal.com serves a Cloudflare 'Just a moment' challenge (403) to curl, fetch-page and WebFetch alike, which is why it could not be read. ETHGlobal's own Luma calendar (luma.com/ethglobal) lists one upcoming event, 'ETHConf 2027, By ETHGlobal, New York' (Javits Center, June 14-15, 2027). That is the conference, already held separately as ETHConf (New York), not this hackathon. No 2027 New York hackathon is announced anywhere I could reach (web search agrees). The record holds no next date and stays recurring-tbd; last_date 2026-06-12 is consistent with press coverage of the June 12 2026 hackathon. Nothing to change. Expect this flag to recur while Cloudflare blocks scripts."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Global Game Jam - NYU Game Center", "city": "New York" },
+    "reason": "globalgamejam.org sits behind an intermittent Cloudflare challenge. One fetch-page read of globalgamejam.org/jam-sites/2027/2027-nyu-game-center during this pass returned 200 ('2027 NYU Game Center | Global Game Jam'), reading 'an IN PERSON jam site, held in the NYU Game Center - located on the 6th Floor of 370 Jay St, Brooklyn, NY 11201'. Later reads hit the challenge. The globalgamejam.org homepage gives 'GGJ 2027 Info, Jam Dates 25 - 31 January 2027'. The site's own weekend dates were not readable, so no next_date is set. The 2027 site exists, is in person and is at the recorded venue, so recurring-tbd holds. A curator can add the exact weekend once the site page is readable."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Urban Futures: Co-Creating Climate Resilience in NYC Hackathon", "city": "New York" },
+    "reason": "amnh.org serves a CAPTCHA (403) to curl and WebFetch, so the page was not read directly. Two web searches return the search index's copy of the same AMNH page, now titled 'Urban Futures: Climate Resilience Hackathon'. It reads that 2027 hackathon dates and the application link will be posted later, 'Dates: To be announced'; venue American Museum of Natural History; open to participants 18+. It gives the prior edition as January 15-17, 2026, matching last_date 2026-01-15, and a Columbia AI events listing gives the same dates. No 2027 date exists to set, so recurring-tbd holds. Note that the page's current title drops 'Co-Creating ... in NYC'; the name was left as recorded."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "MLconf", "city": "New York" },
+    "reason": "mlconf.com still reads 'Our next machine learning conference will be our New York City conference on Thursday, March 27, 2025', with 'Attend MLconf NYC 2025' in the nav and '© 2011-2024' in the footer. This matches last_date 2025-03-27. A web search found no MLconf 2026 or 2027 edition; the 'MLCon NYC' results are a different organiser's event (mlconference.ai, held separately as MLcon New York). The record already says it was last held March 2025 with no next date; nothing to change. Note: the site has not moved in 20 months, so a curator may want to mark this discontinued if it does not return."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "The Newark Summit", "city": "Newark" },
+    "reason": "thenewarksummit.com still carries the edition just held: 'Attending December 8th', 'Our Dec 2026 Venue Partner, Our Host @ 550 Broad Street, Newark', with press items from Dec 9 about the 'fourth annual Newark Summit' at 550 Broad. This matches the rolled-over last_date 2026-12-08 and the venue. No 2027 date is published, so recurring-tbd holds. (The 'February 27, 2027' on the page is an NJPAC comedy show in a news ticker.)"
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Defense Innovation Days", "city": "Newport" },
+    "reason": "senedia.org returns Cloudflare 'error code: 520' (origin error) to curl and fetch-page, which is why it could not be read. WebFetch read senedia.org/defense-innovation-days/: it still shows the 2025 convening (25-27 August 2025, Marriott Newport, RI) and links a 'Defense Innovation Days 2027 Notification Sign Up' page, with no 2027 dates or venue. The 2026 edition (record last_date 2026-08-31, Newport Marriott) is matched by Teledyne Marine's exhibitor listing (August 31 - September 2, 2026, Newport Marriott). The event continues and no 2027 date exists, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Techlahoma Community Meetups", "city": "Oklahoma City" },
+    "reason": "meetup.com/oklahoma-city-techlahoma (the umbrella group) has no upcoming events. Its latest are BSON Bash (Oct 23, 2026, Will Rogers Theater) and ThunderPlains (Oct 21, held separately), plus online AMAs. The network the record describes is alive: techlahoma.org/user-groups lists 'Active User Groups' including OKC Coffee and Code, OKC Web Devs, OKC LUGnuts, Oklahoma City Java User's Group, OKC Open Source Hardware, Oklahoma Game Developers, Pythonistas and SheCodesOKC. Their Meetup pages show in-person OKC meetings through Dec 2026 (e.g. 'Techmas', Sat Dec 5, Cap City Coffee; LUGnuts monthly meeting Fri Dec 11). The series stays recurring-tbd with no single date; nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Silicon Prairie Startup Week", "city": "Omaha" },
+    "reason": "openrange.org/suwk/ still shows 'NOVEMBER 16-21, 2026 Startup Week, A week-long celebration of startups and entrepreneurship happening across Nebraska', with the Nov 16 launch party, Nov 17 Techstars showcase, Nov 18 NMotion showcase and Nov 19 Women's Entrepreneurship Day. This matches last_date 2026-11-16. No 2027 dates are published, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "INTERFACE Omaha", "city": "Omaha" },
+    "reason": "The record's page f2fevents.com/event/neb26/ now reads 'Thank you to everyone who attended INTERFACE Omaha 2026 ... will return in 2027' (Nov 5, 2026, already in last_date 2026-11-05, unchanged). The organiser's 2027 page f2fevents.com/event/neb27/ (title 'INTERFACE Omaha | November 10th, 2027') reads 'Save the Date: Wednesday, November 10th, 2027' and 'November 10th, 2027 8:30am – 4:30pm CHI Health Center Omaha Junior Ballroom 455 N 10th Street Omaha, NE 68102'. November 10, 2027 is a Wednesday. F2F's 2027 events list in the site footer also has 'Omaha • November 10th'. It is a one-day event, so the end date equals the start. The venue moves from the South to the Junior Ballroom of the same centre.",
+    "set": { "next_date": "2027-11-10", "next_date_end": "2027-11-10", "status": "upcoming", "venue": "CHI Health Center Omaha, Junior Ballroom", "url": "https://f2fevents.com/event/neb27/", "source": "https://f2fevents.com/event/neb27/" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Midwest Entrepreneurship Conference", "city": "Omaha" },
+    "reason": "The UNO page still reads 'Midwest Entrepreneurship Conference 2026 ... April 17, 2026, Location: Venues at the Granary'. This matches last_date 2026-04-17 and the venue. mwecomaha.com blocks by IP geolocation (403), and a web search found no 2027 date, so recurring-tbd holds. Note: UNO's events listing for the 2024 edition gives the Granary's address as 5555 Granary Plaza, Ralston, NE 68127, a suburb bordering Omaha. City was left as Omaha because the organiser describes it as meeting 'in Omaha'."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "DrupalCon North America", "city": "Orlando" },
+    "reason": "events.drupal.org serves a JavaScript 'Client Challenge' to curl, hence the failed read. WebFetch read events.drupal.org/orlando2027 ('DrupalCon Orlando 2027'): '22 March 2027 - 25 March 2027', 'DrupalCon Orlando will take place at the Hyatt Regency Grand Cypress Resort', 'Orlando, FL, USA'. This matches the record's 2027-03-22..2027-03-25 and the venue (March 22 2027 is a Monday). Nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "HPE Nonstop Technology and Business Conference", "city": "Orlando" },
+    "reason": "nonstoptbc.com still shows 'Nonstop Technology & Business Conference 2026, Orlando, Florida, September 15–17, 2026, HPE Education Day Sept. 14, Venue The Rosen Plaza 9700 International Dr.' This matches last_date 2026-09-15 and the venue. No 2027 host city or dates are published, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "droidcon USA", "city": "Orlando" },
+    "reason": "usa.droidcon.com reads 'WHEN? 16-17 JULY, 2026 ... WHERE? OCCC, WEST CONCOURSE ORLANDO, FLORIDA' and 'Thank you all for being at droidCon USA 2026'. This matches last_date 2026-07-16 and the venue. No 2027 date is published, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "flutterCon USA", "city": "Orlando" },
+    "reason": "flutterconusa.dev serves a bot check ('Checking Your Request', 403) to curl, fetch-page and WebFetch, which is why it could not be read. The producer's sister page usa.droidcon.com (droidCon USA, produced by Mobile Seasons GmbH) reads 'Your ticket includes access to flutterCon, droidCon, techlead summit, unsolved unconference'. It gives 16-17 July 2026 at OCCC West Concourse, Orlando and 'Thank you all for being at droidCon USA 2026'. This matches the record's last_date 2026-07-16 and venue. Very Good Ventures' sponsor post gives the same 'July 16-17, Orlando'. A web search found no 2027 dates, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "uOttaHack", "city": "Ottawa" },
+    "reason": "2027.uottahack.ca is a React shell ('You need to enable JavaScript'), hence the failed read. Its meta description reads 'Apply by December 20, 2026 for uOttaHack 9, January 15–17, 2027 at the University of Ottawa'. Its bundle reads 'Premiering Jan 15th - Jan 17th, In Person @ The University Of Ottawa' and 'Location: Learning Crossroads (CRX), University of Ottawa'. This matches the record's 2027-01-15..2027-01-17 and the venue (Jan 15 2027 is a Friday). Nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "CyberSci National Finals", "city": "Ottawa" },
+    "reason": "cybersci.ca reads 'Our Next Event: Cyber*Sci National Finals: June 2027' with teams from the regions, '1 National Final in Ottawa', and recaps the 2026/27 regionals held November 21, 2026. Only the month is published, no days, so next_date stays empty and recurring-tbd holds. The June month and the Ottawa location match the record."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Ottawa Innovation Week", "city": "Ottawa" },
+    "reason": "investottawa.ca/innovation-week/ still reads 'Ottawa Innovation Week June 8-12, 2026 ... a city-wide platform showcasing the people, ideas, and sectors shaping our innovation economy' and 'Join us June 8-12, 2026'. This matches last_date 2026-06-08. No 2027 dates are published, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Digital Summit Philadelphia", "city": "Philadelphia" },
+    "reason": "digitalsummit.com/philadelphia (title 'Digital Summit Philadelphia | September 23-25, 2026'; JSON-LD 2026-09-23..09-24) reads 'PHILADELPHIA, IT'S A WRAP ... PHILADELPHIA, PA | SEPT. 23-24, 2026 THE BELLEVUE HOTEL' and 'SEE YOU NEXT YEAR'. This matches last_date 2026-09-23. The digitalsummit.com homepage's 2027 locations are Tampa, Chicago, Seattle, Denver and Minneapolis, with no Philadelphia date, so recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Philly Tech Week", "city": "Philadelphia" },
+    "reason": "phillytechweek.com now reads 'may 3-8, 2027, 1 city, 6 days, 90+ events', with 'VIEW 2026 recap'. May 3 2027 is a Monday and May 8 a Saturday: six days, as the page says. The elapsed 2026 edition is already in last_date (2026-05-04) and is kept. The site is the organiser's own; the week is in person across Philadelphia.",
+    "set": { "next_date": "2027-05-03", "next_date_end": "2027-05-08", "status": "upcoming" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Global Game Jawn", "city": "Philadelphia" },
+    "reason": "globalgamejam.org jam-site pages are behind a Cloudflare challenge, hence the failed read. The organiser's own Meetup event (meetup.com/phillygamemechanics/events/312792798, 'Global Game Jawn 2026, Hosted by Philly Game Mechanics') reads 'Friday, Jan 30, 7:00 PM to Sunday, Feb 1, 5:00 PM EST, Indy Hall 709 N 2nd St 3rd Floor, Philadelphia'. This matches last_date 2026-01-30 and the venue. The group's Meetup shows no upcoming events (its latest was a Dec 3, 2026 playtest night at Indy Hall), and no 2027 jawn site was found. GGJ 2027's jam week is 25-31 January 2027 per globalgamejam.org. recurring-tbd holds."
+  }
+]

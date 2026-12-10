@@ -1,0 +1,209 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Business Value Builder Summit",
+      "city": "Huntington"
+    },
+    "reason": "marshall.edu news release (Jul 29 2026, still 200): the iCenter 'will host its inaugural Business Value Builder Summit from noon to 6 p.m. Thursday, Sept. 17, at the Dutch Miller Deck at Joan C. Edwards Stadium', matching last_date 2026-09-17 and venue; in person. The page change is the dated 'latest news' sidebar (Dec 9, Dec 2 2026 ...). The old summit page marshall.edu/icenter/business-value-builder-summit/ now redirects to the iCenter home page, which does not mention the summit. A web search for a 2027 edition found only the 2026 one. No next edition announced; record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "iTECH Summit Idaho Falls",
+      "city": "Idaho Falls"
+    },
+    "reason": "idahotechcouncil.org recap (200): 'on March 17-18, 2026 ... iTECH Summit 2026, Idaho Falls, a sold-out event' at the Mountain America Center, matching last_date 2026-03-17 and venue. The only change step 1 saw is a script-rendered current date ('Dec 10, 2026'). The council's Idaho Falls summit pages (itech-summit-idaho-falls and itech-summit---idaho-fallsdd9b29cf) return 404, and a web search for a 2027 Idaho Falls edition found none (only the 2026 Twin Falls and Coeur d'Alene editions). No next date published; record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Rally Innovation Conference",
+      "city": "Indianapolis"
+    },
+    "reason": "rallyinnovation.com (organiser, 200): title 'RALLY 2026 Dates Coming Soon', and the footer now reads '2027 Date Coming Soon | Indianapolis, IN'. Its impact numbers cover '2023, 2024 & 2025 Data' only, and neither the site nor Elevate Ventures' events page shows a 2026 edition (the Elevate 'RALLY returns September 24-25' post is its rally-2025-tickets page). So the most recent edition is still Sept 24-25, 2025 at the Indiana Convention Center (techpoint.org listing), matching last_date 2025-09-24, and no 2027 date is published. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Vintage Computer Festival Southwest",
+      "city": "Irving"
+    },
+    "reason": "vcfsw.org serves a bot-check page ('Checking Your Request', 403) to curl, which is why step 1 cannot read it. Read through WebFetch: festival dates 'June 25-27, 2027' at 'The Westin Dallas Fort Worth Airport', 4545 W John Carpenter Fwy, Irving, TX 75063; tickets and tables sold 'on-site at the show' (in person). Matches next_date 2027-06-25, next_date_end 2027-06-27, city and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TechCon 365 Dallas",
+      "city": "Irving"
+    },
+    "reason": "techcon365.com/Dallas/ now serves curl a 200 (step 1 got a Cloudflare 'Just a moment...' page): 'Microsoft 365, AI & Power Platform Conference November 2-6, 2026 | Dallas, TX' with a schedule Monday Nov 2 to Friday Nov 6, 2026, i.e. the edition that ran, matching last_date 2026-11-02 (venue Irving Convention Center per the record's /Dallas/venue/ source). No 2027 Dallas date on the page, and a web search found none. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BigRed//Hacks",
+      "city": "Ithaca"
+    },
+    "reason": "bigredhacks.com is a React shell (title 'BigRed//Hacks 2026', empty root), which is why step 1 cannot read it. Its bundle is unchanged (assets/index-RPG31Ylk.js) and still carries the 2026 edition; no 2027 date anywhere in it. Matches the record: last_date 2026-10-02 (Oct 2-4 2026, Cornell, Ithaca), recurring-tbd until the next edition is announced."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CONNECT: Networking for Entrepreneurs",
+      "city": "Jackson"
+    },
+    "reason": "The flagged JSON-LD event on 2027-01-21 on innovate.ms/events/ is a different event: 'Ignite Leadership Conference January 21, 2027 @ 8:00 am - 12:30 pm' (Community Development Foundation); the other listing is the '3rd Coast Venture Summit March 9-10, 2027'. Neither is CONNECT. innovate.ms/connect/ (organiser) still lists the 2026 dates ending 'December 3, 2026' at Fertile Ground, 800 Manship Street, Jackson, matching last_date 2026-12-03; no 2027 CONNECT dates yet. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Southern Spark Conference",
+      "city": "Jackson"
+    },
+    "reason": "mississippiai.org (MS AI Collaborative, organiser, 200) still carries the 'Register for Southern Spark 2026!' banner and no 2027 date; its /registration26 page is now 404 and the Southern Spark menu item redirects to the sponsorship page. The learning-hub events page (learn.mississippiai.org/?page=events) only links a 'Southern Spark recap'. innovate.ms/event/southern-spark-2026/ JSON-LD startDate 2026-06-11, endDate 2026-06-12 at the Jackson State University Student Center, 1328 John R. Lynch St, matching last_date and venue. No next edition announced; record holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Jersey City Entrepreneurs: The Venture Garden",
+      "city": "Jersey City"
+    },
+    "reason": "meetup.com/jersey-city-entrepreneurs/events/ (organiser's group; Apollo event data): 'The Venture Garden, Jersey City (Entrepreneurs Welcome!)' sessions on Dec 12, 19, 26 2026 and Jan 2, 9, 16 2027 are all status CANCELLED; the next ACTIVE session is Sat 2027-01-23 11:00 ET, PHYSICAL, at Ko Cafe, 722 Grand Street, then weekly through Apr 10 2027. The last one held was Dec 5 2026 (status PAST), matching last_date. Every Venture Garden session is at Ko Cafe; the other cafes in the venue field host the group's separate 'Co-Working Session' events, so the venue is narrowed to the named event's.",
+    "set": {
+      "next_date": "2027-01-23",
+      "next_date_end": "2027-01-23",
+      "status": "upcoming",
+      "venue": "Ko Cafe, 722 Grand Street"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Aerium Spring Innovation Summit",
+      "city": "Johnstown"
+    },
+    "reason": "The record's url aerium.org/summit/ is the overview of all Aerium summits (menu: '2027 innovation summit (SPRING)', '2026 Education Summit (Fall)' ...) and carries no edition date, which is why step 1 cannot find the stored date. The edition page aerium.org/innovation27/ (organiser, 200), already the record's source, reads 'Aerium 2027 spring innovation summit ... June 2-4, 2027 | Johnstown, PA': Wednesday June 2 at the Johnstown Airport, Thursday June 3 downtown Johnstown, three-day event. Dates, city and venue all match; pointing url at the edition page so step 1 can check the date.",
+    "set": {
+      "url": "https://aerium.org/innovation27/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesKC",
+      "city": "Kansas City"
+    },
+    "reason": "bsideskc.org drops the TLS connection from curl here, which is why step 1 cannot read it. Read through WebFetch: 'Coming Soon - April 24, 2027' and 'BSidesKC | April 24, 2027 | 7250 State Ave, Kansas City KS, 66112' (Kansas City Kansas Community College's address). Matches next_date/next_date_end 2027-04-24, city, region and venue; a physical street address."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SecKC",
+      "city": "Kansas City"
+    },
+    "reason": "seckc.org (organiser, Squarespace) events collection /upcoming-events?format=json: 'upcoming' is empty; the most recent is 'SecKC - December 2026' on 2026-12-08 at 701 North Montgall Avenue (Knuckleheads), preceded by November 10 and October 13 2026 at the same address. The home page 'Next Meeting' block is empty. Matches last_date 2026-12-08 and venue; the January meeting is not posted yet, so the record stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pipeline Innovators Pitch Showcase",
+      "city": "Kansas City"
+    },
+    "reason": "pipelineentrepreneurs.com serves a bot-check page ('Checking Your Request', 403) to curl, which is why step 1 cannot read it. Read through WebFetch: pitch-showcase-2026 gives 'JUNE 5' at 'Union Station | The Planetarium, 30 W Pershing Road | Kansas City, Missouri 64108' (Innovators Pitch Showcase, Fellows and Pathfinders), matching last_date 2026-06-05 and venue. The home page lists no 2027 showcase. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DataHacks",
+      "city": "La Jolla"
+    },
+    "reason": "datahacks.ds3ucsd.com (DS3, organiser) now serves 200; its HTML head: title/og:title 'DataHacks 2027 | January 16–17, 2027 · UC San Diego', description 'UC San Diego's student-run data science hackathon, January 16–17, 2027. Applications are open.' MLH 2027 season agrees (DataHacks, JAN 16 - 17, La Jolla, California, In Person). Matches next_date 2027-01-16, next_date_end 2027-01-17 and city; dates from the organiser's page."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Denver Federal Center Cyber Summit",
+      "city": "Lakewood"
+    },
+    "reason": "secretsauceevent.com serves a bot-check page (403) to curl, which is why step 1 cannot read it. Read through WebFetch: ISSA Northern Colorado Chapter 'invites you to join them for the 4th Annual Denver Federal Center Cyber & IT Summit. The event will take place once again at GSA Building 41 in the Remington Arms Conference Room. The date is TBA for September 2027', and 'Over 200 attendees participated in 2026'. Same text as when the event was added: no exact date, so the record (last_date 2026-08-20, recurring-tbd, month August-September) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DEF CON",
+      "city": "Las Vegas"
+    },
+    "reason": "defcon.org resets connections from this machine, which is why step 1 cannot read it. Search results restricted to defcon.org and forum.defcon.org: the home page lists 'DEF CON 35 Aug. 5-8, 2027' at LVCC West Hall, and the forum event page 'DEF CON 35 Las Vegas' (forum.defcon.org/node/253966) gives August 5 to August 8, 2027; DEF CON 34 was at the Las Vegas Convention Center August 6-9, 2026. Matches next_date 2027-08-05, next_date_end 2027-08-08, last_date 2026-08-06 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "VMware Explore",
+      "city": "Las Vegas"
+    },
+    "reason": "vmware.com/explore is a JS shell (200, title only), which is why step 1 cannot read it. The organiser's blog blogs.vmware.com/explore/save-the-date-2027/ (200, revised Oct 20 2026): 'VMware Explore Las Vegas, Nevada | Resorts World May 10 – 13, 2027 ... moving to the new spring dates of May 10 – 13, 2027, hosted at the premier Resorts World Las Vegas'; registration live Jan 12 2027. Matches next_date 2027-05-10, next_date_end 2027-05-13, city and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ServiceNow Knowledge",
+      "city": "Las Vegas"
+    },
+    "reason": "servicenow.com resets connections from here, which is why step 1 cannot read it. Search results restricted to servicenow.com quote its events page 'May 4-6, 2027 | Las Vegas' and the Knowledge page (20th anniversary, registration opening soon); the Knowledge 2027 call for speakers closed Oct 30 2026. Matches next_date 2027-05-04, next_date_end 2027-05-06 and city."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Alley Vegas",
+      "city": "Las Vegas"
+    },
+    "reason": "techalley.org serves a bot-check page (403) to curl, which is why step 1 cannot read it. The organiser's Meetup group meetup.com/tech-alley/events/ (Apollo event data): 'Tech Alley Vegas December 2026 Event', 2026-12-19 10:00-16:00 PST, status ACTIVE, PHYSICAL, at Third Street, 814 S 3rd St, Las Vegas; next 'Tech Alley Vegas January 2027 Event' Jan 16 2027 same venue; November's ran Nov 21 (PAST). Matches next_date 2026-12-19, last_date 2026-11-21 and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Gartner Identity & Access Management Summit",
+      "city": "Las Vegas"
+    },
+    "reason": "gartner.com serves a Cloudflare challenge (403) to curl and WebFetch, which is why step 1 cannot read it. The held edition has now run: Gartner's own session pages for this summit (indexed, gartner.com/en/conferences/na/identity-access-management-us/sessions/...) list 'Gartner Opening Keynote: Identity Unleashed, Monday, December 07, 2026 / 09:30 AM PST' and keynotes on Dec 8 and Dec 9, 2026; its venue page names Caesars Forum. Rolling that edition into last_date. Searches for a 2027 North America edition found only the London summit (March 8-9, 2027, a different event), so no next date is set.",
+    "set": {
+      "last_date": "2026-12-07",
+      "next_date": "",
+      "next_date_end": "",
+      "status": "recurring-tbd"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackKU",
+      "city": "Lawrence"
+    },
+    "reason": "hackku.org serves a Vercel Security Checkpoint (429) to scripts, which is why step 1 cannot read it. The organiser's site repo github.com/the-hackku/hackku27_website, constants.ts (latest commit d51fbd5 'fixed dates', 2026-11-22, unchanged since): hackathonName 'HackKU 2027', dates 'April 2nd - 4th, 2027', location 'The University of Kansas School of Engineering', startDate 2027-04-02T22:00Z, endDate 2027-04-04T20:00Z. Matches next_date 2027-04-02, next_date_end 2027-04-04 and city."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "5 Across Pitch Competition",
+      "city": "Lexington"
+    },
+    "reason": "awesomeinc.org/events/5across/ (Awesome Inc, organiser, 200): 'Join us at the next 5 Across — No upcoming events'; its editions list runs to 'Dec 2026' (2026: Feb, Apr, Jun, Sep, Oct, Dec), matching last_date 2026-12-02. No 2027 date published yet; record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Kentucky Digital Government Summit",
+      "city": "Lexington"
+    },
+    "reason": "The record's url redirects to the events.govtech.com index (e.Republic, organiser). Its event data still lists 'Kentucky Digital Government Summit 2027' with event_status 'Planned', date_pending 1, no detail page (url_name 'Kentucky-Digital-Government-Summit-tempURL') and a placeholder Apr 30 2027: not a published date. The 2026 edition (2026-06-10, Marriott Griffin Gate) matches last_date. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Lincoln AI",
+      "city": "Lincoln"
+    },
+    "reason": "lincolnai.org (the group's meet.space page) now serves 200: 'Lincoln AI ... Lincoln, Nebraska, US · 27 members', 'Events 1': '10 Nov · Tue November Show & Tell 6:00 PM · Don't Panic Labs, 28 going'. No later meeting posted. Matches last_date 2026-11-10 and venue; record (recurring-tbd) holds."
+  }
+]

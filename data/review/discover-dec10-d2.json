@@ -1,0 +1,111 @@
+{
+  "pass": "dec10-d2",
+  "date": "2026-12-10",
+  "returning": [],
+  "reported": [],
+  "cities": [
+    {
+      "city": "Pullman",
+      "region": "Washington",
+      "queries": [
+        "Pullman Washington WSU game jam OR CTF OR tech conference 2027",
+        "WSU \"Business Technology Symposium\" 2026 Pullman",
+        "Washington State University Pullman \"business plan competition\" OR \"pitch competition\" OR \"demo day\" 2027",
+        "WSU Pullman cybersecurity club CTF competition OR \"game jam\" WSU game development club",
+        "Palouse tech meetup Pullman Moscow developers OR \"game jam\" OR \"startup\" Palouse 2026",
+        "itch.io jam WSU Pullman \"game jam\" 2026 OR \"Global Game Jam\" Pullman",
+        "Pullman WA \"capture the flag\" OR CTF 2026 WSU CySER competition open public",
+        "Pullman Washington technology conference OR summit 2027 Schweitzer Engineering OR WSU \"Spark\"",
+        "\"AWS User Group Palouse\" meetup Pullman"
+      ],
+      "found": [
+        { "name": "Crimson Game Jam", "url": "https://itch.io/jam/crimson-game-jam-2026", "verdict": "added", "reason": "game-jam. WSU Game Development Club's annual 48-hour jam in the Spark building, open to anyone; 2026 edition Nov 13-15 (itch.io page), no 2027 jam posted yet, added recurring-tbd with last_date 2026-11-13." },
+        { "name": "WSU Global Summit", "url": "https://globalsummit.wsu.edu/", "verdict": "rejected", "reason": "Apr 20-21 2027, but it is WSU's internal systemwide strategy summit on the future of education ('turning ideas into action for WSU's future', questions to profed@wsu.edu), not a public tech event." },
+        { "name": "WSU Business Plan Competition", "url": "https://entrepreneurship.wsu.edu/wsu-business-plan-competition", "verdict": "rejected", "reason": "Business plan contest, not specifically tech; the collegiate league is limited to enrolled WSU students (college guidelines), with a small regional open league." },
+        { "name": "WSU Business Technology Symposium", "url": "https://business.wsu.edu/business-technology-symposium/", "verdict": "unresolved", "reason": "Annual free two-hour MIS career panel (last shown: October 10, 2025, CUB Auditorium, also on Zoom). The page has not been updated for 2026 and no 2026 edition was found, so whether it still runs is unknown." },
+        { "name": "WSU Cyber Security Group / CyberCougs", "url": "https://csg.eecs.wsu.edu/", "verdict": "rejected", "reason": "Student club that holds member meetings and sends teams to outside CTFs/CCDC; it does not host a public CTF. CySER's 2026 VICEROY competitions were national, not open Pullman events." },
+        { "name": "AWS User Group Palouse Area", "url": "https://www.meetup.com/aws-user-group-palouse-area/", "verdict": "rejected", "reason": "Meetup group (67 members, Pullman) calls itself 'a new group' and lists no upcoming events, so there is nothing to follow yet." },
+        { "name": "GDG on Campus WSU (DevFest Startup Surge)", "url": "https://gdg.community.dev/", "verdict": "rejected", "reason": "The chapter page now returns 404 (renamed 'xx-gdg-on-campus-washington-state-university...'), so the chapter looks closed; the DevFest listing had no date." }
+      ]
+    },
+    {
+      "city": "Redwood City",
+      "region": "California",
+      "queries": [
+        "Redwood City hackathon 2027",
+        "Redwood City California tech summit OR \"demo day\" OR \"meetup\" 2027 developers AI monthly Redwood City",
+        "events.json and organisers.json checked for Redwood City script-collected events (Party, Tribe Events, GLO, Mavka Capital)"
+      ],
+      "found": [
+        { "name": "Party Build Nights / Multiplayer Hackathon by Party (Peninsula)", "url": "https://luma.com/partybuild", "verdict": "added", "reason": "meetup-series. Weekly in-person AI build nights at 810 Hamilton St, Redwood City (also SF, NYC, Toronto); its Luma calendar is listed in sources-dec10-d2.json rather than one-off adds. Its events already reach us through the San Francisco Luma area search, but the calendar was not followed." },
+        { "name": "LLMday Redwood City 2026 Q4", "url": "https://luma.com/llmday-2026-redwood-city-q4", "verdict": "rejected", "reason": "The URL now redirects to 'LLMday San Francisco 2026 Q4' at Harness HQ, 55 Stockton St, San Francisco (Oct 1 2026). The event moved to SF; it is not a Redwood City event." },
+        { "name": "Tribe Events (South Bay Renaissance)", "url": "https://luma.com/tribe-fo31", "verdict": "rejected", "reason": "Peninsula community calendar ('dinners, hikes, meetups, and more', tribechat.com). Some events are founder/tech talks in Redwood City, but the calendar is mixed social, so it is not proposed as tech; its tech events already arrive via the SF Luma area search." },
+        { "name": "Bay Area Generative AI Builders Meetup (New Port AI)", "url": "https://luma.com/5sdoeg1y", "verdict": "rejected", "reason": "Last events Jul-Aug 2025, on personal Luma calendars; no sign of a running series." }
+      ]
+    },
+    {
+      "city": "Roanoke",
+      "region": "Virginia",
+      "queries": [
+        "Roanoke Virginia hackathon 2026 OR 2027",
+        "Roanoke VA tech meetup monthly developers OR \"game jam\" OR \"startup week\" OR \"1 Million Cups\"",
+        "Roanoke-Blacksburg Technology Council 2027 events Roanoke summit OR TechNite",
+        "RAMP Roanoke demo day 2027 Regional Accelerator Mentoring Program",
+        "Roanoke College OR \"Virginia Western\" OR Hollins hackathon OR \"game jam\" OR CTF 2026"
+      ],
+      "found": [
+        { "name": "Emerging Technology Conference", "url": "https://www.rbtc.tech/events/emerging-technology-conference/", "verdict": "added", "reason": "conference. RBTC's annual conference, Nov 19-20 2026 at Hotel Roanoke; no 2027 date yet, added recurring-tbd." },
+        { "name": "TechNite", "url": "https://www.rbtc.tech/events/technite/", "verdict": "added", "reason": "awards. RBTC's 26th annual tech awards gala, May 7 2026 at Hotel Roanoke; no 2027 date yet, added recurring-tbd." },
+        { "name": "Roanoke Blacksburg Technology Council calendar", "url": "https://www.rbtc.tech/calendar/?ical=1", "verdict": "added", "reason": "meetup-series. Public .ics feed carrying Tech & Toast, Tech on Tap, AI Decoded, IT Security Forum, Tech the Halls (Dec 15 2026, RoVa Labs, Roanoke); listed in sources-dec10-d2.json." },
+        { "name": "Roanoke Valley .NET User Group (RVNUG)", "url": "https://www.meetup.com/roanoke-valley-net-user-group/", "verdict": "added", "reason": "meetup-series. 893-member developer group with monthly meetings and in-person Code & Coffee (next Jan 16 2027); listed in sources-dec10-d2.json." },
+        { "name": "Build & Brew", "url": "https://www.downtownroanoke.org/do/build-and-brew--tech-startups-and-ai-networking", "verdict": "unresolved", "reason": "Downtown Roanoke lists a fortnightly Thursday 6 PM developer/AI meetup at Big Lick Brewing, but the Meetup group it links to (meetup.com/build-brew) now returns 'Group not found', so its current status and calendar could not be confirmed." },
+        { "name": "RAMP Demo Day", "url": "https://cardinalnews.org/2026/04/08/tech-briefs-new-ramp-cohort-members-introduce-themselves/", "verdict": "rejected", "reason": "Demo days rotate around the region (Dec 2025 German Club Manor, Blacksburg; Jun 2026 Highlander Hotel, Radford), not Roanoke. The fall one is already held as the hand-checked 'Demo Day & Tech the Halls' (Blacksburg)." },
+        { "name": "VWCC CTF (Virginia Western CS Club)", "url": "https://www.virginiawestern.edu/wp-content/uploads/2026/01/2026-SpringActivities-PRINT.pdf", "verdict": "rejected", "reason": "Internal club CTF; access is by joining the Virginia Western CS Club, and no public dates were found." }
+      ]
+    },
+    {
+      "city": "Rochester",
+      "region": "Michigan",
+      "queries": [
+        "GrizzHacks Oakland University hackathon 2027",
+        "\"GrizzHacks\" 2026 OR 2027 MLH date",
+        "\"GrizzHacks 8\" OR \"GrizzHacks VIII\" Oakland University",
+        "Oakland University Rochester Michigan CTF OR \"game jam\" OR \"demo day\" OR \"startup week\" 2027",
+        "Rochester Hills Michigan tech meetup OR \"startup\" OR summit OR \"demo day\" 2027 Oakland University",
+        "\"Oakland University\" Rochester cybersecurity OR AI summit OR symposium 2026 open to public technology",
+        "Rochester Michigan OR \"Rochester Hills\" \"game jam\" OR CTF OR \"pitch competition\" OR \"startup week\" 2026",
+        "NDIA Michigan \"Cyber-Physical Systems Security Summit\" CPS3 2026 OR 2027",
+        "\"IEEE SEM\" \"AI Summit\" 2026 Rochester Oakland University"
+      ],
+      "found": [
+        { "name": "GrizzHacks", "url": "https://www.grizzhacks.org/", "verdict": "added", "reason": "hackathon. OU's student-run 24-hour hackathon, open to all students; GrizzHacks 8 Mar 28-29 2026 (Devpost), grizzhacks.org announces 'GrizzHacks 9 Coming Soon' with no date, added recurring-tbd." },
+        { "name": "Cyber-Physical Systems Security Summit (CPS3)", "url": "https://ndia-mich.org/event/cyber/", "verdict": "added", "reason": "summit. NDIA Michigan's 12th annual CPS3, May 11-12 2027 at Oakland Center, Oakland University (organiser page); 2026 edition June 16-17." },
+        { "name": "IEEE SEM AI Summit", "url": "https://r4.ieee.org/event/ieee-sem-spring-conference-2026", "verdict": "unresolved", "reason": "IEEE Southeastern Michigan section's half-day spring conference was held Mar 13 2026 at 115 Library Dr (OU Engineering Center). Nothing shows it returns to OU or as an AI Summit in 2027; the section conference changes theme and venue." },
+        { "name": "GrizzHacks Hacktoberfest Halloween Mini-Hackathon", "url": "https://www.grizzhacks.org/", "verdict": "rejected", "reason": "One-afternoon mini event (Oct 30, 1-7 PM) shown on the GrizzHacks page, already past; it is covered by the GrizzHacks record." }
+      ]
+    },
+    {
+      "city": "Rockville",
+      "region": "Maryland",
+      "queries": [
+        "Rockville Maryland hackathon 2027",
+        "Rockville MD tech conference 2027 OR \"meetup\" developers Rockville monthly",
+        "\"Data Center Investment Conference\" National 2027 Bethesda North Marriott Rockville",
+        "Montgomery College RaptorHacks 2026 OR 2027 hackathon Rockville",
+        "Montgomery County Maryland \"startup week\" OR \"tech week\" OR \"demo day\" Rockville 2026",
+        "Rockville Maryland \"game jam\" OR \"capture the flag\" OR CTF 2026 2027 Universities at Shady Grove",
+        "\"Global Game Jam\" 2027 \"Shady Grove\" OR \"University of Baltimore\""
+      ],
+      "found": [
+        { "name": "Global Game Jam at Shady Grove", "url": "https://www.ubalt.edu/about/newsroom/ubaltnews-global-game-jam-set-for-jan.cfm", "verdict": "added", "reason": "game-jam. University of Baltimore's free, open GGJ site at the Universities at Shady Grove, Jan 26-Feb 1 2026, with in-person events and a 24-hour campus weekend; no 2027 site announced yet, added recurring-tbd." },
+        { "name": "SANS Rockville", "url": "https://www.sans.org/cyber-security-training-events/rockville-2027", "verdict": "added", "reason": "bootcamp. Feb 22-27 2027 at the Hilton Washington DC/Rockville, 1750 Rockville Pike, in person and online (sans.org). No earlier Rockville edition found, so cadence one-off." },
+        { "name": "Montgomery County Linux Users Group", "url": "https://www.meetup.com/montgomery-county-linux-users-group/", "verdict": "added", "reason": "meetup-series. Monthly Saturday Linux meetups moving between county libraries (Dec 5 2026 at Aspen Hill Library, Rockville); listed in sources-dec10-d2.json." },
+        { "name": "MoCo Code & Coffee", "url": "https://www.meetup.com/mocode-coffee/", "verdict": "exists", "reason": "Already a followed organiser (meetup:mocode-coffee in organisers.json); its sessions now meet at Bethesda Green, Bethesda, not Rockville." },
+        { "name": "DICE: National (Data Center Investment Conference and Expo)", "url": "https://www.bisnow.com/events/national/data-center/national-data-center-investment-conference-and-expo-10313", "verdict": "rejected", "reason": "Bisnow's May 4-6 2027 event at Bethesda North Marriott (5701 Marinelli Rd, Rockville) is a commercial real estate and capital markets dealmaking conference ($1,250), not a tech event." },
+        { "name": "RaptorHacks", "url": "https://advocate.montgomerycollege.edu/_documents/academics/stem-and-health-sciences/science-engineering-technology/raptor-hacks.pdf", "verdict": "rejected", "reason": "Montgomery College hackathon (Apr 26 2025 at ignITe Hub, Rockville); the 2026 listing says it is for 'Montgomery College students from all 4 campuses', so it is closed to anyone not enrolled at MC." },
+        { "name": "Prompt to Prototype: A Generative AI Hackathon Experience", "url": "https://sites.google.com/view/prompt-to-prototype/home", "verdict": "rejected", "reason": "Single June 25-26 2026 event at Universities at Shady Grove; past, with no sign it recurs." },
+        { "name": "Federal IT Efficiency Summit", "url": "https://govciomedia.com/federal-it-efficiency-summit-2027/", "verdict": "rejected", "reason": "May 6 2027, but at the Bethesda Marriott, 5151 Pooks Hill Rd, Bethesda, not Rockville. Outside this city row." }
+      ]
+    }
+  ]
+}

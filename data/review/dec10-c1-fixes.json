@@ -1,0 +1,102 @@
+[
+  { "action": "update",
+    "match": { "name": "Blastoff Rails", "city": "Albuquerque" },
+    "reason": "blastoffrails.com (curl 200) shows 'June 10 - 11, 2027' and its meta description reads 'Blastoff Rails returns June 10-11, 2027 in Albuquerque, New Mexico'; dates match the record. The organiser's ticket page linked from it, ti.to/blastoff-rails/2027, reads '9am, June 10th-5pm, June 11th, 2027 Albuquerque, New Mexico, USA ... Venue Albuquerque Museum, 2000 Mountain Rd NW, Albuquerque, NM 87104', so the empty venue is filled in. In person. Only the venue changes.",
+    "set": { "venue": "Albuquerque Museum, 2000 Mountain Rd NW" } },
+
+  { "action": "resolve",
+    "match": { "name": "Security BSides Albuquerque", "city": "Albuquerque" },
+    "reason": "bsidesabq.org shows a bot check to curl and fetch-page, but WebFetch read it: 'Security BSides Albuquerque 2027 ... Date & venue to be announced ... Being locked in now. Announced here first.' No 2027 date has been published, so recurring-tbd is right. The 2026 edition, Sep 25-26 2026 at the UNM Continuing Education Conference Center in Albuquerque, matches last_date 2026-09-25 (Sessionize CFP and Eventbrite listings, both in person). Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "New Mexico Tech Summit", "city": "Albuquerque" },
+    "reason": "nmtechcouncil.org/tech-summit shows a bot check to curl, but WebFetch read it: 'Tech Summit 2026 Agenda' and 'Sandia Resort & Casino · September 24, 2026', 1 day, 8:00 AM - 6:00 PM. No 2027 edition is mentioned. That matches last_date 2026-09-24, the venue and status recurring-tbd. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "The AI Pivot Conference", "city": "Anaheim" },
+    "reason": "theaipivot.ai (redirects to home.aspx, 200) reads 'Check back for more information on the next AI Pivot Conference', so no next date has been published and recurring-tbd is right. The organiser's 2026 venue page (esj.com/ecg/theaipivot/events/anaheim-2026/information/venue.aspx, 1105 Media) reads 'September 25, 2026 Anaheim, CA ... takes place at the JW Marriott Anaheim Resort, 1775 S Clementine St', which matches last_date 2026-09-25 and the venue. In person. Nothing to change." },
+
+  { "action": "update",
+    "match": { "name": "INTERFACE Anchorage", "city": "Anchorage" },
+    "reason": "f2fevents.com/event/anc26/ now reads 'Thank you to everyone who attended INTERFACE Anchorage 2026 ... will return in 2027'. The organiser's 2027 page, f2fevents.com/event/anc27/ (title 'INTERFACE Anchorage | April 21st, 2027'), reads 'Save the Date: Wednesday, April 21st, 2027 ... April 21st, 2027 8:30am - 4:30pm Dena'ina Convention Center Tikahtnu Ballroom 600 W 7th Avenue Anchorage, AK 99501'. The f2fevents.com/events/ list also shows 'Anchorage • April 21st' under 2027 Events. One-day, in person. last_date 2026-04-22 is kept.",
+    "set": { "next_date": "2027-04-21", "next_date_end": "2027-04-21", "status": "upcoming",
+             "venue": "Dena'ina Convention Center, Tikahtnu Ballroom",
+             "url": "https://f2fevents.com/event/anc27/", "source": "https://f2fevents.com/event/anc27/" } },
+
+  { "action": "resolve",
+    "match": { "name": "GDG Ann Arbor", "city": "Ann Arbor" },
+    "reason": "gdg.community.dev/gdg-ann-arbor/ (200, Spanish-locale dates) lists under Upcoming events '14 dic 2026 Free registration Antigravity Live + Show and Tell ... at the Ann Arbor Downtown Library ... Starts at 6 PM in the Community Room', in person, matching next_date 2026-12-14. Under Past events: '3 dic 2026 ... Use Agent Swarms for your most Ambitious projects: Replit Missions', matching last_date 2026-12-03. Step 1 missed the date because it is written in the 'dic' locale format. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "HackUTA", "city": "Arlington" },
+    "reason": "hackuta.com (redirects to www.hackuta.com, 200, title 'HackUTA 2026') reads 'November 14-15, 2026 · UT Arlington, Arlington, Texas. A 24-hour hackathon for college students 18+'. The 2026 edition has passed and no 2027 date is published, so last_date 2026-11-14 and recurring-tbd are right. In person, open to college students generally. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "Global Game Jam - Georgia State University CMII", "city": "Atlanta" },
+    "reason": "globalgamejam.org/jam-sites/2027/ggj27-cmii-georgia-state-university-2027 read with fetch-page (200): 'Event Start Time Friday, January 29, 2027 - 17:00 Event End Time Sunday, January 31, 2027 - 17:00'. Building 'Creative Media Industries Institute (CMII)', Address '25 Park Place NE Atlanta, GA 30303', Jam Site Type Hybrid with an in-person lab. Matches the record's 2027-01-29 to 2027-01-31 and venue. The earlier 'could not be read' was a temporary Cloudflare block. Nothing to change." },
+
+  { "action": "update",
+    "match": { "name": "Salesforce World Tour Essentials Atlanta", "city": "Atlanta" },
+    "reason": "salesforce.com/events/world-tour/atlanta/ (200, page modified_date 2026-12-09) now reads 'Thanks for joining us at World Tour Essentials Atlanta. Continue the momentum with expert-led sessions ... available on demand ... on Salesforce+'. The event ran on its confirmed date: the Dec 3 add quoted 'Wednesday, December 9, 2026 | 1:30-5:00 p.m. ET | Atlanta Marriott Marquis' from this page. It is one-off, so the elapsed date moves to last_date and the status becomes past. No further Atlanta stop is announced.",
+    "set": { "next_date": "", "next_date_end": "", "last_date": "2026-12-09", "status": "past" } },
+
+  { "action": "resolve",
+    "match": { "name": "TAG Chairs' Gala", "city": "Atlanta" },
+    "reason": "tagonline.org/events/signature-events/tag-chairs-gala/ (200) still shows 'Thursday, November 19, 2026 Hotel Phoenix Atlanta | 5:30 PM - 10:00 PM ... the Technology Association of Georgia's premier annual evening'. That edition has passed and no 2027 date is published, so last_date 2026-11-19, venue and recurring-tbd are right. Nothing to change." },
+
+  { "action": "update",
+    "match": { "name": "HashiConf", "city": "Atlanta" },
+    "reason": "hashicorp.com/en/conferences/hashiconf shows curl a Vercel security checkpoint (429), but WebFetch read it. The page title is 'HashiConf at IBM TechXchange 2026' and its banner reads 'Save the date: TechXchange 2027 November 8-11 | Atlanta, GA'. IBM's own page, ibm.com/events/techxchange (200), carries the same line: 'Thank you for joining TechXchange 2026 ... Save the date. TechXchange 2027. November 8-11 | Atlanta, GA'. HashiConf runs inside TechXchange (as the record's description already says), and HashiCorp's own HashiConf page points to these dates, so next_date is set to the TechXchange 2027 days. HashiCorp has not yet published a separate HashiConf day range within that week. last_date 2026-10-26 is kept.",
+    "set": { "next_date": "2027-11-08", "next_date_end": "2027-11-11", "status": "upcoming", "month": "October-November" } },
+
+  { "action": "resolve",
+    "match": { "name": "HackGT", "city": "Atlanta" },
+    "reason": "hack.gt is a JS shell (title 'HackGT 13'). Its bundle hack.gt/assets/index-NUR18dE1.js reads 'HackGT is Georgia Tech's largest hackathon and will run from September 25th to September 27th, 2026 at the Klaus Center for Advanced Computing at Georgia Tech in Atlanta!'. That matches last_date 2026-09-25. In person, and no HackGT 14 date is published yet, so recurring-tbd is right. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "Vintage Computer Festival Southeast", "city": "Atlanta" },
+    "reason": "vcfed.org/events/vintage-computer-festival-southeast/ (redirects to /events/otherevents/vintage-computer-festival-southeast/, 200) is titled 'Vintage Computer Festival Southeast 13.0 - 2026': 'Friday - July 31, 2026 ... Sunday - August 2, 2026 ... Our fifth year of partnership with SFGE ... The Marriott Renaissance'. The site's Upcoming Events box lists only VCF East (Apr 2-4, 2027), VCF West (Jul 31-Aug 1, 2027) and VCF Montreal (Nov 6-7, 2027), so no 2027 Southeast date is out yet. last_date 2026-07-31, venue and recurring-tbd hold. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "HackTX", "city": "Austin" },
+    "reason": "hacktx.com is a JS shell (title 'HackTX 26 - Freetail Hackers'). Its bundle hacktx.com/assets/index-BIe85JXN.js FAQ reads 'When is HackTX? HackTX 26 starts at 8am on October 24, 2026 and ends at 5pm on October 25, 2026.' That matches last_date 2026-10-24. No 2027 date is published, so recurring-tbd is right. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "BSidesCharm", "city": "Baltimore" },
+    "reason": "bsidescharm.org (200) reads 'BSidesCharm Regional Security Conference for Baltimore, MD 24-25 April 2027 Sheraton Baltimore North 903 Dulaney Valley Rd Towson, MD 21204'. Matches next_date 2027-04-24 to 2027-04-25 and the venue (Towson, in the Baltimore region the organiser names). In person. Step 1 missed it only because the date is written day-first ('24-25 April 2027'). Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "Baltimore Health Tech Startup Symposium", "city": "Baltimore" },
+    "reason": "ventures.jhu.edu returns a Cloudflare challenge (403) to curl, fetch-page and WebFetch. The organiser's own Luma event page for it, luma.com/38rw5hgn ('Hosted by the NSF I-Corps Hub Mid-Atlantic Region', JSON-LD startDate 2026-05-01T09:30-04:00), reads 'Date: May 1, 2026 Time: 9:30-11:30 a.m. Location: The Garage at R. House (301 W. 29th Street, Baltimore)'. That matches last_date 2026-05-01 and the venue. In person. A web search found no 2027 symposium yet. The hub holds one symposium per cohort, under different themes (a 'Bio/MedTech Startup Symposium' on 2025-09-26, luma.com/ki9oyvk2), so recurring-tbd is right. Nothing to change." },
+
+  { "action": "update",
+    "match": { "name": "NSBE Annual Convention", "city": "Baltimore" },
+    "reason": "convention.nsbe.org (200, title 'Home - NSBE2027 Convention') reads 'MARCH 31, 2027 - APRIL 4, 2027 Boston, MA', and its FAQ reads 'The 2027 Annual Convention will take place March 31 to April 4, 2027 at the Thomas M. Menino Convention & Exhibition Center, located at 415 Summer St., Boston, MA'. The convention changes city each year: 2026 (March 18-22) was Baltimore. City and region move to the 2027 host and the dates are set. last_date 2026-03-18 is kept. In person.",
+    "set": { "city": "Boston", "region": "Massachusetts", "venue": "Thomas M. Menino Convention & Exhibition Center",
+             "month": "March-April", "next_date": "2027-03-31", "next_date_end": "2027-04-04", "status": "upcoming" } },
+
+  { "action": "resolve",
+    "match": { "name": "Startup425 Eastside Summit", "city": "Bellevue" },
+    "reason": "startup425.org shows a bot check to curl, but WebFetch read it: it carries a post 'Startup425 Hosts Second Annual Eastside Summit During Seattle Tech Week' and no announcement of a next edition. The organiser's Luma page luma.com/dftosyqq ('Startup425 Eastside Summit 3 (Seattle Tech Week)', presented by Startup425) has JSON-LD startDate 2026-07-29T13:00-07:00 at 'Bellevue City Hall 450 110th Ave NE, Bellevue', marked Past Event. That matches last_date 2026-07-29, the venue and recurring-tbd. In person. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "NWA Tech Summit", "city": "Bentonville" },
+    "reason": "bentonvillearea.com/nwa-tech-summit/ (200) reads 'The 2026 NWA Tech Summit ... Taking place on September 1, 2026, at The Ledger in Bentonville, Arkansas', and its meta description says the same. The hero still carries a leftover 'ROGERS CONVENTION CENTER October 28-29, 2024' block from an older edition. No 2027 date is published, so last_date 2026-09-01, venue The Ledger and recurring-tbd hold. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "Berkeley SkyDeck Demo Day", "city": "Berkeley" },
+    "reason": "skydeck.berkeley.edu (200) shows 'SkyDeck Batch 24 Applications open in January!' and announces no demo day date. The source newsletter skydeck.berkeley.edu/newsletter-september-2-2026/ reads '...ember 30, Berkeley SkyDeck's Batch 22 startups will take stage ... Demo Day Expo and attend Demo Night', which matches last_date 2026-09-30. Batch 23 began in November 2026 and no date for its demo day has been published, so recurring-tbd is right. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "Zeek Workshop Berkeley", "city": "Berkeley" },
+    "reason": "zeek.org/zeek-workshop-berkeley-2026/ (200) reads 'September 10-11, 2026 | Berkeley, California ... at the David Brower Center in Berkeley, CA ... 2150 Allston Way'. That matches last_date 2026-09-10 and the venue. The site banner announces only 'Zeek Workshop Europe 2027 March 17-18 · CERN, Geneva', and no 2027 Berkeley workshop, so recurring-tbd holds. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "SANS DC Metro", "city": "Bethesda" },
+    "reason": "sans.org/cyber-security-training-events/dc-metro-september-2027 (200) reads 'SANS DC Metro September 2027 Mon, Sep 20 - Sat, Sep 25, 2027 ... The Bethesdan Hotel, Tapestry Collection by Hilton & Virtual (ET) 8120 Wisconsin Avenue, Bethesda, Maryland', 'in-person and online'. Matches next_date 2027-09-20 to 2027-09-25 and the venue. The extra date step 1 saw, 2027-08-30, is the 'Hotel Group Discount Deadline: August 30, 2027', not an event day. Nothing to change." },
+
+  { "action": "update",
+    "match": { "name": "IBM TechXchange Conference", "city": "Atlanta" },
+    "reason": "Found while checking HashiConf; this event is not flagged and was not in the chunk. ibm.com/community/ibm-techxchange-conference/ redirects to ibm.com/events/techxchange (200, title 'IBM TechXchange 2026'), which reads 'Thank you for joining TechXchange 2026 ... Save the date. TechXchange 2027. November 8-11 | Atlanta, GA'. The organiser has published the next edition's dates and city, so next_date is set. last_date 2026-10-26 is kept. In person.",
+    "set": { "next_date": "2027-11-08", "next_date_end": "2027-11-11", "status": "upcoming", "month": "October-November" } }
+]

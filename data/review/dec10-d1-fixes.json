@@ -1,0 +1,102 @@
+[
+  {
+    "action": "add",
+    "reason": "DISCOVER row Miami Beach, Florida. Organiser's site consensus.coindesk.com (title 'Consensus Miami 2027'): 'May 4-6, 2027 Miami Beach Convention Center', 'Consensus returns to Miami'. CoinDesk's own announcement (coindesk.com, 2025-04-25, 'CoinDesk announces Consensus 2026 in Miami') gave the 2026 edition as May 5-7 at the Miami Beach Convention Center, so last_date 2026-05-05. Not in data/events.json under any name. Attendance not stated on the page, left blank.",
+    "record": {
+      "name": "Consensus",
+      "type": "conference",
+      "topics": ["crypto", "blockchain", "ai", "fintech"],
+      "city": "Miami Beach",
+      "region": "Florida",
+      "country": "United States",
+      "venue": "Miami Beach Convention Center",
+      "cadence": "annual",
+      "month": "May",
+      "next_date": "2027-05-04",
+      "next_date_end": "2027-05-06",
+      "last_date": "2026-05-05",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "founders, investors, developers, finance and policy leaders",
+      "url": "https://consensus.coindesk.com/",
+      "description": "CoinDesk's flagship three-day conference on digital assets, tokenization and AI agents in finance, with an expo, PitchFest startup competition and pre-scheduled deal-flow meetings.",
+      "source": "https://consensus.coindesk.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "DISCOVER row Miami Beach, Florida. Organiser's page fintechamericas.co/en/conference-miami (redirects to /en/attend, title 'Fintech Americas Conference Miami 2027!', part of Money20/20): 'March 16–18, 2027 | Miami Beach Convention Center', '2.400+ Participants'. The 2026 edition (March 24-26 2026, Fontainebleau Miami Beach per press listings) could not be confirmed on the organiser's own page, so last_date is left blank rather than taken from an aggregator. Not in data/events.json.",
+    "record": {
+      "name": "Fintech Americas Miami",
+      "type": "conference",
+      "topics": ["fintech", "banking", "payments", "ai", "cybersecurity"],
+      "city": "Miami Beach",
+      "region": "Florida",
+      "country": "United States",
+      "venue": "Miami Beach Convention Center",
+      "cadence": "annual",
+      "month": "March",
+      "next_date": "2027-03-16",
+      "next_date_end": "2027-03-18",
+      "last_date": "",
+      "status": "upcoming",
+      "attendance": "2400",
+      "cost": "paid",
+      "audience": "bank, credit union, insurance and fintech executives across the Americas",
+      "url": "https://www.fintechamericas.co/en/conference-miami",
+      "description": "Three-day banking, payments and fintech conference for Latin America, the US and the Caribbean, covering digital banking, AI, cybersecurity, RegTech and Web3, with a founders programme and expo.",
+      "source": "https://www.fintechamericas.co/en/attend"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "DISCOVER row Middletown, Rhode Island. Organiser's site newportinvestorsummit.com (run by RIHub, NewportInvestor@RIHUB.org): 'See You Next Year Save the date: September 10, 2027'; the 2026 edition was '25 September 2026 7:30 am - 5:00pm The Newport Wyndham Hotel 240 Aquidneck Ave, Middletown, RI 02842' with 36 startup pitches in Health & Life Sciences, Ocean Tech/Dual Use and Showcase tracks. SupplyRI (RI Commerce) listing confirms Sep 25 2026, Wyndham Newport Hotel, Middletown, organiser RIHub. The 2027 venue is not yet named, so venue is blank; the 2024 inaugural edition was also in Middletown (The Beach House, per PBN). Not in data/events.json (RIHub Pizza & Pitches in Newport is a different event).",
+    "record": {
+      "name": "Newport Investor Summit",
+      "type": "summit",
+      "topics": ["startups", "venture capital", "health tech", "ocean tech", "defense tech"],
+      "city": "Middletown",
+      "region": "Rhode Island",
+      "country": "United States",
+      "venue": "",
+      "cadence": "annual",
+      "month": "September",
+      "next_date": "2027-09-10",
+      "next_date_end": "2027-09-10",
+      "last_date": "2026-09-25",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "seed to Series A founders and investors",
+      "url": "https://newportinvestorsummit.com/",
+      "description": "RIHub's one-day investor summit on Aquidneck Island during Rhode Island Startup Week: curated startup pitches in health and life sciences, ocean tech and dual-use tracks, with keynotes and an investor-trends panel.",
+      "source": "https://newportinvestorsummit.com/"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "DISCOVER row Portsmouth, New Hampshire. Organiser's page iapp.org/conference/iapp-navigate-leadership-summit: 'Navigate 2026 Digital Policy Leadership Summit Portsmouth, NH, US 24-25 June', co-hosted by IAPP and Harvard's Berkman Klein Center, on AI, privacy, cybersecurity and governance; agenda sessions held at 'The Music Hall' (Google Stage) and Jimmy's Jazz & Blues Club, Portsmouth; pricing page lists a USD1,995 standard pass. No 2027 dates published, so next_date blank and status recurring-tbd, last_date 2026-06-24. Prior edition existed (IAPP 'nav25' pages), hence annual. Not in data/events.json.",
+    "record": {
+      "name": "IAPP Navigate: Digital Policy Leadership Summit",
+      "type": "summit",
+      "topics": ["ai governance", "privacy", "cybersecurity", "policy"],
+      "city": "Portsmouth",
+      "region": "New Hampshire",
+      "country": "United States",
+      "venue": "The Music Hall",
+      "cadence": "annual",
+      "month": "June",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-06-24",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "privacy, AI governance and digital policy leaders from industry, government and academia",
+      "url": "https://iapp.org/conference/iapp-navigate-leadership-summit",
+      "description": "Two-day leadership summit run by the IAPP with Harvard's Berkman Klein Center, where policy, privacy and AI governance professionals work through tensions around advanced digital technologies.",
+      "source": "https://iapp.org/conference/iapp-navigate-leadership-summit"
+    }
+  }
+]

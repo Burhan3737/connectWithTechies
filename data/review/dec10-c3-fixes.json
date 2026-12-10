@@ -1,0 +1,222 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides Calgary",
+      "city": "Calgary"
+    },
+    "reason": "bsidescalgary.org returns a JS bot challenge ('Checking Your Request', 403) to curl, which is why step 1 could not read it; read with WebFetch it lists BSides Calgary 2026 as '25-26 May 2026', 'hosted at Contemporary Calgary, May 25-26, 2026!', #701 11 Street SW, Calgary. Matches last_date 2026-05-25 and venue Contemporary Calgary. No 2027 edition announced yet; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Code To Cloud Summit",
+      "city": "Calgary"
+    },
+    "reason": "codetocloud.io/summit/ (200): 'Summit 2026 — Complete · May 23, 2026 — Calgary, Alberta', 'That's a Wrap!', JSON-LD startDate 2026-05-23; and 'Coming 2027 Summit 2027 — Stay Tuned ... Details on Summit 2027 are coming soon' with a waitlist. Matches last_date 2026-05-23; the series continues with no 2027 date, so recurring-tbd holds. The page change is the post-event wrap-up."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam YYC",
+      "city": "Calgary"
+    },
+    "reason": "globalgamejam.org/jam-sites/2026/cgda (200 on the second fetch; Cloudflare 403s scripts intermittently): 'Platform Innovation Center, 407 9 Ave SE Calgary AB T2G 2K7', 'Jam Site Type In-Person Only', CGDA jam 'from January 30th to February 1st' with a Friday January 30th to Sunday February 1st schedule. Matches last_date 2026-01-30 and venue. The site header gives GGJ 2027 as '25 - 31 January 2027'; /jam-sites/2027/cgda returned 404 and a web search found no 2027 Calgary site, so no 2027 date; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Reality Hack at MIT",
+      "city": "Cambridge"
+    },
+    "reason": "realityhackatmit.com (200, Squarespace) hero reads 'The World's Premier Experiential Technology Hackathon Jan. 28 to Feb. 1, 2027' and the about copy says 'It is held at MIT in Cambridge, MA co-hosted by ... the Reality Hack Organization 501(c)3 and VR/AR@MIT'. Matches next_date 2027-01-28 to 2027-02-01; step 1 missed it because the date is written 'Jan. 28 to Feb. 1, 2027' with no structured data."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cambridge Science Festival",
+      "city": "Cambridge"
+    },
+    "reason": "www.cambridgesciencefestival.org drops the TLS connection for a Chrome User-Agent (why step 1 could not read it) but serves 200 to a plain 'Mozilla/5.0'. It reads 'CAMBRIDGE SCIENCE CARNIVAL Returns on Sunday October 4, 2026! Find out more on the Cambridge Science Carnival website'; the old 'SAVE THE DATES September 23 - 29' line is commented out in the HTML. Matches last_date 2026-10-04; no 2027 date published, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Targeting Quality",
+      "city": "Cambridge"
+    },
+    "reason": "kwsqa.org/conference/ drops the TLS connection for a Chrome User-Agent (why step 1 could not read it) but serves 200 to a plain 'Mozilla/5.0'. It reads 'Targeting Quality 2026 is scheduled for Sep 21 - 22, 2026 at the Cambridge Hotel & Conference Centre' and 'The KWSQA Board wants to extend a heartfelt THANK YOU ... for making Targeting Quality 2026 an amazing event.' Matches last_date 2026-09-21, venue and city (Cambridge, Ontario). No 2027 edition announced; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackMIT",
+      "city": "Cambridge"
+    },
+    "reason": "hackmit.org (200) is a 459-byte Vite shell titled 'HackMIT 2027' (why step 1 finds nothing); its bundle assets/index-CtnLsUEq.js renders 'HackMIT 2027' with the subtitle 'Mid-September' and an email signup. The only exact dates in it (2027-01-31 to 2027-02-11) gate a team-applications banner, not the event. No day published; record (last_date 2026-09-19, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Python User Group",
+      "city": "Cambridge"
+    },
+    "reason": "meetup.com/bostonpython (200, 'The Boston Python User Group', Cambridge MA, 10,204 members) is active: JSON-LD lists in-person 'Python Over Coffee' sessions on 2026-12-13, 12-20 and 12-27 at Caffè Nero, Arlington (OfflineEventAttendanceMode) plus an online 'Monday office hour' on 12-21. Monthly series record with no held date; the flagged 2026-12-13 is just the next coffee session. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Charleston Tech Week",
+      "city": "Charleston"
+    },
+    "reason": "charlestontechweek.com returns a bot challenge ('Checking Your Request', 403) to curl, which is why step 1 could not read it; read with WebFetch it shows 'JUNE 8-12, 2026' (the past edition, matching last_date 2026-06-08) and save-the-dates 'MAY 17-21, 2027', matching next_date 2027-05-17 to 2027-05-21. Decentralised week across Charleston venues; record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam - College of Charleston",
+      "city": "Charleston"
+    },
+    "reason": "globalgamejam.org/jam-sites/2026/2026-college-charleston-global-game-jam (200 on the second fetch; Cloudflare 403s scripts intermittently): Harbor Walk East, 2nd Floor Innovation Center, 360 Concord Street, Charleston SC; 'Jam Site Type Hybrid' with in-person kickoff 'Friday January 30th at 5pm'; Event Start Time Friday, January 30, 2026 17:00, End Sunday, February 1, 2026 15:00. Matches last_date 2026-01-30. GGJ 2027 runs '25 - 31 January 2027' but a web search found no 2027 College of Charleston site; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Charlotte Fintech Week",
+      "city": "Charlotte"
+    },
+    "reason": "charlottefintechweek.com returns a bot challenge (403) to curl and WebFetch gets only its title, which is why step 1 could not read it. The same organiser's (RevTech Labs) anchor conference site generations.global (200) reads 'Fintech + Insurtech Generations conference is the official anchor event of Charlotte Fintech Week, taking place in Charlotte, North Carolina from June 7-11, 2027' and 'June 9, 2027 | Charlotte, nc'. Matches next_date 2027-06-07 to 2027-06-11; record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tom Tom Festival Innovation Summit",
+      "city": "Charlottesville"
+    },
+    "reason": "tomtomfoundation.org/innovation-summit returns a bot challenge (403) to curl, which is why step 1 could not read it; read with WebFetch it lists the Innovation Summit for 'April 22—23, 2027 in Charlottesville, VA', at the 15th annual Tom Tom Festival, no venue named. Matches next_date 2027-04-22 to 2027-04-23 and city; record holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "HooHacks",
+      "city": "Charlottesville"
+    },
+    "reason": "hoohacks.io (200, title 'HooHacks 2027'; its body is a JS shell, why step 1 read nothing) carries the organiser's own meta descriptions: 'Virginia's largest hackathon returns to the University of Virginia on March 20 to 21, 2027. 24 hours of building, free for every student, open to any major.' March 20, 2027 is a Saturday. The organiser names the days itself, so no MLH fallback needed. last_date 2026-03-21 already holds the 2026 edition.",
+    "set": {
+      "next_date": "2027-03-20",
+      "next_date_end": "2027-03-21",
+      "status": "upcoming",
+      "source": "https://hoohacks.io/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "INTERFACE Wyoming",
+      "city": "Cheyenne"
+    },
+    "reason": "f2fevents.com/event/wyo26/ now reads 'Thank you to everyone who attended INTERFACE Wyoming 2026 ... will return in 2027'. The organiser's upcoming-events page lists '2027 Events ... Wyoming • May 19th' linking to f2fevents.com/event/wyo27/ (200, title 'INTERFACE Wyoming | May 19th, 2027'): 'Save the Date: Wednesday, May 19th, 2027', 'May 19th, 2027 8:30am – 4:30pm Little America Hotel & Resort Grand Ballroom 2800 W Lincolnway Cheyenne, WY 82009'. Same venue and city as the record; a one-day event. The 2026 edition (2026-07-09) stays in last_date; month moves from July to May with this edition.",
+    "set": {
+      "next_date": "2027-05-19",
+      "next_date_end": "2027-05-19",
+      "status": "upcoming",
+      "month": "May",
+      "url": "https://f2fevents.com/event/wyo27/",
+      "source": "https://f2fevents.com/event/wyo27/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TECHSPO Chicago",
+      "city": "Chicago"
+    },
+    "reason": "techspo.co/events/ (TECHSPO's own calendar, 200): 'TECHSPO Chicago May 18 – 19, 2027 | May 23 – 24, 2028 Chicago, Illinois, United States ... Soldier Field Stadium ... techspochicago.com'. The techspo.co home menu still lists the past 'TECHSPO Chicago (May 19 - 20, 2026)'. Matches next_date 2027-05-18 to 2027-05-19, last_date 2026-05-19 and venue Soldier Field. The other dates step 1 saw (e.g. April 27, 2027) belong to TECHSPO's other cities on the same page."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Uncommon Hacks",
+      "city": "Chicago"
+    },
+    "reason": "uncommonhacks.com (200, a static page; step 1's read failure did not recur): 'Hack 24-hour college hackathon May 16 - 17, 2026 University of Chicago'. The page's other date, 'November 11, 2023', is the separate UChicago-only 'Make' event. Matches last_date 2026-05-16 and venue; no 2027 edition announced on the organiser's page, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MidwestCon",
+      "city": "Cincinnati"
+    },
+    "reason": "midwestcon.live (200) still presents MidwestCon 2026: JSON-LD startDate 2026-09-08T08:00-04:00, endDate 2026-09-11; FAQ 'September 8-11, 2026, at the 1819 Innovation Hub, University of Cincinnati — 2900 Reading Rd, Cincinnati'. Matches last_date 2026-09-08 and venue. No 2027 date or save-the-date on the page; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Capture Ohio: OCRI Statewide CTF",
+      "city": "Cincinnati"
+    },
+    "reason": "uc.edu/news/articles/2026/02/ocri-ctf.html (200): 'Capture Ohio '26: OCRI Statewide Capture the Flag (CTF), takes place from 11 a.m. to 4 p.m. on Saturday, April 11, 2026', event box 'Date: April 11, 2026 ... Location: Clifton Court Hall, Room 1210'. Matches last_date 2026-04-11 and venue. The article describes it as an annual competition (2025 was the first); a web search for a 2027 edition found nothing. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CUhackit",
+      "city": "Clemson"
+    },
+    "reason": "cuhack.it (200) is a JS shell titled 'CUhackit 2027' (why step 1 could not read it); its bundle assets/index-zbuwORxB.js renders 'clemson university' and 'february 20th and 21st' with the MLH 2027 trust badge. The organiser names the days; matches next_date 2027-02-20 to 2027-02-21."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Symposium at Clemson",
+      "city": "Clemson"
+    },
+    "reason": "clemson.edu/ccit/research/learn/ai-symposium.html (200): 'Join us for a full-day AI Research Symposium on Friday, April 17, 2026, at the Watt Family Innovation Center' and '... make plans to join us for the 2027 AI Research Symposium!' with no 2027 date. Matches last_date 2026-04-17 and venue; series continues, recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "PyOhio",
+      "city": "Cleveland"
+    },
+    "reason": "www.pyohio.org redirects to pyohio.org/2027/ (200): 'The 20th annual PyOhio is Sat & Sun July 24–25, 2027 at the Cleveland State University Student Center in Cleveland, OH. PyOhio is FREE to attend'; JSON-LD startDate 2027-07-24, endDate 2027-07-25. Same venue and city as the record. last_date 2026-07-25 already holds the 2026 edition.",
+    "set": {
+      "next_date": "2027-07-24",
+      "next_date_end": "2027-07-25",
+      "status": "upcoming",
+      "source": "https://www.pyohio.org/2027/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "CAST",
+      "city": "Cocoa Beach"
+    },
+    "reason": "The CAST conference moves city. associationforsoftwaretesting.org drops the TLS connection for a Chrome User-Agent (why step 1 could not read it) but serves 200 to a plain 'Mozilla/5.0'. Its 'CAST 2027' menu item links to /cast-current-year/, which reads 'Conference of the Association for Software Testing CAST /27 Analyze. Navigate. Ride the Rapids August 3 – 5, 2027 | Grand Rapids Michigan, USA EARLY BIRD REGISTRATION OPENS SOON!', with in-person pricing tiers (vendor expo, lunch, evening reception). No venue is named; the Palm Bay FL address on the page is AST's office. Cocoa Beach was the 2026 host (August 3, 2026, kept in last_date). Its FAQ still has a generic 'CAST dates are announced as soon as we have contracted a location and venue' line, but the header names both dates and city.",
+    "set": {
+      "city": "Grand Rapids",
+      "region": "Michigan",
+      "next_date": "2027-08-03",
+      "next_date_end": "2027-08-05",
+      "status": "upcoming",
+      "source": "https://associationforsoftwaretesting.org/cast-current-year/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Midwest Tech Conference",
+      "city": "Columbia"
+    },
+    "reason": "mwtc.io (200, static Hugo page; step 1's read failure did not recur): 'A tech conference for the people October 7th, 2026 8am to 5pm Stoney Creek Inn, Columbia, MO', '$10 Free for students'. Matches last_date 2026-10-07 and venue. No 2027 date yet; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TigerHacks",
+      "city": "Columbia"
+    },
+    "reason": "tigerhacks.dev (200) is a JS shell titled 'TigerHacks 2026' (why step 1 could not read it); its bundle static/js/main.352120b3.js renders 'September 25th – 27th, 2026' and 'University of Missouri · September 25–27', countdown to 2026-09-25. MLH's 2027 season lists TigerHacks 2026-09-25 to 09-27, ended. Matches last_date 2026-09-25; no later edition announced, recurring-tbd holds."
+  }
+]

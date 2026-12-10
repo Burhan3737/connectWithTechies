@@ -1,0 +1,160 @@
+[
+  {
+    "action": "update",
+    "match": { "name": "Civic Tech Moncton Tech Tuesdays", "city": "Moncton" },
+    "reason": "Next weekly session is published. Venn Innovation (the host venue) has an event page, venninnovation.com/en/events/2026/12/1/civic-tech-moncton-tech-tuesdays-meetup-hwzxl-5ffzp, titled 'Civic Tech Moncton Tech Tuesdays Meetup'. Its JSON-LD gives startDate 2026-12-15T18:00 and endDate 2026-12-15T20:00, and its text reads 'Tuesday, December 15, 2026 6:00 p.m. 8:00 p.m. ... Join us every Tuesday at 6 PM at Venn Innovation (770 Saint George Blvd, Moncton)'. Venn's /en/events listing also shows the Dec 1 and Dec 8 sessions, so the Dec 8 last_date stands. civictechmoncton.org's own 'Upcoming Events' block reads 'December 15, 2026: Annual Christmas Party', which is the same Tuesday slot. Venue, city and in-person format are unchanged.",
+    "set": {
+      "next_date": "2026-12-15",
+      "next_date_end": "2026-12-15",
+      "status": "upcoming",
+      "source": "https://www.venninnovation.com/en/events/2026/12/1/civic-tech-moncton-tech-tuesdays-meetup-hwzxl-5ffzp"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ALL IN", "city": "Montreal" },
+    "reason": "allinevent.ai sends curl and fetch-page.mjs a Cloudflare challenge (403 'Verifying your connection'), but WebFetch read the page. Page title 'ALL IN 2027 | Canada's Largest AI and Tech Event'; heading 'Join us for ALL IN in Montreal'; dates 'September 22-23, 2027' and a 'SEPT2027 22-23' badge. This matches the record's 2027-09-22 to 2027-09-23. The same page carries the organiser's Sept 18 2026 news item, 'ALL IN wrapped up its fourth edition yesterday in Montréal', which is consistent with last_date 2026-09-16. The homepage does not name the venue, so the record's Palais des congres was not re-confirmed, but nothing contradicts it."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "MariHacks", "city": "Montreal" },
+    "reason": "Organiser's page marihacks.com is a React shell; its JS bundle (assets/index-29e2ddfb.js) reads 'April, 2027', 'an unforgettable hackathon experience in April 2027', 'MariHacks 10.0 is coming in 2027! The exact dates and full schedule will be announced soon', and the FAQ answer 'The 10th edition of MariHacks will be in person at Marianopolis College'. So month, city and in-person format come from the organiser. The exact days come from MLH's 2027 season registry (mlh.com/seasons/2027/events.md), which lists 'MariHacks | Apr 9 – 10, 2027 | Montreal, Quebec | In Person' and matches the record. MLH rule applies: the organiser names the month, so MLH's days are accepted."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "/dev/mtl", "city": "Montreal" },
+    "reason": "dev-mtl.ca is an Angular shell; its main bundle (assets/main-BWH6NBDO.js) reads 'November 27, 2026 — Montreal', 'Thank you for a great 2026!' and 'We're doing it again in 2027. Leave your email to hear when tickets and the call for speakers open'. That matches last_date 2026-11-27 and recurring-tbd. No 2027 date is published yet."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "MPC Hacks", "city": "Montreal" },
+    "reason": "mpchacks.com returns Cloudflare 'Error code: 1014' (a DNS misconfiguration on their side, not a parked or squatted domain). The organiser's Devpost page mpchacks.devpost.com is live: JSON-LD startDate 2026-05-30T11:30 and endDate 2026-05-31, matching last_date 2026-05-30. No later edition appears on Devpost, in MLH's 2027 season registry (mlh.com/seasons/2027/events.md has no MPC Hacks row), or in a web search for 'MPC Hacks 2027'. recurring-tbd with no next_date is correct as held."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "C2 Montreal", "city": "Montreal" },
+    "reason": "c2montreal.com (200, title C2MTL) reads 'C2 Montréal is evolving. In 2026, C2 Montréal will be taking a pause from its annual May gathering. We are currently exploring a new format and look forward to sharing more soon.' This is unchanged from what the record's description already says. No return date has been announced, so recurring-tbd with no date stays correct."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "AI in Education Summit", "city": "Mountain View" },
+    "reason": "The organiser's Eventbrite event page (the record url) loads: title 'AI in Education Summit 2026 - Khan Lab School Tickets, Saturday, October 24 • 8 AM - 5 PM', JSON-LD startDate 2026-10-24T08:00-07:00. That matches last_date 2026-10-24. No 2027 edition is listed, so recurring-tbd with no date is correct."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Google I/O", "city": "Mountain View" },
+    "reason": "io.google redirects to io.google/2026/ (200, title 'Google I/O 2026'), which shows only recap content ('Catch up on Google I/O', 'Watch the keynotes'). No 2027 dates are published, which is consistent with last_date 2026-05-19 and status recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "CT Tech Week", "city": "Multiple cities" },
+    "reason": "cttechweek.com (200) has the page title 'CT Tech Week 2027 — Connecting Connecticut's Innovators', and its script carries 'June 7–11, 2027'. That matches the record's 2027-06-07 to 2027-06-11. It is still an in-person statewide week."
+  },
+  {
+    "action": "update",
+    "match": { "name": "SANS NetWars Tournament", "city": "Multiple cities" },
+    "reason": "Date confirmed; record url moved to the schedule page that carries it. sans.org/cyber-ranges/upcoming-netwars-tournament ('NetWars Tournament Schedule | SANS Institute') lists 'SANS Cyber Defense Initiative 2026, Dates: December 17–18, 2026, Location: Washington, DC | US & Virtual, Tournament: Core NetWars', which matches next_date 2026-12-17 to 2026-12-18. The other listed tournaments (Amsterdam, Frankfurt, London, Paris) are outside US/Canada. The old url /cyber-ranges/ is a product overview with no dates, which is why step 1 flagged it, so the url now points at the schedule page."
+    ,
+    "set": { "url": "https://www.sans.org/cyber-ranges/upcoming-netwars-tournament" }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Techqueria", "city": "Multiple cities" },
+    "reason": "techqueria.org/events (200) reads 'There are no upcoming events.' Its latest past event is 'Nov 19 2026 ... Innovation Night, Dominican University, Pilsen Campus 1805 S Paulina St, Chicago', an in-person chapter event that matches last_date 2026-11-19. Earlier in-person NYC events are on Aug 26 and Aug 28, 2026. The organisation and its chapters are active, so recurring-tbd with no next date is correct."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Techstars Startup Weekend", "city": "Multiple cities" },
+    "reason": "techstars.com/communities/startup-weekend (200) still describes the programme: 'Startup Weekend is a three-day event for aspiring founders...', '7K+ Events Held', 'Find an Event ... both in-person and online events'. A Startup Weekend story dated 9 December 2026 ('What KU's First Techstars Startup Weekend Set in Motion') shows it is current. It is a rolling multi-city programme with no single next date, as recorded."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Latinas in Tech", "city": "Multiple cities" },
+    "reason": "latinasintech.org loads (200, title 'Latinas in Tech - Connecting, supporting and empowering Latina women working in tech'), and its /events page is live. The /events page is client-rendered, but its own metadata reads 'We gather together online and in-person.' Chapter activity continues: the Boston chapter Meetup group (meetup.com/latinas-in-tech) is live with no upcoming event, and a web search shows 2026 in-person chapter events (Boston mixer Apr 28 2026, Seattle panel Jul 30 2026). Its 2026 summit was virtual, but the record is the chapter meetup series, not the summit. No date is held or needed for this multi-city series."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Nashville Entrepreneur Day", "city": "Nashville" },
+    "reason": "ec.co/nashville-entrepreneur-day/ (200) reads 'Nashville Entrepreneur Day · Winter 2026 ... Date Thu, Dec 3, 2026 ... Venue GEODIS Park, 501 Benton Ave', with three accelerator cohorts graduating. This matches last_date 2026-12-03 and the venue. No next (spring 2027) edition date is published yet, so recurring-tbd is correct."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "AI Tinkerers Nashville", "city": "Nashville" },
+    "reason": "nashville.aitinkerers.org (200) JSON-LD lists in-person meetups on 2026-01-29, 03-25, 05-21, 07-21, 09-29 and 11-17 (17:00-20:00), roughly every two months as the description says. The latest is 2026-11-17, matching last_date. No later meetup is posted, so recurring-tbd is correct."
+  },
+  {
+    "action": "update",
+    "match": { "name": "ICS Cybersecurity Conference Nashville", "city": "Nashville" },
+    "reason": "Next edition is announced. icscybersecurityconference.com (SecurityWeek's own site, dateModified 2026-12-10) has a hero reading 'Industrial Control Systems (ICS) Cybersecurity Conference October 11-14, 2027 | W Hotel Nashville', with registration 'Opening Soon'. The old 2026 edition stays as last_date 2026-10-06, which this op does not touch. The source moves from a dev.events listing to the organiser's page."
+    ,
+    "set": {
+      "next_date": "2027-10-11",
+      "next_date_end": "2027-10-14",
+      "status": "upcoming",
+      "venue": "W Hotel Nashville",
+      "source": "https://www.icscybersecurityconference.com/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "ITW Global", "city": "National Harbor" },
+    "reason": "itwglobalevent.com (200, title 'ITW Global 2027 | Global Digital Infrastructure & Connectivity') has JSON-LD startDate 2027-05-10 and endDate 2027-05-13, and its text reads '... Centre, National Harbor, MD Secure your 2027 Pass'. The dates, city and Gaylord National venue match the record."
+  },
+  {
+    "action": "update",
+    "match": { "name": "WiCyS Conference", "city": "National Harbor" },
+    "reason": "The conference has moved city for 2027. wicys.org/events/wicys-2027/ reads 'WICYS 2027 IN-PERSON CONFERENCE March 17 - 19, 2027' and 'The WiCyS 2027 In-Person Conference will take place from March 17-19, 2027, at the Gaylord Rockies Resort & Convention Center in Denver, CO. Venue Address 6700 N Gaylord Rockies Blvd Aurora, CO 80019'. Registration opened December 9, 2026. The city is set to Aurora, where the venue physically is (the organiser calls it the Denver area). The 2026 edition (wicys.org/events/wicys-2026/, March 11-13, 2026) stays as last_date. The url moves from the homepage, which carries no date, to the 2027 conference page."
+    ,
+    "set": {
+      "city": "Aurora",
+      "region": "Colorado",
+      "venue": "Gaylord Rockies Resort & Convention Center",
+      "next_date": "2027-03-17",
+      "next_date_end": "2027-03-19",
+      "status": "upcoming",
+      "url": "https://www.wicys.org/events/wicys-2027/",
+      "source": "https://www.wicys.org/events/wicys-2027/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "BSides NOLA", "city": "New Orleans" },
+    "reason": "nolabsides.com redirects to the organisers' Notion site, bsidesnola.notion.site/Home-315249e7315f802298e5c97d61538355, which was read through Notion's public page-chunk API because the page renders client-side. It reads 'BSidesNOLA May 11, 2027 tickets ON SALE NOW!' with a link to events.ticketleap.com/tickets/bsidesnola/bsidesnola-2027-may-pre-release, plus 'Call for 2027 Papers is now Open!!' and 'BSidesNOLA 2026 may be over'. This matches next_date 2027-05-11. The venue is not named."
+  },
+  {
+    "action": "update",
+    "match": { "name": "Idea Village Pitch Night", "city": "New Orleans" },
+    "reason": "The record url ideavillage.org/pitch-night-recap now returns 404 because the Idea Village site was rebuilt. Pitch Night is now described on ideavillage.org/ideainstitute: 'The program closes with a week of coaching and an in-person pitch competition ... On Pitch Night, the top five businesses in the cohort pitch to a panel of investors, operators, and past IDEAinstitute entrepreneurs ... The winner leaves with $2,500.' The past-winner list includes Spring 2026 and Fall 2026 cohorts, so it is still twice-yearly. The next cohort starts 'Wednesday, March 31, 2027' (applications close March 28, 2027) and runs 12 weeks, but no Pitch Night date is published, so it stays recurring-tbd. The Fall 2026 Pitch Night date is not stated anywhere I found, so last_date is left at 2026-06-18. url, source and description are updated to the live page."
+    ,
+    "set": {
+      "url": "https://www.ideavillage.org/ideainstitute",
+      "source": "https://www.ideavillage.org/ideainstitute",
+      "description": "The in-person pitch competition that closes each twice-yearly cohort of The Idea Village's 12-week IDEAinstitute programme, where the top five founders pitch to investors, operators and past entrepreneurs for a $2,500 prize."
+    }
+  },
+  {
+    "action": "update",
+    "match": { "name": "The Idea Village Demo Day", "city": "New Orleans" },
+    "reason": "The Idea Village's accelerator is now VILLAGEx, and its page, ideavillage.org/villagex, describes 'A four-month, EIR-driven accelerator for Gulf South startups ... Demo Day Graduation', 'Demo Day: A stage in front of the investors, partners and community who fund what comes next', 'Meet the VILLAGEx 2026 cohort', and 'Applications for VILLAGEx are closed until September 2027'. The event still exists; no Demo Day date is published, so recurring-tbd with no date stays. The url moves from the generic homepage to the programme page, so the next check reads the right page."
+    ,
+    "set": {
+      "url": "https://www.ideavillage.org/villagex",
+      "source": "https://www.ideavillage.org/villagex"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Coastal Innovation Challenge", "city": "New Orleans" },
+    "reason": "ideavillage.org/coastal-innovation-challenge (200) is live: 'With Shell GameChanger, The Idea Village calls on founders building technology for coastal restoration ... $150,000 non-dilutive award', with a 'submit your founder profile' call. The most recent finalists listed are 'Coastal Innovation 2025' (Tensora, Sunfish, Sinkco Labs, which 'won the 2025 Coastal Innovation Challenge Pitch Night', and MarineSitu). No next-round date is published, which matches recurring-tbd with no date."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "DevOpsCon New York", "city": "New York" },
+    "reason": "devopscon.io/new-york/ (200) still has the 2026 edition in its page title ('Sept 28 - Oct 2, 2026', JSON-LD 2026-09-28 to 10-02), which matches last_date 2026-09-28. The 2027 date appears in the site's own location config on the same page: city 'New York', 'display_date':'Oct 4 - 8, 2027', 'buttonLink':'https://devopscon.io/new-york/'. That matches next_date 2027-10-04 to 2027-10-08. The neighbouring entries (Amsterdam April 19-23, London June 7-11, Berlin June 14-18, San Diego May 24-28, 2027) were checked to make sure this date belongs to New York."
+  },
+  {
+    "action": "resolve",
+    "match": { "name": "Lesbians Who Tech + Allies Summit", "city": "New York" },
+    "reason": "lwtsquad.com drops the TLS connection from curl and fetch-page.mjs ('schannel: server closed abruptly'), but WebFetch read it. The page header reads 'June 7-9, 2027 • New York', and the page describes sessions across venues at The Seaport, an in-person event. This matches the record's 2027-06-07 to 2027-06-09 and New York."
+  }
+]
