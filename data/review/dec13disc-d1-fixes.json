@@ -1,0 +1,102 @@
+[
+  {
+    "action": "add",
+    "reason": "Found searching 'Clearwater FL tech conference 2027' for Clearwater's missing conference type. Confirmed on the organiser's own page staysafeonline.org/events/convene-florida-2027 (National Cybersecurity Alliance, read 2026-12-13): 'Onsite Event', 'Attend Convene in Clearwater Beach, Florida on Feb 9 - 10, 2027', venue 'Sheraton Sand Key', tickets on sale (Early Bird $399/$449, last tier $549 Feb 1-9). last_date from the organiser's 2026 page staysafeonline.org/events/convene-florida-2026: March 3 - 4, 2026, same venue; NCA also has Convene Clearwater pages for 2023 and 2025. Clearwater Beach is within the City of Clearwater, so city is 'Clearwater'. Not previously in events.json under any name.",
+    "record": {
+      "name": "Convene: Florida",
+      "type": "conference",
+      "topics": ["cybersecurity", "security-awareness", "human-risk"],
+      "city": "Clearwater",
+      "region": "Florida",
+      "country": "United States",
+      "venue": "Sheraton Sand Key, Clearwater Beach",
+      "cadence": "annual",
+      "month": "February-March",
+      "next_date": "2027-02-09",
+      "next_date_end": "2027-02-10",
+      "last_date": "2026-03-03",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "cybersecurity professionals, security awareness managers, behavioral science experts",
+      "url": "https://www.staysafeonline.org/events/convene-florida-2027",
+      "description": "Two-day in-person conference of the National Cybersecurity Alliance on human-centred security: awareness programmes, phishing and social engineering, behavioural science and managing human risk, with peer sessions.",
+      "source": "https://www.staysafeonline.org/events/convene-florida-2027"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Clearwater's missing conference type. events.json holds ArchConf only as a script-collected confs.tech one-off (Dec 7-10 2026, cadence one-off). Organiser's own site archconf.com (No Fluff Just Stuff, read 2026-12-13): JSON-LD startDate 2026-12-07 endDate 2026-12-10, 'Dec 7 - 10, 2026 CLEARWATER BEACH, FL OPAL SANDS RESORT', 'The Software Architecture Conference'. archconf.com/home/past lists ArchConf Clearwater every December: Dec 8-11 2025, Dec 9-12 2024, Dec 11-14 2023, Dec 12-15 2022, Dec 13-16 2021, 2019, 2018, 2017, 2016 (2020 online). The 2026 edition ended Dec 10, so it becomes last_date; no 2027 dates published yet (only a '2027' gold-ticket promo link), hence next_date empty and recurring-tbd.",
+    "record": {
+      "name": "ArchConf",
+      "type": "conference",
+      "topics": ["software-architecture", "ai", "microservices", "cloud", "devops"],
+      "city": "Clearwater",
+      "region": "Florida",
+      "country": "United States",
+      "venue": "Opal Sands Resort, Clearwater Beach",
+      "cadence": "annual",
+      "month": "December",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-12-07",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "software architects, senior developers, tech leads",
+      "url": "https://archconf.com/",
+      "description": "No Fluff Just Stuff's four-day software architecture conference on Clearwater Beach: 90-minute sessions and full-day workshops on architecture, agentic development, microservices, cloud and security.",
+      "source": "https://archconf.com/home/past"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Saint Charles's missing demo-day type. Organiser's own page confluencetechhub.com/demoday (read 2026-12-13): 'Demo Day 2026 ... Three Demo Day finalists will pitch live on November 4th, 2026 from 5-7pm in a Shark Tank Style format', in person at OPO Startups, prizes $1,500/$1,000/$500, for early-stage St. Charles County tech and AI startups; RSVP to attend. Confluence Tech Hub's Eventbrite listing gives the same date at OPO Startups [1909 Old Post Office], St Charles MO. The 2025 edition was Nov 12 2025 at OPO Startups during STL Startup Week (Eventbrite copy mirrored on happeningnext.com), so annual in November. 2026 has passed, so last_date 2026-11-04; no 2027 date yet. events.json holds only the script-collected Eventbrite 'Demo Day 2026' under city 'St Charles'; city written 'Saint Charles' to match the existing hand-checked city for this place.",
+    "record": {
+      "name": "Confluence Tech Hub Demo Day",
+      "type": "demo-day",
+      "topics": ["startups", "ai", "pitch-competition"],
+      "city": "Saint Charles",
+      "region": "Missouri",
+      "country": "United States",
+      "venue": "OPO Startups, 119 S Main St",
+      "cadence": "annual",
+      "month": "November",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-11-04",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "free",
+      "audience": "founders, investors, local tech community",
+      "url": "https://www.confluencetechhub.com/demoday",
+      "description": "Live Shark Tank-style pitch night where three early-stage St. Charles County tech startups pitch to judges and an audience for cash prizes, with networking afterwards.",
+      "source": "https://www.confluencetechhub.com/demoday"
+    }
+  },
+  {
+    "action": "add",
+    "reason": "Found searching 'Lawrenceville Georgia tech conference 2027 Gwinnett'; it is held in Peachtree Corners, not Lawrenceville. Organiser's own page partnershipgwinnett.com/event/state-of-technology-summit/ (read 2026-12-13): 'The annual State of Technology Summit convenes thought leaders in the technology field', location 'Atlanta Tech Park | 107 Technology Parkway' (Peachtree Corners), live demonstrations and a Technology Showcase, 2026 finalists and 2026 keynote listed, 'Why Attend the State of Technology Summit 2027?' with date 'TBD'. Organiser's agenda page partnershipgwinnett.com/state-of-technology-summit-agenda/: '2026 State of Technology Summit Agenda December 10 | Atlanta Tech Park', 8:00 AM to 1:00 PM; tagonline.org notes the 2024 edition on Dec 5 at the same venue. Price not shown on the organiser page (registration through the Gwinnett Chamber), hence cost 'varies'.",
+    "record": {
+      "name": "State of Technology Summit",
+      "type": "summit",
+      "topics": ["technology", "ai", "innovation", "economic-development"],
+      "city": "Peachtree Corners",
+      "region": "Georgia",
+      "country": "United States",
+      "venue": "Atlanta Tech Park, 107 Technology Parkway",
+      "cadence": "annual",
+      "month": "December",
+      "next_date": "",
+      "next_date_end": "",
+      "last_date": "2026-12-10",
+      "status": "recurring-tbd",
+      "attendance": "",
+      "cost": "varies",
+      "audience": "technology leaders, founders, Gwinnett businesses",
+      "url": "https://partnershipgwinnett.com/event/state-of-technology-summit/",
+      "description": "Partnership Gwinnett's annual morning summit on the region's technology economy, with keynotes, panels, a live Technology Showcase and the State of Technology Awards.",
+      "source": "https://partnershipgwinnett.com/state-of-technology-summit-agenda/"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+[
+  {
+    "action": "add",
+    "reason": "Found searching 'technology conference Savannah GA 2027' for Savannah's missing conference type. Confirmed on the organiser's own site gameis.org (home, /Registration and /About/About-GAMEIS, read 2026-12-13): 'GAMEIS Conference ... July 6-9, 2027 | Savannah, GA', 'Georgia's Premier K-12 Tech Conference', location 'Savannah Convention Center 1 International Dr. Savannah, GA 31421', 'Held each July in Savannah', District Attendee registration $100, tracks on network infrastructure, cybersecurity, data governance and AI. In person (keynotes, breakouts, exhibit floor). last_date from the organiser's own home page as archived by the Wayback Machine on 2026-06-14, which read 'July 7-10, 2026 | Savannah, GA'. gameisconference.org redirects to gameis.org. Run by the Georgia Association of Managers of Educational Information Systems (founded 1982), produced by Kinsley Meetings.",
+    "record": {
+      "name": "GAMEIS Conference",
+      "type": "conference",
+      "topics": ["edtech", "it", "cybersecurity", "ai", "infrastructure"],
+      "city": "Savannah",
+      "region": "Georgia",
+      "country": "United States",
+      "venue": "Savannah Convention Center",
+      "cadence": "annual",
+      "month": "July",
+      "next_date": "2027-07-06",
+      "next_date_end": "2027-07-09",
+      "last_date": "2026-07-07",
+      "status": "upcoming",
+      "attendance": "",
+      "cost": "paid",
+      "audience": "K-12 school district technology directors, IT leaders, instructional technology specialists, edtech vendors",
+      "url": "https://www.gameis.org/",
+      "description": "Four-day conference of the Georgia Association of Managers of Educational Information Systems for the people running technology in Georgia's K-12 school districts, with keynotes, breakouts on infrastructure, cybersecurity, data and AI, and a vendor exhibit floor.",
+      "source": "https://www.gameis.org/"
+    }
+  }
+]

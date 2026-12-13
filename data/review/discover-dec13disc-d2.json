@@ -1,0 +1,94 @@
+{
+  "pass": "dec13disc-d2",
+  "date": "2026-12-13",
+  "returning": [],
+  "cities": [
+    {
+      "city": "Sandusky", "region": "Ohio",
+      "queries": [
+        "Sandusky Ohio tech meetup OR hackathon OR summit 2027",
+        "Sandusky Ohio startup pitch OR demo day OR \"tech week\" OR coding meetup Erie County",
+        "Global Game Jam 2027 site Savannah OR Santa Clarita OR Silver Spring OR Secaucus OR Sandusky"
+      ],
+      "found": [
+        { "name": "CodeMash", "url": "https://www.codemash.org/", "verdict": "exists", "reason": "already hand-checked in Sandusky (Jan 12 2027); the only Sandusky tech event the searches surfaced" },
+        { "name": "The Pitch: Accelerating Entrepreneurship Competition", "url": "https://www.sanduskycountyedc.net/?p=25552", "verdict": "rejected", "reason": "run by Sandusky County EDC in Clyde/Sandusky County, not the city of Sandusky (Erie County); small-business storefront pitch, not tech, and no date on the page" }
+      ]
+    },
+    {
+      "city": "Santa Clarita", "region": "California",
+      "queries": [
+        "Santa Clarita hackathon OR \"tech week\" OR \"startup week\" 2027",
+        "College of the Canyons hackathon OR \"SCV tech\" summit Santa Clarita 2026",
+        "Santa Clarita tech meetup group monthly developers OR AI OR startups",
+        "CalArts OR \"College of the Canyons\" game jam Valencia California",
+        "Global Game Jam 2027 site Savannah OR Santa Clarita OR Silver Spring OR Secaucus OR Sandusky"
+      ],
+      "found": [
+        { "name": "WordCamp Santa Clarita", "url": "https://santaclarita.wordcamp.org/2027/", "verdict": "exists", "reason": "already hand-checked in Santa Clarita" },
+        { "name": "Santa Clarita Valley Startup Weekend", "url": "https://sfvbj.com/?p=23209", "verdict": "rejected", "reason": "only an undated old business-journal mention; no organiser page or current edition found" },
+        { "name": "SCV Chamber Business Expo", "url": "https://www.scvchamber.com/articles/scv-chamber-announces-2026-business-expo", "verdict": "rejected", "reason": "general chamber business expo at Valencia Town Center, not a tech event" }
+      ]
+    },
+    {
+      "city": "Savannah", "region": "Georgia",
+      "queries": [
+        "Savannah Georgia hackathon 2027",
+        "Savannah tech week OR startup week 2026 OR 2027",
+        "SCAD AI Summit 2027 Savannah",
+        "Savannah game jam OR \"BSides Savannah\" OR CTF 2026",
+        "Creative Coast Savannah events 2027 demo day OR pitch OR startup",
+        "Startup Savannah LIFTOFF accelerator pitch 2026",
+        "Creative Coast GRIT conference 2026 OR 2027 Savannah",
+        "technology conference Savannah GA 2027 developers OR cybersecurity OR AI",
+        "Savannah Georgia AI meetup OR developer meetup luma 2026",
+        "Savannah State University OR Georgia Southern Armstrong hackathon OR CTF Savannah 2026"
+      ],
+      "found": [
+        { "name": "GAMEIS Conference", "url": "https://www.gameis.org/", "verdict": "added", "reason": "gameis.org: 'Georgia's Premier K-12 Tech Conference', July 6-9 2027, Savannah Convention Center; 2026 edition July 7-10 per the organiser's archived home page" },
+        { "name": "Global Entrepreneurship Week Savannah", "url": "https://gew.startupsavannah.org/", "verdict": "rejected", "reason": "Startup Savannah's GEW, Nov 16-22 2026; its own event list (fallback-events.js) is general small business: film-vendor training, chamber oyster roast, podcast party, Entrepreneurship 101, with one 'Tech Coffee'. Not a tech week. Next edition not announced" },
+        { "name": "LIFTOFF (Startup Savannah)", "url": "https://gew.startupsavannah.org/", "verdict": "rejected", "reason": "pitch nights for graduates of the SPARK/LAUNCH Savannah small-business and minority-business accelerators, part of GEW; not tech startups. 2026 ran Nov 20-21; no 2027 date" },
+        { "name": "SHIP's Lowcountry Lightning Rounds (gener8tor)", "url": "https://www.gener8tor.com/lightning-rounds/lowcountry", "verdict": "rejected", "reason": "gener8tor page shows only the past March 10 (2026) session at Coastal Georgia Center, part virtual; investor 1:1 meetings, not a public event; no next edition" },
+        { "name": "SCAD AI Summit", "url": "https://scad-content.blackboard.com/bbcswebdav/institution/Institution%20Page%20Assets/AI_Advantage_Portal/summit.html", "verdict": "unresolved", "reason": "Jan 26-30 2026 edition; press puts it variously at SCAD Atlanta or across Savannah and Atlanta; no 2027 page or date found, and city unclear" },
+        { "name": "AI Impact Conference (Georgia Southern)", "url": "https://www.georgiasouthern.edu/academics/continuing-professional-education/conferences/ai-impact-conference", "verdict": "rejected", "reason": "organiser page: 'November 5, 2026 • Statesboro, GA', not Savannah; past, no 2027 date. A candidate for Statesboro in a later pass" },
+        { "name": "GRIT Conference (Creative Coast)", "url": "https://thecreativecoast.org", "verdict": "unresolved", "reason": "searches found no edition after Feb 29-Mar 1 2024 (Savannah Civic Center); thecreativecoast.org itself was not read, so whether it ended is not confirmed" },
+        { "name": "Savannah Game Devs", "url": "https://www.meetup.com/savannah-game-devs/", "verdict": "rejected", "reason": "Meetup group, no dated game jam; proposed in sources-dec13disc-d2.json rather than as an add" },
+        { "name": "tech SAVannah Tech Tuesday", "url": "https://www.meetup.com/techsav/", "verdict": "exists", "reason": "already hand-checked in Savannah" },
+        { "name": "GDG Savannah", "url": "https://gdg.community.dev/gdg-savannah/", "verdict": "rejected", "reason": "chapter page redirects to 'xx-gdg-savannah' and returns 404; the chapter looks closed (last listing Feb 2025)" }
+      ]
+    },
+    {
+      "city": "Secaucus", "region": "New Jersey",
+      "queries": [
+        "Secaucus NJ tech summit OR hackathon OR expo 2027 Meadowlands Exposition Center",
+        "Secaucus tech meetup OR \"Hudson County\" tech week OR startup 2027",
+        "Secaucus conference 2027 technology Hilton Meadowlands OR \"Secaucus, NJ\" AI summit",
+        "Meadowlands Chamber \"AI Thought Leaders\" conference 2026 venue"
+      ],
+      "found": [
+        { "name": "DeveloperWeek New York", "url": "https://www.developerweek.com/newyork/", "verdict": "exists", "reason": "already hand-checked in Secaucus; its 2027 hackathon is also held by step 1 as a script-collected Eventbrite event" },
+        { "name": "Cooperator Expo New Jersey", "url": "https://www.luminik.io/events/cooperator-expo-new-jersey/", "verdict": "rejected", "reason": "condo/co-op property management trade show at Meadowlands Expo Center; real estate, not tech" },
+        { "name": "Meadowlands Chamber AI Thought Leaders Conference", "url": "https://njbiz.com/meadowlands-chamber-ai-thought-leaders-conference/", "verdict": "rejected", "reason": "Sept 25 2026, at World of Blue, East Rutherford per NJBIZ, not Secaucus; past, no organiser page or 2027 date found" }
+      ]
+    },
+    {
+      "city": "Silver Spring", "region": "Maryland",
+      "queries": [
+        "Silver Spring Maryland hackathon OR tech summit 2027",
+        "\"Maryland Digital Opportunity Summit\" 2026",
+        "Montgomery College hackathon Silver Spring Takoma Park 2026",
+        "Silver Spring tech meetup monthly developers OR AI OR startup Montgomery County MD 2026",
+        "\"Silver Spring\" hackathon 2026 in-person NOAA OR Montgomery County OR civic",
+        "Montgomery County Maryland startup week OR tech week OR innovation summit 2027"
+      ],
+      "found": [
+        { "name": "UXCON", "url": "https://www.uxconference.org/", "verdict": "exists", "reason": "already hand-checked in Silver Spring" },
+        { "name": "Maryland Digital Opportunity Summit", "url": "https://marylandersonline.umd.edu/events/2026-maryland-digital-opportunity-summit", "verdict": "rejected", "reason": "2025 edition was at the Silver Spring Civic Building, but the 2026 edition (Oct 14 2026) moved to Hood College, Frederick; it changes city each year, and it is digital-equity policy rather than tech" },
+        { "name": "Hack for Humanity x Hacktoberfest 2026 | Silver Spring", "url": "https://luma.com/h4h-silver-spring-md", "verdict": "exists", "reason": "held by step 1 from The AI Collective's Luma calendar, which is already a followed organiser; one-off (Oct 17 2026 at Creative Colony)" },
+        { "name": "RaptorHacks (Montgomery College)", "url": "https://advocate.montgomerycollege.edu/_documents/academics/stem-and-health-sciences/science-engineering-technology/raptor-hacks.pdf", "verdict": "rejected", "reason": "the 2025 edition was at the Ignite Hub in Rockville, not Silver Spring; no later edition found" },
+        { "name": "Fall Tech Happy Hour", "url": "https://luma.com/0lnedqlx", "verdict": "rejected", "reason": "one-off Luma social (Sep 24 2026, Urban Winery of Silver Spring), past; not a recurring event" }
+      ]
+    }
+  ],
+  "reported": []
+}

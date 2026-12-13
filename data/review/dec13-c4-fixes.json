@@ -1,0 +1,205 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "BSides Denver",
+      "city": "Denver"
+    },
+    "reason": "bsidesden.org home page still shows the 2026 edition only: 'BSides Denver 2026 Conference Fri, Sep 11 | Void Studios', CFP closed, live-stream replays posted. No 2027 date announced, so next_date stays empty; last_date 2026-09-11 matches. Filling the empty venue from the same page.",
+    "set": {
+      "venue": "Void Studios"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Mile High Dreamin'",
+      "city": "Denver"
+    },
+    "reason": "milehighdreamin.com is a Salesforce LWR shell (title 'Welcome to LWC Communities!'); its home_view bundle carries the page copy: timeline 'August 26-27 - Mile High Dreamin' 2026', location 'Denver, Colorado', and 'Thanks to everyone who helped make the 2026 conference an amazing success!'. No 2027 date. Matches last_date 2026-08-26, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Fuse Des Moines",
+      "city": "Des Moines"
+    },
+    "reason": "techfusedsm.com is a React shell; its JS bundle (assets/index-DfRwjIx-.js) renders 'Date: October 21–22, 2027', 'Address: 833 5th Ave, Des Moines, IA 50309', venue 'Community Choice Convention Center', and lists the prior edition October 15–16, 2026. Matches record exactly."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Iowa Code Camp",
+      "city": "Des Moines"
+    },
+    "reason": "iowacodecamp.com reads 'Iowa Code Camp November 7, 2026 Ankeny, IA'; no 2027 date posted. Matches last_date 2026-11-07, recurring-tbd. The event is physically in Ankeny, which the record venue already says (FFA Enrichment Center, 1055 SW Prairie Trail Parkway, Ankeny); city stays Des Moines because the directory folds Ankeny into Des Moines (canonPlace maps Ankeny, Iowa -> Des Moines)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Iowa Tech Week",
+      "city": "Des Moines"
+    },
+    "reason": "technologyiowa.org/techweek/ still titled 'Iowa Tech Week | April 6-9, 2026 | Des Moines' with the 2026 schedule (Krause Gateway Center, Community Choice Convention Center); banner now invites speakers for the 2027 Iowa Tech Summit but gives no 2027 date. Record (last 2026-04-06, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Michigan DevFest",
+      "city": "Detroit"
+    },
+    "reason": "midevfest.com is a React shell titled 'Michigan DevFest 2026'; its bundle (assets/index-BUHW-UNi.js) shows 'DevFest & AI Hackathon' 'November 13–14, 2026' and no 2027 date. Matches last_date 2026-11-13, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Durango",
+      "city": "Durango"
+    },
+    "reason": "durango.aitinkerers.org JSON-LD lists events, the latest starting 2026-10-28T17:00-06:00 (then 2026-09-15, 06-10, 05-04...); nothing scheduled after it. Matches last_date 2026-10-28, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Game Discovery Exhibition (GDX)",
+      "city": "Edmonton"
+    },
+    "reason": "interactiveartsalberta.org/gdxconference still shows 'GDX 2026 Conference October 23-25, 2026 Queen Elizabeth II Federal Building, Edmonton, Alberta' with the 2026 schedule; no 2027 dates. Record (last 2026-10-23, venue QEII Federal Building) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "QuackHacks",
+      "city": "Eugene"
+    },
+    "reason": "quackhacks.org is live under the QuackHacks name but is a client-rendered app whose content is not in its HTML or bundles, which is why it could not be read. MLH 2026 season (mlh.com/seasons/2026/events) lists 'Quackhacks 3' May 30-31 2026, Eugene, Oregon, in person, ended; not yet in the MLH 2027 season. Last date 2026-05-30 from MLH; existence from the organiser's live site. No next date held, so nothing to accept."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Lantern Point Labs Demo Day",
+      "city": "Fairfield"
+    },
+    "reason": "luma.com/k84m8f0b still 'Lantern Point Labs Demo Day: Cohort #2 #CTTechWeek', JSON-LD startDate 2026-06-02T16:00-04:00, Penfield Pavilion. A search for a Cohort #3 / 2027 demo day found nothing. Record (last 2026-06-02, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Mississippi Digital Government Summit",
+      "city": "Flowood"
+    },
+    "reason": "events.govtech.com/Mississippi-Digital-Government-Summit still titled '... Summit 2026', JSON-LD startDate 2026-09-09T08:00; no 2027 date. Matches last_date 2026-09-09."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack Knight",
+      "city": "Flushing"
+    },
+    "reason": "hackknight.org is a React app (content from api.hackknight.org/Supabase); bundle shows 'To Be Announced!' / 'Applications Opening Soon' for the next edition and an MLH 2027 trust badge. MLH 2027 season lists 'Hack Knight' Oct 9-11 2026, Flushing, New York, ended. Last date 2026-10-09 from MLH; no next date published by the organiser."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "BSides Fort Wayne",
+      "city": "Fort Wayne"
+    },
+    "reason": "bsidesfortwayne.org: 'Save the Date for our next conference ... @ PFW! Saturday, June 6th, 2026', countdown script new Date(\"June 6, 2026 09:00:00\"). June 6 2026 was a Saturday (the same banner's 'June 5th' is a typo). The held last_date 2026-11-11 has no support on the organiser's page and contradicts the record's own month (June); WiCyS's calendar also lists BSides Fort Wayne June 6 2026 at Walb Student Union. No 2027 date yet.",
+    "set": {
+      "last_date": "2026-06-06",
+      "venue": "Purdue University Fort Wayne (PFW)",
+      "source": "https://bsidesfortwayne.org/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Fort Wayne",
+      "city": "Fort Wayne"
+    },
+    "reason": "fort-wayne.aitinkerers.org JSON-LD lists past events, the latest 2026-10-21T18:00-04:00 (then 2026-07-25, 05-16, 02-21); nothing scheduled after. Matches last_date 2026-10-21, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SwampHacks",
+      "city": "Gainesville"
+    },
+    "reason": "swamphacks.com redirects to xii.swamphacks.com ('SwampHacks XII'); its bundle gives 'Oct 16 - 18, 2026'. MLH 2027 season agrees (SwampHacks XII, Oct 16-18 2026, Gainesville, ended). No next edition posted. Matches last_date 2026-10-16."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesOK",
+      "city": "Glenpool"
+    },
+    "reason": "bsidesok.com (read via WebFetch; curl gets a connection reset, hence the flag): 'See you April 5-9, 2027!', 'Student Day (9-12 Grade): April 5, Training: April 6+7, AI Security Summit: April 8, Conference: April 9', 'held at the Glenpool Conference Center in Glenpool, OK'. Matches record 2027-04-05 to 2027-04-09."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CAST",
+      "city": "Grand Rapids"
+    },
+    "reason": "associationforsoftwaretesting.org/cast-current-year/ (read via WebFetch; curl gets a connection reset): 'August 3 – 5, 2027 | Grand Rapids Michigan, USA', early-bird registration opening soon; no venue named. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week Greenville",
+      "city": "Greenville"
+    },
+    "reason": "techweekgreenville.com still titled 'Tech Week Greenville | Sept 20 – Sept 26, 2026'; no 2027 dates. Matches last_date 2026-09-20, recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Carolina Code Conference",
+      "city": "Greenville"
+    },
+    "reason": "carolina.codes: 'Home of the Carolina Code Conference at Flywheel Coworking in Greenville, SC every August. Subscribe to be the first to know as things develop for 2027!'; Advent of Code post offers 2027 tickets but no 2027 date. Record (last 2026-08-14, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Dal Innovation Week",
+      "city": "Halifax"
+    },
+    "reason": "dalinnovates.ca/innovation-week/ still shows 'OCT. 5-9, 2026' with the 2026 daily schedule on Dalhousie campus; no 2027 dates. Matches last_date 2026-10-05."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevOpsDays Halifax",
+      "city": "Halifax"
+    },
+    "reason": "devopsdays.org/events/2026-halifax/welcome/: 'September 29, 2026, Trade Centre Office Tower 1800 Argyle St Unit 801, Halifax'. /events/2027-halifax/ returns 404 and the devopsdays.org home page lists no 2027 Halifax event. Record holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Global Game Jam at Quinnipiac University",
+      "city": "Hamden"
+    },
+    "reason": "The record url mywebspace.quinnipiac.edu/jbwarren/ggj/ fails with an expired TLS certificate, so browsers warn and step 1 cannot read it. Quinnipiac's GDD events page games.qu.edu/events.asp (already the record's source) carries the site's GGJ entries: 'January 30-February 1st, 2026 Global Game Jam 2026 Quinnipiac University will host a site ... as we have for 10+ years ... partner with GameDevCT'. No 2027 entry yet. Pointing url at the readable organiser page; dates unchanged.",
+    "set": {
+      "url": "https://games.qu.edu/events.asp"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "InsurTech Hartford Innovation Challenge Awards",
+      "city": "Hartford"
+    },
+    "reason": "insurtechhartford.com and insurtechamerica.com/innovation-challenge.html: 'CONGRATULATIONS TO OUR 2026 INNOVATION CHALLENGE WINNERS' (2026 winners announced, replay posted); upcoming list has Dec 15 2026, Jan 2027 and April 2027 events but no 2027 Innovation Challenge awards date. Record (last 2026-10-27, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Connecticut Digital Government Summit",
+      "city": "Hartford"
+    },
+    "reason": "events.govtech.com/Connecticut-Digital-Government-Summit still titled '... Summit 2026', JSON-LD startDate 2026-09-02T08:00; no 2027 date. Matches last_date 2026-09-02."
+  }
+]

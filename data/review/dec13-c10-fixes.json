@@ -1,0 +1,207 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MCP Community Connect",
+      "city": "San Francisco"
+    },
+    "reason": "globalai.community/e/bay9vh24 (200, read 2026-12-13) still reads 'In person MCP Community Connect - San Francisco Mon, 14 September 2026 · 14:00 - 20:30 ... GitHub HQ San Francisco ... organized by Global AI San Francisco. Registration closed'. The series page globalai.community/events/mcp-connect: 'Upcoming events: No upcoming events right now. Check back soon.', past events list the SF edition on 14 September 2026. No next edition announced; last_date 2026-09-14 and recurring-tbd stand."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TailscaleUp",
+      "city": "San Francisco"
+    },
+    "reason": "tailscale.com/tailscaleup (200, read 2026-12-13), title 'TailscaleUp 2026 | The Tailscale User Conference', reads only 'TailscaleUp 2026 has ended.' with no 2027 date; tailscale.com/events links to the same page and lists no upcoming conference. Record (last_date 2026-08-26, recurring-tbd) stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Grokathon",
+      "city": "San Francisco"
+    },
+    "reason": "grok.com/grokathon (200, read 2026-12-13) is unchanged: 'Grokathon · August 8 · San Francisco ... A 12-hour hackathon with the team behind Grok ... Sat 9:00 AM → Sun 1:00 AM'. That is the 2026-08-08 edition already held as last_date; no new date published. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WeAreDevelopers World Congress",
+      "city": "San Jose"
+    },
+    "reason": "wearedevelopers.com/world-congress-north-america (200, read 2026-12-13) hero: '28–30 September 2027 · San José, CA 10,000+ Builders 500+ Speakers 3 Days', repeated '28–30 September 2027 · San José'; 'Speakers Who Took the Stage in 2026 ... The 2027 lineup will be announced.' Matches next_date 2027-09-28 to 2027-09-30. The date is in day-first text with an en dash and no JSON-LD, which is why step 1 cannot match it."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI & Big Data Expo North America",
+      "city": "San Jose"
+    },
+    "reason": "ai-expo.net/northamerica/ returns nginx 502 to curl (hence 'could not be read'); read through WebFetch 2026-12-13, the same organiser page gives 'June 16-17, 2027' at 'San Jose McEnery Convention Center, CA', an in-person expo with live demos and meeting spaces. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hacker Dojo Events",
+      "city": "Santa Clara"
+    },
+    "reason": "meetup.com/hackerdojo (200, read 2026-12-13, 21,962 members, 'Upcoming events 182'): featured 'ULTIMATE GAME NIGHT: HOLIDAY EDITION Sat, Dec 12 · 7:00 PM PST Hacker Dojo, 3200 Patrick Henry Dr #250, Santa Clara' — the flagged JSON-LD 2026-12-13T03:00Z is this event in UTC — followed by events on Dec 13 and Dec 15/16. 'We have events occurring on a daily basis'. The record is the rolling venue calendar (weekly, no single date), so nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WordCamp Santa Clarita",
+      "city": "Santa Clarita"
+    },
+    "reason": "santaclarita.wordcamp.org/2027/ serves its coming-soon page with HTTP 404 (hence 'could not be read'); content, titled 'WordCamp Santa Clarita 2027' (read 2026-12-13): 'The decision has been made to postpone WordCamp Santa Clarita until the Spring of 2027. Please subscribe for updates.' central.wordcamp.org/schedule/ lists 'WordCamp Santa Clarita 2027, Santa Clarita, California' with no date. A season only, so next_date stays empty and recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "The Montgomery Summit",
+      "city": "Santa Monica"
+    },
+    "reason": "montgomerysummit.com breaks curl's TLS (server requests renegotiation, then closes), hence 'could not be read'. Read through WebFetch 2026-12-13, the organiser's home page gives 'March 9th & 10th, 2027' and draws attendees 'to Santa Monica'. Matches next_date 2027-03-09 to 03-10. The venue (Fairmont Miramar) is not named on the home page text; a web search summary agrees with it but I did not re-confirm it on the organiser's site."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "PyBeach",
+      "city": "Santa Monica"
+    },
+    "reason": "pybeach.org (200, read 2026-12-13) is a meta-refresh 'Redirecting you to this year's site' pointing at 2026.pybeach.org, which says 'PyBeach 2026 will take place on October 24, 2026, at the Illusion Magic Lounge in Santa Monica, California'. 2027.pybeach.org does not resolve. No 2027 date yet; last_date 2026-10-24 and recurring-tbd stand."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Buffer-Free Video^AI",
+      "city": "Seattle"
+    },
+    "reason": "buffconf.gomomento.com home (200, read 2026-12-13) now reads 'Sorry We Missed You. Stay in the loop for BuffConf 2027' with 2026 session replays, and no date, which is the page change. The organiser's buffconf.gomomento.com/sponsor (title 'Sponsor 2027 | Buffer-Free Video'): 'Become a sponsor of (Buffer-Free Video)^AI 2027 ... July 28-29, 2027 · Museum of Pop Culture, Seattle, WA'. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Product-Led Summit Seattle",
+      "city": "Seattle"
+    },
+    "reason": "world.productledalliance.com/location/seattle (200, read 2026-12-13): JSON-LD startDate 2027-06-16T07:00Z (midnight PDT) / endDate 2027-06-17, hero 'June 16 & 17, 2027 Grand Hyatt 721 Pine Street Seattle'. Matches record. The other dates on the page (e.g. May 26 & 27, 2027) are the Product-Led Alliance's other city summits in its Locations menu."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SeattleJS",
+      "city": "Seattle"
+    },
+    "reason": "meetup.com/seattlejs (200, read 2026-12-13): next 'Code Katas with Seattle JS Hackers Tue, Dec 15 · 5:30 PM PST AWS Skills Center, 1007 Stewart St, Seattle', 'This event will be held in-person' (a separate virtual event page carries the Zoom link); JSON-LD 2026-12-16T01:30Z = Dec 15 local. Matches next_date 2026-12-15 and venue. 2027-01-19 is the following monthly session (JSON-LD 2027-01-20T01:30Z)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DubHacks NEXT Demo Day",
+      "city": "Seattle"
+    },
+    "reason": "next.dubhacks.co is a React shell (hence 'could not be read'); its bundle static/js/main.ab2e8e04.js (read 2026-12-13) has 'Batch 6 applications are open!', Batch 6 info session Oct 13 2026, applications closing Nov 2 2026, and a 16-week program ending 'WEEK 16 Demo Day'. No Demo Day date is published, so the program continues but the next date is not known; last_date 2026-05-07 and recurring-tbd stand."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Innovation Expo Sioux Falls",
+      "city": "Sioux Falls"
+    },
+    "reason": "sdinnovationexpo.com (www redirects to the bare domain; 200, read 2026-12-13): 'Innovation Expo Overview Sioux Falls September 17th, 2026 Rapid City October 6th, 2026'. No 2027 date; last_date 2026-09-17 and recurring-tbd stand."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "techNL Industry Awards",
+      "city": "St. John's"
+    },
+    "reason": "technl.ca/technl-industry-awards-2026/ (200, read 2026-12-13) still covers the 2026 awards: 'Award ceremony to announce winners: April 16th, 2026'. technl.ca/technl-industry-awards-2027/ is 404 and technl.ca/events/ shows 'No event found!'; the site menu has 'Summit 2027' but no 2027 awards. last_date 2026-04-16 and recurring-tbd stand."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevFest WashU",
+      "city": "St. Louis"
+    },
+    "reason": "devfestwashu.com redirects to the GDG on Campus WashU event page (200, read 2026-12-13): 'DevFest WashU 2026', JSON-LD 2026-04-11T09:00-05:00 to 2026-04-12, Charles F. Knight Executive Education & Conference Center. The chapter page gdg.community.dev/gdg-on-campus-washington-university-in-st-louis-st-louis-united-states/ says 'There are currently no upcoming events'. No 2027 date; last_date 2026-04-11 and recurring-tbd stand."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "ROS By-The-Bay",
+      "city": "Sunnyvale"
+    },
+    "reason": "meetup.com/ros-by-the-bay (200, read 2026-12-13): group located 'Mountain View, CA, US', no upcoming event posted. Past events: 'December Meetup: IEEE Humanoids After Party Wed, Dec 9 · 6:30 PM PST, 650 Clyde Ct, Mountain View' (153 attendees; already last_date after rollover), 'October Meetup at Intrinsic, Thu Oct 22, 650 Clyde Ct, Mountain View', 'September Meetup at Bosch, Thu Sep 3, Bosch USA, 384 Santa Trinita Avenue, Sunnyvale', 'August Meetup, Thu Aug 13, Robot Space, 285 Castro St, Mountain View'. Three of the last four sessions and the group's own location are Mountain View, so the city moves from Sunnyvale to Mountain View; the venue notes the rotation. Dates unchanged.",
+    "set": {
+      "city": "Mountain View",
+      "region": "California",
+      "venue": "Intrinsic, 650 Clyde Ct, Mountain View (venues rotate; also Robot Space, 285 Castro St, Mountain View, and Bosch USA, Sunnyvale)"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Digital Summit Tampa",
+      "city": "Tampa"
+    },
+    "reason": "digitalsummit.com/tampa/ (200, read 2026-12-13), title 'Digital Summit Tampa | March 23-24, 2027': 'TAMPA, FL | MARCH 23-24, 2027 HILTON TAMPA DOWNTOWN'. Matches record. The other dates on the page are a stale 'Minneapolis, MN – August 16-17, 2023' block and other cities in the series."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Wave Hall of Fame Awards",
+      "city": "Tampa"
+    },
+    "reason": "tampabaywave.org/events100/hall-of-fame/ (200, read 2026-12-13): 'When: Thursday, December 10, 2026 at 6 PM Where: Centro Asturiano de Tampa, Tampa, FL'. That edition has run and is already last_date 2026-12-10 after rollover; no 2027 date is published. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Wave BlueTech|X Pitch Night",
+      "city": "Tampa"
+    },
+    "reason": "tampabaywave.org/bluetechx-accelerator/ (200, read 2026-12-13), Key Dates 'check back for future dates': 'May 4, 2026 Application Opens, July 3, 2026 Application Closes, Aug 3, 2026 Kickoff Week, Sep 17, 2026 Pitch Night'. Matches last_date 2026-09-17; no next cohort dates yet. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Tech Community Events",
+      "city": "Tampa"
+    },
+    "reason": "tampa.dev (200, read 2026-12-13) is still the live Tampa Bay community calendar: '24+ tech groups and 10+ upcoming events'. The flagged JSON-LD 2026-12-14 is one group's event ('6th Annual End Of Year Tech Meetup Extravaganza', Tampa Bay AWS User Group, Embarc Collective), followed by Weekly Open Make Night at Tampa Hackerspace Dec 15 and more into Jan 2027. The record is the rolling hub, not one event, so nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Opportunity Hack ASU Fall Hackathon",
+      "city": "Tempe"
+    },
+    "reason": "ohack.dev/hack (200, read 2026-12-13): the flagged JSON-LD 2026-12-28 to 2027-04-30 belongs to 'Fall Hackathon 2026 Completion' (url ohack.dev/hack/fall-2026-completion, github org 2026-Arizona-Opportunity-Hack), a months-long follow-on in which teams finish the Nov 14-15 projects with weekly mentors — a continuation of the held edition, not a new hackathon date. No next hackathon is listed. last_date 2026-11-14 and recurring-tbd stand."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Canadian Women in Cybersecurity",
+      "city": "Toronto"
+    },
+    "reason": "siberx.org/cwc/ redirects to the 2026 event page behind a Cloudflare check (403, hence 'could not be read'). The siberX home page (siberx.org, 200, read 2026-12-13) has its event circuit data: series 'Canadian Women in Cybersecurity', town 'Toronto', place 'Ontario', date 'Mar 31 · 2027', venue 'Multiple Locations', '1,000+' attendees, followed by the 'Canadian Women in Cybersecurity Awards Gala' Apr 1 2027 at the Four Seasons Hotel. Matches next_date 2027-03-31."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ElleHacks",
+      "city": "Toronto"
+    },
+    "reason": "ellehacks.com is a Vite shell (title only, hence the flag); its bundle assets/index-BvjKYJr7.js (read 2026-12-13) has 'January 29th - 31st, 2027 . In-person event . MLH Official Member' and FAQ 'ElleHacks will be hosted at York University (Keele Campus) in Toronto ... in-person at York University in Toronto. There will be no option to participate in the event virtually.' Matches next_date 2027-01-29 to 01-31. The specific building (Accolade East) is not in the bundle text."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Toronto JavaScript",
+      "city": "Toronto"
+    },
+    "reason": "meetup.com/torontojs (200, read 2026-12-13, 13,115 members): no upcoming event posted; past events 'TechTalk (In-Person)' Nov 24 2026, Sep 29, Mar 19 and Feb 24 2026 at Super.com, 260 Queen St W. Matches last_date 2026-11-24; the group is active, next session not yet posted. recurring-tbd stands."
+  }
+]

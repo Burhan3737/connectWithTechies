@@ -1,0 +1,56 @@
+{
+  "pass": "dec13disc-d1",
+  "date": "2026-12-13",
+  "returning": [],
+  "cities": [
+    {
+      "city": "Clearwater",
+      "region": "Florida",
+      "queries": ["Clearwater Florida hackathon 2027", "Clearwater FL tech meetup monthly developers", "Clearwater FL tech conference 2027 OR Clearwater Beach developer conference 2027", "ArchConf 2025 Clearwater Beach December No Fluff Just Stuff", "National Cybersecurity Alliance Convene Florida 2026 Clearwater"],
+      "found": [
+        { "name": "Convene: Florida", "url": "https://www.staysafeonline.org/events/convene-florida-2027", "verdict": "added", "reason": "conference. National Cybersecurity Alliance page: Feb 9-10 2027, Sheraton Sand Key, Clearwater Beach, onsite, paid; 2026 edition Mar 3-4 2026 same venue." },
+        { "name": "ArchConf", "url": "https://archconf.com/", "verdict": "added", "reason": "conference. Held only as a script-collected one-off; archconf.com/home/past shows ArchConf Clearwater every December since 2016; 2026 edition Dec 7-10 at Opal Sands Resort just ended, 2027 dates not yet published, so recurring-tbd with last_date 2026-12-07." },
+        { "name": "APIConf", "url": "https://apiconf.io", "verdict": "rejected", "reason": "apiconf.io now reads 'We regret to announce that this event has been canceled' (the Nov 30-Dec 2 2026 Clearwater edition held as a script-collected row)." },
+        { "name": "727 Tech Day", "url": "https://727techday.com/", "verdict": "unresolved", "reason": "One-day Tampa Bay Tech Week spin-off, July 27 2026 (v.26), morning at Collaborative Labs (13805 58th St N, Clearwater) and afternoon at Nova 535, St. Petersburg; organiser site brands it 'St. Petersburg, FL'. Single edition so far, no 2027 date; its parent Tampa Bay Tech Week is already hand-checked (Tampa). Recheck if a v.27 is announced." },
+        { "name": "Cloud Connections 2027", "url": "https://www.cloudcommunications.com/cc27", "verdict": "unresolved", "reason": "Cloud Communications Alliance executive conference at the Hyatt Regency Clearwater Beach. The page title says January 26-28 2027 while the hero and venue page say January 26-27; /cc27/agenda returns 404. An industry-association meeting for 250 C-level telecom executives, borderline for this directory; not added with an unsettled end date." },
+        { "name": "Pinellas Tech Network", "url": "https://www.meetup.com/pinellas-tech-network/", "verdict": "added", "reason": "meetup-series type: in-person tech talks in Palm Harbor/Tarpon Springs/St. Pete (not Clearwater proper); proposed in sources-dec13disc-d1.json rather than as an add." }
+      ]
+    },
+    {
+      "city": "Lawrenceville",
+      "region": "Georgia",
+      "queries": ["Lawrenceville Georgia tech conference 2027 Gwinnett", "Georgia Gwinnett College Lawrenceville CTF OR game jam OR tech conference OR cybersecurity summit 2026", "Lawrenceville GA tech meetup monthly AI developers Gwinnett", "Partnership Gwinnett State of Technology Summit 2026 date Atlanta Tech Park"],
+      "found": [
+        { "name": "State of Technology Summit", "url": "https://partnershipgwinnett.com/event/state-of-technology-summit/", "verdict": "added", "reason": "summit, but held at Atlanta Tech Park, Peachtree Corners, so added under Peachtree Corners, not Lawrenceville. 2026 edition Dec 10 per organiser agenda page; 2027 date TBD." },
+        { "name": "Gwinnett County Public Library Game Jam", "url": "https://gwinnettlibrary.com/learning-labs/game-jam/", "verdict": "unresolved", "reason": "Library page says 'The 2026 Game Jam has wrapped up' (theme 'Growth & Decay') and lists winners, but gives no dates, no venue and no sign it is held in person; nothing for 2027. Recheck when the library announces the next one." },
+        { "name": "The AI Collective Gwinnett lunch meetups", "url": "https://luma.com/aic-gw-11-6", "verdict": "exists", "reason": "Already script-collected (Lunch In Lawrenceville Meetup, Nov 6 2026); a roving Gwinnett 'Top Three Sprint', address hidden until approval, not a fixed Lawrenceville series." }
+      ]
+    },
+    {
+      "city": "Saint Charles",
+      "region": "Missouri",
+      "queries": ["St. Charles Missouri startup demo day 2026 St. Charles Startups & Stacks", "Confluence Tech Hub St. Charles demo day OPO Startups", "St. Charles Missouri hackathon OR startup week OR tech week 2027"],
+      "found": [
+        { "name": "Confluence Tech Hub Demo Day", "url": "https://www.confluencetechhub.com/demoday", "verdict": "added", "reason": "demo-day. Organiser page: Nov 4 2026, 5-7pm, OPO Startups; 2025 edition Nov 12 2025; 2027 not yet dated, so recurring-tbd." },
+        { "name": "Confluence Tech Hub (Tech Talks, Startups & Stacks)", "url": "https://www.eventbrite.com/o/101540112911", "verdict": "added", "reason": "meetup-series type: monthly Tech Talks and breakfast meetups at OPO Startups, published on Eventbrite; proposed in sources-dec13disc-d1.json." },
+        { "name": "Confluence Tech Hub AI Summit", "url": "https://www.confluencetechhub.com/ai-exchange-series", "verdict": "unresolved", "reason": "AI Exchange page still lists 'Confluence Tech Hub AI Summit August 2026 | Date, Time & Location TBD | Details Coming Soon!'; never dated, no evidence it ran." },
+        { "name": "STL TechWeek / STL Startup Week", "url": "https://www.eventbrite.com/o/techstl-39058487853", "verdict": "rejected", "reason": "St. Louis city events, not St. Charles; STL Startup Week is on pause per stlmag.com. No hackathon, tech week, CTF or game jam based in St. Charles found." }
+      ]
+    },
+    {
+      "city": "Saint-Lambert",
+      "region": "Quebec",
+      "queries": ["Saint-Lambert Québec hackathon OR conférence technologie 2027 Champlain College", "Saint-Lambert Rive-Sud événement techno réseautage startup meetup 2027"],
+      "found": [
+        { "name": "Code Quest (Champlain College Saint-Lambert)", "url": "https://champlainsaintlambert.ca/champlain-news/champlain-hosts-first-code-quest/", "verdict": "rejected", "reason": "Internal student event: the college article (Mar 24 2025) describes Code Quest, Mar 15-16 2025, organised by a third-year student with Student Services, teams 'representing different levels and programs at Champlain'; a second edition Nov 13 2025 per allhackathons. No public registration and no 2026-27 edition announced." }
+      ]
+    },
+    {
+      "city": "Sainte-Anne-de-Bellevue",
+      "region": "Quebec",
+      "queries": ["Sainte-Anne-de-Bellevue John Abbott College OR Macdonald Campus tech conference OR game jam 2027", "\"Sainte-Anne-de-Bellevue\" hackathon OR conference OR meetup technology OR AI 2026 OR 2027"],
+      "found": []
+    }
+  ],
+  "reported": []
+}
