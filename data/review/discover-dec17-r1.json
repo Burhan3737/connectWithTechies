@@ -1,0 +1,133 @@
+{
+  "pass": "dec17-r1",
+  "date": "2026-12-17",
+  "returning": [
+    {
+      "name": "Hacks 2025",
+      "verdict": "exists",
+      "reason": "cgu-hacks.devpost.com 'Hacks 2025' (Nov 15 2025, Claremont) is Claremont Graduate University's hackathon, already held as the hand-checked 'CGU Hacks' | Claremont (research.cgu.edu/hackathon/, last_date 2026-11-13, recurring-tbd). Same verdict as dec03-r1, dec10-r1, nov12/15/19/21/24 passes: this row keeps returning, probably because the core 'hacks' does not match 'CGU Hacks' once the year is stripped."
+    },
+    {
+      "name": "Techbash",
+      "verdict": "added",
+      "reason": "techbash.com: 'TechBash 2027', October 11-13, 2027, Kalahari Resorts & Conventions, Pocono Manor PA (countdown 2027-10-11). Archive: 2026 edition Oct 13-16 2026. Added 'TechBash', Pocono Manor, upcoming, last_date 2026-10-13. Homepage still carries 2026 copy (Tue-Fri schedule) while the 2027 dates are Mon-Wed."
+    },
+    {
+      "name": "Agentic AI Foundation ( AAIF ) December Talks",
+      "verdict": "rejected",
+      "reason": "Not a real event: the row comes from dev.events ('December Talks', Washington DC, Dec 1-15 2026) but its URL luma.com/aaif-seattle is the AAIF Community Seattle calendar, whose event list has no December 2026 event at all (latest Oct 1 2026, Seattle). The aggregator invented a two-week DC 'event'. The Seattle chapter calendar itself is proposed in sources-dec17-r1.json."
+    },
+    {
+      "name": "Conversations Roadshow: New York by CTO Craft",
+      "verdict": "added",
+      "reason": "conversations.ctocraft.com: 'New York 2027 - 8th June 2027 - TBC'; the 2026 edition was December 8, 2026 at The Hoxton, Williamsburg (one afternoon, not Dec 8-9). Added 'Conversations Roadshow: New York', upcoming 2027-06-08, last_date 2026-12-08. Also added 'Conversations Roadshow: Toronto' (Dec 8 2027) from the same page."
+    },
+    {
+      "name": "Creator Hacks (Outdated)",
+      "verdict": "added",
+      "reason": "creatorhacks.devpost.com: 'This page is outdated. Creator Hacks is now called HackAI Toronto.' Covered by the single 'HackAI Toronto' add (Stan HQ, Toronto; editions Jun 2025, Jan 2026, Dec 4-6 2026; recurring-tbd)."
+    },
+    {
+      "name": "HackAI Toronto",
+      "verdict": "added",
+      "reason": "Stan's HackAI Toronto ran Jun 21-22 2025 (hackai-to.devpost.com), Jan 23-25 2026 (luma.com/f6q3unqz) and Dec 4-6 2026 (luma.com/hackaistan, 'HackAI by Stan is back!', 100 Queens Quay E, fully in person). Added 'HackAI Toronto', recurring-tbd, last_date 2026-12-04."
+    },
+    {
+      "name": "ComfyUI × NVIDIA RTX Hackathon @ GitHub HQ",
+      "verdict": "rejected",
+      "reason": "One-off: comfyui-nvidia-hackathon-25.devpost.com describes 'the very first ComfyUI Hackathon', a 4.5-hour Thursday evening (June 26 2025) at GitHub's SF office. No later edition under this name; Comfy Org's later SF events (Comfy/Higgsfield build nights) are different formats and already reach us through Luma (e.g. 'Open Source Higgsfield: ComfyUI Dev Platform Build Night', San Francisco)."
+    },
+    {
+      "name": "SolutionHacks",
+      "verdict": "rejected",
+      "reason": "Site gone and no edition since 2025: thesolutionhacks.site now redirects to an expireddomains.com sale page; the 'SolutionHacks 2026' gdg.community.dev listing (July 24-26 2026) returns 404; GDG on Campus TMU's own event list (Bevy API, chapter 2529) shows the June 27-29 2025 SolutionHacks and no 2026 edition (later events: a Jeopardy night, an intro-to-GitHub session). Unresolved in nov02-r2 and dec10-r2; now that July 2026 has passed without it, rejected."
+    },
+    {
+      "name": "GemiKnights ",
+      "verdict": "rejected",
+      "reason": "One-off: Knight Hacks' first-time Gemini hack day at UCF, June 28 2025 (gemiknights.devpost.com, invite-only; knight-hacks.notion.site/gemiknights2025). No 2026 edition on Devpost, where Knight Hacks lists all its events (it shows Knight Hacks IX, Oct 2026, held as 'Knight Hacks', Orlando), or anywhere else found by search. Its expected month has passed."
+    },
+    {
+      "name": "natIgnite 2025",
+      "verdict": "added",
+      "reason": "NAT (Network for Applied Tech) ran natIgnite again: luma.com/oefpfvuv 'natIgnite 2026', May 8-10 2026, DICE 8th floor, University of Alberta, Edmonton. Added 'natIgnite', recurring-tbd, last_date 2026-05-08; NAT's Luma calendar proposed as a source."
+    },
+    {
+      "name": "Hack-A-Thon at the Redmond Library",
+      "verdict": "rejected",
+      "reason": "One-off: libraryhack.devpost.com (organiser 'Redmond Library', 11 registrations, Aug 9 2025). Devpost API search for library hackathons shows no later Redmond edition, and searching the KCLS events calendar found no 2026 Redmond hackathon (only an unrelated Jan 2026 accessibility mini-hackathon in Bellevue)."
+    },
+    {
+      "name": "FoundersHack Melbourne 2025",
+      "verdict": "rejected",
+      "reason": "Outside the US/Canada: held at Monash University, Melbourne, Australia."
+    },
+    {
+      "name": "Agent Jam: Build Something that works for you",
+      "verdict": "rejected",
+      "reason": "One-off company event: agent-jam.devpost.com, organiser Brex, one day (Aug 23 2025) at Brex HQ, San Francisco, 13 registrations. Brex has no other Devpost event and no later Agent Jam was found."
+    },
+    {
+      "name": "Riverside ACM AI Hackathon 2025",
+      "verdict": "rejected",
+      "reason": "No edition since 2025: riverside-acm-hackathon-2025.devpost.com (organiser 'ACM at RCC', Riverside City College, Simulation Lab A-210, Sep 4-7 2025, 19 registrations). Devpost search 'riverside acm' shows only that page (plus UC Riverside's separate Citrus Hack/Cutie Hack); web search found no 2026 edition, and September 2026 has passed. No organiser site found."
+    },
+    {
+      "name": "SCE Hacks 1.0 w/ Mintlify",
+      "verdict": "rejected",
+      "reason": "No second edition: sce-hacks-1.devpost.com, SJSU Software & Computer Engineering Society, Sep 5 2025, invite-only. Devpost search 'sce hacks' shows only 1.0; sce.sjsu.edu (JS app, bundle checked) mentions no hackathon; web search found no SCE Hacks 2.0, and September 2026 has passed."
+    },
+    {
+      "name": "WILMINGTON I/O GAME JAM 2025",
+      "verdict": "added",
+      "reason": "wilmingtonio.org: 'GAME JAM WINTER 2027, January 15-17th', 808 S 17th St (Cape Fear Makers Guild), Wilmington NC; its Luma sign-up calls it 'Our third 48-hour Game Jam' (Sep 2025, May 8-10 2026, Jan 2027). Added 'WIO Game Jam', upcoming 2027-01-15 to 01-17, last_date 2026-05-08; the group's Meetup proposed as a source."
+    },
+    {
+      "name": "CISSA Product-thon 2025",
+      "verdict": "rejected",
+      "reason": "Outside the US/Canada: University of Melbourne, Australia."
+    },
+    {
+      "name": "Toronto Bioinformatics Hackathon 2025",
+      "verdict": "unresolved",
+      "reason": "Student-run annual hackathon at U of T's Donnelly Centre: 2024 (Sep 27-29) and 2025 (Sep 19-21) editions (biohackathon.devpost.com, biohackathon2025.devpost.com; Donnelly Centre article Sep 29 2025 calls 2025 the 'second-ever'). No 2026 edition found: Devpost search 'bioinformatics hackathon', the MoGen event page (still 2024) and searches for 'Toronto Bioinformatics Hackathon 2026' found nothing. It has not been shown to have ended."
+    },
+    {
+      "name": "Venture313 2025 AI Buildathon",
+      "verdict": "added",
+      "reason": "TechTown Detroit (co-host) page: 'Venture 313 Buildathon & Showcase 2026', Sep 17-22 2026, Jefferson Hub, 950 Selden St, Detroit. Added 'Venture 313 Buildathon', recurring-tbd, last_date 2026-09-17."
+    },
+    {
+      "name": "The Icebreaker Defence Tech Hackathon",
+      "verdict": "rejected",
+      "reason": "One-off: icebreaker-hackathon.devpost.com (organiser The Icebreaker, invite-only, Sep 20 2025, DMZ Toronto). The organiser's Luma calendar (cal-p7cC5XhmHBgJcO3) lists later events (Shazam for Drones showcase Nov 2025, Victoria hockey night Jan 2026, Arctic Edge May 2026) but no further hackathon; searches found none for 2026."
+    },
+    {
+      "name": "UHS Hacks",
+      "verdict": "added",
+      "reason": "uhshacks.vercel.app now announces 'UHS { HACKS } 2027' (no date yet), free and open to 'all high school students'. Added 'UHS Hacks', San Francisco University High School, recurring-tbd, last_date 2025-09-20."
+    },
+    {
+      "name": "Cursor Hackathon Victoria",
+      "verdict": "rejected",
+      "reason": "One-off: Cursor Hackathon Victoria, Sep 26 2025, Fort Tectoria (Devpost invite-only, 5 registrations; luma.com/zsuvonel). The same community calendar (luma.com/spacexai-victoria) later ran different formats (Cafe Cursor, Cursor Workshop, 'Cursor Codechella' Aug 22 2026, Grok Bot meetups) but no repeat of this hackathon."
+    },
+    {
+      "name": "PROJECT PYGMALION",
+      "verdict": "rejected",
+      "reason": "One-off: 24-hour AI-avatar hackathon Sep 27-28 2025 at Drive Capital, Chicago, hosted by an individual (luma.com/h63mur7t; Devpost organiser 'SimCare AI', 10 registrations). No later edition or organiser site found."
+    },
+    {
+      "name": "TechTO x Penseum Toronto Student Hackathon",
+      "verdict": "rejected",
+      "reason": "One-off co-branded edition (Sep 27 2025, NEXT Canada, Penseum organiser, invite-only). TechTO's own later hackathons (e.g. 'TechTO Hackathon', May 24 2026) come from TechTO's Luma calendar, which step 1 already follows as a tech organiser; no further Penseum edition found."
+    },
+    {
+      "name": "Toronto Stupid Ideas Hackathon",
+      "verdict": "unresolved",
+      "reason": "Series by student organisers 'From Student to Student' on Devpost: Toronto Sep 27 2025 (New Stadium), 'Stupid Ideas Hackathon (Toronto W26)' Mar 28 2026 (New Stadium), plus Waterloo W26 and Ottawa F26 (Nov 15 2026). No organiser site and no Toronto edition after March 2026 announced; searched 'Stupid Ideas Hackathon Toronto 2026/2027' and Devpost 'stupid ideas'. Retry when a Toronto W27 page appears."
+    }
+  ],
+  "cities": [],
+  "reported": []
+}

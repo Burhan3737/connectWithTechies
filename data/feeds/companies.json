@@ -6,7 +6,7 @@
       "events": ["aws-re-invent-las-vegas", "aws-summit-los-angeles-los-angeles", "aws-summit-new-york-city-new-york", "aws-summit-toronto-toronto", "aws-summit-washington-d-c-washington"] },
     { "name": "Anthropic", "sources": ["luma-cal:cal-Y4ExhGRKqmhY3aC"], "events": ["code-with-claude-san-francisco"] },
     { "name": "Apple", "events": ["apple-worldwide-developers-conference-cupertino"] },
-    { "name": "Atlassian", "events": ["atlassian-team-anaheim"] },
+    { "name": "Atlassian", "events": ["atlassian-team-san-francisco"] },
     { "name": "Cisco", "events": ["cisco-live-us-las-vegas"] },
     { "name": "Cloudflare", "sources": ["luma-cal:cal-BM6bfUtS2kt0waC"], "events": ["cloudflare-connect-san-francisco"] },
     { "name": "Databricks", "sources": ["databricks", "luma-cal:cal-cD6hMAgggar1g4b"], "events": ["data-ai-summit-san-francisco"] },

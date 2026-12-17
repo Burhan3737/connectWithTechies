@@ -1,0 +1,197 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "Cultivate Conference",
+      "city": "Fargo"
+    },
+    "reason": "grandfarm.com/cultivate/ (organiser) hero now reads 'SAVE THE DATE JUNE 10TH, 2027 - 2027 EVENT INFORMATION COMING SOON'. Only a single day is given, so next_date_end left empty; no 2027 venue named, nothing contradicts Fargo. last_date 2026-06-11 already holds the edition just run.",
+    "set": {
+      "next_date": "2027-06-10",
+      "next_date_end": "",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack Knight",
+      "city": "Flushing"
+    },
+    "reason": "hackknight.org is a Vite JS shell (hence 'could not be read'); its bundle assets/index-wwelBHt6.js renders 'HackKnight 2026' / 'October 9th - 11th, 2026', location 'Queens College - CUNY', countdown target 2026-10-09. Matches last_date 2026-10-09 and venue; no 2027 edition announced, and HackKnight is not on MLH's 2027 season list. Record (recurring-tbd, no next date) holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "NBIF Breakthru",
+      "city": "Fredericton"
+    },
+    "reason": "nbif.ca/breakthru-2027 (organiser): 'Breakthru Live Finale | March 24, 2027 - Save the Date for Wednesday, March 24, 2027 at the Fredericton Convention Centre. Tickets will go on sale early 2027.' One-day finale (March 24, 2027 is a Wednesday). last_date 2026-03-19 kept.",
+    "set": {
+      "next_date": "2027-03-24",
+      "next_date_end": "2027-03-24",
+      "status": "upcoming",
+      "venue": "Fredericton Convention Centre"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Fort Wayne",
+      "city": "Fort Wayne"
+    },
+    "reason": "fort-wayne.aitinkerers.org JSON-LD lists past meetups only, latest startDate 2026-10-21T18:00-04:00 (matches last_date); earlier 2026-07-25, 2026-05-16, 2026-02-21, so the chapter is active roughly quarterly. No upcoming meetup posted yet; record (quarterly, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SwampHacks",
+      "city": "Gainesville"
+    },
+    "reason": "swamphacks.com redirects to xii.swamphacks.com, a JS shell; its bundle index-CvlCc8ya.js gives 'Oct 16 - 18, 2026' for SwampHacks XII, matching last_date 2026-10-16. No next edition announced; not on MLH's 2027 season list. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Dream Team Engineering Designathon",
+      "city": "Gainesville"
+    },
+    "reason": "dte-designathon-2026.devpost.com (organiser's Devpost) JSON-LD startDate 2026-10-03T13:15-04:00, endDate 2026-10-04, venue 'University of Florida - Newell Hall' - matches last_date and venue. Event has run; no 2027 edition page yet. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MY Hackathon",
+      "city": "Gaithersburg"
+    },
+    "reason": "mafiq.org (Mafiq Foundation, organiser) MY-HACK listing: 'MY Hackathon 2026 ... Jul 25 - 26 2026 ... Islamic Center of Maryland (ICM), Gaithersburg' (JSON-LD 2026-07-25 to 2026-07-26), matches last_date and venue. The other upcoming JSON-LD event (Sep 5-6 2026, Detroit) is a different Mafiq programme. No 2027 hackathon date posted. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesOK",
+      "city": "Glenpool"
+    },
+    "reason": "bsidesok.com refuses our TLS connection (curl and Node both 'server closed'), so read via WebFetch: header 'See you April 5-9, 2027!'; Student Day April 5, Training April 6+7, AI Security Summit April 8, Conference April 9; Glenpool Conference Center, Glenpool, OK. Matches next_date 2027-04-05 / end 2027-04-09 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CAST",
+      "city": "Grand Rapids"
+    },
+    "reason": "associationforsoftwaretesting.org refuses our TLS connection; read via WebFetch: cast-current-year page reads 'August 3 - 5, 2027 | Grand Rapids Michigan, USA', no venue named. Matches next_date 2027-08-03 / end 2027-08-05 and city."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week Greenville",
+      "city": "Greenville"
+    },
+    "reason": "techweekgreenville.com (JS shell; title and bundle index-Bqy2d6r2.js) still read 'Sept 20 - Sept 26, 2026', matching last_date 2026-09-20. No 2027 dates published. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Next Venture Summit",
+      "city": "Greenville"
+    },
+    "reason": "nextgengvl.org/next-venture-summit/ (organiser) still shows the 11th annual summit 'September 15 & 16, 2026', Match Day Tuesday Sept 15, 2026 at Judson Mill - matches last_date and venue. No 2027 date. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Carolina Code Conference",
+      "city": "Greenville"
+    },
+    "reason": "carolina.codes (organiser): 'Home of the Carolina Code Conference at Flywheel Coworking in Greenville, SC every August. Subscribe to be the first to know as things develop for 2027!'; Dec 1 2026 blog post offers tickets to the 2027 conference via Advent of Code. 2027 confirmed coming, no dates yet. Record (August, recurring-tbd, last 2026-08-14) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Halifax Indie Devs Play and Tell",
+      "city": "Halifax"
+    },
+    "reason": "meetup.com/halifax-indie-devs-play-and-tell: monthly in-person (eventType PHYSICAL) 'Indie Devs Half and Half - Play & Tell + Demo Floor' on 2026-09-20, 10-11, 11-15, 12-12 (Halifax Central Library; Nov at St. Andrew's Community Centre). Dec 12 matches last_date. Upcoming-events query returns totalCount 0: next session not yet posted. Group active; record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Dal Innovation Week",
+      "city": "Halifax"
+    },
+    "reason": "dalinnovates.ca/innovation-week/ (organiser) still shows 'OCT. 5-9, 2026' at Dalhousie, matching last_date 2026-10-05. No 2027 dates. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevOpsDays Halifax",
+      "city": "Halifax"
+    },
+    "reason": "devopsdays.org/events/2026-halifax/welcome/ shows 'September 29, 2026', Trade Centre Office Tower, 1800 Argyle St, matching last_date and venue; /events/2027-halifax/welcome/ returns 404 and the devopsdays.org events index has no 2027 Halifax entry. No next edition yet. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam at Quinnipiac University",
+      "city": "Hamden"
+    },
+    "reason": "games.qu.edu/events.asp (organiser) newest entries: Nov 17 2026 Take-Two visit, ... 'January 30-February 1st, 2026 Global Game Jam 2026 - Quinnipiac University will host a site ... as we have for 10+ years', matching last_date 2026-01-30. No GGJ 2027 site announcement posted yet. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "InsurTech Hartford Innovation Challenge Awards",
+      "city": "Hartford"
+    },
+    "reason": "insurtechhartford.com (organiser): 'CONGRATULATIONS TO OUR 2026 INNOVATION CHALLENGE WINNERS!' with award winners listed; events list shows Oct 27, 2026 Hartford, CT (matches last_date). Upcoming items are a Dec 15 2026 meetup and the separate InsurTech America Symposium (Apr 27-28, 2027); no 2027 Challenge date. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HTDC Events",
+      "city": "Honolulu"
+    },
+    "reason": "htdc.org/events/ (organiser) still lists HTDC programme events; the JSON-LD change is a single new listing, 'AlohAI Conference + Power Platform', Dec 23 2026 9:15am-1:15pm, 1177 Bishop Street, Honolulu, in person, free. This record is the rolling programme listing (cadence rolling, no single date), so it still holds as recorded; the listing exists and is in person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Houston",
+      "city": "Houston"
+    },
+    "reason": "houston.aitinkerers.org JSON-LD: monthly meetups, latest 2026-12-08T17:00-06:00 (matches last_date), earlier 2026-11-10, 10-13, 09-08, 08-11. No upcoming meetup posted yet; record (monthly, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Business Value Builder Summit",
+      "city": "Huntington"
+    },
+    "reason": "marshall.edu news release (Jul 29 2026): iCenter 'will host its inaugural Business Value Builder Summit from noon to 6 p.m. Thursday, Sept. 17, at the Dutch Miller Deck at Joan C. Edwards Stadium' - matches last_date 2026-09-17 and venue. No 2027 edition announced. Record holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "iTECH Summit Idaho Falls",
+      "city": "Idaho Falls"
+    },
+    "reason": "idahotechcouncil.org recap article reads 'March 17-18, 2026' at Mountain America Center, matching last_date 2026-03-17; the event page /itech-summit-idaho-falls now 404s and a web search found no 2027 Idaho Falls date (only 2026 Twin Falls and Coeur d'Alene editions). Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TechCon 365 Dallas",
+      "city": "Irving"
+    },
+    "reason": "techcon365.com is behind a Cloudflare JS challenge (403 to curl, fetch-page and WebFetch). The organiser's Sessionize CFP (sessionize.com/microsoft-techcon-365-dallas-2026) gives 'November 2-6, 2026', Irving Convention Center, Irving, Texas - matches last_date 2026-11-02 and venue. No 2027 CFP (sessionize ...-dallas-2027 is 404); web search found no 2027 dates. Record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MongoDB.local Dallas",
+      "city": "Irving"
+    },
+    "reason": "mongodb.com/events/mongodb-local/dallas: 'we had a blast! Registration is now closed' - When October 14, 2026, Rayleigh Underground, 316 W Las Colinas Blvd, Irving - matches last_date and venue. No 2027 date. Record holds."
+  }
+]

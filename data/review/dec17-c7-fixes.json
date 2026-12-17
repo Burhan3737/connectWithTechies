@@ -1,0 +1,193 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "LA Hacks AI Hackathon",
+      "city": "Los Angeles"
+    },
+    "reason": "ai.lahacks.com is a React shell; its bundle (static/js/main.66dcf0d5.js) still shows 'AI Hackathon 2026' with 'October 17-18, 2026 | James West Alumni Center (JWAC), UCLA', matching last_date 2026-10-17 and venue UCLA. MLH 2027 season markdown lists 'LA Hacks AI Hackathon 2026 | Oct 17 - 18, 2026 | Los Angeles, CA | In Person' under past events. No next edition announced yet; recurring-tbd is correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AWS Summit Los Angeles",
+      "city": "Los Angeles"
+    },
+    "reason": "aws.amazon.com/events/summits/los-angeles/ still titled 'AWS Summit Los Angeles 2026' with June 9 (badge pickup) and June 10, 2026, matching last_date 2026-06-10. Web search found no 2027 LA summit announced. recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "LA CTF",
+      "city": "Los Angeles"
+    },
+    "reason": "lac.tf home page now announces the 2027 edition: competition window 'Feb 19, 2027 06:00PM PST - Feb 21, 2027 06:00PM PST' and, under the bold heading 'In-Person Event', 'Feb 20, 2027 09:00AM PST - Feb 20, 2027 07:00PM PST' with location 'TBD' and an 'RSVP for in-person!' button. The record tracks the in-person day (last_date 2026-02-07 was a single day), so next_date/end = 2027-02-20. Venue set to 'UCLA' because the 2027 room is TBD (page: 'LA CTF is an annual cybersecurity competition hosted by ACM Cyber at UCLA'); the previous Tom Bradley Hall value was the 2026 room. last_date unchanged (no elapsed next_date was held).",
+    "set": {
+      "next_date": "2027-02-20",
+      "next_date_end": "2027-02-20",
+      "status": "upcoming",
+      "venue": "UCLA"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maker Faire Louisville",
+      "city": "Louisville"
+    },
+    "reason": "louisville.makerfaire.com still shows 'U of L Speed School of Engineering October 17, 2026' and 'show up ... on October 17 at the UofL Engineering Student Success and Research Building', matching last_date 2026-10-17 and venue. No 2027 date published; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevCon Texas Tech",
+      "city": "Lubbock"
+    },
+    "reason": "GDG on Campus Texas Tech page: 'There are currently no upcoming events'; past events list '8 abr 2026 ... DevCon 3.0 - Annual Developers Conference | Texas Tech University', matching last_date 2026-04-08. Chapter active (events Sep and Nov 2026). No DevCon 4.0 announced; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "State of the Map US",
+      "city": "Madison"
+    },
+    "reason": "openstreetmap.us/events/state-of-the-map-us/ is a meta-refresh to /2026/, which reads 'OpenStreetMap US hosted the 14th annual State of the Map US conference on June 11-13, 2026 in Madison, Wisconsin', matching last_date 2026-06-11; /2027/ redirects back to the index (no 2027 page). No 2027 edition announced; recurring-tbd holds. Note: SotM US moves city each year, so city must be updated when 2027 is announced. 'Mapping USA' (Jan 2027) is a separate virtual event, not this one."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Meeting in the Millyard",
+      "city": "Manchester"
+    },
+    "reason": "armiusa.org MITM27 page: JSON-LD startDate 2027-05-18, endDate 2027-05-20; text 'May 18-20, 2027 | Manchester, New Hampshire'; Venue block '150 Dow Street, Manchester, NH 03101'. All match the record. The extra dates flagged (Jan 11-14 2027, June 2027) belong to 'Related Events' (JPM Week 2027, ISSCR 2027), not MITM27."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Bank Technology & Operations Conference & Showcase",
+      "city": "Manhattan",
+      "region": "Kansas"
+    },
+    "reason": "ksbankers.com 2027 conference page: 'February 9-10, 2027', 'Hilton Garden Inn, Manhattan, KS', 'Tuesday, February 9'. Matches record. The extra date flagged (January 19, 2027) is the hotel room-block cutoff ('The cutoff for this special rate is January 19, 2027'), not an event date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "NVTC Tech100 Celebration",
+      "city": "McLean"
+    },
+    "reason": "nvtc.glueup.com event 186183: 'This is a past event'; 'Tuesday, December 15, 2026 (6:00 PM - 8:00 PM) (EST) // McLean, Virginia'; location 'Hilton McLean Tysons Corner, 7920 Jones Branch Dr., McLean'. Matches rolled-over last_date 2026-12-15 and venue. Next edition not yet announced; recurring-tbd correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackMerced",
+      "city": "Merced"
+    },
+    "reason": "hackmerced.com is a React shell; its bundle (main.30ce8b49.js) still titles the site 'HackMerced XI' with an MLH 2026-season badge, FAQ 'HackMerced XI will be a fully in-person event' at UC Merced, plus a past 'HacktoberFest HackDay @ UC Merced' (Oct 24). No XII dates on the site; HackMerced is not in MLH's 2027 season list (mlh.com/seasons/2027/events.md); web search for 'HackMerced XII 2027' found nothing. Site live and event still in person; recurring-tbd holds. Devpost (source) is Cloudflare-walled so last_date 2026-03-06 was not re-read, but nothing contradicts it."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Refresh Miami",
+      "city": "Miami"
+    },
+    "reason": "refreshmiami.com/organizer/refresh-miami/ lists '0 events found' upcoming (site and news live, updated Dec 16, 2026). The source event page refreshmiami.com/event/founder-journeys-from-inception-to-exit/ JSON-LD: startDate 2026-11-12T09:30, OfflineEventAttendanceMode, The LAB Miami, organizer Refresh Miami, matching last_date 2026-11-12. No next event posted; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Adobe MAX",
+      "city": "Miami Beach"
+    },
+    "reason": "max.adobe.com redirects to adobe.com/max.html (403 to curl; read via WebFetch): page is 'Adobe MAX 2026 - The Creativity Conference' offering on-demand replays, no 2027 edition mentioned. Adobe's regional events pages (found by search) list MAX 2026 in Miami Beach Nov 10-12, matching last_date 2026-11-10. A third-party listing (cxtoday.com) claims MAX 2027 Oct 4-6 in Los Angeles, not on any Adobe page, so not used. recurring-tbd holds; city will need updating when Adobe announces 2027."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides MKE",
+      "city": "Milwaukee"
+    },
+    "reason": "bsidesmke.org (TLS drop to curl; read via WebFetch): 'Friday, March 26, 2027' and 'Milwaukee, WI - venue announced soon'. Matches next_date/end 2027-03-26 and empty venue; hands-on in-person event."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CypherCon",
+      "city": "Milwaukee"
+    },
+    "reason": "cyphercon.com (TLS drop to curl; read via WebFetch): CypherCon 10, 'March 24-25, 2027 - Wed & Thu', venue 'Baird Center, Milwaukee'. Matches record (title tag still says 2026, but all event details are 2027)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Milwaukee Tech Hub Code & Coffee",
+      "city": "Milwaukee"
+    },
+    "reason": "meetup.com/mitobyte: group active (1,772 members); past events 'December Code & Coffee Sat, Dec 5 - 9:00 AM CST, 819 N 27th St, Milwaukee' (matches last_date 2026-12-05), Nov 7 Code & Coffee, plus Code + Brews Dec 9 and Nov 18. Monthly, in person; January not yet posted. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "First Look Forum",
+      "city": "Milwaukee"
+    },
+    "reason": "today.marquette.edu calendar: 'Date: Thursday, April 16, 2026 ... Location: Quarles & Brady'; 'The 2026 First Look Forum will be held Thursday, April 16' (JSON-LD startDate 2026-04-16). Matches last_date. Other dates on the page are the sidebar's unrelated upcoming events. 2027 not yet posted; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides TC",
+      "city": "Minneapolis"
+    },
+    "reason": "bsidestc.org timed out on connect (curl and WebFetch). Organiser's own Humanitix listing events.humanitix.com/bsidestc-2026 (hosted by 'BSides Twin Cities'): JSON-LD startDate 2026-10-23T09:00-05:00; 'Fri, Oct 23, 9am - 6pm CDT, Open Book, 1011 Washington Ave S, Minneapolis'; 'This event has passed'. Matches last_date and venue. No 2027 date found; recurring-tbd holds. If bsidestc.org stays unreachable, re-check for a moved domain."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Minneapolis Technology Summit",
+      "city": "Minneapolis"
+    },
+    "reason": "eitevents.com page (TLS drop to curl; read via WebFetch): 'October 22, 2026', 'Hyatt Regency Minneapolis | Great Lakes Ballroom (4th Floor)', matching last_date and venue. Page lists 2027 summits for Phoenix, Tampa, Seattle but none yet for Minneapolis; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Twin Cities Software Symposium",
+      "city": "Minneapolis"
+    },
+    "reason": "nofluffjuststuff.com/minneapolis: JSON-LD 2026-06-04 to 2026-06-05, 'June 4 - 5, 2026 Minneapolis, MN', 'THIS EVENT HAS ENDED'. Matches last_date 2026-06-04. No 2027 date. Note the 2026 venue was 'Courtyard Bloomington Edina, 4460 West 78th Street Circle, Bloomington, MN' (Minneapolis suburb); organiser brands it Minneapolis, venue left blank as 2027 venue unknown."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BearHacks",
+      "city": "Mississauga"
+    },
+    "reason": "bearhacks.com is a Vite shell titled 'BearHacks 2027'; its bundle (assets/index-BZlfp2ef.js) hero text reads 'April 23-25, 2027 - Sheridan HMC Campus'. Matches next_date 2027-04-23 to 2027-04-25 and venue Sheridan College Hazel McCallion Campus, Mississauga."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Big Sky Cyber Summit",
+      "city": "Missoula"
+    },
+    "reason": "lmgsecurity.com landing page still shows 'Big Sky Cyber Summit May 28, 2026 | Missoula, Montana, Hosted by LMG Security, 145 West Front Street' (described as the inaugural event), matching last_date and venue. LMG's June 11, 2026 recap says they plan to hold it again next year; no 2027 date published. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Civic Tech Moncton Tech Tuesdays",
+      "city": "Moncton"
+    },
+    "reason": "civictechmoncton.org: volunteer group 'who show up every week'. Venn Innovation events feed (venninnovation.com/en/events?format=json) lists 'Civic Tech Moncton Tech Tuesdays Meetup' on Dec 1, Dec 8 and Dec 15, 2026, the last matching the rolled-over last_date 2026-12-15. No further dates posted (likely holiday break); weekly recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MariHacks",
+      "city": "Montreal"
+    },
+    "reason": "marihacks.com bundle (assets/index-29e2ddfb.js): 'join us for a memorable hackathon experience in April 2027', 'April, 2027 - Marianopolis College', 'The 10th edition of MariHacks will be in person at Marianopolis College'; exact dates 'will be announced soon'. Organiser names the month, so per the MLH rule MLH's days are accepted: mlh.com/seasons/2027/events.md lists 'MariHacks | Apr 9 - 10, 2027 | Montreal, Quebec | In Person'. Month, city, in-person from organiser; days from MLH. Matches record."
+  }
+]

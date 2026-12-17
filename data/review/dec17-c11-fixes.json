@@ -1,0 +1,204 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SREday San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "sreday.com/2027-san-francisco-q2/ JSON-LD startDate 2027-04-16T09:00-07:00, endDate 2027-04-16T18:00-07:00, title \"SREday San Francisco 2027 Q2 - April 16, 2027 - Harness HQ, San Francisco\"; sreday.com home lists it as an in-person one-day conference. Matches record. The extra date step 1 saw belongs to other SREday cities/CFP deadlines on the series home page."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "RSAC Conference",
+      "city": "San Francisco"
+    },
+    "reason": "rsaconference.com returns 403 to every fetcher used. Confirmed instead: moscone.com/events/rsac-2027-conference (the venue's own calendar) reads \"IN-PERSON | April 5-8, 2027 | Moscone Center\", spaces Moscone North, South and West; a site-restricted search of rsaconference.com (sponsorships, campus-and-travel, College Day pages) gives the same April 5-8, 2027 at Moscone Center, College Day Thu April 8 2027. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "San Francisco Python Meetup Group",
+      "city": "San Francisco"
+    },
+    "reason": "meetup.com/sfpython/ group page: active (13,233 members), \"Presentation Night on the 2nd Wednesday of each month\"; last past event \"December 9th SF Python @ Sentry, Wed Dec 9, 6:30 PM PST, Sentry, 45 Fremont Street\" matches last_date 2026-12-09 and venue; no upcoming event posted yet, so recurring-tbd with no next_date is correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "sans.org/cyber-security-training-events/ listing (read 200) shows 2027 events in Nashville, Rockville, Las Vegas, Boston, Seattle etc. but no San Francisco event yet; guessed slugs san-francisco-{fall,spring,summer,winter}-2027 and san-francisco-2027 all 404, and a sans.org-restricted search found none. No next date published, so record stays recurring-tbd as held."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "GitHub Universe",
+      "city": "San Francisco"
+    },
+    "reason": "githubuniverse.com: \"GitHub Universe 2026 october 28-29 / san francisco, CA ... thanks for joining us\", JSON-LD 2026-10-28 to 10-29 matches last_date; page also says \"october 2027 ... Be the first to get the details on Universe 2027! Get notified\" - month only, no days, so recurring-tbd is correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cloudflare Connect",
+      "city": "San Francisco"
+    },
+    "reason": "cloudflare.com/connect/ now titled \"Connect 2026 on demand\", offers 2026 session recordings and \"Get notified for 2027\"; no 2027 date or venue published, so recurring-tbd with last_date 2026-10-19 holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Vercel Ship",
+      "city": "San Francisco"
+    },
+    "reason": "vercel.com/ship titled \"Vercel Ship 27\": \"We'll be shipping in Sydney, Tokyo, London, San Francisco, and Berlin. Get notified when applications open.\" vercel.com/ship/2026 save-the-date block lists \"May 2027, San Francisco, CA\" with no day. No exact date published, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Supabase Select",
+      "city": "San Francisco"
+    },
+    "reason": "select.supabase.com: \"Select26 | Oct 2\", recap of the October 2nd 2026 edition at 555 20th Street San Francisco (matches last_date and venue); no 2027 edition announced, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "FTW:SF",
+      "city": "San Francisco"
+    },
+    "reason": "luma.com/FTW_SF26 JSON-LD 2026-09-29 to 2026-10-01, The Green Room, San Francisco, shown as a past event; matches last_date 2026-09-29. No 2027 edition announced; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "OpenAI DevDay",
+      "city": "San Francisco"
+    },
+    "reason": "openai.com/devday/ still titled \"OpenAI DevDay 2026\" with September 29, 2026 (matches last_date); no 2027 date or mention published, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MCP Community Connect",
+      "city": "San Francisco"
+    },
+    "reason": "globalai.community/e/bay9vh24: \"In person - MCP Community Connect - San Francisco, Mon 14 September 2026, 14:00-20:30 PT, GitHub HQ San Francisco\" - the past edition matching last_date 2026-09-14; no next edition listed, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WeAreDevelopers World Congress",
+      "city": "San Jose"
+    },
+    "reason": "wearedevelopers.com/world-congress-north-america text: \"28-30 September 2027 - San José, CA, 10,000+ Builders, 500+ Speakers, 3 Days ... Get Tickets\"; \"The 2027 lineup will be announced\". Matches record 2027-09-28 to 09-30."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "The Montgomery Summit",
+      "city": "Santa Monica"
+    },
+    "reason": "montgomerysummit.com (readable with a plain fetch): hero \"Exclusive Access March 9th & 10th, 2027\", newsletter \"Save the Date for Monty2027 - March 9 & 10 ... welcoming you back to Santa Monica\"; posts name the Fairmont Miramar. Matches record 2027-03-09 to 03-10."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "PyBeach",
+      "city": "Santa Monica"
+    },
+    "reason": "pybeach.org is a meta-refresh to \"this year's site\" 2026.pybeach.org, which reads (200) \"PyBeach 2026\", October 24, 2026 - matches last_date. No 2027 site yet (2027.pybeach.org does not resolve); recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Product-Led Summit Seattle",
+      "city": "Seattle"
+    },
+    "reason": "world.productledalliance.com/location/seattle JSON-LD startDate 2027-06-16, text \"June 16 & 17, 2027, Grand Hyatt, 721 Pine Street, Seattle, Product-Led Summit Seattle\". Matches record. The other dates on the page are sibling Product-Led Summits in other cities."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SREcon Americas",
+      "city": "Seattle"
+    },
+    "reason": "usenix.org/conference/srecon27americas: \"SREcon27 Americas SEATTLE, WA, USA April 12-14, 2027\". Matches record. The other dates step 1 saw are proposal, grant and hotel deadlines (e.g. hotel reservation deadline March 22, 2027)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DubHacks NEXT Demo Day",
+      "city": "Seattle"
+    },
+    "reason": "next.dubhacks.co is a React app; its bundle (static/js/main.ab2e8e04.js) shows the program running Batch 6 (info session Oct 13 2026 Allen Center 305, applications closed Nov 2 2026) and both tracks culminate in \"Present at Demo Day\"; no Demo Day date published yet, so recurring-tbd with last_date 2026-05-07 holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Builder Lab Meetup",
+      "city": "Sioux Falls"
+    },
+    "reason": "startupsiouxfalls.com/events/ai-builder-lab-meetup now has JSON-LD startDate 2026-12-17T16:30-06:00, endDate 18:00 - matches record next_date 2026-12-17 (tonight); page also shows the following session January 21, 2027."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Innovation Expo Sioux Falls",
+      "city": "Sioux Falls"
+    },
+    "reason": "sdinnovationexpo.com (readable now) shows \"Sioux Falls September 17th, 2026; Rapid City October 6th, 2026\" - matches last_date; no 2027 date posted, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "techNL Summit",
+      "city": "St. John's"
+    },
+    "reason": "technl.ca/technl-summit-2027/ (read 200 on retry; Cloudflare challenge on first try): \"ST. JOHN'S CONVENTION CENTRE, OCTOBER 27-28, 2027 ... GET YOUR CONFERENCE PASS\", member $399 / non-member $599. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "STL TechWeek",
+      "city": "St. Louis"
+    },
+    "reason": "Organiser TechSTL's own Eventbrite listing \"STL TechWeek 2027 - Save the Date! By TechSTL\" (eventbrite.com/e/...1988409072061): JSON-LD 2027-04-12T09:00-05:00 to 2027-04-17T20:00-05:00, \"Join us April 12-17, 2027 Downtown St. Louis for the 5th Annual STL TechWeek ... hosted primarily at the Post Building\", in person. Matches record. techstl.com/techweek/ itself is stale, still showing April 13-17, 2026 (the last edition) - not a contradiction."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "UHackathon",
+      "city": "Tacoma"
+    },
+    "reason": "uhackathon2026.devpost.com now reads (200): \"UHackathon 2026 ... This hackathon has ended\", May 22-23, 2026, Tacoma, WA, USA, Public, run by Tech Startup Club - matches last_date 2026-05-22 and city. No 2027 edition found on Devpost or by web search; recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "SeattleJS",
+      "city": "Seattle"
+    },
+    "reason": "meetup.com/seattlejs/ JSON-LD lists upcoming in-person (OfflineEventAttendanceMode) \"Code Katas with Seattle JS Hackers\" at AWS Skills Center (the record venue): startDate 2027-01-20T01:30Z = Tue Jan 19 2027 5:30 PM PST, then Feb 16, Mar 16, Apr 20 2027. last_date 2026-12-15 kept (the Dec 15 meetup already rolled over).",
+    "set": {
+      "next_date": "2027-01-19",
+      "next_date_end": "2027-01-19",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Hacker Dojo Events",
+      "city": "Santa Clara"
+    },
+    "reason": "meetup.com/hackerdojo/ JSON-LD: in-person \"DATA STRUCTURES & ALGORITHMS STUDY GROUP\" at Hacker Dojo, startDate 2026-12-18T02:30Z = Thu Dec 17 2026 6:30 PM PST (step 1 read the UTC date as Dec 18), plus \"Bay Area Voice AI Happy Hour\" the same evening and \"Hacker's Book Club\" Dec 18 6 PM PST; event addresses are 3200 Patrick Henry Dr, Santa Clara, CA 95054, matching record city and venue.",
+    "set": {
+      "next_date": "2026-12-17",
+      "next_date_end": "2026-12-17",
+      "status": "upcoming"
+    }
+  }
+]

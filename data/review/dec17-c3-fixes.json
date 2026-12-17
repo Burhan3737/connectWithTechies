@@ -1,0 +1,200 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Calgary Launch Party",
+      "city": "Calgary"
+    },
+    "reason": "calgaryinnovationweek.com/launch-party (200), title 'Calgary Launch Party | Back in Fall 2027': 'Launch Party 2027 When Fall 2027. Dates to be announced. Where Calgary. Venue to be announced.' The 2026 edition's JSON-LD (startDate 2026-11-05T18:00, Platform Innovation Centre) matches last_date 2026-11-05. No 2027 date published; recurring-tbd holds. The page change is the post-event 'back in 2027' rewrite."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Calgary Innovation Week",
+      "city": "Calgary"
+    },
+    "reason": "calgaryinnovationweek.com (200), title 'Calgary Innovation Week | Returns Fall 2027': 'That's a wrap on Calgary Innovation Week 2026. From November 2 to 5 ... See you in fall 2027.' JSON-LD startDate 2026-11-02 / endDate 2026-11-05 matches last_date 2026-11-02. No 2027 dates yet; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides Calgary",
+      "city": "Calgary"
+    },
+    "reason": "bsidescalgary.org (200): 'Thanks to all attendees for making BSides Calgary 2026 a success!', 'hosted at Contemporary Calgary, May 25-26, 2026'. Matches last_date 2026-05-25 and venue. No 2027 edition on the organiser's page; a web search for BSides Calgary 2027 found only 2026 listings. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam YYC",
+      "city": "Calgary"
+    },
+    "reason": "globalgamejam.org/jam-sites/2026/cgda (Cloudflare 403 on several script fetches, 200 on a retry): 'Platform Innovation Center, 407 9 Ave SE Calgary AB', 'Jam Site Type In-Person Only', Event Start Time Friday, January 30, 2026 16:00, End Sunday, February 1, 2026 19:30. Matches last_date 2026-01-30 and venue. /jam-sites/2027/cgda is a 404 and the 2027 jam-site directory filtered to city Calgary reads 'there are no results that meet your criteria'; a web search found no 2027 Calgary site. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Reality Hack at MIT",
+      "city": "Cambridge"
+    },
+    "reason": "realityhackatmit.com (200) homepage hero: 'The World's Premier Experiential Technology Hackathon Jan. 28 to Feb. 1, 2027 Apply to hack'. Matches next_date 2027-01-28 / next_date_end 2027-02-01. The text is in the page body, not structured data, which is why step 1 could not match it. The separate 'Reality Hack at AWE' (Long Beach, hybrid) mentioned on the page is a different event."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DevOpsDays Boston",
+      "city": "Cambridge"
+    },
+    "reason": "devopsdays.org/events/2026-boston/welcome/ (200): 'October 19 - 20, 2026 Microsoft NERD Center 1 Memorial Drive, Cambridge MA'. Matches last_date 2026-10-19 and venue. /events/2027-boston/ is a 404, and devopsdays.org's all-events list (2026-2027, including its TBD section) has no Boston entry. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cambridge Science Festival",
+      "city": "Cambridge"
+    },
+    "reason": "cambridgesciencefestival.org (200 with curl; fetch-page timed out, which is the read failure): 'CAMBRIDGE SCIENCE CARNIVAL Returns on Sunday October 4, 2026!' (the 'SAVE THE DATES September 23 - 29' line is inside an HTML comment, not shown). cambridgesciencecarnival.org: 'See you next year! ... Sunday October 4 at the Kendall/MIT Open Space ... registration for Carnival opens in April 2027.' Matches last_date 2026-10-04 and venue. No 2027 date; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Targeting Quality",
+      "city": "Cambridge"
+    },
+    "reason": "kwsqa.org/conference/ (redirects to /tq2026/; 200 with curl, fetch-page timed out): 'Targeting Quality 2026 The KWSQA Board wants to extend a heartfelt THANK YOU to our Attendees, Presenters, Sponsors and the Cambridge Hotel & Conference Centre for making Targeting Quality 2026 an amazing event.' Matches last_date 2026-09-21 and venue. No 2027 edition announced; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackMIT",
+      "city": "Cambridge"
+    },
+    "reason": "hackmit.org (200) is a React shell titled 'HackMIT 2027'; its bundle assets/index-CtnLsUEq.js renders 'HackMIT 2027', 'Mid-September' and 'Team applications are now open until 2/11!' (the bundle's 2027-01-31 / 2027-02-11 dates are the application window, not the event). No exact days published; record (September, last_date 2026-09-19, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Python User Group",
+      "city": "Cambridge"
+    },
+    "reason": "meetup.com/bostonpython (200): group based in Cambridge, MA, 10,206 members, 16 upcoming events; describes a monthly presentation series and monthly project nights in person, plus Python Over Coffee (next Sun Dec 20, Arlington) and online office hours. The 2026-12-20 date step 1 saw is the coffee social, one of many sessions; the record is a series with cadence monthly and no single held date, which still holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam - College of Charleston",
+      "city": "Charleston"
+    },
+    "reason": "globalgamejam.org/jam-sites/2027/ggj27-college-charleston-global-game-jam (Cloudflare 403 on first fetch, 200 on retry): 'Harbor Walk East, 2nd Floor Innovation Center, 360 Concord Street Charleston, SC 29401', 'Jam Site Type Hybrid', 'See you there on Friday January 29th at 5pm for the kickoff!', Event Start Time Friday, January 29, 2027 - 17:00, End Sunday, January 31, 2027 - 15:00. Matches next_date 2027-01-29 / next_date_end 2027-01-31."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HooHacks",
+      "city": "Charlottesville"
+    },
+    "reason": "hoohacks.io (200, title 'HooHacks 2027', a JS shell, hence the read failure); the organiser's own markup carries 'March 20 to 21, 2027' ('returns to the University of Virginia on March 20 to 21, 2027'). Matches next_date 2027-03-20 / next_date_end 2027-03-21 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Splunk .conf",
+      "city": "Chicago"
+    },
+    "reason": "conf.splunk.com (Akamai 403 on first fetch, 200 on retry): 'That's a wrap on .conf26! ... .conf27 is going to Chicago! ... Join us at the McCormick Place Convention Center October 4–7, 2027 to meet Splunk experts in person.' Matches next_date 2027-10-04 / next_date_end 2027-10-07 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TECHSPO Chicago",
+      "city": "Chicago"
+    },
+    "reason": "techspo.co/events/ (200): 'TECHSPO Chicago May 18 – 19, 2027 | May 23 – 24, 2028 Chicago, Illinois, United States Soldier Field Stadium'; the home page calendar lists 'May 18, 2027 Chicago, IL'. Matches next_date 2027-05-18 / next_date_end 2027-05-19, last_date 2026-05-19 and venue. The other dates (e.g. April 27, 2027) are other TECHSPO cities on the same calendar."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Chi Hack Night",
+      "city": "Chicago"
+    },
+    "reason": "chihacknight.org (200): last in-person session '6:00pm Tuesday, December 15, 2026 In-person and Online: Govbot ... #709' (the Dec 8 #708 session was 'Online' only), matching last_date 2026-12-15; 'More Upcoming Events: We haven't listed more upcoming events yet'. Weekly online with periodic in-person sessions, as the record's description says. No next in-person date listed; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Uncommon Hacks",
+      "city": "Chicago"
+    },
+    "reason": "uncommonhacks.com (200): 'Hack 24-hour college hackathon May 16 - 17, 2026 University of Chicago'. Matches last_date 2026-05-16 and venue. 'November 11, 2023' is the separate UChicago-only 'Make' event. No 2027 edition announced; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Capture Ohio: OCRI Statewide CTF",
+      "city": "Cincinnati"
+    },
+    "reason": "uc.edu/news/articles/2026/02/ocri-ctf.html (200): 'Event Information (passed) Date: April 11, 2026 11:00 AM - 4:00 PM Location: Clifton Court Hall, Room 1210'; JSON-LD startDate 2026-04-11. Matches last_date 2026-04-11 and venue. A web search for a Capture Ohio '27 / 2027 statewide CTF found only 2025 and 2026 editions. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TechLeader Summit",
+      "city": "Clearwater"
+    },
+    "reason": "techleadersummit.io (200), title 'TechLeader Summit - December 2 - 4, 2026 - Clearwater, FL': 'Thank you to everyone who joined us for TLS 2026! ... We hope you will join us at TechLeader Summit 2027 — early registration is open.' JSON-LD startDate 2026-12-02, Opal Sands Resort. Matches last_date 2026-12-02 and venue. No 2027 date published; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CUhackit",
+      "city": "Clemson"
+    },
+    "reason": "cuhack.it (200) is a JS shell titled 'CUhackit 2027'; its bundle assets/index-zbuwORxB.js renders section 'cuhackit 2027', 'clemson university', date 'february 20th and 21st', with the MLH 2027 trust badge. The organiser names the days; matches next_date 2027-02-20 / next_date_end 2027-02-21."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Best of Tech Awards",
+      "city": "Cleveland"
+    },
+    "reason": "greatercle.com/tech/ (200): 'Best of Tech Day & Awards Greater Cleveland's largest annual tech celebration ... Stay tuned for the 2027 Best of Tech Day date.' with '2026 Event Recap'. No 2027 date published; record (last_date 2026-09-14, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Roots Weekend",
+      "city": "Columbia"
+    },
+    "reason": "rootsweekend.com (200): 'A 3-day startup competition in Columbia, MO ... Location Columbia, MO Date April 23-25, 2027'; FAQ 'discounted rooms in Columbia for the event weekend, April 23-25'. Matches next_date 2027-04-23 / next_date_end 2027-04-25."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Midwest Tech Conference",
+      "city": "Columbia"
+    },
+    "reason": "mwtc.io (200, static page; the read failure did not recur): 'A tech conference for the people October 7th, 2026 8am to 5pm Stoney Creek Inn, Columbia, MO'. Matches last_date 2026-10-07 and venue. No 2027 date; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TigerHacks",
+      "city": "Columbia"
+    },
+    "reason": "tigerhacks.dev (200) is a JS shell titled 'TigerHacks 2026'; its bundle static/js/main.352120b3.js renders 'September 25th – 27th, 2026' and 'University of Missouri · September 25–27'. Matches last_date 2026-09-25 and venue. No later edition announced; recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Code Platoon",
+      "city": "Chicago"
+    },
+    "reason": "codeplatoon.org/calendar (200), the organiser's own program calendar: 'AI + Fullstack Engineering - Immersive Gladiator Platoon ... June 7, 2027 - September 17, 2027 In Person or Remote Apply by: April 18, 2027 Immersive 15 Weeks'; footer 'One South Dearborn, 20th Floor, Chicago'. It is the earliest cohort listed with an in-person option (the July 6, 2027 DevOps cohort is 'Remote Only'; the next in-person-capable one is Hornet Platoon, October 4, 2027 - January 14, 2028). Record had no date; set next cohort dates and point source at the calendar.",
+    "set": {
+      "next_date": "2027-06-07",
+      "next_date_end": "2027-09-17",
+      "status": "upcoming",
+      "source": "https://www.codeplatoon.org/calendar"
+    }
+  }
+]

@@ -1,0 +1,97 @@
+[
+  { "action": "update",
+    "match": { "name": "Tech@NYU Startup Week", "city": "New York" },
+    "reason": "nyusw.com no longer resolves (NXDOMAIN, 2026-12-17). techatnyu.org homepage now lists the program as 'New York Startup Week: The student-run event week bringing NYU's startup community together' and its Learn More link goes to nysw.org. nysw.org (title 'New York Startup Week 2027 | March 21-27', JSON-LD startDate 2027-03-21 endDate 2027-03-27; FAQ: 'runs Sunday, March 21 through Saturday, March 27, 2027 ... flagship Opening Conference, followed by ecosystem-hosted events ... in venues throughout the five boroughs'). In person, NYC-wide. Renamed to the organiser's current name; last_date 2026-02-20 kept.",
+    "set": { "name": "New York Startup Week", "venue": "Various venues across New York City", "month": "March",
+             "next_date": "2027-03-21", "next_date_end": "2027-03-27", "status": "upcoming",
+             "audience": "students, founders, investors, operators",
+             "url": "https://www.nysw.org/", "source": "https://www.nysw.org/",
+             "description": "Week of startup events across New York City that grew out of Tech@NYU's student-run Startup Week: a flagship Opening Conference followed by events hosted by startups, venture firms and student groups around the five boroughs." } },
+
+  { "action": "resolve",
+    "match": { "name": "Urban Futures: Co-Creating Climate Resilience in NYC Hackathon", "city": "New York" },
+    "reason": "amnh.org page returns a CAPTCHA to curl and 403 to WebFetch; its indexed text (web search, amnh.org/learn-teach/higher-education/hackathon-climate-resilience) reads '2027 hackathon dates, and the link to apply will be posted later this year. Dates: To be announced. Location: American Museum of Natural History, New York City'. 2026 edition Jan 15-17 2026 matches last_date. Record (no next date, recurring-tbd, in person at AMNH) still holds." },
+
+  { "action": "update",
+    "match": { "name": "MLconf", "city": "New York" },
+    "reason": "mlconf.com homepage still says 'Our next machine learning conference will be our New York City conference on Thursday, March 27, 2025' 21 months later; its RSS feed's newest post is Feb 2024; the March 2026 slot passed with no edition, and web searches for MLconf 2026/2027 find only MLcon (mlconference.ai), a different organiser's event. No sign of a return: marked discontinued rather than removed, in case it revives.",
+    "set": { "status": "discontinued" } },
+
+  { "action": "resolve",
+    "match": { "name": "The Newark Summit", "city": "Newark" },
+    "reason": "thenewarksummit.com (redirects to /2026/) reads 'THANK YOU, 1,000+ ATTENDEES - Attended December 8th'; its news feed quotes Real Estate NJ: 'Tuesday, Dec. 8, during the fourth annual Newark Summit ... at Fidelco Realty Group's 550 Broad'. Matches last_date 2026-12-08 and venue; no 2027 date published yet." },
+
+  { "action": "resolve",
+    "match": { "name": "Defense Innovation Days", "city": "Newport" },
+    "reason": "senedia.org returns Cloudflare 520 to curl; via WebFetch the Defense Innovation Days page names the 2026 (12th annual) edition and offers only a 'Defense Innovation Days 2027 Notification Sign Up', no 2027 dates. Listings and SENEDIA's DID26 agenda PDF (Day 3 Wed Sep 2 2026) give Aug 31-Sep 2 2026 at the Newport Marriott, matching last_date 2026-08-31. Record (recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "BlueTIDE", "city": "Newport" },
+    "reason": "polaristechbridge.org/bluetide/: 'BlueTIDE is an annual ... technology demonstration event hosted by Polaris Tech Bridge ... Held in Newport, Rhode Island', 'Highlights from 2026', and a 'BlueTIDE 2027 Interest Form' with no 2027 dates. Record (last 2026-08-27, recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "DrupalCon North America", "city": "Orlando" },
+    "reason": "events.drupal.org/orlando2027 serves curl a JS challenge; via WebFetch it reads 'DrupalCon Orlando 2027', 22 March 2027 to 25 March 2027, 'DrupalCon Orlando will take place at the Hyatt Regency Grand Cypress Resort'. Matches record." },
+
+  { "action": "resolve",
+    "match": { "name": "HPE Nonstop Technology and Business Conference", "city": "Orlando" },
+    "reason": "nonstoptbc.com still shows 'Nonstop Technology & Business Conference 2026 Orlando, Florida September 15-17 2026 | HPE Education Day Sept. 14', venue The Rosen Plaza, 9700 International Dr; matches last_date 2026-09-15. No 2027 edition announced there or found by search. Record (recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "Orlando Game Jam", "city": "Orlando" },
+    "reason": "Record URL (ocls.org blog) still reads 'Orlando Game Jam and Gaming Expo Returns February 19-22' (posted Feb 16 2026); organiser's Luma 'Orlando Game Jam @ Melrose' JSON-LD 2026-02-19 to 2026-02-22 at Melrose Center, 101 E Central Blvd; melrose.ocls.org has the 2026 'Game Jam Winners' post. ocls.org/orlando-game-jam now 404s and no 2027 edition is announced yet (2026 registration opened Jan 1). Record (last 2026-02-19, recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "uOttaHack", "city": "Ottawa" },
+    "reason": "2027.uottahack.ca (Vite app; read from its JS bundle /assets/index-DvaxCOyX.js): 'Premiering Jan 15th - Jan 17th', 'In Person @ The University Of Ottawa', 'Learning Crossroads (CRX), University of Ottawa', FAQ 'will take place from January 15th - 17th, 2027'. Matches record." },
+
+  { "action": "resolve",
+    "match": { "name": "CyberSci National Finals", "city": "Ottawa" },
+    "reason": "cybersci.ca: 'Our Next Event: Cyber*Sci National Finals: June 2027' ('1 National Final in Ottawa!'); 2026/27 regionals ran Nov 21 2026. Month only, no days, so record stays recurring-tbd with last_date 2026-06-12." },
+
+  { "action": "resolve",
+    "match": { "name": "Ottawa Innovation Week", "city": "Ottawa" },
+    "reason": "investottawa.ca/innovation-week/ still shows 'Ottawa Innovation Week June 8-12, 2026', city-wide; matches last_date 2026-06-08. No 2027 dates published. Record (recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "DevOpsDays Kansas City", "city": "Overland Park" },
+    "reason": "devopsdays.org/events/2026-kansas-city/welcome/: 'May 28 - 29, 2026, Lifted Logic, 5600 W 95th St, Overland Park, KS'; matches record. devopsdays.org/events/ lists no 2027-kansas-city event (2027-kansas-city/welcome/ is 404). Record (recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "devopsdays Philadelphia", "city": "Philadelphia" },
+    "reason": "devopsdays.org/events/2026-philadelphia/welcome/: 'October 1 - 2, 2026, Science History Institute, 315 Chestnut Street'; matches record. devopsdays.org/events/ lists no 2027-philadelphia event (2027 welcome page 404). Record (recurring-tbd) holds." },
+
+  { "action": "update",
+    "match": { "name": "Digital Summit Philadelphia", "city": "Philadelphia" },
+    "reason": "digitalsummit.com/philadelphia/: JSON-LD startDate 2026-09-23 endDate 2026-09-24, banner 'PHILADELPHIA, PA | SEPT. 23-24, 2026 THE BELLEVUE HOTEL', nav reads 'SEE YOU NEXT YEAR'; matches last_date. Homepage's 2027 list (Tampa, Chicago, Seattle, Denver, Minneapolis) has no Philadelphia date yet. Pointing url/source at the city page and filling the venue.",
+    "set": { "venue": "The Bellevue Hotel", "url": "https://www.digitalsummit.com/philadelphia/", "source": "https://www.digitalsummit.com/philadelphia/" } },
+
+  { "action": "resolve",
+    "match": { "name": "Phoenix Technology Summit", "city": "Phoenix" },
+    "reason": "eitevents.com page (TLS reset to curl; read via WebFetch): 'PHOENIX TECHNOLOGY SUMMIT 2027', 'March 3, 2027', 'Phoenix Convention Center | South Ballroom', 100 N 3rd St; '2027 agenda is coming soon'. Matches record." },
+
+  { "action": "resolve",
+    "match": { "name": "Venture Café Phoenix Thursday Gathering", "city": "Phoenix" },
+    "reason": "venturecafephoenix.org (TLS reset to curl; read via WebFetch): 'Every Thursday', banner 'Closed for the Holidays - December 17th'. community.venturecafephoenix.org/events/257 (record source): 'Founders Resource Night', Jan 7, 2027, 4:30 PM - 7:00 PM MST, 850 PBC - a Thursday gathering night at the recorded venue. Matches next_date 2027-01-07." },
+
+  { "action": "update",
+    "match": { "name": "AlphaLab Demo Day", "city": "Pittsburgh" },
+    "reason": "alphalab.org (TLS reset to curl; read via WebFetch) still refers to 'AlphaLab AL26 Demo Day' and the 2026 cohort, no 2027 date. Organiser's Luma 'AlphaLab AL26 Demo Day' JSON-LD 2026-06-03 matches last_date; Axios Pittsburgh (2026-06-04) names the venue as the Charity Randall Theatre in the Stephen Foster Memorial. Record stays recurring-tbd; venue filled.",
+    "set": { "venue": "Charity Randall Theatre, Stephen Foster Memorial" } },
+
+  { "action": "resolve",
+    "match": { "name": "Tech Titans Awards Gala", "city": "Plano" },
+    "reason": "techtitans.org: '2027 Tech Titans Awards Gala ... Nominations are now open for our 2027 Awards which will be presented at a black-tie gala in August.' Month only, no date; record (August, last 2026-08-28, recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "Open Door Leadership Series", "city": "Portland" },
+    "reason": "The new JSON-LD event on roux.northeastern.edu/events/ dated 2027-01-14 is 'Open House at The Roux Institute' (a graduate-admissions open house), not an Open Door leadership talk; the only other listing is a virtual application workshop. No upcoming Open Door event is listed, so the record (recurring-tbd, last 2026-10-28) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "Pacific NW Software Quality Conference", "city": "Portland" },
+    "reason": "pnsqc.org: 'The 44th ANNUAL PNSQC Portland, Oregon - October 12-14, 2026'; matches last_date 2026-10-12. Only 2027 items are a Jan 28 2027 Quality Jam and Jan 29 free workshop day kicking off the 2027 call for papers; no 2027 conference dates. Record (recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "Maine Blue Economy Week", "city": "Portland" },
+    "reason": "roux.northeastern.edu/event/maine-blue-economy-week/: 'This event has passed', JSON-LD 2026-09-30 to 2026-10-02, venue Holiday Inn, Portland, ME; matches record. No 2027 edition listed. Record (recurring-tbd) holds." }
+]

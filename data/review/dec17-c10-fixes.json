@@ -1,0 +1,199 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Calagator Portland Tech Calendar",
+      "city": "Portland"
+    },
+    "reason": "calagator.org (200, read 2026-12-17, title 'Calagator: Portland's Tech Calendar'): 'Calagator is a unified calendar for the technology community of Portland, Oregon', listing events on Dec 17, 20, 21, 22 and 29 2026, in person e.g. Sun Dec 20 'Portland Linux/Unix Group's Monthly Linux Clinic' at Ecotrust (Jean Vollum Natural Capital Center), Mon Dec 21 'PDX A11Y UX year-end accessibility social' at The Zipper. Live rolling calendar with no single date, so next_date stays empty; the page change is just the rolling event list."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "GDG Providence",
+      "city": "Providence"
+    },
+    "reason": "gdg.community.dev/gdg-providence/ (200, read 2026-12-17): 'Upcoming events: There are currently no upcoming events. Please check again soon.' Latest past event 'DevFest Providence 2026 - Build for Good: AI Lab for Housing' on 2026-10-16, matching last_date. About text: monthly sessions mostly virtual, 'A few times a year we gather in person for local Rhode Island events.' No next in-person date announced; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Crimson Game Jam",
+      "city": "Pullman"
+    },
+    "reason": "itch.io/jam/crimson-game-jam-2026 (200, read 2026-12-17), hosted by WSU Game Dev: 'This jam is now over', schedule 'Friday - November 13 5pm - Opening ceremony in Spark G45', submissions due Sunday Nov 15; matches last_date 2026-11-13 and venue Spark. itch.io/jam/crimson-game-jam-2027 returns 404: no 2027 edition announced, so recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hackfest CTF",
+      "city": "Quebec City"
+    },
+    "reason": "The flagged JSON-LD 2027-10-18..2027-10-21 on hackfest.ca/en/ is the Hackfest 2027 Trainings ('Trainings Oct. 18 to 21, Hôtel Palace Royal'), not the CTF; the conference is 'October 21 (6 PM) to October 23, 2027' at the Quebec City Convention Centre (read 2026-12-17). hackfest.ca/en/ctfs/ (200, read 2026-12-17): 'The CTFs shown here are from 2026. The 2027 lineup is coming up', and the home page still shows 'Hackfest CTF (24h) Oct 29, 6pm - Oct 30, 6pm' for 2026, matching last_date 2026-10-29. The 2027 CTF time is unpublished, so next_date stays empty rather than guessed from the conference dates."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Triangle Game Jam",
+      "city": "Raleigh"
+    },
+    "reason": "entrepreneurship.ncsu.edu/trianglegamejam/ (200, read 2026-12-17): 'Triangle Game Jam 2027 ... Key Details: Saturday, February 13: Kickoff event at Duke University; Sunday, February 14: Work day and workshops at UNC-Chapel Hill; Saturday, February 20: Work day at NC State University; Sunday, February 21: Showcase at NC State', showcase at Hunt Library, Duke Energy Hall. Matches record 2027-02-13..2027-02-21. The extra dates the flag saw are the Feb 20 work day and 'Accepting registrations until Friday, February 5, 2027'."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "The Dec 17 meetup is no longer listed on the city home page (signups closed), hence the flag. Its own page raleigh.aitinkerers.org/p/ai-tinkerers-raleigh-meetup-december-17-2026 (200, read 2026-12-17): title 'AI Tinkerers Raleigh Technical Seminar with NVIDIA - December 17, 2026', JSON-LD startDate 2026-12-17T17:30-05:00, 'December 17, 2026 from 5:30 PM to 7:30 PM Location: James Hunt Library at NC State, 1070 Partners Way, Raleigh, NC 27606', 'Signups closed'. Matches record; no cancellation notice."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Raleigh",
+      "city": "Raleigh"
+    },
+    "reason": "No 2027 Raleigh edition published. sans.org/cyber-security-training-events/raleigh-2027 returns 404 (read 2026-12-17), and the SANS events listing (200, read 2026-12-17) has no Raleigh entry. The Nov 2026 edition is held as last_date 2026-11-02; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Reactor Redmond",
+      "city": "Redmond"
+    },
+    "reason": "The flagged JSON-LD event on 2026-12-18 is on meetup.com/microsoft-reactor-redmond (200, read 2026-12-17): 'From Insight to Action: Build a Real Workplace App' (Thu Dec 17 5 PM PST, i.e. 2026-12-18 UTC), 'Online'; all four JSON-LD events (Dec 18, Jan 6, Jan 13) have OnlineEventAttendanceMode and all 8 eventType values are ONLINE, so no in-person date is taken. The physical Reactor still hosts in-person events: developer.microsoft.com/en-us/reactor/events/27843/ (200, read 2026-12-17) 'Seattle AI Tinkerers: Eastside Demo Night January 29, 2027 ... Address: 3709 NE 39th Street, Redmond WA 98052 Format: In person (Redmond)'. Rolling record with no date held; nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackUTD",
+      "city": "Richardson"
+    },
+    "reason": "zeroday.hackutd.co (200, read 2026-12-17): 'HackUTD 2026: Zero Day, a 24-hour hackathon at The University of Texas at Dallas, November 7-8, 2026', JSON-LD startDate 2026-11-07T09:00-06:00, matching last_date 2026-11-07. Organiser site hackutd.co (200) has only an interest form for 'the next HackUTD', no date; MLH 2027 season list has no HackUTD 2027 entry. Recurring-tbd stands."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "BSides Roanoke",
+      "city": "Roanoke"
+    },
+    "reason": "bsidesroa.org (organiser, 200, read 2026-12-17): 'BSides Roanoke 2027 Friday, June 4, 2027 Virginia Western Community College, Roanoke, VA'; 'Mark your calendars for June 4th, 2027 ... back at Virginia Western Community College. The Call for Presentations is now open through the end of January!'; blog post 'BSides Roanoke 2027 is ON - and the CFP is Open!' dated 12/14/2026. One-day event in person. last_date 2026-06-05 (2026 edition) kept.",
+    "set": {
+      "next_date": "2027-06-04",
+      "next_date_end": "2027-06-04",
+      "status": "upcoming",
+      "venue": "Virginia Western Community College",
+      "source": "https://bsidesroa.org"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WiCHacks",
+      "city": "Rochester"
+    },
+    "reason": "wichacks.io is a React shell (469 bytes), hence 'could not be read'. Its current bundle wichacks.io/assets/index-QV9tApG6.js (read 2026-12-17): hero 'Feburary 27-28, 2027' (sic), 'Countdown to WiCHacks 2027' with new Date(\"2027-02-27T12:00:00-05:00\"), FAQ 'The Hackathon will be in person only, at the RIT main campus'. Matches record 2027-02-27..2027-02-28."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Rockville",
+      "city": "Rockville"
+    },
+    "reason": "sans.org/cyber-security-training-events/rockville-2027 (200, read 2026-12-17): title 'SANS Rockville 2027', 'SANS Rockville 2027 (February 22-27, 2027)', venue 'Hilton Washington DC/Rockville Hotel and Executive Meeting Ctr & Virtual (ET) 1750 Rockville Pike, Rockville, MD 20852'. Matches record. The extra dates the flag saw are 'Hotel Group Discount Deadline: February 1, 2027' and 'Refund Deadline: February 5, 2027', not event days."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "California Government Technology Summit",
+      "city": "Sacramento"
+    },
+    "reason": "events.govtech.com/California-Government-Technology-Summit (200, read 2026-12-17): title '... Summit 2026', 'This Event is now Complete. Join us next year!', JSON-LD startDate 2026-08-25, matching last_date. The organiser's listing events.govtech.com (200, read 2026-12-17) has a card 'Aug TBA California Government Technology Summit 2027 Dates to be announced'. No 2027 day published; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Sacramento Summer Startup Party",
+      "city": "Sacramento"
+    },
+    "reason": "startupsac.com (200, read 2026-12-17) is live (posts dated Dec 16, 2026) but announces no 2027 party. The 2026 edition's page startupgrind.com/events/details/startup-grind-sacramento-presents-startup-summer-party-3/ (200) gives JSON-LD startDate 2026-08-20T17:30-07:00, matching last_date. A web search for a 2027 Startup Summer Party found none. Recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Silicon Slopes Summit",
+      "city": "Salt Lake City"
+    },
+    "reason": "Re-read 2026-12-17 after step 1's read failure: siliconslopes.com/summit (200) carries 'March 18-19, 2027' and embeds silicon-slopes-summit-redesign.replit.app (200, title 'SUMMIT 2027 | Silicon Slopes', JSON-LD startDate 2027-03-18, endDate 2027-03-19, 'March 18-19, 2027 Salt Palace. Salt Lake City, Utah.'). Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Utah Tech Calendar Community Meetups",
+      "city": "Salt Lake City"
+    },
+    "reason": "utahtechcalendar.com (200, read 2026-12-17): 'Utah tech events. In-person startup, AI, developer and hard tech meetups and conferences across Salt Lake City, Lehi, Provo, Ogden and Silicon Slopes ... updated nightly', '138 entries · December 2026', e.g. Wed Dec 23 '1 Million Cups Salt Lake City', Jan 6 'SLCPython Monthly Meetup Downtown SLC'. Live rolling calendar; nothing to change."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam San Antonio",
+      "city": "San Antonio"
+    },
+    "reason": "globalgamejam.org/jam-sites/2026/san-antonio-ggj-2026-hosted-ggssa (200, read 2026-12-17): 'San Antonio GGJ26 Hosted by GGS', Shenanigans Gaming, 5251 Timberhill Dr Ste 104, San Antonio TX, Event Start Monday January 26, 2026, End Sunday February 1, 2026, presentations in person; matches last_date and venue. Site header gives 'Global Game Jam 25 - 31 January 2027'. No San Antonio 2027 site found: a web search turned up none, and the 2027 jam-site list rate-limited (403) after two pages. Recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Agile2027",
+      "city": "San Diego"
+    },
+    "reason": "agilealliance.org/event/agile2027/ (200 to plain curl, read 2026-12-17; connection drops when a browser User-Agent is sent, hence the flag): 'REGISTRATION IS OPEN August 9-11, 2027 San Diego, California', 'Agile2027: An Agile Alliance x PMI Event will bring the Agile communities together in San Diego, California from August 9-11, 2027'. Matches record."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AI Tinkerers San Diego",
+      "city": "San Diego"
+    },
+    "reason": "san-diego.aitinkerers.org (200, read 2026-12-17): city menu now reads 'San Diego Next: Jan 28'; JSON-LD event 'Harnesses and Agentic Workflows (Part 2)', startDate 2027-01-28T17:30-08:00, endDate 2027-01-28T19:30-08:00, OfflineEventAttendanceMode, EventScheduled, location 'Private venue', San Diego. Its page /p/harnesses-and-agentic-workflows-part-2-2 (200): 'Thursday, January 28, 2027 5:30 PM-7:30 PM Pacific. Dinner will be provided. Location details shared with accepted attendees.' Free, organiser approval required. last_date 2026-12-03 kept (latest past meetup).",
+    "set": {
+      "next_date": "2027-01-28",
+      "next_date_end": "2027-01-28",
+      "status": "upcoming",
+      "venue": "Rotating venues; Jan 28 2027 meetup at a private San Diego venue shared with accepted attendees"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "San Diego Startup Week",
+      "city": "San Diego"
+    },
+    "reason": "sandiegostartupweek.org returns Cloudflare 520 to curl (hence the flag); read via WebFetch 2026-12-17: 'SAN DIEGO - NOVEMBER 2-6, 2026', 'Watch the SDSW 2026 Recap', five day venues (New Village Arts Carlsbad, Mintz 3580 Carmel Mountain Rd, UCSD Design and Innovation Building, Cooley 10265 Science Center Dr, SDSU Parma Payne Goodall Alumni Center); no mention of 2027. Matches last_date 2026-11-02 and venue; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Ignite",
+      "city": "San Francisco"
+    },
+    "reason": "ignite.microsoft.com redirects to /en-US/home (200, read 2026-12-17); page data announcement: 'Mark your calendar: Microsoft Ignite in San Francisco, November 16-19, 2027.' Matches record 2027-11-16..2027-11-19."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week San Francisco",
+      "city": "San Francisco"
+    },
+    "reason": "tech-week.com serves a Vercel Security Checkpoint (429) to scripts, hence the flag. The organiser's help-centre article 'What are the dates for Tech Week 2027?' (intercom.help/tech-week-by-a16z, 200, read 2026-12-17): 'San Francisco: Oct 4-10'. Matches record 2027-10-04..2027-10-10."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Microsoft Build",
+      "city": "San Francisco"
+    },
+    "reason": "build.microsoft.com redirects to /en-US/home (200, read 2026-12-17); hero heading 'Microsoft Build is back: June 9-10, 2027', body 'Meet us in San Francisco to get hands on with Microsoft developer tools'. Matches record 2027-06-09..2027-06-10."
+  }
+]

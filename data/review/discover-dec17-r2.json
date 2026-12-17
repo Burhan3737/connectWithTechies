@@ -1,0 +1,133 @@
+{
+  "pass": "dec17-r2",
+  "date": "2026-12-17",
+  "returning": [
+    {
+      "name": "HarborHack 2025 In-Person Hackathon",
+      "verdict": "added",
+      "reason": "CharlestonHacks' own Meetup (meetup.com/charlestonhacks/events/314775169): 'HarborHack 2026' Oct 23-25 2026, College of Charleston Harbor Walk West, Charleston SC; past, no 2027 date, added recurring-tbd with last_date 2026-10-23. Organiser's Meetup group also proposed as a source."
+    },
+    {
+      "name": "Incubator Hacks 2",
+      "verdict": "unresolved",
+      "reason": "Organiser site incubatorhacks.ca (React bundle) still describes only the Oct 4 2025 edition at United College, University of Waterloo (high-school climate hackathon, ages 13-18; day 2 online). No 2026 or 2027 edition found by search. Tried: fetch-page --bundle on incubatorhacks.ca, Devpost, two web searches."
+    },
+    {
+      "name": "NASA Space Apps Challenge Mountain View @ NASA Ames Research Center",
+      "verdict": "rejected",
+      "reason": "The 2026 Mountain View local event (Nov 14-15 2026) was listed by its organiser International Space Alliance on Luma (luma.com/9ndjo3rj) as 'Format: Online (open to global participants with live streams...)' and the Luma event is marked Virtual: online-only. spaceappschallenge.org local-event page could not be read (TLS error). No 2027 local event announced."
+    },
+    {
+      "name": "Agile Tour Quebec",
+      "verdict": "added",
+      "reason": "agilequebec.ca/agile-tour/: Agile Tour Québec 2026 (ATQC26) ran 8 octobre 2026 at the Centre des congrès de Québec; no 2027 date yet. Added recurring-tbd with last_date 2026-10-08, city Quebec City."
+    },
+    {
+      "name": "Hackulator",
+      "verdict": "unresolved",
+      "reason": "A 3-hour mini-hackathon (Oct 7 2025, 12 participants) by the UNCP ACM Student Chapter, described on Devpost as its first. Search found no later Hackulator; UNCP's recurring hackathon is HackUNCP (AI@UNCP), a different event. No organiser page beyond Devpost."
+    },
+    {
+      "name": "SFTW Hackathon @ Berkeley",
+      "verdict": "unresolved",
+      "reason": "Devpost page blocked (Cloudflare 403) on every try; search found only a third-party listing (thejoai.com) naming Blockchain@Berkeley as organiser, with no dates and no organiser site, and nothing about a later edition."
+    },
+    {
+      "name": "Hack Dearborn: Escape Reality",
+      "verdict": "exists",
+      "reason": "Already a hand-checked record: 'Hack Dearborn' (Dearborn, Michigan), last_date 2026-10-03 (Hack Dearborn 5, Oct 3-4 2026 per GDG on Campus UM-Dearborn)."
+    },
+    {
+      "name": "FeatureSleuths",
+      "verdict": "rejected",
+      "reason": "Held at MS Ramaiah University of Applied Sciences, Bengaluru, India: outside the US/Canada."
+    },
+    {
+      "name": "Perplexity Hackathon @ London, UK",
+      "verdict": "rejected",
+      "reason": "Held at 83 Rivington St, London, UK: outside the US/Canada."
+    },
+    {
+      "name": "codeLinc 10 with Lincoln Financial & AWS",
+      "verdict": "unresolved",
+      "reason": "codeLinc 10 ran Oct 18 2025 at 100 N Greene St, Greensboro NC (Lincoln Financial's own Eventbrite). allhackathons.com lists 'codeLinc 11' Oct 3-4 2026, Greensboro, but that is an aggregator and the organiser's Devpost (codelinc11.devpost.com) returned Cloudflare 403 on every try; no Lincoln Financial page for 2026 found. Not added on aggregator dates alone."
+    },
+    {
+      "name": "305 EmpowHER Edition October 2025 v.SB — 305Hackathons.vercel.app",
+      "verdict": "exists",
+      "reason": "The organiser (GDG on Campus FIU, 'Build with Gemma: 305 ... Hackathon' series) is already read by step 1 from gdg.community.dev: script-collected records include '305 EmpowHER Hacktoberfest Edition October 2026' and '305 EmpowHER Hackathon Edition March 2027' (city spelled 'Maimi' by the source)."
+    },
+    {
+      "name": "BYU-Idaho: i-Hack 2025: Hack the Norm ",
+      "verdict": "rejected",
+      "reason": "Closed to one institution: the event text (Devpost, as mirrored on allhackathons.com; Devpost itself 403) reads 'I-Hack 2025 is an exciting event open to all BYU-Idaho students' and 'you'll collaborate with students from all across campus'. No 2026 edition found either."
+    },
+    {
+      "name": "URHacks 2025",
+      "verdict": "added",
+      "reason": "csss.cs.uregina.ca/urhacks: 'URHacks 2027 ... March 5th - 6th, 2027 University of Regina, SK'. Added as upcoming with those dates."
+    },
+    {
+      "name": "EmberHacks 2025",
+      "verdict": "unresolved",
+      "reason": "Devpost page blocked (403) on every try; two web searches found no EmberHacks site or mention at UTM. Could not identify the organiser or any later edition."
+    },
+    {
+      "name": "HackGGC V: Let's Hack",
+      "verdict": "rejected",
+      "reason": "Closed to one institution: Devpost 'Who can participate: GGC Students (Or those who have been approved)', 'Join Grizzly Hacks for our 5th annual hackathon for GGC students!' (10 participants)."
+    },
+    {
+      "name": "TeenTechSF Civic Hackathon",
+      "verdict": "rejected",
+      "reason": "The 2025 edition never ran: sfpl.org/events/2025/10/25/workshop-teentechsf-civic-hackathon reads 'Canceled: Workshop: TeenTechSF Civic Hackathon'. No 2026 edition on SFPL's calendar or found by search; last held Oct 12-13 2024."
+    },
+    {
+      "name": "UXperience 2025: Echoes of Tomorrow",
+      "verdict": "unresolved",
+      "reason": "UT Dallas UX Club design-a-thon. Devpost page 403; searches found only the 2024 Luma page ('UXperience: The First Draft') and a Notion guide, no 2026 or 2027 edition. The club site uxutd.com was not reached."
+    },
+    {
+      "name": "ChilangoHacks",
+      "verdict": "rejected",
+      "reason": "Held in Mexico City (H. Congreso de la Unión, Ciudad de México): outside the US/Canada."
+    },
+    {
+      "name": "VillageHacks",
+      "verdict": "unresolved",
+      "reason": "Startup Village @ ASU ran it Nov 1-2 2025 (Memorial Union, Tempe) and again Apr 11-12 2026 (luma.com/u67spyjn, ASU Murdock Hall). The organiser's own site startupvillage.club/villagehacks now redirects to a gambling-spam domain (GreekLodge.com 'Togelslot88'), and no third edition is announced anywhere searched. Not added: no live organiser page and no sign of a next edition."
+    },
+    {
+      "name": "Columbia hackathon - AI club x Iterate ",
+      "verdict": "unresolved",
+      "reason": "Iterate (a hackathon organiser, Luma calendar luma.com/IterateHacks) and Columbia Business School's AI Club ran a 4-hour sprint Dec 4 2025 and a 10-hour hackathon Feb 14 2026 (luma.com/dyzbn70z), both at Columbia Business School. Iterate's calendar shows no upcoming event; no next edition announced. Sporadic sponsor-driven events, not added."
+    },
+    {
+      "name": "ThinkCity 2026",
+      "verdict": "unresolved",
+      "reason": "Bellevue College's one-day smart-city ideation hackathon ran Jan 10 2026 (U Building U-301), described as a pilot meant to grow into an annual event. The organiser page bellevuecollege.edu/cs/thinkcity/ returned Cloudflare 403 to curl, WebFetch and the WP JSON API; search found no 2027 announcement."
+    },
+    {
+      "name": "DevFest 2026",
+      "verdict": "added",
+      "reason": "Columbia ADI's DevFest (Feb 7-8 2026, 557 participants, public per Devpost). adicu.com: 'our annual flagship hackathon, held every spring semester'; no 2027 date. Added recurring-tbd with last_date 2026-02-07, city New York."
+    },
+    {
+      "name": "[Invite Only] Hack_NCState 2026",
+      "verdict": "exists",
+      "reason": "Already a hand-checked record: 'Hack_NCState' (Raleigh, North Carolina), next_date 2027-02-06."
+    },
+    {
+      "name": "AI Agent Builders Melbourne",
+      "verdict": "rejected",
+      "reason": "Held at Team 400, Melbourne, Australia: outside the US/Canada."
+    },
+    {
+      "name": "NOT DeerHacks V (OLD DEVPOST; DO NOT USE)",
+      "verdict": "added",
+      "reason": "deerhacks.ca: 'DeerHacks 2027 | Coming Soon' with no dates. DeerHacks V ran Feb 20-22 2026 at UTM. Added recurring-tbd with last_date 2026-02-20, city Mississauga."
+    }
+  ],
+  "cities": [],
+  "reported": []
+}

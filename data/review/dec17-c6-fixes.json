@@ -1,0 +1,212 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cornell Systems Summit",
+      "city": "Ithaca"
+    },
+    "reason": "duffield.cornell.edu/sys/cornell-systems-summit/ still shows the edition just held: \"Cornell Systems Summit November 1-3, 2026 • Statler Hotel • Cornell University, Ithaca, NY\", in person. No 2027 date published; the page says it \"will be updated as information becomes available\". Record (recurring-tbd, last_date 2026-11-01, Statler Hotel) matches."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BigRed//Hacks",
+      "city": "Ithaca"
+    },
+    "reason": "bigredhacks.com is a JS shell titled \"BigRed//Hacks 2026\"; its bundle (assets/index-RPG31Ylk.js) FAQ reads \"BigRed//Hacks 2026 will take place October 2nd - 4th on Cornell University's Ithaca Campus\" and \"BigRed//Hacks runs annually each fall — follow our socials for date confirmations\". No 2027 date yet; record (recurring-tbd, last_date 2026-10-02, Cornell, Ithaca) matches. Site alive, not squatted."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Jersey City Entrepreneurs: The Venture Garden",
+      "city": "Jersey City"
+    },
+    "reason": "meetup.com/jersey-city-entrepreneurs lists its upcoming sessions in JSON-LD and text: \"The Venture Garden, Jersey City (Entrepreneurs Welcome!) Sat, Jan 23, 2027 · 11:00 AM EST, Ko Cafe, 722 Grand Street, Jersey City\", then Jan 30, Feb 6, Feb 13 2027 — the extra dates are later sessions of the same recurring series. Earliest upcoming 2027-01-23 matches next_date; venue matches; in person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Coding Summit",
+      "city": "Jersey City"
+    },
+    "reason": "aicodingsummit.com/nyc/ still shows the edition just held: \"In-person in NYC & Online November 16-17 & 19, 2026\" (JSON-LD startDate 2026-11-16), venue Liberty Science Center, 222 Jersey City Blvd. The only future dates on the page are other cities (\"Singapore & Online April 16 & 20, 2027\", \"Amsterdam & Online May 20 & 24, 2027\"), outside the US/Canada; no NYC 2027 edition announced. Record (recurring-tbd, last_date 2026-11-16) matches."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesKC",
+      "city": "Kansas City"
+    },
+    "reason": "bsideskc.org (read via WebFetch; curl gets a connection reset) reads \"Coming Soon - April 24, 2027\" with address \"7250 State Ave, Kansas City KS, 66112\" (Kansas City Kansas Community College). Matches record 2027-04-24 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pipeline Innovators Pitch Showcase",
+      "city": "Kansas City"
+    },
+    "reason": "pipelineentrepreneurs.com/pitch-showcase-2026 still shows the edition held: \"30 W Pershing Road | Kansas City, MO JUNE 5 | UNION STATION PLANETARIUM\", schedule and judges, free tickets. No 2027 showcase page or date found (site, plus web search for a 2027 showcase). Record (recurring-tbd, last_date 2026-06-05, Union Station Planetarium) matches."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Southwestern Ontario Drupal Camp",
+      "city": "Kitchener"
+    },
+    "reason": "swo.drupalcanada.org: \"This year's Southwestern Ontario Drupal Camp was held on October 23-24, 2026 ... at the Kitchener Public Library on Friday\" — a thank-you page for the edition just held, no 2027 date yet. Record (recurring-tbd, last_date 2026-10-23) matches."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DataHacks",
+      "city": "La Jolla"
+    },
+    "reason": "datahacks.ds3ucsd.com now loads; title \"DataHacks 2027 | January 16–17, 2027 · UC San Diego\". Matches record 2027-01-16 to 2027-01-17, UC San Diego, in person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SAP Connect",
+      "city": "Las Vegas"
+    },
+    "reason": "sap.com returns 403/JS shell to our fetches; WebSearch restricted to sap.com returns sap.com/events.html text \"Las Vegas: October 5–7, 2027 · Virtual: October 6–7, 2027\" (organiser page, read through the search index because the page is walled). Matches record 2027-10-05 to 2027-10-07, Las Vegas; the in-person event is in Las Vegas, virtual is a separate stream."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DEF CON",
+      "city": "Las Vegas"
+    },
+    "reason": "defcon.org resets the connection to curl and WebFetch; WebSearch restricted to defcon.org/forum.defcon.org returns the defcon.org future-dates text \"DEF CON 35 Aug. 5-8, 2027\" and the DEF CON Forums calendar entry \"DEF CON 35 Las Vegas ... August 5 to August 8, 2027, Location Las Vegas Convention Center\" (organiser pages, via search index). Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Black Hat USA",
+      "city": "Las Vegas"
+    },
+    "reason": "blackhat.com is Cloudflare-walled (403). WebSearch restricted to blackhat.com returns blackhat.com/upcoming.html text \"July 31-August 5, 2027 Mandalay Bay Convention Center, Las Vegas\"; the Trainings CFP page gives trainings Jul 31-Aug 3 and Briefings Aug 4-5. Matches record 2027-07-31 to 2027-08-05, Mandalay Bay."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "VMware Explore",
+      "city": "Las Vegas"
+    },
+    "reason": "vmware.com/explore is a JS shell; organiser blog blogs.vmware.com/explore/save-the-date-2027/ reads \"Join us at VMware Explore Las Vegas, Nevada | Resorts World May 10 – 13, 2027\". Matches record 2027-05-10 to 2027-05-13, Resorts World Las Vegas."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ServiceNow Knowledge",
+      "city": "Las Vegas"
+    },
+    "reason": "servicenow.com resets/403s our fetches; WebSearch restricted to servicenow.com returns servicenow.com/events.html text \"May 4-6, 2027 | Las Vegas Knowledge 2027\" and the Knowledge page \"Registration opens soon\". Matches record 2027-05-04 to 2027-05-06, Las Vegas. Venue not stated by ServiceNow, left blank."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Alley Vegas",
+      "city": "Las Vegas"
+    },
+    "reason": "techalley.org renders its event cards client-side ({event Name} placeholders), hence no date on the page. The organiser's Meetup group meetup.com/tech-alley lists \"Tech Alley Vegas December 2026 Event Sat, Dec 19 · 10:00 AM PST Third Street, 814 S 3rd St, Las Vegas\" (JSON-LD startDate 2026-12-19), next Jan 16, 2027. Matches record next_date 2026-12-19 and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AWS re:Invent",
+      "city": "Las Vegas"
+    },
+    "reason": "aws.amazon.com/events/reinvent/ (where reinvent.awsevents.com now redirects) reads \"Save the date for re:Invent 2027, Nov. 29 – Dec. 3.\" Its FAQ page says \"AWS re:Invent is five days in Las Vegas\" and gives 2026 as \"Nov. 30 – Dec. 4 in Las Vegas, NV\". next_date was empty, last_date 2026-11-30 kept. URL updated to the redirect target.",
+    "set": {
+      "next_date": "2027-11-29",
+      "next_date_end": "2027-12-03",
+      "status": "upcoming",
+      "url": "https://aws.amazon.com/events/reinvent/",
+      "source": "https://aws.amazon.com/events/reinvent/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackKU",
+      "city": "Lawrence"
+    },
+    "reason": "hackku.org is behind a Vercel security checkpoint (429). The organiser's own site source, github.com/the-hackku/hackku27_website constants.ts, reads hackathonName \"HackKU 2027\", dates \"April 2nd - 4th, 2027\", location \"The University of Kansas School of Engineering\". Matches record 2027-04-02 to 2027-04-04."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Midwest Blockathon",
+      "city": "Lawrence"
+    },
+    "reason": "the-midwest-blockathon.devpost.com now loads: \"Mar 6 – 8, 2026, KU School of Engineering ... This hackathon has ended\" (JSON-LD startDate 2026-03-06). No 2027 edition announced on Devpost, on the KU Blockchain Institute site (kubi-website.vercel.app) or in web search. Record (recurring-tbd, last_date 2026-03-06) matches. Devpost's \"Invite only\" label is not an institution-only rule; KU's announcement said it was open to outside participants."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackGwinnett",
+      "city": "Lawrenceville"
+    },
+    "reason": "hackgwinnett.github.io is a JS app; its data chunk assets/events-B8Jt6hfg.js gives hackathon \"Hackathon 6.0 ... A free, one-day hackathon for middle and high school students\", location \"Gwinnett School of Mathematics, Science, and Technology, 970 McElvaney Ln, Lawrenceville, GA\", date 2026-10-31, registration closed. No next edition yet. Record (recurring-tbd, last_date 2026-10-31, venue) matches."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "GTM Hackathon",
+      "city": "Lehi"
+    },
+    "reason": "Record url getmobly.com is Mobly's product homepage with no hackathon on it, and the held source getmobly.com/gtm-hackathon now returns 404. Mobly's own Luma event luma.com/jy72ywkl, \"2026 GTM Hackathon by Mobly (Competitor Registration)\", hosted by Mobly & Utah Tech Week at \"2600 W Executive Pkwy Lehi\", Feb 2-3 2026 (build day Feb 2, demo party luma.com/tygz06n9 Feb 3), in person. No 2027 edition found (web search). last_date 2026-02-02 matches; pointing url/source at the event page and filling the venue.",
+    "set": {
+      "url": "https://luma.com/jy72ywkl",
+      "source": "https://luma.com/jy72ywkl",
+      "venue": "Mobly office, 2600 W Executive Pkwy"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Kentucky Digital Government Summit",
+      "city": "Lexington"
+    },
+    "reason": "events.govtech.com/Kentucky-Digital-Government-Summit-2026 reads \"This Event is now Complete. Join us next year!\" (JSON-LD 2026-06-10). The 2027 slug redirects to the govtech events listing, which shows \"Kentucky Digital Government Summit 2027 Dates to be announced\". Record (recurring-tbd, last_date 2026-06-10) matches."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Lincoln AI",
+      "city": "Lincoln"
+    },
+    "reason": "lincolnai.org now loads (meet.space group page): \"Lincoln, Nebraska ... 10 Nov · Tue November Show & Tell 6:00 PM · Don't Panic Labs, 28 going\" and no later event posted. Record (recurring-tbd, last_date 2026-11-10, Don't Panic Labs) matches."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Arkansas IT Symposium",
+      "city": "Little Rock"
+    },
+    "reason": "arkansasitsymposium.com: \"Arkansas IT Symposium April 13, 2027 8:30AM - 4:30PM (CT) | Statehouse Convention Center - Little Rock\", JSON-LD startDate/endDate 2027-04-13. next_date was empty, last_date 2026-05-06 kept; month moves from May to April.",
+    "set": {
+      "next_date": "2027-04-13",
+      "next_date_end": "2027-04-13",
+      "status": "upcoming",
+      "month": "April"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "dev2next",
+      "city": "Lone Tree"
+    },
+    "reason": "dev2next.com is a JS shell; its bundle main.js sets the date constant \"October 18-21, 2027\" with \"Next edition ... Lone Tree, CO\" and venue \"Denver Marriott South at Park Meadows, 10345 Park Meadows Drive, Lone Tree, CO 80124\". Matches record 2027-10-18 to 2027-10-21 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "LA Tech Week",
+      "city": "Los Angeles"
+    },
+    "reason": "tech-week.com is behind a Vercel checkpoint (429); the organiser's host site hosts.tech-week.com reads \"Los Angeles SEPTEMBER 13–19, 2027 Upcoming ... Submission deadline: July 27\". Matches record 2027-09-13 to 2027-09-19."
+  }
+]

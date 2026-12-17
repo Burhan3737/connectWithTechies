@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-16",
+  "round": 1,
+  "applied": 645,
+  "tech": 250,
+  "not_tech": 395,
+  "refused": [],
+  "marked": [
+    "luma-cal:cal-qM7hLKSGo79ZzPr",
+    "luma-cal:cal-x9R34sRCoqYzlrf",
+    "luma-cal:cal-6mq13pyNDWogre0",
+    "luma-cal:cal-Wdpq5TCA3scZSZo",
+    "luma-cal:cal-77GPYHeBvpyKtFG",
+    "luma-cal:cal-J5czAMgngEmlTLT",
+    "luma-cal:cal-ouHgAHCszM3INEo",
+    "luma-cal:cal-3aH7Cvqdyre9u3j",
+    "luma-cal:cal-cLljDQtKZEz4GcM",
+    "luma-cal:cal-xP18NdvFpuFSWlb",
+    "luma-cal:cal-PO0RBigMhSCSwFY",
+    "luma-cal:cal-uMxBtBJD0EQW5lO",
+    "luma-cal:cal-pluUcrMK9XOVNAR",
+    "luma-cal:cal-qWImx3hgqNsN0Ze",
+    "luma-cal:cal-osbK3w8VwtNHGSl",
+    "luma-cal:cal-W06JcTHge80LKy3",
+    "luma-cal:cal-7qJNMEZwVhYtTKx"
+  ],
+  "missing": [],
+  "unbatched": []
+}

@@ -1,0 +1,51 @@
+{ "pass": "dec17disc-d2", "date": "2026-12-17",
+  "returning": [],
+  "cities": [
+    { "city": "Sundance", "region": "Utah",
+      "queries": ["Sundance Mountain Resort Utah tech summit OR conference 2027", "PEER Summit Sundance Utah January 2027 blockchain official site"],
+      "found": [
+        { "name": "PEER Summit", "url": "https://www.peer.vc", "verdict": "rejected", "reason": "Run by PEER VC at Sundance Resort; peer.vc offers only 'Apply for PEER Summit' (application/invite-only retreat) and publishes no date. The Jan 8-10 2027 dates exist only on aggregators (events.coinpedia.org, coingabbar); peersummit.com is a domain-for-sale page." },
+        { "name": "Silicon Slopes Summit", "url": "https://luma.com/1agfuu4w", "verdict": "rejected", "reason": "Held at the Salt Palace Convention Center, Salt Lake City, not Sundance." }
+      ] },
+    { "city": "Sunny Isles Beach", "region": "Florida",
+      "queries": ["Sunny Isles Beach tech conference OR summit 2027", "Sunny Isles Beach hackathon OR tech meetup OR demo day"],
+      "found": [
+        { "name": "HackMiami", "url": "https://hackmiami.com", "verdict": "exists", "reason": "Already held: HackMiami, Sunny Isles Beach, next_date 2027-05-10. Everything else found (eMerge Americas, hello_miami hack nights, AI World Conference) is in Miami or Miami Beach, not Sunny Isles Beach." }
+      ] },
+    { "city": "Tacoma", "region": "Washington",
+      "queries": ["Tacoma tech conference 2027", "Tacoma tech meetup monthly South Sound developers", "Tacoma startup week OR pitch competition OR demo day 2026", "Global Game Jam 2027 Tacoma site", "UW Tacoma cybersecurity CTF OR game jam OR tech summit 2027 public"],
+      "found": [
+        { "name": "NCCE Conference", "url": "https://ncce.org/", "verdict": "added", "reason": "ncce.org: NCCE 2027, March 3-5 2027, Greater Tacoma Convention Center; edtech conference for educators and school IT. NCCE 26 was Feb 25-27 2026 in Seattle." },
+        { "name": "Tacoma Code & Coffee", "url": "https://www.meetup.com/tacoma-code-coffee/", "verdict": "added", "reason": "Monthly in-person developer co-working on Meetup; proposed in sources-dec17disc-d2.json rather than as an add." },
+        { "name": "Washington IT Leadership Forum", "url": "https://events.govtech.com/Washington-IT-Leadership-Forum", "verdict": "rejected", "reason": "Mar 31 2027 at Marriott Tacoma Downtown, but the page says 'This is an invitation-only event, open to Public Sector only.'" },
+        { "name": "Washington State IT Industry Forum", "url": "https://itindustryforum.wa.gov/", "verdict": "unresolved", "reason": "WaTech's state-agency/vendor forum, Sept 23 2026 at Marriott Tacoma Downtown, now past. No next edition is announced, and the page does not show whether it is annual, so it was not added." },
+        { "name": "New Tech Tacoma", "url": "https://www.newtechnorthwest.com/", "verdict": "rejected", "reason": "New Tech Northwest's site lists only New Tech Seattle (next Jan 12 2027); the last Tacoma meetups found were 2022-2023 on ti.to. Inactive." },
+        { "name": "Code Tacoma", "url": "https://www.meetup.com/code-tacoma/", "verdict": "rejected", "reason": "Active, but every upcoming event is 'Online via Discord' (Saturday algorithm practice), so it does not fit an in-person directory." },
+        { "name": "Hack Northwest", "url": "https://www.eventbrite.com/e/hack-northwest-tickets-1993188407181", "verdict": "exists", "reason": "Already a script-collected Tacoma hackathon (2027-04-05) from Eventbrite organiser 'Hack NW Group'; hackathon was not a missing type for Tacoma." },
+        { "name": "Global Game Jam Tacoma site", "url": "https://globalgamejam.org/", "verdict": "unresolved", "reason": "No Tacoma jam site for 2027 found; Seattle Indies ran only a Tacoma social in 2026, and its Redmond jam is already held." }
+      ] },
+    { "city": "Tempe", "region": "Arizona",
+      "queries": ["Tempe Arizona tech conference 2027", "sunhacks ASU hackathon 2026", "Venture Devils Demo Day ASU 2026", "Global Game Jam 2027 Arizona State University Tempe jam site", "Tempe ASU capture the flag CTF competition 2026 open public", "Tempe tech meetup monthly developers Arizona 2027 user group Tempe", "Tempe summit 2027 AI OR cybersecurity OR technology \"Tempe\" Arizona", "\"Electronics Sustainability Summit\" 2027 Tempe Omni", "ASU Smart Region Summit 2026 OR 2027 date venue", "SEMICON West 2027 Phoenix Convention Center dates semiconwest.org"],
+      "found": [
+        { "name": "Hacks for Humanity", "url": "https://www.hacksforhumanity.io/", "verdict": "added", "reason": "hacksforhumanity.io: 13th annual, Oct 9-11 2026 at Memorial Union, ASU Tempe; 'See you in 2027', no date yet, so recurring-tbd. Open to non-students." },
+        { "name": "EVSec", "url": "https://www.meetup.com/evsecaz/", "verdict": "added", "reason": "Monthly in-person CitySec infosec meetup, recently held in Tempe; proposed in sources-dec17disc-d2.json." },
+        { "name": "Phoenix Hardware Meetup", "url": "https://luma.com/Phoenix-hardware-meetup", "verdict": "added", "reason": "Recurring hardware meetup on Luma, 5th edition held in Tempe; proposed in sources-dec17disc-d2.json." },
+        { "name": "TechFusion: AI, IT, and Computer Science Conference", "url": "https://www.aztechcouncil.org/event/3rd-annual-techfusion-ai-it-and-computer-science-conference/", "verdict": "added", "reason": "Surfaced in the Tempe search but held at Grand Canyon University, Phoenix, on March 23 2027 (aztechcouncil.org). Added under Phoenix." },
+        { "name": "SEMICON West", "url": "https://www.semiconwest.org/", "verdict": "added", "reason": "Not Tempe: SEMI moved it to the Phoenix Convention Center each spring, from March 30-April 1 2027. Added under Phoenix." },
+        { "name": "Venture Devils Demo Day", "url": "https://entrepreneurship.asu.edu/funding-resources/venture-devils-demo-day/", "verdict": "added", "reason": "ASU's twice-yearly demo day, open for the public to attend; held at ASU SkySong, Scottsdale (last held Nov 14 2026). Added under Scottsdale as recurring-tbd." },
+        { "name": "sunhacks", "url": "https://sunhacks.vercel.app", "verdict": "rejected", "reason": "ASU-only eligibility: 'Any ASU student aged 18+ or University alumni who graduated within a year can participate'. No 2026 date announced either." },
+        { "name": "Electronics Sustainability Summit (eSummit27)", "url": "https://sustainableelectronics.org/esummit-moves-to-tempe-arizona-march-9-10-2027/", "verdict": "unresolved", "reason": "SERI's electronics-recycling summit at Omni Tempe, but its pages redirect to an unrelated R2 page, and the sources disagree: March 9-10 vs a press release's March 8-10 2027. Not added." },
+        { "name": "Smart Region Summit", "url": "https://tech.asu.edu/features/2025-smart-region-summit", "verdict": "rejected", "reason": "ASU's summit is held in Phoenix (2025 at The On Jackson, Phoenix, per search results), and no 2026 or 2027 edition is announced; its event pages return 404." },
+        { "name": "Phoenix ReactJS", "url": "https://www.meetup.com/phoenix-reactjs/", "verdict": "rejected", "reason": "Meets at The Crown Room, Tempe, but has no upcoming events; the last was Jan 8 2026 and they are sporadic." },
+        { "name": "Arizona Data Platform User Group", "url": "https://www.meetup.com/arizona-data-platform-user-group/", "verdict": "rejected", "reason": "Its monthly meetings are now online; only a year-end happy hour was in person, in Tempe. Not proposed." },
+        { "name": "Global Game Jam ASU / Tempe site", "url": "https://globalgamejam.org/", "verdict": "unresolved", "reason": "No 2027 Tempe jam site found; UAT hosted in 2025 and ASU Library in 2026, but neither listing is up for 2027 yet." },
+        { "name": "AIRC 2027", "url": "https://www.eventbrite.sg/e/airc-2027-at-arizona-state-university-dive-into-ai-robotics-control-tickets-1992753199463", "verdict": "rejected", "reason": "Academic paper conference known only from aggregator and Eventbrite listings; no organiser page confirms it, and it is already script-collected." }
+      ] },
+    { "city": "Tinley Park", "region": "Illinois",
+      "queries": ["Tinley Park Convention Center technology conference OR expo OR hackathon 2027", "Tinley Park Illinois tech meetup OR hackathon OR startup event 2027"],
+      "found": [
+        { "name": "CyberForce Competition", "url": "https://cyberforce.energy.gov/", "verdict": "exists", "reason": "Already held for Tinley Park. The only 2027 events found at the Tinley Park Convention Center are non-tech (Illinois SHRM conference, home show), and no tech meetups based in Tinley Park were found." }
+      ] }
+  ],
+  "reported": []
+}

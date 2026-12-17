@@ -1,0 +1,216 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AAAI Conference on Artificial Intelligence",
+      "city": "Montreal"
+    },
+    "reason": "aaai.org/conference/aaai/aaai-27/ (200) reads 'The 41st Annual AAAI Conference on Artificial Intelligence February 16 - February 23, 2027 | Montréal, Canada', its timetable ends 'February 16-23, 2027 AAAI-27 Conference', and the body says it 'will be held at the Palais des congrès de Montréal'. Matches next_date 2027-02-16, next_date_end 2027-02-23, Montreal and venue. The other dates step 1 tripped on are author deadlines (June 17 to December 14, 2026), not the event."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "/dev/mtl",
+      "city": "Montreal"
+    },
+    "reason": "dev-mtl.ca is a client-rendered React shell (empty #root), hence the failed read. Its bundle /assets/main-DSTxU1Za.js reads 'November 27, 2026 — Montreal', 'Thank you for a great 2026 edition' (fr 'Merci pour cette édition 2026!'), 'November 27 · Concordia University Conference Centre', and 'On remet ça en 2027' with an email sign-up for when ticketing and the call for speakers open. Matches last_date 2026-11-27 and venue; no 2027 date published, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "C2 Montreal",
+      "city": "Montreal"
+    },
+    "reason": "c2montreal.com (200, title 'C2MTL') reads only: 'C2 Montréal is evolving. In 2026, C2 Montréal will be taking a pause from its annual May gathering. We are currently exploring a new format and look forward to sharing more soon.' The domain is the organiser's own (contact info@c2.biz), not squatted. The record already holds no date and status recurring-tbd, which matches a paused event with no announced return; not removed because the organiser says it is pausing, not ending."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CHM Live",
+      "city": "Mountain View"
+    },
+    "reason": "computerhistory.org/events/ (200) describes 'CHM Live is our premier event series' and lists only 'Recent CHM Events', newest first '20/20 Vision: Is This the Moment for Smart Glasses?'. That event page reads 'Dec 09, 2026 7:00 pm ... CHM 1401 N. Shoreline' (the '2026-12-20' string on the page is an image filename). Matches last_date 2026-12-09 at the Computer History Museum, Mountain View; no upcoming CHM Live event is posted yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ROS By-The-Bay",
+      "city": "Mountain View"
+    },
+    "reason": "meetup.com/ros-by-the-bay (200), group based in Mountain View, CA, shows no upcoming event. Past events: 'ROS By-The-Bay December Meetup: IEEE Humanoids After Party, Wed, Dec 9 · 6:30 PM PST, 650 Clyde Ct, Mountain View' (153 attendees), then Oct 22 at Intrinsic, Sep 3 at Bosch USA Sunnyvale, Aug 13 at Robot Space 285 Castro St. Matches last_date 2026-12-09 and the rotating venues held; next meetup not yet posted."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "MIT AI Conference",
+      "city": "Mountain View"
+    },
+    "reason": "mitaiconference.org (200), title 'MIT AI Conference 2027 — Beyond Intelligence: What Matters?', reads 'Thank you for an unforgettable 2026. The 11th Annual MIT AI Conference is coming to San Francisco and Paris. Dates to be announced.' Its JSON-LD still describes the 2026 edition: startDate 2026-10-17, location Computer History Museum, 1401 N Shoreline Blvd, Mountain View (matches last_date). The next edition is therefore in San Francisco, not Mountain View: moved city to San Francisco, kept last_date 2026-10-17 and recurring-tbd with no date, and noted the move in the description. No venue is named for 2027.",
+    "set": {
+      "city": "San Francisco",
+      "region": "California",
+      "venue": "",
+      "description": "Annual one-day AI conference run by the MIT Alumni Startup Network, with keynotes, panels, workshops, an AI hackathon and live demos. The 2026 edition was held at the Computer History Museum in Mountain View; the organisers say the 2027 edition comes to San Francisco (and Paris), dates to be announced."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Google I/O",
+      "city": "Mountain View"
+    },
+    "reason": "io.google (200) redirects to io.google/2026/, title 'Google I/O 2026', a recap page ('Catch up on Google I/O', 'Watch the keynotes', content on demand). io.google/2027/ returns 404. No 2027 date announced, so recurring-tbd with last_date 2026-05-19 holds; the step 1 failure was a transient read, the page is up."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CT Tech Week",
+      "city": "Multiple cities"
+    },
+    "reason": "cttechweek.com (200, title 'CT Tech Week 2027 — Connecting Connecticut's Innovators') is a React shell, hence the failed read. Its bundle /assets/index-CRyoX0oa.js reads 'CT Tech Week, returning June 7–11, 2027. A premier gathering for startups, entrepreneurs, investors, educators, and tech enthusiasts' and the header date 'June 7–11, 2027'; the prior edition 'June 1–5, 2026' also appears. Matches next_date 2027-06-07, next_date_end 2027-06-11, last_date 2026-06-01."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam",
+      "city": "Multiple cities"
+    },
+    "reason": "globalgamejam.org (200) header reads 'Global Game Jam ® 25 - 31 January 2027', and 'GGJ 2027 Info: Jam Dates 25 - 31 January 2027, Site Registration Opens 1 November 2026, Jammer Registration Opens 1 December 2026' with '18 - 22 Jan. 2027: Prep Week'. It is held in person at jam sites ('Get together and create games in one weekend in over 800 locations worldwide'). Matches next_date 2027-01-25, next_date_end 2027-01-31. The dates are plain text in a day-month order step 1 does not parse, hence the flag."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Latinas in Tech",
+      "city": "Multiple cities"
+    },
+    "reason": "latinasintech.org (200) is a Next.js shell, hence the failed read; its index bundle says 'Join our events and meet your community!', '27 Chapter Cities', 'virtual, hybrid and in-person events across our rapidly expanding chapters network'. The site's own events API (api.latinasintech.org/api/events/list, 842 events) lists recent in-person chapter events in US cities, e.g. 'LiT Boston's EOY Brunch' 12-05-2026 at Microsoft New England R&D Center, 'Holiday Party Latinas in Tech Houston' 12-06-2026 at MKT Bar, 'Fireside Chat with Viviana Vasquez' 12-16-2026 at Squarespace, 'Merry Mujeres Mixer 2026' (LiT Seattle) 12-18-2026 at Maiz Molino, and 'Career Connections con Job Squad' 01-27-2027 at Indeed, all marked in-person. Organisation active, multi-city, in person; the record holds no single date, which is right for a chapter network."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Nashville",
+      "city": "Nashville"
+    },
+    "reason": "nashville.aitinkerers.org (200) JSON-LD lists past meetups 2026-11-17 17:00-06:00 (latest), 2026-09-29, 2026-07-21, 2026-05-21, 2026-03-25, 2026-01-29; the city menu shows 'Nashville Last: 4w ago' and no next event. Matches last_date 2026-11-17; next meetup not posted, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ITW Global",
+      "city": "National Harbor"
+    },
+    "reason": "itwglobalevent.com (200), title 'ITW Global 2027', JSON-LD startDate 2027-05-10 / endDate 2027-05-13, and page text 'Monday 10 May - Thursday 13 May 2027, Gaylord National Resort & Convention Centre, National Harbor, MD'. Matches next_date 2027-05-10, next_date_end 2027-05-13, city and venue. The visible date is in day-month order, which step 1 did not match."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Yale Healthcare Hackathon",
+      "city": "New Haven"
+    },
+    "reason": "The record held no last_date and month 'Varies'. Yale Ventures' own pages give the 2026 edition: ventures.yale.edu/yale-center-biomedical-innovation-and-technology/our-events reads 'January 23- 25, 2026'; yaleventures.swoogo.com/healthcare_hackathon (the registration site linked as '2026 Healthcare Hackathon Register & learn more') gives January 23, 2026 to January 25, 2026; the recap article (the record's source) says the 2026 hackathon ran 'January 23-25' with 'two energized in-person days at 101 College Street (the Bioscience Tower) in New Haven' before going remote on the last day because of a winter storm. The event page ventures.yale.edu/community/events/yale-healthcare-hackathon calls it 'The annual Yale Healthcare Hackathon'. Set last_date 2026-01-23, month January, venue 101 College Street. No 2027 date is published anywhere I found (event page, CBIT events page, swoogo site, web search), so next_date stays empty and recurring-tbd holds.",
+    "set": {
+      "last_date": "2026-01-23",
+      "month": "January",
+      "venue": "101 College Street (Bioscience Tower), Yale University"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides NOLA",
+      "city": "New Orleans"
+    },
+    "reason": "nolabsides.com redirects to the organisers' Notion site bsidesnola.notion.site/Home-315249e7315f802298e5c97d61538355, which renders client-side (hence the failed read). Read through Notion's public loadPageChunk API: 'BSidesNOLA May 11, 2027 tickets ON SALE NOW!' linking events.ticketleap.com/tickets/bsidesnola/bsidesnola-2027-may-pre-release, 'Call for 2027 Papers is now Open!!', 'BSidesNOLA 2026 may be over'. Matches next_date 2027-05-11."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Idea Village Pitch Night",
+      "city": "New Orleans"
+    },
+    "reason": "ideavillage.org/ideainstitute (200): IDEAinstitute is a 12-week program that 'closes with a week of coaching and an in-person pitch competition'; 'On Pitch Night, the top five businesses in the cohort pitch to a panel of investors... The winner leaves with $2,500.' Next cohort: 'Applications close March 24th, 2027', 'Spring cohort starts April 7th, 2027'. Past winners listed are Spring 2025, Fall 2025 and Spring 2026. No Pitch Night date is published, matching the held recurring-tbd with last_date 2026-06-18. The page does not name the Pitch Night venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Lesbians Who Tech + Allies Summit",
+      "city": "New York"
+    },
+    "reason": "lwtsquad.com drops the TLS connection for the long Chrome User-Agent ('schannel: server closed abruptly'), which is why step 1 cannot read it; with a plain 'Mozilla/5.0' UA it returns 200 and redirects to lwtsquad.com/lwtsummit-2027/, title 'LWTSUMMIT: June 7-9, 2027'. Text: 'June 7-9, 2027 • New York LWT Summit The 14th annual summit from Lesbians Who Tech & Allies', 'Join us in New York for a reimagined, curated LWTSUMMIT experience. June 7 to 9', 'June 7th (Full Day stand alone experience) and multiple curated events on June 8 & 9'. Matches next_date 2027-06-07, next_date_end 2027-06-09."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "New York Tech Week",
+      "city": "New York"
+    },
+    "reason": "tech-week.com/calendar/nyc sits behind a Vercel Security Checkpoint (429, JavaScript challenge), hence the failed read. The organiser's help centre intercom.help/tech-week-by-a16z/.../what-are-the-dates-for-tech-week-2027 (200, dated October 21, 2026) reads 'Below are the dates for each city for Tech Week 2027: ... New York: June 7-13'. Matches next_date 2027-06-07, next_date_end 2027-06-13."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Dev NYC",
+      "city": "New York"
+    },
+    "reason": "ai-dev.deeplearning.ai (200) still presents the edition just held: 'AI Dev New York City, NOVEMBER 30 – DECEMBER 1, 2026, CHELSEA PIERS, NYC', JSON-LD startDate 2026-11-30 / endDate 2026-12-01. Matches last_date 2026-11-30 and venue. No next NYC edition or date is announced, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "NY Tech Meetup",
+      "city": "New York"
+    },
+    "reason": "meetup.com/ny-tech/events/ (200) shows 'Events 0' upcoming for NY Tech Meetup (52,223 members, New York). The last held meetup remains Nov 9 2026 at Civic Hall, matching last_date 2026-11-09 (as confirmed in the dec13 pass); no next meetup posted."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Advertising Week New York",
+      "city": "New York"
+    },
+    "reason": "advertisingweek.com (200) 'UPCOMING ADVERTISING WEEK EVENTS' lists only '22– 24 March, 2027' (AWEurope) and '3–5 November, 2026' (AWLATAM); nav still links 'AWNEWYORK 2026'. newyork.advertisingweek.com redirects to newyork2026.advertisingweek.com ('Advertising Week NY 2026', 'October 5-8, 2026'), matching last_date 2026-10-05. No 2027 New York dates; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MongoDB.local NYC",
+      "city": "New York"
+    },
+    "reason": "mongodb.com/events/mongodb-local/nyc (200), title 'MongoDB.local NYC | September 30, 2026 | MongoDB', reads 'Location Pier 36 New York City When September 30, 2026' and 'Watch the MongoDB.local NYC keynote'. Matches last_date 2026-09-30 and venue; no 2027 NYC date published, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Health in Climate AI Hackathon",
+      "city": "New York"
+    },
+    "reason": "healthinclimate.ai/hackathons (200) is a React shell, hence the failed read. Its bundle /assets/index-DEWFYZ_g.js gives 'September 19-20, 2026' for NYC 2026 (matches last_date 2026-09-19); the hackathon menu lists NYC 2026, NYC 2025, London 2026, and 'coming soon' Nashville ('March 2027') and India, with no NYC 2027 edition. recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "swampUP",
+      "city": "New York"
+    },
+    "reason": "swampup.jfrog.com (200), title 'All Events 2027 - SwampUP 2026', reads 'LOUISVILLE Kentucky, US SEPTEMBER 13-15, 2027 Join waitlist' and 'ZURICH Switzerland NOVEMBER 16-18, 2027', with 'Past swampUPs: new york SEPT 1-3, 2026' and 'barcelona Oct 20-22, 2026'; 'Put your brand in front of the developers and security leaders at swampUP Louisville and Zurich'. The US edition moves to Louisville, Kentucky, September 13-15, 2027 (the description already notes the host city changes yearly). Moved the record to Louisville, set the 2027 dates and status upcoming, cleared the New York venue (no Louisville venue named yet). last_date 2026-09-01 (the New York edition) is kept as is.",
+    "set": {
+      "city": "Louisville",
+      "region": "Kentucky",
+      "venue": "",
+      "next_date": "2027-09-13",
+      "next_date_end": "2027-09-15",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "UN Open Source Week",
+      "city": "New York"
+    },
+    "reason": "unopensource.org (200), title 'UN Open Source Week 2027', now reads 'UN Open Source Week 2027 Paris, 5-9 July 2027', co-hosted by UNESCO, with a countdown to 2027-07-05 (+01:00) and an agenda 'Monday 5 July ... Coming soon'. The JSON-LD still carries the 2026 New York edition (2026-06-22 to 06-26), matching last_date. The 2027 edition is outside the US/Canada, so no date is set and the record stays recurring-tbd in New York (UN HQ hosted it in 2025 and 2026); the description now says the 2027 edition is in Paris so nobody expects a June 2027 New York week. Not removed: the series is UN HQ's own and may return to New York.",
+    "set": {
+      "description": "A week of panels, workshops, a hackathon-style 'UN Tech Over' and community side events at UN Headquarters on open source for the Sustainable Development Goals, AI and digital public infrastructure. Some sessions are invite-only. The 2027 edition is in Paris (5-9 July 2027); no New York edition is announced."
+    }
+  }
+]

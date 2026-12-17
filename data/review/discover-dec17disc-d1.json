@@ -1,0 +1,44 @@
+{ "pass": "dec17disc-d1", "date": "2026-12-17",
+  "returning": [],
+  "cities": [
+    { "city": "Peachtree Corners", "region": "Georgia",
+      "queries": ["Peachtree Corners Curiosity Lab tech event 2027", "Peachtree Corners hackathon OR demo day OR conference Prototype Prime 2027", "\"Peachtree Corners\" hackathon OR game jam OR CTF OR meetup tech Gwinnett 2027"],
+      "found": [
+        { "name": "Peachtree Corners | All-Day Pass #ATLTechWeek", "url": "https://luma.com/atlanta-mh7p", "verdict": "exists", "reason": "a Day One stop of Atlanta Tech Week at Curiosity Lab / Atlanta Tech Park; the week is already held as hand-checked 'Atlanta Tech Week' (Atlanta)" },
+        { "name": "Curiosity Lab at Peachtree Corners", "url": "https://curiositylabptc.com/", "verdict": "rejected", "reason": "city-run testbed and innovation center; site has no events page (/events/ is 404) and no recurring dated event of its own" },
+        { "name": "Tech Me Outside 2026", "url": "https://luma.com/tmo2k26", "verdict": "rejected", "reason": "search result placed it at Atlanta Tech Park; the Luma page now returns 404 and no organiser page or recurrence could be found" },
+        { "name": "Peachtree Hackathon: Voice AI", "url": "https://luma.com/9j0q0mmk", "verdict": "rejected", "reason": "held in Dunwoody, not Peachtree Corners, and a one-off; Luma events are read by step 1" },
+        { "name": "Atlanta Tech Meet-Up", "url": "https://www.meetup.com/atl-tech-meetup/", "verdict": "exists", "reason": "already collected by step 1 (script-collected events in Peachtree Corners)" }
+      ] },
+    { "city": "Spotsylvania", "region": "Virginia",
+      "queries": ["Spotsylvania Virginia tech meetup OR hackathon OR startup event 2027", "Spotsylvania County VA tech OR cyber OR coding event conference summit 2026"],
+      "found": [
+        { "name": "Commonwealth Cyber Cup", "url": "https://www.govtech.com/education/k-12/spotsylvania-high-school-launches-statewide-cyber-competition", "verdict": "rejected", "reason": "high-school-only cyber competition; Spotsylvania High School hosted only the inaugural edition, later editions elsewhere; no organiser page with a Spotsylvania date" }
+      ] },
+    { "city": "Springfield", "region": "Missouri",
+      "queries": ["Springfield Missouri tech conference OR hackathon OR startup week 2027", "\"SGF Dev Night\" Springfield", "Codefi Springfield Missouri Startup Weekend OR demo day OR hackathon 2026 2027"],
+      "found": [
+        { "name": "Springfield Tech Week", "url": "https://sgftechcouncil.com/sgf-tech-week", "verdict": "added", "reason": "organiser page: March 23-27 2026, second annual; 2027 week not yet dated (calendar says Squared 3/31/27 is 'during Springfield Tech Week'); added recurring-tbd" },
+        { "name": "STC Squared Conference", "url": "https://sgftechcouncil.com/tech-events-calendar/conference-stc-squared-2027-save-the-date", "verdict": "exists", "reason": "held as script-collected 'STC Squared Conference 2027' (developers.events) but with region Illinois; organiser page says DoubleTree by Hilton, 2431 N Glenstone Ave, Springfield, Missouri, Wed March 31 2027 (JSON-LD 2027-03-31)" },
+        { "name": "Springfield Devs (SGF Devs) Dev Night", "url": "https://www.meetup.com/sgfdevs/", "verdict": "added", "reason": "monthly in-person Dev Night at efactory since 2014, next Jan 6 2027; proposed in sources-dec17disc-d1.json rather than as an add" },
+        { "name": "Hack2Gether", "url": "https://ozarkstech.edu/college-events/hack2gether/", "verdict": "rejected", "reason": "Ozarks Tech club's 'first ever hackathon', April 23-25 2026; no second edition announced, so not shown to recur" },
+        { "name": "Ozarks Startup Weekend (Codefi)", "url": "https://sbj.net/stories/codefi-announces-ozarks-startup-weekend-coming-this-summer,94573", "verdict": "unresolved", "reason": "only a news article with no clear year; 2026 Codefi partnered with Missouri Startup Weekend instead; no organiser page with a Springfield date found" }
+      ] },
+    { "city": "State College", "region": "Pennsylvania",
+      "queries": ["Penn State Startup Week 2027 State College", "State College PA tech meetup OR game jam OR CTF Penn State 2027"],
+      "found": [
+        { "name": "Penn State Startup Week", "url": "https://startupweek.psu.edu/", "verdict": "added", "reason": "organiser page: March 23-27 2026, held every spring; 2027 not yet dated; added recurring-tbd" },
+        { "name": "Invent Penn State Venture & IP Conference", "url": "https://pennstatevip.com/", "verdict": "added", "reason": "October 1 & 2 2026 at The Penn Stater Hotel & Conference Center, State College; 2027 not yet dated; added recurring-tbd" },
+        { "name": "New Tech Meetup of Central PA", "url": "https://www.meetup.com/new-tech-meetup-of-central-pa", "verdict": "rejected", "reason": "its Meetup page says it has left Meetup.com and points to a LinkedIn group; no public calendar or dated event" },
+        { "name": "SillyCTF (Penn State CCSO)", "url": "https://ctftime.org/team/367931", "verdict": "rejected", "reason": "Penn State student CTF run online (first edition virtual, 313 competitors from six continents); not in person" },
+        { "name": "DevFest Pennsylvania State University (GDG on Campus PSU)", "url": "https://gdg.community.dev/", "verdict": "exists", "reason": "already collected by step 1 from gdg.community.dev" }
+      ] },
+    { "city": "Stony Brook", "region": "New York",
+      "queries": ["Stony Brook University tech conference OR CTF OR game jam 2027", "HopperHacks Stony Brook 2027 hackathon dates", "\"HopperHacks\" 2026 OR 2027 Stony Brook WiCS"],
+      "found": [
+        { "name": "Stony Brook University Game Programming Competition", "url": "https://www3.cs.stonybrook.edu/~games/", "verdict": "added", "reason": "organiser page: 21st edition held 2026, 'back in May of 2027 for our 22nd edition', open to the public free; added recurring-tbd as an expo" },
+        { "name": "HopperHacks", "url": "https://www3.cs.stonybrook.edu/~wics/", "verdict": "unresolved", "reason": "WiCS's annual hackathon (2026: Feb 21-22, SAC Ballroom A, per search snippets of cs.stonybrook.edu); every organiser page tried returned 404 or an empty shell (cs.stonybrook.edu/node/735134 and /735754, hopperhacks.sbuwics.com unreachable, ~wics/ empty), and the snippets say opening to students of other universities is only a future plan, so it may be SBU-only; not added" }
+      ] }
+  ],
+  "reported": []
+}

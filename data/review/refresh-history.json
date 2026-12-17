@@ -460,6 +460,35 @@
     "hand-checked record removed": 1
    },
    "relisted": 33
+  },
+  {
+   "base": "da681c0",
+   "built_on": "2026-12-16",
+   "before": 21871,
+   "after": 21324,
+   "added": {
+    "total": 700,
+    "curated": 22,
+    "feed": 678
+   },
+   "removed": {
+    "total": 1247,
+    "curated": 2,
+    "feed": 1245
+   },
+   "redated": {
+    "total": 107,
+    "curated": 1,
+    "feed": 106
+   },
+   "removed_by_reason": {
+    "aged out": 1179,
+    "no longer listed": 63,
+    "hand-checked record removed": 2,
+    "hidden: judged not tech": 2,
+    "now a hand-checked record": 1
+   },
+   "relisted": 32
   }
  ]
 }

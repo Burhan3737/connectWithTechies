@@ -1,0 +1,201 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Virginia Beach",
+      "city": "Virginia Beach"
+    },
+    "reason": "sans.org/cyber-security-training-events/virginia-beach-2027 (200, read 2026-12-17): 'SANS Virginia Beach 2027 Mon, Aug 30 - Fri, Sep 3, 2027 ... Hilton Virginia Beach Oceanfront & Virtual (ET) 3001 Atlantic Avenue, Virginia Beach, VA'; 'Courses are 5 Days Long Monday, August 30 - Friday, September 3'. Matches record. The extra 2027-08-09 that tripped step 1 is the 'Hotel Group Discount Deadline: August 9, 2027', not an event date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS DFIR Summit & Training",
+      "city": "Washington"
+    },
+    "reason": "sans.org/cyber-security-training-events/digital-forensics-summit-2027 (200, read 2026-12-17): 'SANS DFIR Summit & Training 2027 Summit: Aug 23-24 Training: Aug 25-30 ... The Westin DC Downtown & Virtual (ET) 999 9th St NW, Washington, DC 20001'; countdown new Date('2027-08-23T08:00:00-04:00'). Matches record 2027-08-23 to 2027-08-30 and venue. The other dates on the page (July 30 and Aug 6 2027) are the hotel group-discount deadline and similar admin dates, not event dates."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Code for America Summit",
+      "city": "Washington"
+    },
+    "reason": "summit.codeforamerica.org and codeforamerica.org/summit return a Cloudflare 'Just a moment...' challenge (403) to every non-browser client today, which is why step 1 could not read it; WebFetch also got 403. Web search of the organiser's own site (2026-12-17) gives Summit 2027 in Washington, D.C., June 3-4, 2027, registration opening March 2027, in-person, with the Demo Lab page (summit.codeforamerica.org/demo-lab/) giving a Nov 23 2026 submission deadline. This matches the page text read directly on 2026-12-13 ('Washington, D.C. | June 3-4, 2027 ... Summit 2027 will be an in-person immersive experience'). Record 2027-06-03 to 2027-06-04 unchanged. A third-party listing (luminik.io) says Chicago; that is the 2026 edition's city and contradicts the organiser."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cybersecurity, Stronger Together Conference",
+      "city": "Washington"
+    },
+    "reason": "cyberconference.cps.gwu.edu returned a Cloudflare block page ('Sorry, you have been blocked', 403) today, why step 1 could not read it. The organiser's other page, GW College of Professional Studies cps.gwu.edu/cybersecurity-conference (200, read 2026-12-17), reads 'Cybersecurity, Stronger Together Annual Conference at GW ... Save the Date: April 21, 2027 Our 3rd Annual Stronger Together Cybersecurity Conference'. Matches record next_date 2027-04-21; room still unannounced, as the record's venue says."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "GW OSCON",
+      "city": "Washington"
+    },
+    "reason": "ospo.gwu.edu returned a Cloudflare block page (403) to fetch today, why step 1 could not read it. Web search of the organiser's own pages (ospo.gwu.edu 'Open Source Conference GW OSCON 2027', 2026-12-17) gives 'GW's Third Annual Open Source Conference March 31 - April 1, 2027 - Washington, D.C.' and the OSPO events listing 'Mar 31 - Apr 1, 2027, Wed & Thur 9am-5pm: GW OSCON'; the same text was read directly on the page on 2026-12-10. Matches record 2027-03-31 to 2027-04-01."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Data Science DC",
+      "city": "Washington"
+    },
+    "reason": "meetup.com/data-science-dc (200, read 2026-12-17): no upcoming event listed; latest past event 'Decision Models & You May Not Be Stable But Your Algorithms Should Be, Tue, Nov 10 - 5:30 PM EST, Prefect, 2112 Pennsylvania Ave NW, Washington, DC', earlier Oct 15, Sep 8, Aug 11 at the same venue. Group still active, monthly, in person. Matches last_date 2026-11-10 and venue; next session not yet posted, so recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AWS Summit Washington, D.C.",
+      "city": "Washington"
+    },
+    "reason": "aws.amazon.com/events/summits/washington-dc/ (200, read 2026-12-17) is still the 2026 page: title 'AWS Summit Washington, D.C. 2026', schedule 'June 29, 2026 Pre-day badge pick up; June 30, 2026 ... Keynote ... Expo'. Matches last_date 2026-06-30. Web search found no 2027 date from AWS; an aggregator's 'June 22-23, 2027' is labelled by that site itself as a projection, so not used. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Critical Effect",
+      "city": "Washington"
+    },
+    "reason": "securityandtechnology.org/event/critical-effect-2026/ (200, read 2026-12-17): 'Event Start: June 17, 2026 | 8:00 am ET ... End: June 18, 2026', 'the two-day Critical Effect conference returned to Washington, DC on June 17 and 18'. Matches last_date 2026-06-17. IST's events listing (securityandtechnology.org/events/) shows only the Feb 4 2027 Cyber Policy Awards ahead; web search found no Critical Effect 2027 announcement. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WiE Hackathon",
+      "city": "Waterloo"
+    },
+    "reason": "uwaterloo.ca/women-in-engineering/events (200, read 2026-12-17) shows 'No events found using the current filter settings'; the record's source page for the 2026 edition (events/wie-hackathon-2026) now returns 'Access denied' as the past event was unpublished. No 2027 hackathon posted; the November 2026 edition is past. Record (last_date 2026-11-07, recurring-tbd) unchanged."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack the North",
+      "city": "Waterloo"
+    },
+    "reason": "hackthenorth.com (200) is a JS shell, hence the read failure; its bundle hackthenorth.com/static/js/main.985bd524.js still reads 'September 18-20, 2026', matching last_date 2026-09-18. Web search (2026-12-17) found no Hack the North 2027 date. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Velocity Pitch Competition",
+      "city": "Waterloo"
+    },
+    "reason": "velocityincubator.com/programs-events/vpc (200, read 2026-12-17) still describes 'Velocity Pitch Competition 2026 ... kicking off Waterloo Tech Week 2026', 'Applications closed', matching last_date 2026-09-12. The Jan/Feb 2027 dates on the page (Jan 4, 12, 14, Feb 8) are other programmes' deadlines, not VPC. No 2027 VPC date; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "NorthEast Annual Cybersecurity Summit",
+      "city": "West Haven"
+    },
+    "reason": "cxosecurityforum.com/northeast-annual-cybersecurity-summit/ (record url redirects here; 200, read 2026-12-17): 'Wednesday 13 January 2027 | University of New Haven', 'Wednesday, January 13, 2027 University of New Haven, West Haven, Connecticut 8:30 AM - 4:00 PM', 'Location University of New Haven 300 Boston Post Rd. West Haven, Connecticut 06516'; meta description 'on January 13, 2027, at the University of New Haven'. Matches record. The stray 2027-01-20 is not in the readable page text (page modified 2026-12-15; likely a script/other-event date)."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Autonomous Nation",
+      "city": "Wheatland"
+    },
+    "reason": "grandfarm.com/autonomous-nation/ (200, read 2026-12-17): 'Driving autonomy in agriculture. SAVE THE DATE SEPTEMBER 16TH, 2027 2027 EVENT INFORMATION COMING SOON', rest of the page describes the 2026 event. One-day event as in 2026. Grand Farm's own Innovation Campus is where the 2026 edition ran; the 2027 venue is not yet restated, so the record's venue is carried over. last_date 2026-09-17 kept.",
+    "set": {
+      "next_date": "2027-09-16",
+      "next_date_end": "2027-09-16",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Elevate Conference",
+      "city": "Wheatland"
+    },
+    "reason": "grandfarm.com/elevate/ (200, read 2026-12-17): 'Exploring AI's role in the next revolution of agriculture. SAVE THE DATE JULY 27TH, 2027 2027 EVENT INFORMATION COMING SOON'; 'ABOUT OUR 2026 EVENT On July 28th, we spent a full day at the Grand Farm Innovation Campus'. One-day event. 2027 venue not yet restated, so the record's venue (Grand Farm Innovation Campus) is carried over. last_date 2026-07-28 kept.",
+    "set": {
+      "next_date": "2027-07-27",
+      "next_date_end": "2027-07-27",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maker Faire Yukon",
+      "city": "Whitehorse"
+    },
+    "reason": "makerfaireyukon.com and yukonstruct.com return nginx 502 to curl (host problem, why step 1 could not read it); read through WebFetch 2026-12-17: makerfaireyukon.com 'Come join us at Maker Faire 2026 in Whitehorse ... August 29th and 30th'; Yukonstruct's post yukonstruct.com/2026/10/28/celebrating-maker-faire-yukon-2026/: 'From the 29th to the 30th of August, Maker Faire Yukon 2026 turned the Kwanlin Dun Cultural Centre into a weekend-long celebration', closing 'See you at Maker Faire Yukon 2028!' (no 2027 edition; year only, no dates). Record (last_date 2026-08-29, recurring-tbd) unchanged. Note: the organiser's 2028 line and the 2024 inaugural edition suggest the faire is every two years, so cadence 'annual' may be wrong; not changed here as the organiser does not state the cadence."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Yukonstruct Maker Academy",
+      "city": "Whitehorse"
+    },
+    "reason": "yukonstruct.com returns nginx 502 to curl (why step 1 failed); yukonstruct.com/calendar read via WebFetch 2026-12-17 lists public classes at the Makespace: New Member Orientation and Woodshop Orientation Tue 5 Jan 2027, Metal Shop Orientation Tue 12 Jan 2027, Young Makers Club Mon 18 Jan, 'Build a bat house' Mon 25 Jan 2027. The organiser's Ticket Tailor box office (tickettailor.com/events/ykstmake, 200) lists recurring sessions Jan-Jul 2027. Rolling series still running; record unchanged."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Manufacturing Day at WSU Tech",
+      "city": "Wichita"
+    },
+    "reason": "wsutech.edu/wsutechevents/ (200, read 2026-12-17) lists only Middle School Days (Nov 11-12 2026 past, Feb-Mar 2027) and Junior Day (Feb 25-26 2027) in its JSON-LD; Manufacturing Day 2026 (2026-10-02) has passed off the list and no 2027 date is posted. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MasseyHacks",
+      "city": "Windsor"
+    },
+    "reason": "masseyhacks.ca (200) is a JS shell titled 'MasseyHacks XII', hence the read failure; its bundle masseyhacks.ca/assets/index-GjSRo0x4.js (read 2026-12-17) carries 'Saturday, May 9' / 'Sunday, May 10', 'MasseyHacks will be held at Vincent Massey Secondary School at 1800 Liberty St, Windsor, ON', and 'MasseyHacks XII has concluded! See you at MasseyHacks XIII in 2027!'. Matches last_date 2026-05-09 and venue. Only the year 2027 is named; web search found no MasseyHacks XIII date. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "WEtech Alliance Community Events",
+      "city": "Windsor"
+    },
+    "reason": "wetech-alliance.com/events/ (200, read 2026-12-17), 'Events from December 17 - January 28, 2027': still the rolling community calendar. The 2026-12-17 JSON-LD item is 'Creative Trends | How to Win the Feeds in 2027', one of many listings, not a date for this record. In-person entries continue, e.g. 'Global Game Jam 2027 | Kickoff Event' Jan 25 2027 at Hackforge, 'Windsor C and C++ User Group | Pub Social' Jan 21, 'Innovation Blueprint at UWindsor Fusion Reactor & MakerSpace' Jan 28. Rolling record unchanged."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "North Forge FabLab Open House",
+      "city": "Winnipeg"
+    },
+    "reason": "northforge.ca/tours (200, read 2026-12-17): 'Every Tuesday night 6 PM, 312 William Ave.'; Wix event data for 'FabLab Public Tour - 6 PM Start' (slug fablab-open-house-public-tours-2026-12-22-18-0...) startDate 2026-12-22T23:00:00Z, timeZoneId America/Winnipeg, 'December 22, 2026 at 6:00 p.m.', address '312 William Ave, Winnipeg, MB R3A 1P9'; further sessions Dec 29, Jan 5, Jan 12. Setting next_date to the Dec 22 session; last_date 2026-12-15 (already rolled by step 1) kept.",
+    "set": {
+      "next_date": "2026-12-22",
+      "next_date_end": "2026-12-22",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Thursday Winnipeg",
+      "city": "Winnipeg"
+    },
+    "reason": "eventbrite.com/cc/winnipeg-tech-thursday-1500409 (the organiser's own collection, 200, read 2026-12-17): 'Events in this collection No upcoming events'; past list starts 'Who to Watch in 2027 Thu, Dec 10', then 'Thu, Dec 3 - 4:30 PM', Nov 26. Matches last_date 2026-12-10; no 2027 session posted yet, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Bioscience Association Manitoba AI Summit",
+      "city": "Winnipeg"
+    },
+    "reason": "biomb.ca/events/ (200, read 2026-12-17) JSON-LD lists Mar 3 - Dec 1 2027; the 2027-03-03 item that step 1 saw is 'Workforce Connect Quarterly Meeting - Your Workforce Funding Toolkit', not the AI Summit. Other 2027 items: Bioscience Hill Day Mar 8, Manitoba Research & Innovation Forum Mar 9, Life Sciences Policy Summit Mar 10, Industry Celebration Dinner Mar 10, Summer Mixer Jun 16, AGM Oct 14, Holiday Party Dec 1. 'AI Summit' does not appear on the page; web search found no 2027 AI Summit. Record (last_date 2026-07-22, recurring-tbd) unchanged."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "PegJam",
+      "city": "Winnipeg"
+    },
+    "reason": "newmediamanitoba.com/event/pegjam-2026/ (200, read 2026-12-17): JSON-LD 'PegJam 2026' startDate 2026-02-19T15:30-06:00, 'February 19 from 3:30 pm - 8:00 pm', 'New Media Manitoba is proud to partner with the Winnipeg Game Collective for the 9th annual Winnipeg Game Jam, aka PegJam', in-person agenda (doors, keynote, speakers). Matches last_date 2026-02-19. /event/pegjam-2027/ is 404, New Media Manitoba's events list shows nothing for PegJam 2027, and web search found no 2027 date. recurring-tbd holds."
+  }
+]
