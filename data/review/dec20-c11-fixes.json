@@ -1,0 +1,206 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Digital Summit Tampa",
+      "city": "Tampa"
+    },
+    "reason": "digitalsummit.com/tampa/ (200, read 2026-12-21), title 'Digital Summit Tampa | March 23-24, 2027', hero 'TAMPA, FL | MARCH 23-24, 2027 HILTON TAMPA DOWNTOWN', in-person conference with 2027 agenda and registration. Matches next_date 2027-03-23..24 and venue. The extra dates step 1 counted are a stale 'Minneapolis, MN – August 16-17, 2023' block and promo/other dates, not this event."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Wave Hall of Fame Awards",
+      "city": "Tampa"
+    },
+    "reason": "tampabaywave.org/events100/hall-of-fame/ (200, read 2026-12-21) still describes the edition just held: 'Set for December 10 at Centro Asturiano de Tampa' and 'When: Thursday, December 10, 2026 at 6 PM Where: Centro Asturiano de Tampa, Tampa, FL'. Matches last_date 2026-12-10 and venue; no 2027 date published. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Wave BlueTech|X Pitch Night",
+      "city": "Tampa"
+    },
+    "reason": "tampabaywave.org/bluetechx-accelerator/ (200, read 2026-12-21), Key Dates 'check back for future dates': 'May 4, 2026 Application Opens, July 3, 2026 Application Closes, Aug 3, 2026 Kickoff Week, Sep 17, 2026 Pitch Night'. Matches last_date 2026-09-17; no next cohort dates yet. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tampa Bay Tech Community Events",
+      "city": "Tampa"
+    },
+    "reason": "tampa.dev (200, read 2026-12-21) is still the live Tampa Bay community calendar. The flagged JSON-LD 2026-12-22 is one listed group event, 'Weekly Open Make Night' by Tampa Hackerspace at 4931 W Nassau St (in person), followed by more Hackerspace nights and Women in Tech & Entrepreneurship events into January 2027. The record is the rolling hub, not a single event, so it correctly holds no next_date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CTO Craft Con Toronto",
+      "city": "Toronto"
+    },
+    "reason": "conference.ctocraft.com/toronto/ (200, read 2026-12-21): header '1-2 June 2027 | Arcadian Loft, Toronto' and hero '1-2 June, 2027 Arcadian Loft, Toronto'; 'After two incredible years in Toronto, CTO Craft Con will return in 2027', in-person two-day event with Register Now. The date is in page text but not in a format/structured data step 1 reads. Matches next_date 2027-06-01..02 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TECHSPO Toronto",
+      "city": "Toronto"
+    },
+    "reason": "techspotoronto.ca (200) still shows the past 'April 15 - 16, 2026' edition, which is why step 1 finds no 2027 date. The organiser's own calendar techspo.co/events/ (200, read 2026-12-21) has the card 'TECHSPO Toronto April 29 – 30, 2027 | April 27 – 28, 2028 Toronto, Ontario, Canada' with venue comment 'Marriott Downtown at CF Toronto Eaton Centre Hotel', linking techspotoronto.ca. Matches next_date 2027-04-29..30, venue and last_date 2026-04-15."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Canadian Women in Cybersecurity",
+      "city": "Toronto"
+    },
+    "reason": "siberx.org/cwc/ redirects to /event/canadian-women-in-cybersecurity-2026/ behind a Cloudflare challenge (403, why step 1 could not read it). The siberX home page siberx.org (200, read 2026-12-21) carries its event circuit data: series 'Canadian Women in Cybersecurity', town 'Toronto', place 'Ontario', date 'Mar 31 · 2027', venue 'Multiple Locations', '1,000+' attendees; a 'Canadian Women in Cybersecurity 2027 - Sponsorship' form is also on the page. Matches next_date 2027-03-31."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ElleHacks",
+      "city": "Toronto"
+    },
+    "reason": "ellehacks.com (200) is a Vite shell with only a title, why step 1 read nothing. Its bundle /assets/index-BvjKYJr7.js (read 2026-12-21): 'ElleHacks 2027', 'January 29th - 31st, 2027 . In-person event . MLH Official Member', FAQ 'ElleHacks will be hosted at York University (Keele Campus) in Toronto, Ontario, Canada' and 'in-person at York University in Toronto. There will be no option to participate in the event virtually.' Matches next_date 2027-01-29..31 from the organiser's own page."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Toronto JavaScript",
+      "city": "Toronto"
+    },
+    "reason": "meetup.com/torontojs/events/ (200, read 2026-12-21), Meetup page data: latest held event 2026-11-24T18:00 PHYSICAL, status PAST (matches last_date); Oct 22 2026 cancelled; no upcoming event (upcoming totalCount 0). Group active, next TechTalk not yet posted; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CyberSci Toronto Regional",
+      "city": "Toronto"
+    },
+    "reason": "cybersci.ca (200, read 2026-12-21): \"That's a wrap on CyberSci Regionals 2026/27! Halifax, Montreal, Ottawa, Toronto, Winnipeg, Calgary, and Vancouver. On November 21, university and college students competed...\" and 'Winners – CyberSci Toronto Region – November 21, 2026'. Matches last_date 2026-11-21. The next event listed is the National Finals (June 2027); no next Toronto regional date, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MongoDB.local Toronto",
+      "city": "Toronto"
+    },
+    "reason": "mongodb.com/events/mongodb-local/toronto (200, read 2026-12-21), title 'MongoDB.local Toronto | November 19, 2026 | MongoDB': 'Thank you for joining us at MongoDB.local Toronto, we had a blast! Registration is now closed'. Matches last_date 2026-11-19; no 2027 date announced, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CIPS Ontario Women in Technology Conference",
+      "city": "Toronto"
+    },
+    "reason": "cips.ca event page (200, read 2026-12-21) is still the 3rd annual conference, JSON-LD startDate 2026-09-18T17:30-04:00 to 20:00, matching last_date. A web search for a 4th annual / 2027 edition on cips.ca and on.cips.ca found none; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Difinity Conference Toronto",
+      "city": "Toronto"
+    },
+    "reason": "difinityconf.com (200) is a Vite/React shell (title 'Toronto Difinity Conference' only, why step 1 could not read it). Its bundle /assets/index-DNIyKcm-.js (read 2026-12-21): countdown label 'Toronto, 10th and 11th Sep 2026' and register links shop.radacad.com/group/difinity-toronto-2026/. Matches last_date 2026-09-10; no 2027 Toronto edition announced, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "apidays Toronto",
+      "city": "Toronto"
+    },
+    "reason": "apidays.global/events/toronto (200, read 2026-12-21), title 'Toronto - September 2027 | apidays': 'apidays Toronto The Execution Layer: Building APIs for the Agentic Era September 2027 • TBA'. Month only, no days or venue, so next_date stays empty; month September matches; last_date 2026-09-09 kept."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "PodCamp Toronto",
+      "city": "Toronto"
+    },
+    "reason": "podcamptoronto.com (200, read 2026-12-21) is the index of yearly sites ('Visit PCTO26 PCTO25 ...'); newest is 2026.podcamptoronto.com, which reads '18th Annual Un-Conference ... George Brown Polytechnic • Feb 28 - Mar 1 2026 • Live In-Person'. 2027.podcamptoronto.com does not resolve and a web search found no 2027 edition. Matches last_date 2026-02-28 and venue; recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Nerd Nite Toronto",
+      "city": "Toronto"
+    },
+    "reason": "toronto.nerdnite.com (200, read 2026-12-21; also its RSS feed) says 'we changed our minds and decided to continue Nerd Nite in Toronto. For now, we're looking at twice a year' (so not monthly). Its newest post is 'Nerd Nite Toronto: Holiday Nerdtacular - November 29' (posted 2025-09-16), whose ticket page register2meet.com/nntonov25 reads 'Tranzac Club - 292 Brunswick Ave, Toronto, ON M5S 2M7 Saturday, November 29, 2025'; the one before was Pi(e) Day, Saturday March 8, 2025, same venue. Nothing has been posted for 2026 on the site, and a web search found no 2026 Toronto edition, so last_date is set to 2025-11-29 and recurring-tbd kept. The chapter has missed both 2026 slots; if nothing appears by spring 2027 it may be dormant (it has paused before, 2020-2024).",
+    "set": {
+      "cadence": "biannual",
+      "month": "March, November",
+      "last_date": "2025-11-29",
+      "venue": "Tranzac Club, 292 Brunswick Ave"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "IdeaFunding",
+      "city": "Tucson"
+    },
+    "reason": "tenwest.com/ideafunding (200, read 2026-12-21): banner 'IdeaFunding Applications Now Open! Apply By January 19, 2027' (an application date, not the event) and the showcase 'at the historic Rialto Theatre in downtown Tucson'. The organiser's linked PDF /s/IdeaFunding-2027-Pitch-Competition-Training-Schedule.pdf (read today): 'April 1 TRACK FINALS ... April 1-2 TENWEST GROWTH SUMMIT ... Thursday Afternoon, Friday Morning ... April 2 IDEAFUNDING SHOWCASE (REQUIRED, ALL TRACK FINALISTS) Location: Rialto Theatre, Downtown Tucson' (April 2, 2027 is a Friday). Matches next_date 2027-04-02 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tulsa AWS Community Day",
+      "city": "Tulsa"
+    },
+    "reason": "awsdaytulsa.com is a JS shell (why step 1 could not read it). Its bundle /assets/index-CXZHERap.js (read 2026-12-21): 'On Saturday, August 22, 2026, Tulsa hosted its first-ever Tulsa AWS Community Day' and 'Planning for Tulsa AWS Community Day 2027 begins this fall' with no date. Matches last_date 2026-08-22; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "KeanUHackThis",
+      "city": "Union"
+    },
+    "reason": "keanuhackthis.com (200, title 'KeanUHackThis 2027') is a React shell (why step 1 read nothing). Bundle /assets/index-DJfP9D7s.js (read 2026-12-21): hero-date aria-label 'April 2, 2027', 'Kean University · Union, NJ', footer '1000 Morris Ave, Union, NJ 07083'. Matches next_date 2027-04-02 and venue; no end day published, next_date_end stays empty."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TECHSPO Vancouver",
+      "city": "Vancouver"
+    },
+    "reason": "techspovancouver.ca returns HTTP 200 with a 0-byte body to scripts (why step 1 could not read it). The organiser's own calendar techspo.co/events/ (200, read 2026-12-21) has the card 'TECHSPO Vancouver May 3 – 4, 2027 | May 1 – 2, 2028 Vancouver, British Columbia, Canada' with venue comment 'Paradox Hotel Vancouver', linking techspovancouver.ca. Matches next_date 2027-05-03..04, venue and last_date 2026-04-20."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BC Technology Impact Awards",
+      "city": "Vancouver"
+    },
+    "reason": "wearebctech.com/technology-impact-awards-tias/ (200, read 2026-12-21): 'Applications are now open for the 2027 TIAs!', 'Application deadline: April 2, 2027' (application dates, not the gala). Its linked release 'BC Tech Announces 2026 Technology Impact Awards Winners' reads 'VANCOUVER, B.C. — October 29, 2026 ... The sold-out Annual TIAs gala brought together over 800 founders ... at Parq Vancouver', matching last_date and venue (JW Marriott Parq). No 2027 gala date published; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Digital Okanagan",
+      "city": "Vernon"
+    },
+    "reason": "meetup.com/digitalokanagan/events/ (200, read 2026-12-21), Meetup page data: latest Vernon event 'Geek Beers hangout at the Kal' 2026-11-26 at The Kal, Vernon, PHYSICAL (matches last_date); the newer 'Final Kelowna Software Projects Night of 2026' (2026-12-15, Accelerate Okanagan, Kelowna) is a Kelowna session, not used for this Vernon record. No upcoming event posted; recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "VIATEC AI Meetup",
+      "city": "Victoria"
+    },
+    "reason": "members.viatec.ca/event-calendar is behind a Cloudflare challenge (403, why step 1 could not read it). The meetup's Eventbrite organiser page (eventbrite.ca/o/robert-cooper-13547248539, the organiser of the record's source event) lists the next session: eventbrite.ca/e/viatec-ai-meetup-business-track-tickets-2006942126927 (200, read 2026-12-21), title 'VIATEC AI Meetup: Business Track ... Thursday, January 14, 2027 • 11:30 AM - 1:30 PM', JSON-LD startDate 2027-01-14T11:30, OfflineEventAttendanceMode, 'Fort Tectoria - Shaw Conference Room', 777 Fort Street, Victoria, BC, free. The Dec 10 2026 Christmas Social is already last_date.",
+    "set": {
+      "next_date": "2027-01-14",
+      "next_date_end": "2027-01-14",
+      "status": "upcoming",
+      "source": "https://www.eventbrite.ca/e/viatec-ai-meetup-business-track-tickets-2006942126927"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "UVic Hacks",
+      "city": "Victoria"
+    },
+    "reason": "uvichacks.com (200, Next.js; dates only in script data, why step 1 read nothing), read 2026-12-21: dated events March 27-28, 2026 (latest), March 21, 2026, Feb 27-28, 2026, Feb 15/7, 2026, Jan 30-31, 2026, Jan 15, 2026, Nov 16, 2025, Oct 3-4, 2025. Nothing after March 2026, and a web search found no fall 2026 or 2027 event. Matches last_date 2026-03-27; rolling, recurring-tbd holds."
+  }
+]

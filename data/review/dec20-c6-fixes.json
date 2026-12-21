@@ -1,0 +1,232 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "Kong Summit",
+      "city": "Los Angeles"
+    },
+    "reason": "konghq.com/events/conferences/api-ai-summit (200, title 'Kong Summit 2027 | Save the Date', modified 2026-12-18) now announces the 2027 edition: card 'Kong Summit: Global | Miami [FLAGSHIP] - Fontainebleau Miami Beach - October 6-7, 2027 | Partner Day: October 5', section footer 'October 6-7, 2027 | Fontainebleau Miami Beach', stat list 'Oct 5 Partner Day & Certification Training' / 'Oct 6-7'. Its JSON-LD (startDate 2027-10-05, endDate 2027-10-07) spans Partner Day plus the two conference days; I recorded the conference days Oct 6-7 that the page headlines and put Partner Day in the description. The host city moves each year (2026 was Los Angeles, last_date 2026-09-30 kept), so city/region/venue move to Miami Beach. The same page lists regional editions in Amsterdam (30 June 2027) and Tokyo (November 2027), outside the US/Canada and not this record.",
+    "set": {
+      "city": "Miami Beach",
+      "region": "Florida",
+      "venue": "Fontainebleau Miami Beach",
+      "next_date": "2027-10-06",
+      "next_date_end": "2027-10-07",
+      "status": "upcoming",
+      "description": "Kong's annual API + AI summit with product announcements, hands-on labs, workshops, certification training and an expo. The host city changes each year; the 2027 flagship 'Kong Summit: Global' is at Fontainebleau Miami Beach on October 6-7, with a Partner Day and certification training on October 5."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maker Faire Louisville",
+      "city": "Louisville"
+    },
+    "reason": "louisville.makerfaire.com (200, the faire's own site) still shows the 2026 edition: 'U of L Speed School of Engineering October 17, 2026', 'The Call for Makers is closed!', 'show up ready to explore on October 17 at the UofL Engineering Student Success and Research Building'. No 2027 date published. Matches last_date 2026-10-17, venue and recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "State of the Map US",
+      "city": "Madison"
+    },
+    "reason": "openstreetmap.us/events/state-of-the-map-us/ is only a meta-refresh to /2026/ (why step 1 reads nothing). /2026/ (200): 'OpenStreetMap US hosted the 14th annual State of the Map US conference on June 11-13, 2026 in Madison, Wisconsin. Thank you to everyone who participated.' /2027/ is a meta-refresh back to the series index, and openstreetmap.us/events lists only '2027 Online' (no in-person 2027 SotM US). Matches last_date 2026-06-11; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Meeting in the Millyard",
+      "city": "Manchester"
+    },
+    "reason": "armiusa.org MITM27 page (200): JSON-LD startDate 2027-05-18, endDate 2027-05-20; body 'May 18-20, 2027 | Manchester, New Hampshire', 'Save the Date: May 18-20, 2027'; Venue block '150 Dow Street, Manchester, NH 03101'. All match the record. The extra dates flagged (Jan 11-14 and Jan 18-21 2027, June 2027) are the page's 'Related Events' (JPM Week 2027, Advanced Therapies Week 2027, ISSCR 2027), not MITM27."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Bank Technology & Operations Conference & Showcase",
+      "city": "Manhattan",
+      "region": "Kansas"
+    },
+    "reason": "ksbankers.com 2027 conference page (200): '2027 Bank Technology & Operations Conference and Showcase February 9-10, 2027 Hilton Garden Inn, Manhattan, KS', schedule 'Tuesday, February 9'. Matches the record. The flagged January 19, 2027 is the hotel room-block cutoff ('The cutoff for this special rate is January 19, 2027'), not an event date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackMerced",
+      "city": "Merced"
+    },
+    "reason": "hackmerced.com (200) is a React shell titled 'HackMerced XI'; its only bundle (static/js/main.30ce8b49.js, unchanged) still describes HackMerced XI ('HackMerced XI will be a fully in-person event!' at UC Merced) with the MLH 2026-season trust badge, plus the past one-day 'HacktoberFest HackDay @ UC Merced'. Organiser's Devpost hackmerced-xi.devpost.com: JSON-LD startDate 2026-03-06, 'University of California - Merced', matching last_date. hackmerced-xii.devpost.com is 404 and HackMerced is not in MLH's 2027 season list (mlh.com/seasons/2027/events.md). No XII date published; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Refresh Miami",
+      "city": "Miami"
+    },
+    "reason": "refreshmiami.com/organizer/refresh-miami/ (200; site live, news dated Dec 16-18 2026 — the dates step 1 saw are news headlines): '0 events found ... There were no results found' for upcoming. Past view: latest 'Founder Journeys: From Inception to Exit, November 12 @ 9:30 am - 11:30 am, The LAB Miami'; its event page JSON-LD startDate 2026-11-12T09:30-05:00, OfflineEventAttendanceMode. Matches last_date 2026-11-12; no next event posted, recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Adobe MAX",
+      "city": "Miami Beach"
+    },
+    "reason": "max.adobe.com redirects to adobe.com/max.html, which returns 403 Access Denied to curl (why step 1 cannot read it); read via WebFetch it is titled 'Adobe MAX 2026 - The Creativity Conference' with no 2027 edition. max.adobe.com/faq (200, 'FAQ | Adobe MAX 2026 Creativity Conference'): JSON-LD startDate 2026-11-10, endDate 2026-11-12; 'The in-person event will be held in Miami at the Miami Beach Convention Center'; 'speaker application form opens early 2027' for MAX 2027, no date or city. Matches last_date 2026-11-10; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Midwest Gaming Classic",
+      "city": "Milwaukee"
+    },
+    "reason": "midwestgamingclassic.com serves a Cloudflare 'Just a moment...' challenge (403) to curl and WebFetch on every path, which is why step 1 cannot read it; not bypassed. Web search of the organiser's own Game Center Registration page (midwestgamingclassic.com/?p=42036, as indexed) gives 'Friday, April 23, 2027' exhibitor setup then 'public access from 6:00 pm until midnight (Preview Night)', Saturday April 24 public hours, through Sunday April 25. CBS 58 (Apr 26, 2026, read directly): 'the Midwest Gaming Classic will be back at the Baird Center April 23-25 in 2027.' Matches the record (2027-04-23..25, Baird Center)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides MKE",
+      "city": "Milwaukee"
+    },
+    "reason": "bsidesmke.org drops a full Chrome UA (step 1's read fails) but serves 200 to a short UA: 'When Friday, March 26, 2027 Where Milwaukee, WI - venue announced soon', ticket card 'BSidesMKE 2027 Date Fri - Mar 26, 2027 Where Milwaukee, WI', 'One day of talks, CTF, and villages'. Matches next_date/end 2027-03-26 and the empty venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CypherCon",
+      "city": "Milwaukee"
+    },
+    "reason": "cyphercon.com returns 502 to a full Chrome UA (step 1's read fails) but 200 to a short UA: 'March 24-25, 2027 - Register now!', 'Registration open / Mar 24-25, 2027 / Baird Center, Milwaukee', 'When March 24-25, 2027 - Wed & Thu Where Baird Center, Milwaukee', 'Baird Center 400 W Wisconsin Ave'; news Nov 2, 2026 'CypherCon 10, March 24-25, 2027, at the Baird Center in Milwaukee'. Matches the record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Milwaukee Tech Hub Code & Coffee",
+      "city": "Milwaukee"
+    },
+    "reason": "meetup.com/mitobyte/events: monthly series, latest 'December Code & Coffee' dateTime 2026-12-05T09:00-06:00 (matches last_date), earlier Nov 7, Oct 3, Sep 5, plus evening 'Code + Brews' (Dec 9, Nov 18); all eventType PHYSICAL in Milwaukee. The upcoming view (?type=upcoming) lists nothing yet, so January is not posted; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "First Look Forum",
+      "city": "Milwaukee"
+    },
+    "reason": "today.marquette.edu/calendar/first-look-forum-2/ (200): 'First Look Forum Date: Thursday, April 16, 2026 Time: 4:00 p.m. - 7:00 p.m. Location: Quarles & Brady' and 'The 2026 First Look Forum will be held Thursday, April 16'. Matches last_date 2026-04-16. Other dates on the page are the calendar sidebar. A web search finds no 2027 forum announced; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides TC",
+      "city": "Minneapolis"
+    },
+    "reason": "bsidestc.org still does not answer (curl gets no response on http or https; DNS resolves to 69.61.38.245), as at every check since Dec 1. The organiser's own ticket page events.humanitix.com/bsidestc-2026 (host 'BSides Twin Cities', 200): JSON-LD startDate 2026-10-23T09:00-05:00, 'Fri, Oct 23, 9am - 6pm CDT', 'Open Book, 1011 Washington Ave S, Minneapolis, MN 55415'. Matches last_date and venue. bsidestc-2027 and bsides-tc-2027 on Humanitix are 404 and a web search finds no 2027 edition; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Minneapolis Technology Summit",
+      "city": "Minneapolis"
+    },
+    "reason": "eitevents.com page drops a full Chrome UA (step 1's read fails) but serves 200 to a short UA: 'MINNEAPOLIS TECHNOLOGY SUMMIT 2026 October 22, 2026 Hyatt Regency Minneapolis | Great Lakes Ballroom (4th Floor)', '3rd Annual ElevateIT: Minneapolis Technology Summit 2026 on October 22nd, 2026'. Matches last_date and venue. eitevents.com links 2027 summits for Dallas, Denver, Houston, Kansas City, Phoenix, Seattle and Tampa only; /minneapolis-technology-summit-2027/ is 404. recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Minnebar",
+      "city": "Minneapolis"
+    },
+    "reason": "Organiser's page minnestar.org/minnebar/ (200): 'Save the Date: Minnebar21 is May 1, 2027!' with an 'ADD MINNEBAR21 TO YOUR CALENDAR' link to addcal.io/e/m978ljacedmg, whose event reads 'Save the Date: Minnebar21 - Sat, May 1, 2027, 8:00 AM - 6:00 PM - Best Buy HQ - Richfield, MN' ('returns on Saturday, May 1, 2027, at Best Buy HQ in Richfield'; JSON startDate 2027-05-01T08:00-05:00, endDate 2027-05-01T18:00). Same venue as the record; one day. last_date 2026-05-02 kept.",
+    "set": {
+      "next_date": "2027-05-01",
+      "next_date_end": "2027-05-01",
+      "status": "upcoming",
+      "source": "https://minnestar.org/minnebar/"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "MnTech Twin Cities Startup Community Events",
+      "city": "Minneapolis"
+    },
+    "reason": "MnTech's own events calendar (mntech.org/events/, read through its Events Calendar API /wp-json/tribe/events/v1/events) shows the series is active and in person around the Twin Cities: 2026 gatherings Tech on Tap (Feb 10, May 12, Aug 18), Coffee Connect (Mar 10, Jul 28, Sep 15, Curioso Coffee NE Minneapolis), Women Leading in Technology (May 19, Aug 11, Oct 27), MnTech Talent (Oct 2) and MnTech Elevate (Nov 19, Guthrie Theater, Minneapolis), the most recent. Upcoming: Tech Outlook 2027 (Jan 7, Golden Valley) and Tech on Tap (Feb 9, 2027, Utepils Brewing). The record held no last_date; set it to the latest gathering. next_date left empty because the record is the umbrella series, not any one of these named events.",
+    "set": {
+      "last_date": "2026-11-19",
+      "source": "https://mntech.org/events/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BearHacks",
+      "city": "Mississauga"
+    },
+    "reason": "bearhacks.com (200, title 'BearHacks 2027') is a Vite shell; its bundle assets/index-BZlfp2ef.js hero reads 'April 23-25, 2027 - Sheridan HMC Campus' and FAQ 'BearHacks takes place at Sheridan College's Hazel McCallion Campus in Mississauga, Ontario, Canada', open to students from all post-secondary institutions. Matches next_date 2027-04-23..25 and venue (organiser's own dates; BearHacks is not in MLH's 2027 season list, not needed)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DeerHacks",
+      "city": "Mississauga"
+    },
+    "reason": "deerhacks.ca (200) title 'DeerHacks 2027 | Coming Soon': 'DeerHacks 2027 More coming soon ... We're putting together something new for UTM's premier hackathon. Follow us for dates, applications, and sneak peeks.' No date in the page or its Next.js bundles, and DeerHacks is not in MLH's 2027 season list. Next edition announced without dates; record (recurring-tbd, last_date 2026-02-20, UTM) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Big Sky Cyber Summit",
+      "city": "Missoula"
+    },
+    "reason": "lmgsecurity.com/lp/join-us-for-the-big-sky-cyber-summit/ (200) still reads 'Big Sky Cyber Summit May 28, 2026 | Missoula, Montana Hosted by LMG Security 145 West Front Street, Missoula, MT', described as the inaugural event. Matches last_date and venue. lmgsecurity.com/big-sky-cyber-summit-2027/ is 404 and a web search finds no 2027 date (LMG's June 11, 2026 recap only hopes to run it again). recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MariHacks",
+      "city": "Montreal"
+    },
+    "reason": "Organiser's page names the month; days are MLH's. marihacks.com is a JS shell; its bundle assets/index-29e2ddfb.js reads 'April, 2027 - Marianopolis College | In-person Hackathon', 'a memorable hackathon experience in April 2027', 'The 10th edition of MariHacks will be in person at Marianopolis College', 'exact dates ... will be announced soon', with the MLH 2027-season badge. MLH's 2027 season list (mlh.com/seasons/2027/events.md): 'MariHacks | Apr 9 - 10, 2027 | Montreal, Quebec | In Person'. Record (2027-04-09..10, Marianopolis) matches."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "/dev/mtl",
+      "city": "Montreal"
+    },
+    "reason": "dev-mtl.ca (200) is a client-rendered shell, hence the failed read. Its bundle /assets/main-DSTxU1Za.js reads 'November 27, 2026 - Montreal', 'November 27 - Concordia University Conference Centre', and 'We're doing it again in 2027. Leave your email to hear when tickets and the call for speakers open.' Matches last_date 2026-11-27 and venue; no 2027 date published, recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "MPC Hacks",
+      "city": "Montreal"
+    },
+    "reason": "mpchacks.com still returns Cloudflare 'error code: 1014' (HTTP 403, a CNAME misconfiguration on the organiser's side), as it has since at least Dec 13, so the record's link is dead for visitors and step 1 can never read it. The organiser's own Devpost page mpchacks.devpost.com (200) is live: 'May 30 - 31, 2026 Polytechnique Lassonde Pavilion', 'our inaugural edition at the Lassonde Pavilion. Co-organized by SCS Concordia, Girls Who Code McGill, and PolyAI (Polytechnique Montreal)'. Matches last_date 2026-05-30 and venue. Link moved to the Devpost page, the organiser's only working page; move it back if mpchacks.com returns. No 2027 edition found (not in MLH's 2027 season list, web search empty); recurring-tbd holds.",
+    "set": {
+      "url": "https://mpchacks.devpost.com/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "C2 Montreal",
+      "city": "Montreal"
+    },
+    "reason": "c2montreal.com (200, title 'C2MTL', the organiser's own domain, contact info@c2.biz) reads in full: 'C2 Montreal is evolving. In 2026, C2 Montreal will be taking a pause from its annual May gathering. We are currently exploring a new format and look forward to sharing more soon.' A web search finds no 2027 return announced. The record already holds no date and recurring-tbd, and its description states the pause."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "MnTech Connect",
+      "city": "St. Paul"
+    },
+    "reason": "Not in this chunk; found while checking MnTech. The held date is wrong: mntech.org/tech-connect/ (the record's url) now reads 'Save the Date for 2027! Monday, April 12, 2027 8-5pm | Saint Paul RiverCentre', and the event page mntech.org/event/mntech-connect-2027/ reads 'MnTech Connect April 12, 2027 @ 8:00 am - 5:00 pm ... Venue Saint Paul RiverCentre 175 Kellogg Blvd. West St. Paul'; MnTech's events API gives start 2027-04-12 08:00. The record held 2027-04-01 (from an earlier 'Thursday, April 1, 2027' save-the-date). Step 1 kept confirming 2027-04-01 because its date matcher found 'april 1' inside 'april 12, 2027' (substring match). The 2026 edition was April 9, 2026 at the RiverCentre (events API, and the page's 'On April 9, over 600 leaders...'), so last_date is filled too.",
+    "set": {
+      "next_date": "2027-04-12",
+      "next_date_end": "2027-04-12",
+      "last_date": "2026-04-09",
+      "month": "April",
+      "source": "https://mntech.org/event/mntech-connect-2027/"
+    }
+  }
+]

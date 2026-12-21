@@ -1,0 +1,212 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Agentic AI Summit Boston",
+      "city": "Boston"
+    },
+    "reason": "world.aiacceleratorinstitute.com/location/agenticaiboston (200): JSON-LD Event 'Agentic AI Summit | Boston' startDate/endDate 2027-10-28; hero reads 'October 28, 2027 Boston', in-person ('face to face', 500+ builders), location still 'TBA'. Matches record 2027-10-28. The extra 2027-11-11 / Sep 16 2027 dates step 1 saw are other AI Accelerator Institute summits listed in the page's scripts/cross-promo cards (San Jose Apr 15, 2027 etc.), not this event."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ODSC East",
+      "city": "Boston"
+    },
+    "reason": "odsc.ai returns a Cloudflare 520 to curl; read via WebFetch on 2026-12-21. odsc.ai/east/ shows 'ODSC AI East 2027', 'MAY 10–12, 2027', 'BOSTON', with in-person passes (Expo/Learn/Build/Accelerate) and a virtual option; lower on the same page the venue is 'Boston Convention and Exhibition Center, 415 Summer Street, Boston, MA 02210'. Matches record 2027-05-10..2027-05-12 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week Boston",
+      "city": "Boston"
+    },
+    "reason": "tech-week.com is behind a Vercel bot checkpoint (429). a16z's own host portal hosts.tech-week.com (200, the record's source) reads 'Tech Week 2027 ... BOS APRIL 26 – MAY 2' and countdown 'Boston APRIL 26 – MAY 2, 2027 Upcoming', submission deadline March 9. Matches record 2027-04-26..2027-05-02."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Globe Tech Innovation Summit",
+      "city": "Boston"
+    },
+    "reason": "events.bostonglobe.com returns 403 to curl and WebFetch. The Globe's own press page bostonglobemedia.com/tech-innovation-summit/ (200, posted June 4, 2026): 'Register for June 9 event at globe.com/techsummit' and 'the Tech Innovation Summit, held on Tuesday, June 9'. Matches last_date 2026-06-09. A web search for a 2027 edition found none, so recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Game Dev Global Game Jam",
+      "city": "Boston"
+    },
+    "reason": "globalgamejam.org/jam-sites/2026/boston-game-dev-ggj (200) still shows the 2026 site: Event Start Friday, January 30, 2026, The NonProfit Center, 89 South Street, In-Person Only - matches last_date and venue. The site header now reads 'Global Game Jam 25 - 31 January 2027', but /jam-sites/2027/boston-game-dev-ggj is 404, no Boston site appears among the ~386 sites on the 2027 jam-sites listing (pages 0-7), and Boston Game Dev's Meetup (meetup.com/bostongamedev) lists no GGJ 2027 event. No 2027 date published; recurring-tbd holds. Worth rechecking in January."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston TechJam",
+      "city": "Boston"
+    },
+    "reason": "mtlc.co resets curl/node TLS connections; read via WebFetch on 2026-12-21. mtlc.co/all-events/boston-tech-jam/ is in the past tense ('TechJam was an annual event...'), its only edition photo is 'Boston Tech Jam 2023', and it says 'Stay tuned for updates on TechJam's return'. No 2026 or 2027 date. Matches the record (recurring-tbd, last_date 2023-09-13)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boulder Startup Week",
+      "city": "Boulder"
+    },
+    "reason": "boulderstartupweek.com is a React shell whose static title still reads '2026 | May 4-8'; the live hero in its bundle assets/index-D3aiEx6N.js renders <time dateTime=\"2027-05-10\">May 10</time>–<time dateTime=\"2027-05-14\">14, 2027</time>. Matches record 2027-05-10..2027-05-14; the 2026 title matches last_date 2026-05-04."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSides Boulder",
+      "city": "Boulder"
+    },
+    "reason": "bsidesboulder.org (200): 'BSides Boulder 2026 Date: June 13th, 2026 Location: Wolf Law Building, 2450 Kittredge Loop Dr, Boulder, CO 80305' and 'That's a wrap for 2026, see you next year!'. Matches last_date 2026-06-13 and venue; no 2027 date yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Buffalo Game Space Game Development Meeting",
+      "city": "Buffalo"
+    },
+    "reason": "meetup.com/buffalogamespace (200): past events list 'BGS Game Development (In-Person) Meeting Thu, Dec 17 · 7:00 PM EST, Buffalo Game Space, 2495 Main Street, Suite #454' (the Dec 3 entry is the online 'Virtual game developer hangout', not this event). meetup.com/buffalogamespace/events/ shows 'Events 0' upcoming. Matches the rolled-over record (last_date 2026-12-17, recurring-tbd); no next meeting published to set."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "UB Hacking",
+      "city": "Buffalo"
+    },
+    "reason": "ubhacking.cse.buffalo.edu resets curl but serves node fetch (200, title 'UB Hacking 2026'); its bundle assets/index-CWtrPteJ.js still carries year '2026', dates 'November 7th & 8th', eventStart 2026-11-07T10:00-05:00, schedule in Davis Hall/Knox 20. Matches last_date 2026-11-07; no 2027 edition announced, so recurring-tbd stands."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "43North Speaker Series",
+      "city": "Buffalo"
+    },
+    "reason": "Organiser's Luma calendar luma.com/43north (calendar cal-cFu6Hm3l6iSO10h, read via Luma's calendar get-items API): upcoming are only 'Welcome Week' events (Meet the Portfolio Breakfast 2027-01-05, Ski Day and Apres Ski 2027-01-08 in Ellicottville) - the 2027-01-05 JSON-LD event step 1 saw - none named Speaker Series, so next_date stays empty. Past list shows the most recent named session '43N Speaker Series - GTM in the Age of AI', 2026-09-16 11:30 EDT, Buffalo, in person (earlier: 'UX Design & Physical Product Development' 2026-07-29). The record had no last_date; set to 2026-09-16.",
+    "set": {
+      "last_date": "2026-09-16"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ODSC West",
+      "city": "Burlingame"
+    },
+    "reason": "odsc.ai returns a Cloudflare 520 to curl; read via WebFetch on 2026-12-21. odsc.ai/west/ title 'ODSC AI West 2027 - California', hero 'OCTOBER 26–28', in-person Accelerator passes. Venue page odsc.ai/west/west-venue/ 'ODSC AI West Venue 2027': 'Hyatt Regency, SFO', '1333 Old Bayshore Hwy, Burlingame, CA 94010'. Matches record 2027-10-26..2027-10-28, Burlingame."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Product-Led Summit San Francisco",
+      "city": "Burlingame"
+    },
+    "reason": "world.productledalliance.com/location/sanfrancisco (200): JSON-LD startDate 2027-09-14, endDate 2027-09-15; hero 'September 14 & 15, 2027 Hyatt Regency San Francisco Airport 1333 Old Bayshore Highway Burlingame'. Matches record. The extra 2027-09-21 / Sep 21 & 22 dates are other Product-Led Alliance summits in the page's locations menu, not this event."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Code Camp",
+      "city": "Burlington"
+    },
+    "reason": "bostoncodecamp.com is Cloudflare-walled (403 to curl and WebFetch). The organiser's Sessionize CFP sessionize.com/boston-code-camp-41/ (200): 'Boston Code Camp 41 event date 21 Nov 2026 location Burlington, Massachusetts'. Matches last_date 2026-11-21. sessionize.com/boston-code-camp-42/ is 404 and a search found no edition 42 date, so recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CyberSci Calgary Regional",
+      "city": "Calgary"
+    },
+    "reason": "cybersci.ca (200): 'That's a wrap on CyberSci Regionals 2026/27! Halifax, Montreal, Ottawa, Toronto, Winnipeg, Calgary, and Vancouver ... On November 21, university and college students competed', 'Winners – CyberSci Calgary Region – November 21, 2026'. Matches last_date 2026-11-21. 'Our Next Event' is the National Finals, June 2027 (Ottawa), not the Calgary regional; no 2027/28 regional date yet."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Platform Calgary Community Connect",
+      "city": "Calgary"
+    },
+    "reason": "platformcalgary.com/events (200) still lists 'Community Connect: A monthly networking lunch hosted by Platform Calgary ... Third Thursday every month', linking to show.ps/l/fed37a0d = showpass.com/community-connect-2026 ('Community Connect 2026 ... Starts Thursday Apr 16th, 2026 ... Ends Tuesday Nov 10th, 2026', 407 9 Ave SE), which matches last_date 2026-11-10. showpass.com/community-connect-2027 is 404 and the page's upcoming list (Jan 13, Jan 23, Apr 7, Apr 26) has no Community Connect session, so next_date stays empty."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Code To Cloud Summit",
+      "city": "Calgary"
+    },
+    "reason": "codetocloud.io/summit/ (200): JSON-LD startDate 2026-05-23, 'Summit 2026 — Complete · May 23, 2026 — Calgary, Alberta', and 'Summit 2027 — Stay Tuned ... Details on Summit 2027 are coming soon', call for speakers opens February 2027. Matches last_date 2026-05-23; no 2027 date published."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam YYC",
+      "city": "Calgary"
+    },
+    "reason": "globalgamejam.org/jam-sites/2026/cgda (200) still shows the 2026 CGDA site at Platform Innovation Center, 407 9 Ave SE, In-Person Only, Event Start Friday, January 30, 2026 - matches last_date and venue. Header now reads 'Global Game Jam 25 - 31 January 2027', but /jam-sites/2027/cgda is 404, no Calgary site is among the ~386 on the 2027 listing (an Edmonton GameCamp site is), and the CGDA Meetup (meetup.com/calgary-game-developers) lists only monthly meetups (Jan 22, Feb 19...) with no GGJ 2027. No 2027 date; recurring-tbd holds. Worth rechecking in January."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Cambridge Science Festival",
+      "city": "Cambridge"
+    },
+    "reason": "cambridgesciencefestival.org resets curl/node TLS; read via WebFetch on 2026-12-21: 'Returns on Sunday October 4, 2026!' and no mention of 2027. Matches last_date 2026-10-04; venue (Kendall/MIT Open Space) was confirmed on cambridgesciencecarnival.org by the previous curator. No 2027 date; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Targeting Quality",
+      "city": "Cambridge"
+    },
+    "reason": "kwsqa.org resets curl/node TLS; read via WebFetch on 2026-12-21. kwsqa.org/conference/: 'Targeting Quality 2026', 'September 21st & 22nd, 2026', 'Cambridge Hotel & Conference Centre', and 'The KWSQA Board wants to extend a heartfelt THANK YOU to our Attendees, Presenters, Sponsors and the Cambridge Hotel & Conference Centre'. No 2027 conference announced. Matches last_date 2026-09-21 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackMIT",
+      "city": "Cambridge"
+    },
+    "reason": "hackmit.org (200) is a React shell titled 'HackMIT 2027'; its bundle assets/index-CtnLsUEq.js renders 'Mid-September' and countdowns to 2027-01-31 and 2027-02-11 (the team application window, not the event). No exact days or named date published; record (September, last_date 2026-09-19, recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Boston Python User Group",
+      "city": "Cambridge"
+    },
+    "reason": "meetup.com/bostonpython (200): group in Cambridge, MA, 10,207 members, describing monthly presentation nights and project nights plus Python Over Coffee and online office hours. The 2026-12-21 JSON-LD event step 1 saw is the online 'Monday office hour' (Zoom), and the next items are Python Over Coffee socials in Arlington (Dec 27, Jan 3, Jan 10). The record is the whole series with no single held date (monthly, recurring-tbd), which still holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Launch Powered by KPMG Demo Day Showcase",
+      "city": "Chapel Hill"
+    },
+    "reason": "junction.unc.edu/event/launch-powered-by-kpmg-demo-day-showcase/ (200, the record's source): JSON-LD startDate 2026-10-20 17:00 ET, 'This event has passed', Cohort 4 pitches 'on October 20, 2026 at Innovate Carolina Junction', 136 E. Rosemary St., free. Matches last_date 2026-10-20 and venue. launchchapelhill.com (200) says applications for the 'spring 2027 cohort' will open (date blank); no next demo day date published."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HooHacks",
+      "city": "Charlottesville"
+    },
+    "reason": "hoohacks.io (200, title 'HooHacks 2027', a JS shell): meta description 'Virginia's largest hackathon returns to the University of Virginia on March 20 to 21, 2027. 24 hours of building, free for every student'. Matches next_date 2027-03-20, next_date_end 2027-03-21 and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Scenic City Summit",
+      "city": "Chattanooga"
+    },
+    "reason": "sceniccitysummit.com (200): hero 'Chattanooga, TN 12th Annual ... July 22–23, 2027 Two conference days ... Thursday & Friday UTC University Center'; JSON-LD Event 'Scenic City Summit 2027' startDate 2027-07-22T08:00-04:00, endDate 2027-07-23T17:00-04:00, OfflineEventAttendanceMode, location 'UTC University Center', 624 E 5th St, Chattanooga TN 37403; early-bird tickets and CFP open. The 2026 edition (June 5, Chattanooga Convention Center) stays as last_date. Venue changes to UTC University Center; month widened since 2027 moves to July.",
+    "set": {
+      "next_date": "2027-07-22",
+      "next_date_end": "2027-07-23",
+      "status": "upcoming",
+      "venue": "UTC University Center, 624 E 5th St",
+      "month": "June-July"
+    }
+  }
+]

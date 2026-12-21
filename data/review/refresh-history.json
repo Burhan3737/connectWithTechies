@@ -489,6 +489,32 @@
     "now a hand-checked record": 1
    },
    "relisted": 32
+  },
+  {
+   "base": "18b4706",
+   "built_on": "2026-12-20",
+   "before": 21324,
+   "after": 21571,
+   "added": {
+    "total": 1087,
+    "curated": 12,
+    "feed": 1075
+   },
+   "removed": {
+    "total": 840,
+    "curated": 0,
+    "feed": 840
+   },
+   "redated": {
+    "total": 79,
+    "curated": 2,
+    "feed": 77
+   },
+   "removed_by_reason": {
+    "aged out": 715,
+    "no longer listed": 125
+   },
+   "relisted": 69
   }
  ]
 }

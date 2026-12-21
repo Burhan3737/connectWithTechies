@@ -1,0 +1,95 @@
+[
+  { "action": "resolve",
+    "match": { "name": "Blastoff Rails", "city": "Albuquerque" },
+    "reason": "blastoffrails.com (200 today; the read failure did not recur) reads 'Blastoff Rails June 10 - 11, 2027 Get Tickets'. The organiser's ticket page ti.to/blastoff-rails/2027 (200): '9am, June 10th-5pm, June 11th, 2027 Albuquerque, New Mexico, USA ... Venue Albuquerque Museum, 2000 Mountain Rd NW, Albuquerque, NM 87104'. Matches next_date 2027-06-10 to 2027-06-11, city and venue; in person. Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "Innovation Challenge: The Final", "city": "Amherst" },
+    "reason": "events.umass.edu returns an Azure WAF 403 to fetch-page and WebFetch, hence the flag. UMass Amherst's own news story umass.edu/news/article/four-umass-amherst-student-startups-share-65k-annual-innovation-challenge-pitch (200, dated May 6, 2026): 'Four student-led ventures shared in a $65,000 prize pool in the Innovation Challenge: The Final ... hosted by the Berthiaume Center for Entrepreneurship ... on April 30'. Matches last_date 2026-04-30. The Berthiaume Center's page isenberg.umass.edu/.../innovation-challenge (200) says only 'The spring semester brings our premier competition', no 2027 date; a web search found no 2027 final announced. recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Voices of Data Science Conference", "city": "Amherst" },
+    "reason": "cics.umass.edu/events/vds-conference-2026 (200) still shows only the 2026 edition: 'Wednesday, April 15, 2026, 8:00 AM - 6:00 PM, Computer Science Laboratories, In person', linking the student site sites.google.com/view/voicesofdatascience2026 (200, 'April 15, 2026'). A 2027 Google Site (voicesofdatascience2027) does not exist publicly and a web search found no 2027 edition. Matches last_date 2026-04-15, venue and recurring-tbd. Note: the old domain voices-of-data-science.com now redirects to slot-spam; the record does not use it." },
+
+  { "action": "resolve",
+    "match": { "name": "The AI Pivot Conference", "city": "Anaheim" },
+    "reason": "theaipivot.ai (200 today, redirects to home.aspx, (c) 1105 Media) reads only 'Check back for more information on the next AI Pivot Conference': the series continues, no next date published. The last edition (Sept 25, 2026, JW Marriott Anaheim) was confirmed on the organiser's 2026 venue page in earlier cycles. Record (last_date 2026-09-25, recurring-tbd) holds." },
+
+  { "action": "resolve",
+    "match": { "name": "Alaska SBDC Summit", "city": "Anchorage" },
+    "reason": "summit.aksbdc.org (200) and its /tickets/ page still carry only the 2026 edition: 'Hosted at The Wildbirch Hotel on March 6, 2026, this one-day event ... Healthcare, Artificial Intelligence, and E-commerce', 'SBDC Summit: Mar 6 $150/person The Wildbirch Hotel - 239 W 4th Ave'. A web search ('Alaska SBDC Summit 2027') found no 2027 summit. Matches last_date 2026-03-06, venue and recurring-tbd." },
+
+  { "action": "resolve",
+    "match": { "name": "GDG Ann Arbor", "city": "Ann Arbor" },
+    "reason": "gdg.community.dev/gdg-ann-arbor/ (200): 'There are currently no upcoming events'; Past events list '17. Dez. 2026 Antigravity Live + Show and Tell' first, then 3 Dec 'Replit Missions'. The Dec 17 session was confirmed last cycle on its own event page as in person at the Ann Arbor District Library (Downtown, 343 South 5th Avenue). Step 1's rollover to last_date 2026-12-17 is right; no next session posted, so recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "HackUTA", "city": "Arlington" },
+    "reason": "hackuta.com (200, redirects to www.hackuta.com, title 'HackUTA 2026'): 'November 14-15, 2026 · UT Arlington, Arlington, Texas. A 24-hour hackathon for college students 18+.' Matches last_date 2026-11-14 and venue; in person. No 2027 edition announced yet; recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "HashiConf", "city": "Atlanta" },
+    "reason": "hashicorp.com serves curl/fetch-page a Vercel Security Checkpoint (429), hence the flag; WebFetch read it today: page heading 'HashiConf at IBM TechXchange 2026', banner 'Save the date: TechXchange 2027 November 8-11 | Atlanta, GA'. Matches next_date 2027-11-08 to 2027-11-11 in Atlanta (HashiConf runs inside IBM TechXchange). Nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "HackGT", "city": "Atlanta" },
+    "reason": "hack.gt (200) is a JS shell titled 'HackGT 13'; its bundle hack.gt/assets/index-NUR18dE1.js reads 'HackGT is Georgia Tech's largest hackathon and will run from September 25th to September 27th, 2026 at the Klaus Center for Advanced Computing'. Matches last_date 2026-09-25 and venue; in person. No 2027 (HackGT 14) edition announced; recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Vintage Computer Festival Southeast", "city": "Atlanta" },
+    "reason": "vcfed.org/events/vintage-computer-festival-southeast/ (200, now redirects to /events/otherevents/...) still shows 'Vintage Computer Festival Southeast 13.0 - 2026 ... Friday - July 31, 2026 ... Sunday - August 2, 2026 ... The Marriott Renaissance Waverly 2450 Galleria Pkwy, Atlanta'. The site's Upcoming Events box lists VCF East (Apr 2-4, 2027), West and Montreal 2027 but no Southeast 2027; a web search found none. Matches last_date 2026-07-31 and venue; recurring-tbd stands." },
+
+  { "action": "update",
+    "match": { "name": "Perl Community Conference", "city": "Austin" },
+    "reason": "Winter edition has run and the next is published. conference.perlcommunity.org/winter2026/ (200): 'Thank you for a successful Winter PCC! December 17-18, 2026 · Austin, Texas and online' (kept as last_date 2026-12-17, as step 1 rolled it). The organiser's summer page conference.perlcommunity.org/summer2027/ (200): 'Join us for the Summer PCC. July 3-4, 2027 · Austin, Texas and online ... Present in person, live remotely'. In person in Austin with remote participation. url/source move to the Summer 2027 page.",
+    "set": { "next_date": "2027-07-03", "next_date_end": "2027-07-04", "status": "upcoming",
+             "url": "https://conference.perlcommunity.org/summer2027/",
+             "source": "https://conference.perlcommunity.org/summer2027/" } },
+
+  { "action": "resolve",
+    "match": { "name": "HackTX", "city": "Austin" },
+    "reason": "hacktx.com (200) is a JS shell titled 'HackTX 26 - Freetail Hackers'; its bundle hacktx.com/assets/index-BIe85JXN.js carries 'October 24, 2026' and 'October 25, 2026'. Matches last_date 2026-10-24 (UT Austin). No 2027 edition announced; recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Texas Game Jam", "city": "Austin" },
+    "reason": "itch.io/jam/texas-game-jam-2026 (200, hosted by EGaDS!): 'This jam is now over. It ran from 2026-09-26 01:00:00 to 2026-09-28 02:00:00', 'Attend kickoff on Friday September 25th', hybrid with an on-campus kickoff at UT Austin. Matches last_date 2026-09-25. itch.io/jam/texas-game-jam-2027 returns 404; no 2027 jam announced. recurring-tbd stands." },
+
+  { "action": "update",
+    "match": { "name": "Nerd Nite Austin", "city": "Austin" },
+    "reason": "austin.nerdnite.com (200, organiser) leads with 'Nerd Nite Austin #189 ... Thursday, December 17th, 7:30pm in person at Barrel O'Fun and live streaming on Twitch' (three talks; Dec 17 2026 is a Thursday, page (c) 2026), and 'Nerd Nite happens at the bar inside the Alamo Drafthouse Mueller. Shows are (usually) the last Thursday of every month at 7:30pm ... the show is free'. That session has now run, so last_date (empty) becomes 2026-12-17; venue filled from the page; source moves from the global nerdnite.com to the chapter page. No January 2027 show posted yet, so recurring-tbd stands.",
+    "set": { "last_date": "2026-12-17", "venue": "Barrel O' Fun, Alamo Drafthouse Mueller",
+             "source": "https://austin.nerdnite.com/" } },
+
+  { "action": "resolve",
+    "match": { "name": "BSidesCharm", "city": "Baltimore" },
+    "reason": "bsidescharm.org (200) hero: 'BSidesCharm Regional Security Conference for Baltimore, MD 24-25 April 2027 Sheraton Baltimore North 903 Dulaney Valley Rd Towson, MD 21204'. The date is in text the matcher missed ('24-25 April 2027', day-first). Matches next_date 2027-04-24 to 2027-04-25 and venue; in person." },
+
+  { "action": "resolve",
+    "match": { "name": "Baltimore Health Tech Startup Symposium", "city": "Baltimore" },
+    "reason": "ventures.jhu.edu/event/baltimore-health-tech-startup-symposium/ (200) still shows only the 2026 edition: JSON-LD startDate 2026-05-01T09:30-04:00, 'Location: The Garage at R. House (301 W. 29th Street, Baltimore)', NSF I-Corps Mid-Atlantic Hub. A web search found no 2027 symposium announced. Matches last_date 2026-05-01 and venue; recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Maker Faire Happy Valley", "city": "Bellefonte" },
+    "reason": "happyvalley.makerfaire.com (200): 'Axemann Brewery & Titan Hollow October 3 - 4, 2026 ... Maker Faire Happy Valley 2026 is a WRAP!', with a post-event survey; its news item 'Maker Faire is heading back to Axemann Brewery on October 3-4, 2026'. No 2027 date announced. Matches last_date 2026-10-03 and venue (Bellefonte); recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "NWA Tech Summit", "city": "Bentonville" },
+    "reason": "bentonvillearea.com/nwa-tech-summit/ (200, Bentonville Area Chamber): 'The 2026 NWA Tech Summit ... Taking place on September 1, 2026, at The Ledger in Bentonville, Arkansas', theme Homegrown. The page also still has a stale header block 'ROGERS CONVENTION CENTER October 28-29, 2024' left over from an older edition; the 2026 body text is the current edition. A web search found no 2027 summit announced. Matches last_date 2026-09-01 and venue; recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Berkeley SkyDeck Demo Day", "city": "Berkeley" },
+    "reason": "skydeck.berkeley.edu (200) shows 'SkyDeck Batch 24 Applications open in January!' and '1000 Attendees at Demo Day' but no next Demo Day date. The record's source, skydeck.berkeley.edu/newsletter-september-2-2026/ (200), still reads 'On September 30, Berkeley SkyDeck's Batch 22 startups will take stage ... Apply for an invitation today', matching last_date 2026-09-30 and cost invite-only. A web search found no Batch 23 Demo Day date on SkyDeck's own pages. recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "SANS DC Metro", "city": "Bethesda" },
+    "reason": "sans.org/cyber-security-training-events/dc-metro-september-2027 (200): 'SANS DC Metro September 2027 is a cybersecurity training event running September 20-25 at The Bethesdan Hotel in Bethesda, Maryland, in-person and online'; FAQ '(September 20 to 25, 2027)'. The extra date step 1 saw, 2027-08-30, is 'Hotel Group Discount Deadline: August 30, 2027' (also 'Refund Deadline: September 3, 2027'), not an event date. Matches next_date 2027-09-20 to 2027-09-25 and venue." },
+
+  { "action": "resolve",
+    "match": { "name": "BSides Birmingham", "city": "Birmingham" },
+    "reason": "pretalx.com/bsides-birmingham-2026/ (200 today) itself names no date, hence the flag. Its CFP page /cfp (200): 'BSides Birmingham 2026 which will be held December 5th at UAB'; the schedule export /schedule/export/schedule.json gives conference start 2026-12-05, end 2026-12-05, US/Central, with rooms Ballroom B/C/D and a CTF room. Matches last_date 2026-12-05 and venue (UAB); in person. No 2027 edition announced; recurring-tbd stands." },
+
+  { "action": "update",
+    "match": { "name": "Idaho Digital Government Summit", "city": "Boise" },
+    "reason": "Next edition published. events.govtech.com/Idaho-Digital-Government-Summit (200, organiser Government Technology / e.Republic), titled 'Idaho Digital Government Summit 2027': JSON-LD startDate 2027-08-24T08:00, endDate 2027-08-24T17:00; 'Event Date: August 24, 2027 ... Boise Centre 850 West Front Street Boise, ID 83702'; 'Open to Public Sector only. Registration - Free'. In person, same venue. The 2026 edition (Sept 1, 2026) is kept as last_date. month widened because 2026 was September and 2027 is August.",
+    "set": { "next_date": "2027-08-24", "next_date_end": "2027-08-24", "status": "upcoming", "month": "August-September" } }
+]

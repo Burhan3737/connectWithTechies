@@ -1,0 +1,107 @@
+{
+  "pass": "dec20disc-d2",
+  "date": "2026-12-20",
+  "returning": [],
+  "cities": [
+    {
+      "city": "Vancouver",
+      "region": "Washington",
+      "queries": [
+        "Vancouver WA hackathon 2027",
+        "Vancouver Washington startup week OR tech week 2026",
+        "\"Vancouver, WA\" tech summit 2027",
+        "Cascadia Builders Club demo night Vancouver WA",
+        "PDX MetroHacks hackathon Vancouver WA 2026",
+        "WSU Vancouver hackathon OR CTF OR \"game jam\" 2026",
+        "Southwest Washington tech summit OR \"pitch night\" OR \"demo day\" Vancouver WA 2027",
+        "Techworks Northwest Vancouver WA events",
+        "Clark County Washington game jam OR CTF OR \"coding meetup\" Vancouver WA 2027"
+      ],
+      "found": [
+        { "name": "Cascadia Builders Club", "url": "https://luma.com/cascadia-bc", "verdict": "added", "reason": "free monthly hardware/software demo night at North Bank Innovations, 18110 SE 34th St, since Jul 2026; next Jan 19 2027 (cascadiabuilders.club and Luma JSON-LD); proposed in sources-dec20disc-d2.json rather than as an add" },
+        { "name": "North Bank Innovations Events", "url": "https://luma.com/NorthBankInno", "verdict": "added", "reason": "incubator's Luma calendar: monthly Startup Couve Coffee and Vantechy happy hour, annual Vancouver Tech Crawl (Oct 21 2026), 11 upcoming events to Apr 2027; proposed in sources-dec20disc-d2.json rather than as an add" },
+        { "name": "North Bank Vancouver Tech Crawl", "url": "https://luma.com/northbankcouvecrawl", "verdict": "exists", "reason": "held as script-collected event (Oct 21 2026) from the North Bank calendar; 'the annual Vancouver Tech Crawl is back' after 2017-2018 editions; future editions will come through the proposed North Bank source" },
+        { "name": "PDX MetroHacks", "url": "https://allhackathons.com/hackathon/pdx-metrohacks-2024", "verdict": "rejected", "reason": "youth hackathon held in Vancouver WA on Sep 28 2024 per an aggregator only; no organiser site found and no 2025, 2026 or 2027 edition announced" },
+        { "name": "Techworks Northwest 'Across the River' launch party", "url": "https://www.tickettailor.com/events/oregontechworksassociation/2431198", "verdict": "rejected", "reason": "one-off Oct 15 2026 launch party for a group health-plan and business-services offering, not a recurring tech event" }
+      ]
+    },
+    {
+      "city": "Vernon",
+      "region": "British Columbia",
+      "queries": [
+        "Vernon BC hackathon OR \"tech conference\" OR \"game jam\" 2026 2027",
+        "Vernon BC tech meetup startup event North Okanagan 2027",
+        "Digital Okanagan Vernon meetup 2026",
+        "\"Vernon\" Okanagan College OR \"Kalamalka\" hackathon OR conference technology 2027"
+      ],
+      "found": [
+        { "name": "Geek Beers (Vernon Geeks)", "url": "https://luma.com/vernonbctech", "verdict": "exists", "reason": "the same monthly last-Thursday Geek Beers at The Kal, Vernon, already held as hand-checked 'Digital Okanagan' (Vernon); both run by the same organiser. Its Meetup group is proposed in sources-dec20disc-d2.json so its dated sessions are read" },
+        { "name": "North Okanagan Talent Hackathon", "url": "https://www.okanagancollege.ca/node/6745", "verdict": "rejected", "reason": "2020 virtual hackathon run by Accelerate Okanagan from The VIEW in Vernon; past and online, no later edition" },
+        { "name": "Innovate-ED", "url": "https://www.eventzilla.net/e/innovateed25-2138637926", "verdict": "unresolved", "reason": "education-technology day at Clarence Fulton Secondary, Vernon, Oct 24 2025, seen only on an Eventzilla ticket listing; no organiser page and no 2026/2027 edition found" }
+      ]
+    },
+    {
+      "city": "Verona",
+      "region": "New York",
+      "queries": [
+        "Turning Stone Resort Verona NY technology conference 2027",
+        "Turning Stone Verona NY cybersecurity OR IT conference 2026",
+        "\"NY Tech Summit\" Turning Stone 2026 October",
+        "nytechsummit.com CXtec TERACAI NY Tech Summit 2027",
+        "Mohawk Valley OR Oneida County hackathon OR \"tech week\" OR \"startup week\" 2026 2027 Verona OR Utica OR Rome NY",
+        "\"Turning Stone\" 2027 summit AI OR technology OR innovation OR cyber"
+      ],
+      "found": [
+        { "name": "NYSCATE Annual Conference", "url": "https://www.nyscate.org/annual-conference.html", "verdict": "added", "reason": "organiser page: 2027 Annual Conference November 21-23, Turning Stone Resort & Conference Center, Verona; 2026 edition Nov 22-24 2026 from the archived page's banner image" },
+        { "name": "NY Tech Summit", "url": "https://www.nytechsummit.com/", "verdict": "unresolved", "reason": "IT leaders' summit presented by CXtec and TERACAI; GovEvents lists Oct 1-2 2026 at Turning Stone, $395. The organiser site nytechsummit.com is an empty HubSpot shell (sitemap has only the home page, no readable text even with the bundle chase), cxtec.com/events and teracai.com/events return 404, and no 2027 edition is announced anywhere" },
+        { "name": "IDL Cybersecurity Conference", "url": "https://luma.com/8810el32", "verdict": "rejected", "reason": "single-day vendor customer event by an IT reseller at Turning Stone, Nov 4 2026 (past, registration closed); no recurring series or next edition" },
+        { "name": "CNY Hackathon", "url": "https://mvcc.edu/news/2023-10-30-mvcc-to-host-cny-hackathon.php", "verdict": "rejected", "reason": "student cybersecurity hackathon held at MVCC and Utica University in Utica, not Verona; no 2026/2027 dates found" }
+      ]
+    },
+    {
+      "city": "Virginia Beach",
+      "region": "Virginia",
+      "queries": [
+        "Virginia Beach tech conference 2027",
+        "Virginia Beach hackathon OR CTF OR \"game jam\" 2026 2027",
+        "Hampton Roads startup week OR tech week OR \"demo day\" Virginia Beach 2026",
+        "\"Beach Tech Summit\" Virginia Beach Neptune's Park",
+        "\"757 TechNite\" 2025 venue",
+        "\"Virginia Cup\" Startup World Cup Virginia 2025 Sandler Center OR venue",
+        "ISSA Hampton Roads chapter meeting ECPI Virginia Beach 2027",
+        "VSTE annual conference 2027 dates location",
+        "\"VSTE\" 2025 annual conference December Roanoke OR \"Virginia Beach Convention Center\""
+      ],
+      "found": [
+        { "name": "Hampton Roads DevFest", "url": "https://hrdevfest.org/", "verdict": "added", "reason": "organiser page: Fri April 23 2027, Zeiders American Dream Theater, Virginia Beach; 2026 edition Feb 27 2026 same venue" },
+        { "name": "Virginia Cup", "url": "https://www.innovate757.org/vacup/", "verdict": "added", "reason": "Innovate Hampton Roads' Startup World Cup Virginia pitch final, Sandler Center Virginia Beach, Sep 17 2026 (and Aug 21 2025 same venue); 2027 undated, added recurring-tbd" },
+        { "name": "VSTE Annual Conference", "url": "https://vste.org/VSTEConference", "verdict": "added", "reason": "organiser page: Dec 6-8 2026, Virginia Beach Convention Center; 2025 edition Dec 7-9 2025 also in Virginia Beach; 2027 undated, added recurring-tbd" },
+        { "name": "ISSA Hampton Roads", "url": "https://www.meetup.com/issa-hampton-roads/", "verdict": "added", "reason": "monthly cybersecurity chapter talks at ECPI University, Virginia Beach (next Jan 5 2027); proposed in sources-dec20disc-d2.json rather than as an add" },
+        { "name": "757 TechNite", "url": "https://www.innovate757.org/757technite/", "verdict": "unresolved", "reason": "Innovate Hampton Roads' annual tech awards night; venue moves: 2025 at the Chrysler Museum, Norfolk (Oct 9 2025), 2026 at The Dome, Virginia Beach (Oct 29 2026). No 2027 date or venue, so the city of the next edition cannot be fixed" },
+        { "name": "Beach Tech Summit", "url": "https://www.eventbrite.com/e/beach-tech-summit-tickets-1992720240883", "verdict": "unresolved", "reason": "first edition Aug 7-9 2026 at Neptune's Park, oceanfront (Eventbrite JSON-LD); no organiser site found and no 2027 edition announced" },
+        { "name": "Innovate Hampton Roads events calendar", "url": "https://www.innovate757.org/events/?ical=1", "verdict": "rejected", "reason": "public iCal feed, but a regional community calendar mixing tech meetups with veterans' employer sessions and small-business webinars; marking it tech would admit non-tech events, so not proposed as a source" },
+        { "name": "CyberForge", "url": "https://sites.wp.odu.edu/cbelf001/cyberforge/", "verdict": "rejected", "reason": "student conference and CTF held at Tidewater Community College, Virginia Beach in Feb 2024, but the 2026 edition was at Christopher Newport University, Newport News; not a Virginia Beach event" },
+        { "name": "GDG Virginia Beach social", "url": "https://gdg.community.dev/events/details/google-gdg-virginia-beach-presents-google-developers-group-virginia-beach-social-smartmouth-every-1st-fri-2027-01-01/", "verdict": "exists", "reason": "held as script-collected series from Bevy (next Jan 1 2027)" }
+      ]
+    },
+    {
+      "city": "Waikoloa",
+      "region": "Hawaii",
+      "queries": [
+        "Waikoloa Hawaii technology summit OR conference 2027",
+        "WACV 2027 location dates computer vision",
+        "Big Island Hawaii Kona hackathon OR \"game jam\" OR \"tech meetup\" 2026 2027",
+        "IEEE MEMS 2027 conference Waikoloa Hilton January 2027 official site",
+        "\"Waikoloa\" 2027 summit AI OR cybersecurity OR \"data center\" OR software"
+      ],
+      "found": [
+        { "name": "IEEE International Conference on Micro Electro Mechanical Systems (MEMS)", "url": "https://www.mems27.org/", "verdict": "added", "reason": "mems27.org: 17-21 January 2027, Hilton Waikoloa Village; IEEE Hawaii Section calendar agrees" },
+        { "name": "WACV 2027", "url": "https://wacv.thecvf.com/", "verdict": "rejected", "reason": "held in Waikoloa in 2023 and 2024, but the 2027 edition is at Disney Springs, Florida" },
+        { "name": "Big Island Tech", "url": "https://www.meetup.com/big-island-tech/", "verdict": "rejected", "reason": "Meetup group (Kamuela) whose last four meetings (Aug-Nov 2026) were all online-only" },
+        { "name": "Hawaii Island AI Summit", "url": "https://luma.com/hiaisummit", "verdict": "rejected", "reason": "held in Hilo (The Arc of Hilo, Mar 12 2026), not Waikoloa" },
+        { "name": "Hawaii Tech Pau Hana (Big-Island)", "url": "https://luma.com/1gzjxc8k", "verdict": "rejected", "reason": "ThriveHI happy hour at NELHA, Kailua-Kona (Oct 15 2025), not Waikoloa; no later Big Island edition found" }
+      ]
+    }
+  ],
+  "reported": []
+}

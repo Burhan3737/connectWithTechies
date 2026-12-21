@@ -1,0 +1,217 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Iowa Tech Week",
+      "city": "Des Moines"
+    },
+    "reason": "technologyiowa.org/techweek/ (title 'Iowa Tech Week | April 6-9, 2026') still reads 'Iowa Tech Week April 6-9, 2026 | Des Moines' with the 2026 schedule (Summit Opening Party Apr 6 at Krause Gateway Center, Iowa Technology Summit Apr 7 at Community Choice Convention Center), matching last_date 2026-04-06. No 2027 Tech Week dates are published. TAI's 2027 call-for-sessions page (technologyiowa.org/2027-iowa-technology-summit-call-for-speakers/) gives only the Summit itself, 'Event Date: April 5-6, 2027', which is already held as the separate hand-checked record 'Iowa Technology Summit'; the week's full span is not announced, so Tech Week stays recurring-tbd. Page change was the site-wide '2027 Iowa Tech Summit' speaker banner."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Michigan DevFest",
+      "city": "Detroit"
+    },
+    "reason": "midevfest.com redirects to www.midevfest.com, a React shell ('Michigan DevFest 2026') with no text in the HTML, hence 'could not be read'. Its bundle /assets/index-BUHW-UNi.js reads 'November 13-14, 2026' (also 'November 13–14, 2026', ISO 2026-11-13/2026-11-14), 'Detroit · 2026', venue 'Hollywood Casino Hotel at Greektown' - matches last_date 2026-11-13 and venue. No 2027 edition announced. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Durango",
+      "city": "Durango"
+    },
+    "reason": "durango.aitinkerers.org lists only past meetups; the latest is 'AI Tinkerers Durango — Builder Meetup + Private Screening: AI Doc, Wednesday, October 28th 5PM to 8:30PM' (JSON-LD startDate 2026-10-28T17:00-06:00), matching last_date 2026-10-28; city menu shows 'Durango Last: 7w ago' and no upcoming event. Chapter is active (7 meetups in 2026, Jan-Oct, in person). Stays recurring-tbd until the next meetup is posted."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "QuackHacks",
+      "city": "Eugene"
+    },
+    "reason": "quackhacks.org is a Vite/React shell (title only), hence 'could not be read'. Its lazy chunk /assets/register-Bw9pzr4w.js reads 'Registration open · Spring 2027', 'Dates TBA · Eugene, OR', and {label:'Event', value:'Spring 2027', note:'Exact dates to be announced'}, {label:'Where', value:'Eugene, OR', note:'University of Oregon'}; /assets/story-BvdGJHRk.js: 'QuackHacks calls the University of Oregon home ... QuackHacks 4 is next.' Only a season is published, and QuackHacks is not on MLH's 2027 season list (mlh.io/seasons/2027/events checked), so no date exists to take. Record (recurring-tbd, Spring, University of Oregon) still holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maker Faire NW Arkansas",
+      "city": "Fayetteville"
+    },
+    "reason": "nwa.makerfaire.com still reads 'The NWA Maker Faire will be held on September 12th, 2026 from 9:00 am - 4:00 pm. It will be hosted at the Fayetteville Public Library and held in the Event Center', matching last_date 2026-09-12 and venue. No 2027 date published yet. Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Mississippi Digital Government Summit",
+      "city": "Flowood"
+    },
+    "reason": "events.govtech.com/Mississippi-Digital-Government-Summit now redirects to the generic listing events.govtech.com/, so the JSON-LD step 1 saw (2027-02-10..11) is the listing's first item, 'Beyond the Beltway 2027' in McLean, VA - not this event. On that listing the card for this event reads 'Sep TBA  Mississippi Digital Government Summit 2027  Dates to be announced · Mississippi' (data-year 2027, data-state ms, a no-link 'pending' card). So a 2027 edition is planned for September, no date or venue yet. Record stays recurring-tbd with last_date 2026-09-09; month set from 'Varies' to September per the listing.",
+    "set": {
+      "month": "September"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack Knight",
+      "city": "Flushing"
+    },
+    "reason": "hackknight.org is a React shell (title 'HackKnight' only), hence 'could not be read'. Its bundle /assets/index-wwelBHt6.js hero reads 'HackKnight 2026' / 'October 9th – 11th, 2026', matching last_date 2026-10-09; no 2027 date appears, and Hack Knight is not on MLH's 2027 season list (mlh.io/seasons/2027/events). Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AI Tinkerers Fort Wayne",
+      "city": "Fort Wayne"
+    },
+    "reason": "fort-wayne.aitinkerers.org shows 'Upcoming Meetup AI Tinkerers Fort Wayne: AI Security Night Wednesday, January 20th, 2027 6PM to 8PM' (JSON-LD startDate 2027-01-20T18:00-05:00, endDate 2027-01-20T20:00). The event page /p/ai-tinkerers-fort-wayne-ai-security-night reads 'Location: Northeast Indiana Innovation Community (NIIC), Room D 103/104, 3201 Stellhorn Rd, Fort Wayne, IN 46815', 'This in-person meetup', free, organizer approval required. last_date 2026-10-21 (October 2026 Meetup) is already held and elapsed.",
+    "set": {
+      "next_date": "2027-01-20",
+      "next_date_end": "2027-01-20",
+      "status": "upcoming",
+      "venue": "Northeast Indiana Innovation Community (NIIC), 3201 Stellhorn Rd"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SwampHacks",
+      "city": "Gainesville"
+    },
+    "reason": "swamphacks.com redirects to xii.swamphacks.com, a React shell ('SwampHacks XII'), hence 'could not be read'. Its bundle /assets/index-CvlCc8ya.js reads 'Oct 16 - 18, 2026', 'SwampHacks is the University of Florida's flagship hackathon' and 'SwampHacks is FULLY in-person!' - matches last_date 2026-10-16. xiii.swamphacks.com does not resolve and SwampHacks is not on MLH's 2027 season list; no next edition announced. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesOK",
+      "city": "Glenpool"
+    },
+    "reason": "bsidesok.com closes the TLS connection on curl (SiteGround host), hence 'could not be read'; read via WebFetch: header 'See you April 5-9, 2027!', schedule Student Day (9-12 Grade) April 5, Training April 6 and 7, AI Security Summit April 8, Conference April 9, venue 'Glenpool Conference Center' in Glenpool, OK. Matches record 2027-04-05..2027-04-09 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CAST",
+      "city": "Grand Rapids"
+    },
+    "reason": "associationforsoftwaretesting.org closes the TLS connection on curl (SiteGround host), hence 'could not be read'; read via WebFetch, /cast-current-year/ reads 'CAST /27 ... August 3 – 5, 2027 | Grand Rapids Michigan, USA' (no venue named). Matches record 2027-08-03..2027-08-05, Grand Rapids."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Week Greenville",
+      "city": "Greenville"
+    },
+    "reason": "techweekgreenville.com is a JS shell whose only readable text is its title, 'Tech Week Greenville | Sept 20 – Sept 26, 2026', hence 'could not be read'. Matches last_date 2026-09-20; no 2027 dates published. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Carolina Code Conference",
+      "city": "Greenville"
+    },
+    "reason": "carolina.codes reads 'Home of the Carolina Code Conference at Flywheel Coworking in Greenville, SC every August. Subscribe to be the first to know as things develop for 2027!' and still shows the 2026 speakers/sponsors; the page change is a new 'Advent of Code 2026 - win tickets to the 2027 Carolina Code Conference' blog post (01 Dec 2026). No 2027 date published. Venue and month match; stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Dal Innovation Week",
+      "city": "Halifax"
+    },
+    "reason": "dalinnovates.ca/innovation-week/ still reads 'Join us for the annual Dal Innovation Week October 5-9, 2026' / 'DAL INNOVATION WEEK EVENTS | OCT. 5-9, 2026', matching last_date 2026-10-05; the change is a new 'Let Dal Innovates Be Your First Investor' news item (November 20, 2026). No 2027 dates published. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "InsurTech Hartford Connect & Protect",
+      "city": "Hartford"
+    },
+    "reason": "The Eventbrite page reads 'Event ended', 'InsurTech Hartford: Connect & Protect ... Hartford Steam Boiler, Hartford, CT, Tuesday, October 27 • 10 AM - 12 PM' (JSON-LD 2026-10-27), matching last_date. The organiser's own events list at insurtechhartford.com shows 'Insurtech Hartford: Connect & Protect, InsurTech Hartford, Oct 27, 2026, Hartford, CT' and no later edition (its 2027 items are the InsurTech America Symposium and EmpowerHER, April 27-28, 2027, which are different events). Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Connecticut Digital Government Summit",
+      "city": "Hartford"
+    },
+    "reason": "events.govtech.com/Connecticut-Digital-Government-Summit (title 'Connecticut Digital Government Summit 2027') reads 'Sep 2, 2027 Hartford, CT', 'Event Date: September 2, 2027', JSON-LD startDate 2027-09-02T08:00 endDate 2027-09-02T17:00, venue 'Connecticut Convention Center 100 Columbus Blvd Hartford, CT 06103', 'Open to Public Sector only. Registration - Free'. The GovTech listing card agrees ('Sep 2, 2027 · Hartford, CT', OfflineEventAttendanceMode). last_date 2026-09-02 already holds the elapsed edition.",
+    "set": {
+      "next_date": "2027-09-02",
+      "next_date_end": "2027-09-02",
+      "status": "upcoming"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Propelify Innovation Festival",
+      "city": "Hoboken"
+    },
+    "reason": "propelify.com drops curl's TLS connection, hence 'could not be read'; read via WebFetch it still names the festival ('Propelify Innovation Festival', '5,000-person festival on the Hoboken Waterfront') under a stale 'PROPELIFY 2026: THE AGENDA - Agenda coming soon' with a '© 2017-2024' footer and no date. Patch (Sep 17, 2025, 'After 9 years, Propelify tech festival won't return to Hoboken this year') quotes organiser Aaron Price: 'We fully expect Propelify to return in the future', with TechUnited:NJ running monthly AI DemoNights at Stevens instead. Searches found no 2025 or 2026 edition and no 2027 announcement. Record (last_date 2024-06-27, recurring-tbd, description saying it paused) still states the position accurately."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HTDC Events",
+      "city": "Honolulu"
+    },
+    "reason": "htdc.org/events/ lists two items: 'AlohAI Conference + Power Platform, December 23 @ 9:15 am - 1:15 pm, 1177 Bishop Street Honolulu' (the JSON-LD 2026-12-23 step 1 saw) and an online 'Regenerative Aquaculture Studio - APPLY NOW' deadline (Dec 31). The AlohAI event page names 'Organizer Hawaiian Telcom' (alohaiconf.com), so it is a partner listing, not an HTDC-run programme event; the series record's next_date is left empty rather than pinned to it. The calendar page is live and HTDC still runs its programme. No change."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "AI Tinkerers Houston",
+      "city": "Houston"
+    },
+    "reason": "houston.aitinkerers.org shows 'Upcoming Event AI Tinkerers Houston: January 12, 2027 Tuesday, January 12th, 2027 5PM to 8PM' (JSON-LD 2027-01-12T17:00-06:00 to 20:00). The event page /p/ai-tinkerers-houston-january-12-2027 reads 'Venue: Houston, TX (exact location and entry details are sent to accepted RSVPs)', 'Capacity: 150', 'Free · Organizer approval required'. The Dec 8, 2026 meetup (= last_date) is listed as past, in person. Venue text reset because the old one named the Dec 8 address.",
+    "set": {
+      "next_date": "2027-01-12",
+      "next_date_end": "2027-01-12",
+      "status": "upcoming",
+      "venue": "Rotating Houston venues; exact location sent to accepted RSVPs",
+      "cost": "free"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Business Value Builder Summit",
+      "city": "Huntington"
+    },
+    "reason": "The Marshall news release (July 29, 2026) still reads 'iCenter ... will host its inaugural Business Value Builder Summit from noon to 6 p.m. Thursday, Sept. 17, at the Dutch Miller Deck at Joan C. Edwards Stadium', matching last_date 2026-09-17 and venue; the page change is the sidebar of newer news (Dec 2026). The iCenter's own summit page (marshall.edu/icenter/business-value-builder-summit/) now redirects to the iCenter home, which names no 2027 edition; a web search found none. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "gBETA at Marshall's iCenter Showcase",
+      "city": "Huntington"
+    },
+    "reason": "marshall.edu/icenter/gbeta/ reads, for the Fall 2026 cohort: 'Application deadline: September 6, 2026 Selection notification: September 17, 2026 In-person Kickoff in Huntington: October 1st and 2nd, 2026 Program end: November 20, 2026 Showcase expected in March 2027 alongside the first gALPHA cohort.' The /icenter/fall-2026-cohort/ page gives no showcase date. Only a month is given, so no next_date; matches the record's description and last_date 2026-07-09. Stays recurring-tbd."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "iTECH Summit Idaho Falls",
+      "city": "Idaho Falls"
+    },
+    "reason": "The ITC article (idahotechcouncil.org/itc-brings-eastern-idaho-together-in-2nd-annual-itech-summit...) still recaps the 2026 summit, 'March 17-18, 2026' at the Mountain America Center, matching last_date 2026-03-17; the page change is its 'Dec 17, 2026' sidebar. The ITC event page /itech-summit-idaho-falls now 404s, its /events page lists no iTECH dates, and a web search found no 2027 Idaho Falls edition (only 2026 Idaho Falls, Twin Falls and Coeur d'Alene editions). Stays recurring-tbd."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "NICAR Conference",
+      "city": "Indianapolis"
+    },
+    "reason": "NICAR moves city every year. IRE's NICAR 2027 page (ire.org/training/conferences/nicar-2027/) reads 'Join IRE & NICAR for our annual data journalism conference in downtown Denver, Colorado', logo alt 'NICAR 2027 conference on March 11-14, 2027, in Denver, Colorado', schedule from 'Thu, March 11 ... Welcome to NICAR27!' (badge pickup Wed March 10); ire.org/training/conferences/ lists 'March 11-14, 2027'. Travel page /nicar-2027-travel-hotel/ names the conference hotel 'Sheraton Denver Downtown'. IRE membership through April 1, 2027 still required. last_date 2026-03-05 (Indianapolis, JW Marriott) is the elapsed edition and is kept. No NICAR record exists in Denver.",
+    "set": {
+      "city": "Denver",
+      "region": "Colorado",
+      "venue": "Sheraton Denver Downtown",
+      "next_date": "2027-03-11",
+      "next_date_end": "2027-03-14",
+      "status": "upcoming",
+      "url": "https://www.ire.org/training/conferences/nicar-2027/",
+      "source": "https://www.ire.org/training/conferences/nicar-2027/"
+    }
+  }
+]

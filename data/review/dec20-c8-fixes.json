@@ -1,0 +1,215 @@
+[
+  {
+    "action": "update",
+    "match": {
+      "name": "Global Game Jam - NYU Game Center",
+      "city": "New York"
+    },
+    "reason": "The record url globalgamejam.org/jam-sites/2027/2027-nyu-game-center now redirects to /jam-sites/2027/ggj27-nyu-game-center (200, read 2026-12-21, title 'GGJ27 NYU Game Center'): 'NYU Game Center, 370 Jay St 6th floor, Brooklyn, NY 11201', 'Jam Site Type In-Person Only', 'Jam Year 2027', 'Who Can Participate Anyone', 'Entrance Fee None'. The site page has no Event Start/End Time field; its details say 'PLEASE NOTE THAT ADMISSIONS WILL OPEN IN JANUARY ... The following information is placeholder only' and 'Jam Hours: TBA, likely 29-31st January'. A 'likely' placeholder is not a published date, so no next_date is set (GGJ 2027 jam week is 25-31 January 2027 per the site header). Venue and in-person status hold; url and source moved to the canonical 2027 page. Stays recurring-tbd.",
+    "set": {
+      "url": "https://globalgamejam.org/jam-sites/2027/ggj27-nyu-game-center",
+      "source": "https://globalgamejam.org/jam-sites/2027/ggj27-nyu-game-center"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Urban Futures: Co-Creating Climate Resilience in NYC Hackathon",
+      "city": "New York"
+    },
+    "reason": "amnh.org serves a Cloudflare CAPTCHA (403, 'Our servers need you to perform additional verification') to fetch-page.mjs, hence 'could not be read'. A web search on 2026-12-21 returns the search index's copy of the same AMNH page, 'Urban Futures: Climate Resilience Hackathon', saying the 2027 hackathon dates and application link will be posted later, 'Dates: To be announced', at the American Museum of Natural History, open to participants 18+. Columbia's AI events listing (ai.columbia.edu, 'LEAP Hackathon: Urban Futures: Co-Creating Climate Resilience in NYC') gives the last edition as January 15-17, 2026, matching last_date. No 2027 date exists to set; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "The Newark Summit",
+      "city": "Newark"
+    },
+    "reason": "thenewarksummit.com redirects to /2026/ (200, read 2026-12-21): nav 'VENUE+PARKING DEC 8 AGENDA ATTENDED DEC 8', banner 'THANK YOU, 1,000+ ATTENDEES - Attended December 8th', 'Visionary Tri-State Leaders Convening Annually'. Matches last_date 2026-12-08. thenewarksummit.com/2027/ is 404 and no 2027 date is published; the other dates on the page are a news ticker (Dec 10-19 headlines). recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Defense Innovation Days",
+      "city": "Newport"
+    },
+    "reason": "senedia.org returns Cloudflare 'error code: 520' to fetch-page.mjs and curl (hence 'could not be read'); WebFetch read senedia.org/defense-innovation-days/ on 2026-12-21: it describes 'DEFENSE INNOVATION DAYS 2026', the 12th annual edition, keeps a banner for the 2025 edition ('25-27 August 2025', 'Marriott Newport RI'), and offers only a 'Defense Innovation Days 2027 Notification Sign Up', with no 2027 date or venue. The 2026 edition (Aug 31-Sep 2 2026 per SENEDIA's DID26 agenda PDF, the record source) matches last_date 2026-08-31. Event continues in person in Newport; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BlueTIDE",
+      "city": "Newport"
+    },
+    "reason": "polaristechbridge.org/bluetide/ (200, read 2026-12-21): 'BlueTIDE is an annual, high-impact technology demonstration event hosted by Polaris Tech Bridge ... in collaboration with the U.S. Navy, and the Naval Undersea Warfare Center, Division Newport. Held in Newport, Rhode Island', 'Highlights from 2026', and a 'BlueTIDE 2027 Interest Form ... to receive updates about BlueTIDE 2027', no 2027 date. The organiser's 2026 registration page polaristeam.org/events/bluetide-2026-registration/ (200, title 'BlueTIDE 2026 - Polaris') gives August 27, 2026, matching last_date. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Techlahoma Community Meetups",
+      "city": "Oklahoma City"
+    },
+    "reason": "meetup.com/oklahoma-city-techlahoma (200, read 2026-12-21), the Techlahoma Foundation umbrella group ('Part of Techlahoma Foundation - 17 groups'), shows no upcoming events; its latest are BSON Bash (Oct 23 2026, Will Rogers Theater), ThunderPlains (Oct 21) and online AMAs. The network the record describes is active: techlahoma.org/user-groups (200) links the OKC groups, and OKC LUGnuts' Meetup shows an 'IN-PERSON (& virtual) Monthly open source meeting Fri, Dec 11' at 3729 NW 24th St, Oklahoma City, with monthly meetings scheduled into 2027; OKC Coffee & Code has 'Coffee & Code @ MoQana Sat, Jan 16, 2027'. Rolling series with no single next date; record (recurring-tbd) holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DrupalCon North America",
+      "city": "Orlando"
+    },
+    "reason": "events.drupal.org serves curl/fetch-page.mjs a JavaScript 'Client Challenge' page, hence 'could not be read'. WebFetch read events.drupal.org/orlando2027 on 2026-12-21: 'DrupalCon Orlando 2027', '22 March 2027 - 25 March 2027', 'Orlando, FL, USA', venue 'Hyatt Regency Grand Cypress Resort'. Matches record 2027-03-22..2027-03-25 and venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "HPE Nonstop Technology and Business Conference",
+      "city": "Orlando"
+    },
+    "reason": "The 2027 edition is announced by the organiser, Connect Worldwide: connect-community.org/event-calendar/nonstop-technology-business-conference-2027/ (200, read 2026-12-21), title 'Nonstop Technology & Business Conference 2027 - Connect Worldwide', JSON-LD startDate 2027-09-27, endDate 2027-09-30, 'September 27, 2027 - September 30, 2027', 'Save the date! More details to come', Website: nonstoptbc.com, Venue 'Town & Country Resort, San Diego, United States'. The conference moves host city each year (2026 was Orlando, The Rosen Plaza, Sep 15-17 2026, still shown on nonstoptbc.com and kept as last_date). Moving the record to San Diego, California with the new venue and dates; Sep 27 2027 is a Monday.",
+    "set": {
+      "city": "San Diego",
+      "region": "California",
+      "venue": "Town & Country Resort",
+      "next_date": "2027-09-27",
+      "next_date_end": "2027-09-30",
+      "status": "upcoming",
+      "source": "https://connect-community.org/event-calendar/nonstop-technology-business-conference-2027/"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Orlando Game Jam",
+      "city": "Orlando"
+    },
+    "reason": "Record page ocls.org/ocls-blog/orlando-game-jam-and-gaming-expo-returns-february-19-22/ (200, read 2026-12-21, posted February 16, 2026) still reads 'the 2026 Orlando Game Jam and Gaming Expo, coming February 19-22' at the Melrose Center, with the public Orlando Gaming Expo 'Sunday, February 22'. Matches last_date 2026-02-19. No 2027 edition is announced: melrose.ocls.org's newest Game Jam posts are 'Game Jam Winners' (March 4, 2026) and the 2026 announcement (December 30, 2025); ocls.org/orlando-game-jam and ocls.org/gamejam are 404; the organiser's Luma (luma.com/a9jypuxw) and Meetup listings are the 2026 edition; a web search found no 2027 date. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "uOttaHack",
+      "city": "Ottawa"
+    },
+    "reason": "2027.uottahack.ca (200, title 'uOttaHack 9') is a JavaScript app shell ('You need to enable JavaScript'), hence 'could not be read'. fetch-page.mjs found in its script 'December 20, 2026' (application deadline) and 'January 15–17, 2027'. Matches record 2027-01-15..2027-01-17 at the University of Ottawa (earlier passes read 'In Person @ The University Of Ottawa', Learning Crossroads, in the same bundle)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CyberSci National Finals",
+      "city": "Ottawa"
+    },
+    "reason": "cybersci.ca (200, read 2026-12-21): 'Our Next Event Cyber*Sci National Finals: June 2027', '1 National Final in Ottawa!', and 'That's a wrap on CyberSci Regionals 2026/27!' (seven in-person regionals, November 21, 2026). Only a month is published for the 2027 final, no days, so no next_date is set. last_date 2026-06-12 unchanged; recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Ottawa Innovation Week",
+      "city": "Ottawa"
+    },
+    "reason": "investottawa.ca/innovation-week/ (200, read 2026-12-21) still reads 'Ottawa Innovation Week June 8-12, 2026 ... a city-wide platform' and 'Join us June 8-12, 2026'. Matches last_date 2026-06-08. No 2027 dates published (investottawa.ca/innovation-week-2027/ is 404). recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Digital Summit Philadelphia",
+      "city": "Philadelphia"
+    },
+    "reason": "digitalsummit.com/philadelphia/ (200, read 2026-12-21): JSON-LD startDate 2026-09-23, endDate 2026-09-24; banner 'PHILADELPHIA, IT'S A WRAP ... PHILADELPHIA, PA | SEPT. 23-24, 2026 THE BELLEVUE HOTEL'; nav 'SEE YOU NEXT YEAR'. Matches last_date 2026-09-23 and venue. The digitalsummit.com homepage's upcoming list is Tampa (March 23-24), Chicago (April 19-20, 2027), Seattle (May 17-18, 2027), Denver (July 14-15, 2027), Minneapolis (August 11-12, 2027): no Philadelphia 2027 date. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jawn",
+      "city": "Philadelphia"
+    },
+    "reason": "Record page globalgamejam.org/jam-sites/2026/global-game-jawn (200, read 2026-12-21): Indy Hall, 709 N 2nd St 3rd Floor, Philadelphia, Hybrid, in-person jam 'from 7pm on Friday, January 30th to 5pm on Sunday, February 1st'. Matches last_date 2026-01-30 and venue. No 2027 site: all 8 pages of globalgamejam.org/jam-sites/2027 (386 site links, read 2026-12-21) contain no Philadelphia or Philly Game Mechanics site, the organiser's Meetup (meetup.com/phillygamemechanics/events/) lists 0 upcoming events, and a web search found none. GGJ 2027 runs 25-31 January 2027. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Phoenix Technology Summit",
+      "city": "Phoenix"
+    },
+    "reason": "eitevents.com drops curl's TLS connection ('schannel: server closed abruptly'; Node fetch 'other side closed'), hence 'could not be read'. WebFetch read eitevents.com/event_pages/phoenix-technology-summit-2027/ on 2026-12-21: 'PHOENIX TECHNOLOGY SUMMIT 2027', 'March 3, 2027', 'Phoenix Convention Center, South Ballroom', 100 N 3rd St Phoenix AZ 85004, with exhibit hall and floor plan (in person); '2027 agenda is coming soon' above a stale 2026 agenda block. Matches record 2027-03-03 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Venture Café Phoenix Thursday Gathering",
+      "city": "Phoenix"
+    },
+    "reason": "venturecafephoenix.org drops curl's TLS connection, hence 'could not be read'; read via WebFetch on 2026-12-21. The Thursday Gathering page reads 'Every Thursday' with banner 'NEXT GATHERING › Closed for the Holidays - December 24th' (community.venturecafephoenix.org/events/255). The organiser's community calendar shows events/254 'Closed for the Holidays - December 17th' and events/256 'Closed for the Holidays - December 31st' (Dec 31, 2026), and events/257 (the record source) 'Founders Resource Night', January 7, 2027, 4:30-7:00 PM MST, 850 PBC, 850 N 5th St, Phoenix, mentor hours 'must be done on-site'. Jan 7 2027 is a Thursday. Matches next_date 2027-01-07 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Think!AI Summit",
+      "city": "Pittsburgh"
+    },
+    "reason": "pghtech.org returns 403 Forbidden for every page (including the homepage) to curl, fetch-page.mjs and WebFetch on 2026-12-21, hence 'could not be read'. A web search returns the search index's copy of the record page pghtech.org/events/ThinkAI2027-Call-for-Speakers: 'Event Date: February 18, 2027 | The Westin Pittsburgh', 'Abstract Submission Due Date: December 4, 2026', 'Now in its 13th year, the Pittsburgh Technology Council's Think!AI Summit', selected speakers deliver a 15-minute Tech Talk in person. Matches record 2027-02-18 and venue."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pittsburgh Tech 50 Awards",
+      "city": "Pittsburgh"
+    },
+    "reason": "pghtech.org returns 403 to every client on 2026-12-21, hence 'could not be read'. Web search returns the index's copy of pghtech.org/events/Tech50_2026_1: Thursday, November 19, 2026 at The Event Center @ Rivers Casino, the program's 30th year, matching last_date and venue; the search found no 2027 Tech 50 date (only the 2026 and earlier editions and the 2026 nomination form). recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "StartUP PGH",
+      "city": "Pittsburgh"
+    },
+    "reason": "startuppgh.com (200, read 2026-12-21): 'Thank you to everyone who joined, hosted, spoke, volunteered, and partnered during StartUP PGH, September 14-18, 2026' and 'Get updates when 2027 dates, event submissions, and opportunities to get involved are announced'. Matches last_date 2026-09-14; 2027 dates not yet announced. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AlphaLab Demo Day",
+      "city": "Pittsburgh"
+    },
+    "reason": "alphalab.org drops curl's TLS connection, hence 'could not be read'; WebFetch read it on 2026-12-21: section 'AlphaLab Demo Day', 'Demo Day is the culmination of six months of hard work, customer discovery, mentorship, and growth', 'For the AlphaLab 2026 cohort, 21 startups presented their progress', and highlights of 'AlphaLab AL26 Demo Day'; no 2027 date. Consistent with last_date 2026-06-03 (AL26 Demo Day, confirmed in earlier passes on AlphaLab's Luma event). recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Pittsburgh Global Game Jam",
+      "city": "Pittsburgh"
+    },
+    "reason": "Record page globalgamejam.org/jam-sites/2026/pittsburgh-global-game-jam-2026 (200, read 2026-12-21): Sorrells Library, Wean Hall Room 4400, Carnegie Mellon (Hybrid; Friday kickoff on Discord, Saturday/Sunday jamming in Wean Hall), Event Start Time Friday, January 30, 2026 18:30, End Sunday, February 1, 2026 17:00. Matches last_date 2026-01-30 and venue. No 2027 site: all 8 pages of globalgamejam.org/jam-sites/2027 (386 site links, read 2026-12-21) list no Pittsburgh/CMU/IGDA Pittsburgh site (only 'GGJ27 University of Pittsburgh at Bradford', Bradford PA, a different town), and a web search found none. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Open Door Leadership Series",
+      "city": "Portland"
+    },
+    "reason": "The JSON-LD event dated 2027-01-14 on roux.northeastern.edu/events/ (200, read 2026-12-21) is 'Open House at The Roux Institute' (graduate admissions open house), not an Open Door session; the other listings are virtual Application Workshops, the 2027 Career Fair (Feb 25) and AI in Action 2027 Business Summit (June 4). The events search for 'open door' finds no upcoming session ('There were no results found'); its past view lists the latest as 'October 28 @ 8:00 am - 9:00 am Open Door with Mary Allen Lindemann, Owner of Coffee by Design', 100 Fore Street, Portland, matching last_date. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Maine Blue Economy Week",
+      "city": "Portland"
+    },
+    "reason": "roux.northeastern.edu/event/maine-blue-economy-week/ (200, read 2026-12-21): 'This event has passed', JSON-LD 2026-09-30 to 2026-10-02, 'Start: September 30 End: October 2 Cost: $200', Venue 'Holiday Inn, Portland, ME', presented with Gulf of Maine Research Institute, University of Maine and Bigelow Laboratory. Matches last_date 2026-09-30 and venue. The Roux events search for 'blue economy' shows no upcoming edition; no 2027 date published. recurring-tbd holds."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Portland Retro Gaming Expo",
+      "city": "Portland"
+    },
+    "reason": "retrogamingexpo.com (200, read 2026-12-21) news: 'IT'S OFFICIAL! posted on 12-19-2026 PRGE 2027 will be held at the Oregon Convention Center, October 1-3, 2027! Get your tickets now!' (Oct 1 2027 is a Friday). The 2026 edition is on the same page: 'SAVE THE DATE! posted on 1-4-2026 The Portland Retro Gaming Expo will be back October 9 - 11 at the Oregon Convention Center in Portland', followed by 2026 guest and panel posts, so last_date 2026-10-09 (a Friday). Filling dates, venue and month; the record previously held no dates.",
+    "set": {
+      "venue": "Oregon Convention Center",
+      "month": "October",
+      "next_date": "2027-10-01",
+      "next_date_end": "2027-10-03",
+      "last_date": "2026-10-09",
+      "status": "upcoming"
+    }
+  }
+]

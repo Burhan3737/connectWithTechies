@@ -1,0 +1,108 @@
+{
+  "pass": "dec20disc-d1",
+  "date": "2026-12-20",
+  "returning": [],
+  "cities": [
+    {
+      "city": "Pocono Manor",
+      "region": "Pennsylvania",
+      "queries": [
+        "Kalahari Pocono Manor technology conference 2027",
+        "\"Pocono Manor\" PA cybersecurity OR IT OR software conference 2027 Kalahari",
+        "Poconos hackathon OR \"tech meetup\" OR \"startup week\" Monroe County PA 2027",
+        "\"North East Telecommunications Showcase\" Kalahari"
+      ],
+      "found": [
+        { "name": "BrainStorm Poconos", "url": "https://brainstormk20.com/poconos", "verdict": "added",
+          "reason": "Organiser's future-dates page: 2026 Nov 15-17, 2027 Nov 7-9, all at the Kalahari Resort & Convention Center, Pocono Manor; K-20 education IT conference. The same organiser's Wisconsin Dells (Feb 28-Mar 2 2027) and Sandusky (May 2-4 2027) editions were added too." },
+        { "name": "North East Telecommunications Showcase (NETS) 2027", "url": "https://www.sharedaudiences.com/events/north-east-telecommunications-showcase-nets-2027", "verdict": "unresolved",
+          "reason": "Only an aggregator listing (Oct 7-8 2027 at Kalahari); a search for the event name found no organiser site or any other mention." },
+        { "name": "TechBash", "url": "https://www.techbash.com/", "verdict": "exists",
+          "reason": "Already a hand-checked record (Pocono Manor, next 2027-10-11)." }
+      ]
+    },
+    {
+      "city": "Troy",
+      "region": "New York",
+      "queries": [
+        "Troy NY tech conference 2027",
+        "Troy NY game jam OR \"GameFest\" RPI 2027",
+        "RPISEC CTF Troy capture the flag in person",
+        "Troy New York tech meetup monthly Albany Capital Region developers 2027",
+        "\"Rensselaer Games Showcase\" 2026",
+        "DevFest Troy 2026 RPI October 23-24 GDG Hudson"
+      ],
+      "found": [
+        { "name": "DevFest Troy", "url": "https://devfe.st/hudson", "verdict": "added",
+          "reason": "hvtechfest.com: annual at RPI's Darrin Communications Center (Nov 16 2024; Oct 31-Nov 1 2025; Oct 23-24 2026); no 2027 date, recurring-tbd." },
+        { "name": "Hudson Valley Open Data Hackathon", "url": "https://hvtechfest.com/", "verdict": "added",
+          "reason": "hvtechfest.com: Mar 26 2025 and Apr 4 2026 at RPI, Troy; no 2027 date, recurring-tbd." },
+        { "name": "GameFest", "url": "https://gamefest.rpi.edu/", "verdict": "added",
+          "reason": "gamehub.rpi.edu: annual student game showcase, Mar 28 2026 at EMPAC, free and open to the public; no 2027 date, recurring-tbd." },
+        { "name": "Tech Valley Game Space", "url": "https://www.meetup.com/techvalleygamespace/", "verdict": "added",
+          "reason": "Proposed as an organiser in sources-dec20disc-d1.json, not as a one-off add: Troy game-dev community with in-person events at 30 3rd St." },
+        { "name": "Rensselaer Games Showcase", "url": "https://gamehub.rpi.edu/research/rensselaer-games-showcase", "verdict": "unresolved",
+          "reason": "RPI Game Development Club's fall showcase; the page still shows the 2025 edition only and contradicts itself ('Sunday, November 15, 2025', a Saturday; news.rpi.edu said Nov 8). No 2026 edition found." },
+        { "name": "RPISEC CTF", "url": "", "verdict": "rejected",
+          "reason": "No in-person CTF hosted by RPISEC in Troy found; RPISEC competes in others' CTFs (CSAW, TUCTF)." },
+        { "name": "Hudson Valley Tech Meetup (HVTech)", "url": "https://www.meetup.com/hvtech/", "verdict": "rejected",
+          "reason": "Based in Kingston NY; its recent and upcoming meetups are online-only, and its Troy event is DevFest Troy, added separately. GDG Hudson events are already read through gdg.community.dev." },
+        { "name": "HackRPI", "url": "https://hackrpi.com/", "verdict": "exists",
+          "reason": "Already a hand-checked record (Troy)." }
+      ]
+    },
+    {
+      "city": "Union",
+      "region": "New Jersey",
+      "queries": [
+        "Union NJ Kean University tech conference 2027",
+        "Union New Jersey hackathon OR tech meetup OR CTF Kean University 2027",
+        "NJSECON 2027 ISC2 New Jersey ISACA conference Kean",
+        "\"Cyber Civil Defense Summit\" East Kean 2027"
+      ],
+      "found": [
+        { "name": "SECON NJ", "url": "https://www.njsecon.org/", "verdict": "added",
+          "reason": "ISC2 NJ Chapter's annual cybersecurity conference at Kean University, Union; 8th edition Jun 11 2026 at the NAAB building. Kean lists a 'Tentative' Jun 24 2027 date, not taken; recurring-tbd." },
+        { "name": "Cyber Civil Defense Summit: East", "url": "https://cltc.berkeley.edu/program/cyber-civil-defense-summit", "verdict": "rejected",
+          "reason": "UC Berkeley CLTC summit held at Kean on Aug 19-20 2026, but its location rotates (Washington DC in 2025; West in Arizona and Central in Baton Rouge in 2026); not a recurring Union event, and no 2027 edition announced." },
+        { "name": "Kean University CTF", "url": "", "verdict": "rejected",
+          "reason": "Per search results, run virtually; not in person." },
+        { "name": "HackKean / KeanUHackThis", "url": "https://www.keanuhackthis.com/", "verdict": "exists",
+          "reason": "Kean's hackathon is already the hand-checked record KeanUHackThis (Union)." }
+      ]
+    },
+    {
+      "city": "Vallejo",
+      "region": "California",
+      "queries": [
+        "Vallejo CA hackathon OR tech conference 2027",
+        "Vallejo tech meetup OR \"Mare Island\" tech event OR \"Touro University California\" hackathon 2027",
+        "Cal Maritime Vallejo hackathon OR \"game jam\" OR cybersecurity competition OR tech summit"
+      ],
+      "found": [
+        { "name": "Vallejo Technology & AI Startups Meetup Group", "url": "https://www.meetup.com/vallejo-technology-startups-meetup-group/", "verdict": "added",
+          "reason": "Proposed as an organiser in sources-dec20disc-d1.json: monthly in-person 'Silicon Island' tech/AI meetup at Vallejo Brewing Company, 23 events to Sep 2026." },
+        { "name": "Maker Faire Bay Area", "url": "https://makerfaire.com/bay-area/", "verdict": "exists",
+          "reason": "Already a hand-checked record (Vallejo, Mare Island)." }
+      ]
+    },
+    {
+      "city": "Valley City",
+      "region": "North Dakota",
+      "queries": [
+        "Valley City State University hackathon OR tech summit 2027",
+        "Valley City North Dakota tech meetup OR startup OR \"game jam\" OR cyber competition VCSU 2026",
+        "\"Cyber Madness\" North Dakota championship location Valley City"
+      ],
+      "found": [
+        { "name": "IgniteND", "url": "https://www.edutech.nd.gov/ignitend", "verdict": "exists",
+          "reason": "Already a hand-checked record (Valley City, recurring-tbd). Search results say IgniteND 2027 is June 2-3 2027 at VCSU, but edutech.nd.gov returns 403 'inaccessible due to geographical restrictions' to fetch-page, curl and WebFetch, so the date could not be confirmed on the organiser's page and no update was made." },
+        { "name": "ND Cyber Madness", "url": "https://www.edutech.nd.gov/cyber-madness/high-school-tournament", "verdict": "rejected",
+          "reason": "Statewide high-school cyber tournament; its in-person finals are at Bismarck State College (once NDSU, Fargo), not Valley City." },
+        { "name": "VCSU Tech Wars", "url": "https://www.vcsualumni.org/news-events-publications/newsroom.html/article/2019/03/29/tech-wars-held-on-vcsu-campus-march-21/7771357", "verdict": "rejected",
+          "reason": "Only a 2019 edition found; nothing since." }
+      ]
+    }
+  ],
+  "reported": []
+}

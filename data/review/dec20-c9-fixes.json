@@ -1,0 +1,108 @@
+[
+  { "action": "resolve",
+    "match": { "name": "Calagator Portland Tech Calendar", "city": "Portland" },
+    "reason": "calagator.org (200, read 2026-12-21): 'Calagator is a unified calendar for the technology community of Portland, Oregon', with current in-person listings, e.g. 'Today Sunday Dec 20 2026 Portland Linux/Unix Group's Monthly Linux Clinic 1 - 5pm Ecotrust (Jean Vollum Natural Capital Center)', and further events dated Dec 21, 22 and 29, 2026. The calendar is live and still lists in-person Portland events. A rolling record with no date held; nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "HackPrinceton", "city": "Princeton" },
+    "reason": "www.hackprinceton.com and hackprinceton.com still return Vercel 404 'DEPLOYMENT_NOT_FOUND' (read 2026-12-21; down since at least Dec 3), which is why step 1 cannot read them. MLH's 2027 season page (mlh.com/seasons/2027/events, read 2026-12-21) lists 'HackPrinceton Fall 2026', status ended, startsAt 2026-11-13, endsAt 2026-11-15, 'Princeton, New Jersey', formatLabel 'In Person', matching last_date 2026-11-13; it lists no spring 2027 HackPrinceton. A web search for 'HackPrinceton Spring 2027' found no announcement. The record holds no future date, so recurring-tbd stands. If the site is still down after the spring season is announced elsewhere, a later curator should look for a moved url." },
+
+  { "action": "update",
+    "match": { "name": "The Reinforcement Learning Conference (RLC)", "city": "Providence" },
+    "reason": "The organiser's page rl-conference.cc/2027/ (200, read 2026-12-21; the root rl-conference.cc meta-refreshes to it) now reads under Key Dates 'Conference (Providence) August 9 - 13' and 'Conference (Nyborg) August 22 - 25'; the raw HTML has these in live <p> elements, not in a comment. Earlier readings of the same page (nov12, dec01) gave 'August 2 - 6', so the organiser has moved the Providence dates by one week. The flag's 'august 2' match was the substring of 'August 22' (Nyborg). Page still says 'take place in 2027 at two locations: Brown University, Providence, RI, USA and Nyborg, Denmark'. next_date set to 2027-08-09..2027-08-13 and the description's 'August 2-6' corrected to match.",
+    "set": { "next_date": "2027-08-09", "next_date_end": "2027-08-13",
+             "description": "Academic conference for reinforcement learning research, publishing in the Reinforcement Learning Journal; its location changes each year, and 2027 is split between Brown University in Providence (August 9-13) and Nyborg, Denmark (joint with EWRL)." } },
+
+  { "action": "update",
+    "match": { "name": "GDG Providence", "city": "Providence" },
+    "reason": "gdg.community.dev/gdg-providence/ (200, read 2026-12-21) lists one upcoming event, 'Summit Selection: Rhode Island Housing AI Projects'. Its page gdg.community.dev/events/details/google-gdg-providence-presents-summit-selection-rhode-island-housing-ai-projects/ (200) reads 'When Wednesday, January 13, 2027 1:00 PM - 2:30 PM (EST) Where Social Enterprise Greenhouse (SEG) 10 Davol Square, Suite 100 Providence, RI 02903', JSON-LD startDate 2027-01-13T13:00-05:00, free registration, 'Limited seating is available at Social Enterprise Greenhouse, so RSVP' - an in-person chapter event. Past events confirm last_date (DevFest Providence 2026, Oct 16, 2026). Next date set to the in-person Jan 13 session.",
+    "set": { "next_date": "2027-01-13", "next_date_end": "2027-01-13", "status": "upcoming" } },
+
+  { "action": "resolve",
+    "match": { "name": "Crimson Game Jam", "city": "Pullman" },
+    "reason": "itch.io/jam/crimson-game-jam-2026 (200, read 2026-12-21), hosted by WSU Game Dev: 'This jam is now over'; schedule 'Friday - November 13 5pm - Opening ceremony in Spark G45' through 'Sunday - November 15 ... 7pm - Game submissions due', matching last_date 2026-11-13 and the Spark venue. itch.io/jam/crimson-game-jam-2027 returns 404; no 2027 jam announced. Recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Triangle Game Jam", "city": "Raleigh" },
+    "reason": "entrepreneurship.ncsu.edu/trianglegamejam/ (200, read 2026-12-21): 'The Triangle Game Jam 2027 ... Key Details: Saturday, February 13: Kickoff event at Duke University; Sunday, February 14: Work day and workshops at UNC - Chapel Hill; Saturday, February 20: Work day at NC State University; Sunday, February 21: Showcase at NC State!', showcase at Hunt Library, 'Accepting registrations until Friday, February 5, 2027'. Feb 13 2027 is a Saturday. Matches next_date 2027-02-13..2027-02-21; the flagged extra date Feb 20 is one of the jam's own work days, inside the range." },
+
+  { "action": "update",
+    "match": { "name": "BSides RDU", "city": "Raleigh" },
+    "reason": "bsidesrdu.org (200, read 2026-12-21): title 'BSides RDU | Friday, December 18th 2026', 'Friday the 18th, December, 2026 The McKimmon Conference and Training Center at NC State', 'SOLD OUT'. The Dec 18 2026 edition has run and is held as last_date (correct); no 2027 date is posted, so recurring-tbd stands. The record's venue was blank and its source was dev.events; both now point at the organiser's own page.",
+    "set": { "venue": "McKimmon Conference and Training Center at NC State", "source": "https://bsidesrdu.org/" } },
+
+  { "action": "resolve",
+    "match": { "name": "AI Tinkerers Raleigh", "city": "Raleigh" },
+    "reason": "raleigh.aitinkerers.org (200, read 2026-12-21) lists no upcoming Raleigh meetup; the city menu reads 'Raleigh Organizers: Paula +4' with no 'Next:' and a 'RALEIGH CHAPTER - SEEKING ORGANIZERS' banner. The Dec 17, 2026 seminar (held as last_date, confirmed by earlier curators on its own page) has run. The chapter is active; no next date published. Recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "SANS Raleigh", "city": "Raleigh" },
+    "reason": "The SANS events listing sans.org/cyber-security-training-events/ (200, read 2026-12-21) has no Raleigh entry among its 2027 events, and sans.org/cyber-security-training-events/raleigh-2027 returns 404 (as does raleigh-2026). No next Raleigh edition is published; last_date 2026-11-02 and recurring-tbd stand. The url is the generic listing, so step 1 will keep flagging it." },
+
+  { "action": "resolve",
+    "match": { "name": "Microsoft Reactor Redmond", "city": "Redmond" },
+    "reason": "The flagged JSON-LD event on 2027-01-06 is on meetup.com/microsoft-reactor-redmond (200, read 2026-12-21): 'Durable Execution for Any Agent on Microsoft Foundry', 'Wed, Jan 6, 2027 - 11:00 AM PST - Online'; all 8 eventType values on the page are ONLINE, so no in-person date is taken from it. The physical Reactor still hosts in-person events: developer.microsoft.com/en-us/reactor/events/27843/ (200, read 2026-12-21) 'Seattle AI Tinkerers: Eastside Demo Night January 29, 2027 ... Location: Redmond Address: 3709 NE 39th Street, Redmond WA 98052 Format: In person (Redmond)'. Rolling record with no date held; nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "TexSAW", "city": "Richardson" },
+    "reason": "texsaw.org and www.texsaw.org return Cloudflare 522 (origin unreachable, read 2026-12-21), hence the flag; the same outage was seen on Dec 13. The organiser's Eventbrite event '[FREE] TexSAW 2026: 3-Day Cybersecurity Capture-the-Flag (CTF)' (200, read 2026-12-21) gives JSON-LD startDate 2026-02-27T14:00-06:00, matching last_date. ctftime.org/ctf/926 (200) lists TexSAW 2026 as the latest edition; a web search for TexSAW 2027 found nothing. Recurring-tbd stands." },
+
+  { "action": "update",
+    "match": { "name": "RVAsec", "city": "Richmond" },
+    "reason": "rvasec.com (200, read 2026-12-21): title 'RVAsec - The Marriott Richmond: June 9-10, 2027'; post 'RVAsec 16 Is Happening' dated September 23, 2026: 'Yes, RVAsec 16 is happening. Save the dates. June 9-10, 2027 ... We'll see you in Richmond for RVAsec 16.' The 2026 edition (RVAsec 15, June 9, 2026) stays as last_date. Venue Richmond Marriott Downtown unchanged.",
+    "set": { "next_date": "2027-06-09", "next_date_end": "2027-06-10", "status": "upcoming", "source": "https://rvasec.com/" } },
+
+  { "action": "resolve",
+    "match": { "name": "WiCHacks", "city": "Rochester" },
+    "reason": "wichacks.io is a React shell (469 bytes), which is why step 1 could not read it. Its bundle wichacks.io/assets/index-QV9tApG6.js (read 2026-12-21) renders 'Feburary 27-28, 2027' in the hero, a countdown to new Date(\"2027-02-27T12:00:00-05:00\") titled 'Countdown to WiCHacks 2027', and the FAQ 'The Hackathon will be in person only, at the RIT main campus.' Matches next_date 2027-02-27..2027-02-28 and the RIT venue." },
+
+  { "action": "resolve",
+    "match": { "name": "Maker Faire Rochester", "city": "Rochester" },
+    "reason": "rochester.makerfaire.com (200, read 2026-12-21): 'Maker Faire Rochester 2026 has concluded', 'Maker Faire Rochester - See you in 2027', 'RIT Gordon Field House TBD', 'Tickets Available in 2027'. The 2026 edition (Nov 21, 2026, confirmed earlier on this site) is held as last_date; no 2027 date yet. Recurring-tbd stands." },
+
+  { "action": "update",
+    "match": { "name": "NY SMART I-Corridor Semiconductor Summit", "city": "Rochester" },
+    "reason": "The record held no edition at all. The organiser's post nysmarticorridor.com/inside-the-ny-smart-i-corridor-semiconductor-summit/ (200, read 2026-12-21) reads 'Event details Date: June 1-2, 2026 Time: 8 AM - 5 PM Location: RIT Inn and Conference Center (5257 W Henrietta Rd, Rochester, NY 14623) Cost: Free'. Its 2026 year-in-review (nysmarticorridor.com/how-the-ny-smart-i-corridor-advanced-new-yorks-semiconductor-future-in-2026/, posted Dec 17, 2026) says 'In June, more than 350 people came to Rochester for the inaugural NY SMART I-Corridor Semiconductor Summit' and announces no 2027 summit; the events page lists none. last_date set to the inaugural edition; source pointed at the post that dates it. Note the 2026 edition was the first, so 'annual' is the organiser's intent only as far as the record assumed it.",
+    "set": { "last_date": "2026-06-01", "source": "https://nysmarticorridor.com/inside-the-ny-smart-i-corridor-semiconductor-summit/" } },
+
+  { "action": "resolve",
+    "match": { "name": "SANS Rockville", "city": "Rockville" },
+    "reason": "sans.org/cyber-security-training-events/rockville-2027 (200, read 2026-12-21): title 'SANS Rockville 2027', 'February 22-27, 2027', 'Hilton Washington DC/Rockville Hotel and Executive Meeting Ctr & Virtual (ET) 1750 Rockville Pike', in-person and online. Matches the record. The flagged extra date 2027-02-01 is the 'Hotel Group Discount Deadline: February 1, 2027', not an event date." },
+
+  { "action": "resolve",
+    "match": { "name": "California Government Technology Summit", "city": "Sacramento" },
+    "reason": "events.govtech.com/California-Government-Technology-Summit now redirects to the organiser's listing events.govtech.com (200, read 2026-12-21). The flagged JSON-LD 2027-02-10..2027-02-11 belongs to another GovTech event on that listing, not this summit. The listing carries the card 'Aug TBA California Government Technology Summit 2027 Dates to be announced - California GOVTECH'. No 2027 day published; last_date 2026-08-25 and recurring-tbd stand." },
+
+  { "action": "resolve",
+    "match": { "name": "Sacramento Summer Startup Party", "city": "Sacramento" },
+    "reason": "startupsac.com (200, read 2026-12-21) is live (posts to Dec 18, 2026) and does not name a 2027 party. The 2026 edition's page startupgrind.com/events/details/startup-grind-sacramento-presents-startup-summer-party-3/ (200) gives JSON-LD startDate 2026-08-20T17:30-07:00, matching last_date. Startup Grind Sacramento's chapter page lists upcoming in-person events for Jan 22 and Feb 25, 2027, neither of them the Summer Party. Recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Small Satellite Conference", "city": "Salt Lake City" },
+    "reason": "smallsat.org refuses connections on 2026-12-21 (TCP timeout on 80 and 443, also from WebFetch), hence the flag. The organiser's home page as archived on 2026-11-26 (web.archive.org/web/20261126133050/https://smallsat.org/) reads 'Salt Lake City, UT August 23-26, 2026 Thank You Another Successful SmallSat ... SmallSat 2027 Save the Date August 1-4, 2027', matching next_date 2027-08-01..2027-08-04 and last_date 2026-08-23; step 1 last read the live page on 2026-12-16 and found 'august 1'. Caution for the next curator: GovEvents (an aggregator) lists the 41st conference as 'Save the Date' Aug 15-18, 2027 with organiser Space Dynamics Laboratory; the organiser's own site governs, but re-check it once it is reachable." },
+
+  { "action": "update",
+    "match": { "name": "Silicon Slopes Summit", "city": "Salt Lake City" },
+    "reason": "siliconslopes.com/summit (200, read 2026-12-21; content is in the page's script payload, which is why step 1 could not read it) has JSON-LD description 'Silicon Slopes SUMMIT, March 18-19, 2027 at the Salt Palace in Salt Lake City', location 'Salt Palace Convention Center', and the hero 'Salt Lake City, Utah / MARCH 18-19, 2027'. Matches the record. The source was a replit.app redesign mock-up, not the organiser's site; it now points at the official page.",
+    "set": { "source": "https://www.siliconslopes.com/summit" } },
+
+  { "action": "resolve",
+    "match": { "name": "Utah Tech Calendar Community Meetups", "city": "Salt Lake City" },
+    "reason": "utahtechcalendar.com (200, read 2026-12-21): 'In-person startup, AI, developer and hard tech meetups and conferences across Salt Lake City, Lehi, Provo, Ogden and Silicon Slopes', 'updated nightly', 144 entries, with in-person listings such as '1 Million Cups Salt Lake City' (Dec 23, 2026) and 'SLCPython Monthly Meetup Downtown SLC' (Jan 6, 2027). Live; a rolling record with no date held; nothing to change." },
+
+  { "action": "resolve",
+    "match": { "name": "Global Game Jam San Antonio", "city": "San Antonio" },
+    "reason": "globalgamejam.org/jam-sites/2026/san-antonio-ggj-2026-hosted-ggssa (200, read 2026-12-21): 'Event Start Time Monday, January 26, 2026 - 18:00 ... End Time Sunday, February 1, 2026', Shenanigans Gaming, 5251 Timberhill Dr Ste 104, Jam Site Type Hybrid, presentations in person - matches last_date 2026-01-26 and venue. The site header gives GGJ 2027 as '25 - 31 January 2027', but none of the 386 jam sites registered so far for 2027 (globalgamejam.org/jam-sites/2027, all 8 pages) is in San Antonio. Recurring-tbd stands until a 2027 San Antonio site appears." },
+
+  { "action": "resolve",
+    "match": { "name": "Agile2027", "city": "San Diego" },
+    "reason": "agilealliance.org/event/agile2027/ drops the connection when a browser User-Agent is sent (hence the flag) but serves plain curl (read 2026-12-21): 'REGISTRATION IS OPEN August 9-11, 2027 San Diego, California', '9-11 August | San Diego, California, USA', 'Agile2027: An Agile Alliance x PMI Event will bring the Agile communities together in San Diego, California from August 9-11, 2027'. Matches the record." },
+
+  { "action": "resolve",
+    "match": { "name": "San Diego Startup Week", "city": "San Diego" },
+    "reason": "sandiegostartupweek.org returns Cloudflare 520 to a browser User-Agent (hence the flag) but serves plain curl (read 2026-12-21): 'SAN DIEGO STARTUP WEEK Where startups take off SAN DIEGO - NOVEMBER 2-6, 2026', 'Watch the SDSW 2026 Recap', with the schedule starting 'Monday, November 2'. Matches last_date 2026-11-02; no 2027 dates posted. Recurring-tbd stands." },
+
+  { "action": "resolve",
+    "match": { "name": "Microsoft Ignite", "city": "San Francisco" },
+    "reason": "ignite.microsoft.com redirects to /en-US/home (200, read 2026-12-21), a script-rendered page, hence the flag. Its embedded strings read 'Mark your calendar: Microsoft Ignite in San Francisco, November 16-19, 2027.' Matches next_date 2027-11-16..2027-11-19 and the city; the 2026 edition (Nov 17-20, 2026, also named on the page) is the last_date." }
+]

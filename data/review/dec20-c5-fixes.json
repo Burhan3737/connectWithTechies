@@ -1,0 +1,224 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "MongoDB.local Dallas",
+      "city": "Irving"
+    },
+    "reason": "mongodb.com/events/mongodb-local/dallas still serves the 2026 edition: 'Registration is now closed', 'Rayleigh Underground 316 W Las Colinas Blvd. Ste 100, Irving, TX 75039', 'When October 14, 2026'. The .local index mongodb.com/events/mongodb-local reads 'Thank you for joining us at a MongoDB.local. Check back soon for upcoming dates.' No 2027 Dallas date published; last_date 2026-10-14, venue and recurring-tbd hold."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BigRed//Hacks",
+      "city": "Ithaca"
+    },
+    "reason": "bigredhacks.com is a JS shell titled 'BigRed//Hacks 2026'; its bundle (assets/index-RPG31Ylk.js) FAQ reads 'BigRed//Hacks 2026 will take place October 2nd - 4th on Cornell University's Ithaca Campus' and the application deadline was September 9, 2026. Nothing about a 2027 edition yet. last_date 2026-10-02, Cornell venue and recurring-tbd hold."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Mississippi Technology Expo",
+      "city": "Jackson"
+    },
+    "reason": "The record's Eventbrite page (organiser: Mississippi Technology User Group) still shows the 2026 edition: JSON-LD startDate 2026-04-09T09:00, 'Event ended'. The organiser's Eventbrite profile (eventbrite.com/o/mississippi-technology-user-group-120800735056) shows 'Upcoming ... Nothing planned right now'; a web search for a 2027 Mississippi Technology Expo found no announcement, and mstechexpo.org does not respond. Annual April event with no 2027 date yet; last_date 2026-04-09 and recurring-tbd hold."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Jersey City Entrepreneurs: The Venture Garden",
+      "city": "Jersey City"
+    },
+    "reason": "meetup.com/jersey-city-entrepreneurs JSON-LD lists four upcoming in-person (OfflineEventAttendanceMode) occurrences of the same weekly event 'The Venture Garden, Jersey City (Entrepreneurs Welcome!)': 2027-01-23, 01-30, 02-06 and 02-13, each 16:00Z (11 AM ET, Saturdays) at Ko Cafe, 722 Grand Street, Jersey City. The extra dates the flag saw are just the later weeks of this weekly series; the earliest upcoming one is Jan 23, which matches next_date. No December meeting is posted after the Dec 5 one held as last_date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "QCon AI New York",
+      "city": "Jersey City"
+    },
+    "reason": "newyork.qcon.ai still serves the 2026 edition: JSON-LD startDate 2026-12-15, endDate 2026-12-16, 'December 15–16, 2026 New York'. The only 2027 events on it are other QCon conferences (QCon London Apr 13–16, QCon AI Boston Jul 8–9, QCon SF Nov 15–19) plus a promo code 'NYONSITESPECIAL27' for them. No QCon AI New York 2027 date. The rollover to last_date 2026-12-15 with recurring-tbd is right."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Coding Summit",
+      "city": "Jersey City"
+    },
+    "reason": "aicodingsummit.com/nyc still shows 'In-person in NYC & Online November 16-17 & 19, 2026' (JSON-LD start 2026-11-16). Its 'Other AICS Events' list and the aicodingsummit.com root give only Berlin (Dec 4 & 7, 2026), Singapore (Apr 16 & 20, 2027) and Amsterdam (May 20 & 24, 2027) for 2027. No 2027 NYC edition dated yet; last_date 2026-11-16 and recurring-tbd hold."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "BSidesKC",
+      "city": "Kansas City"
+    },
+    "reason": "bsideskc.org (fetched with a plain UA; the tool's request hit a TLS reset) reads 'Coming Soon - April 24, 2027' and 'BSidesKC | April 24, 2027 | 7250 State Ave, Kansas City KS, 66112', the Kansas City Kansas Community College address. Matches next_date 2027-04-24 and the venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "BSides Knoxville",
+      "city": "Knoxville"
+    },
+    "reason": "Organiser page 10-sec.org/bsides-knoxville (10-Sec, Inc., the nonprofit that runs it; bsidesknoxville.com redirects there) now reads 'BSides Knoxville May 14th, 2027 13th Annual Event'. That is a single day, a Friday like the 2026 edition (2026-05-22). No venue is named, so venue stays empty. Source moved from the allbsides.com aggregator to the organiser page.",
+    "set": {
+      "next_date": "2027-05-14",
+      "next_date_end": "2027-05-14",
+      "status": "upcoming",
+      "source": "https://www.10-sec.org/bsides-knoxville"
+    }
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "DataHacks",
+      "city": "La Jolla"
+    },
+    "reason": "datahacks.ds3ucsd.com title and meta description: 'DataHacks 2027 | January 16–17, 2027 · UC San Diego ... Applications are open.' Its bundle (home/index-C1Urj5ez.js) FAQ says 'Where is it...? Price Center West Ballroom at UC San Diego'. Dates match the record; MLH's 2027 list agrees (DataHacks, Jan 16-17, La Jolla, In-Person). Venue narrowed from the campus to the room.",
+    "set": {
+      "venue": "Price Center West Ballroom, UC San Diego"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Gartner Identity & Access Management Summit",
+      "city": "Las Vegas"
+    },
+    "reason": "gartner.com/en/conferences/na/identity-access-management-us (curl with a browser UA gets 200; the tool's request got the Cloudflare challenge) JSON-LD startDate 2027-12-06, endDate 2027-12-08, location 'CAESARS FORUM Conference Center, 3911 South Koval Lane'; the page text reads 'December 6 – 8, 2027 Las Vegas, NV'. Matches the record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AWS re:Invent",
+      "city": "Las Vegas"
+    },
+    "reason": "aws.amazon.com/events/reinvent hero text: 'Save the date for re:Invent 2027, Nov. 29 – Dec. 3. Until then, catch 2026 keynotes and sessions on demand.' The page's FAQ (/events/reinvent/faqs/) says the conference runs 'For five days in Las Vegas'. Matches next_date 2027-11-29 to 2027-12-03; the date is in the hero text, not in structured data, which is why step 1 missed it."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SAP Connect",
+      "city": "Las Vegas"
+    },
+    "reason": "Every sap.com page now returns an Akamai 403 to us, and WebFetch is refused too. The Wayback Machine capture of the organiser's own sap.com/events.html taken 2026-12-15 (web.archive.org/web/20261215232156/https://www.sap.com/events.html) reads 'SAP Connect Las Vegas: October 5–7, 2027 Virtual: October 6–7, 2027'. A web search of sap.com's indexed pages returns the same line. Matches the record; venue not yet published."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "DEF CON",
+      "city": "Las Vegas"
+    },
+    "reason": "defcon.org and forum.defcon.org reset the connection from here, and WebFetch fails with ECONNRESET. The Wayback capture of defcon.org taken 2026-11-25 lists 'Future Dates ... DEF CON 35 Aug. 5-8, 2027'. DEF CON's own forum post (forum.defcon.org/node/253965, Wayback capture 2026-01-06) says 'Please join us at the Las Vegas Convention Center August 6-9 in 2026 and August 5-8 in 2027.' Matches next_date 2027-08-05 to 08-08 and the venue."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Black Hat USA",
+      "city": "Las Vegas"
+    },
+    "reason": "blackhat.com's 'USA 2027 Find out more' button links to blackhat.com/upcoming.html, which reads 'Black Hat USA 2027 Las Vegas July 31-August 5, 2027 Mandalay Bay Convention Center, Las Vegas'. That matches the record. The held source blackhat.com/us-27/ now returns 404, so the source moves to the upcoming-events page.",
+    "set": {
+      "source": "https://blackhat.com/upcoming.html"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "VMware Explore",
+      "city": "Las Vegas"
+    },
+    "reason": "vmware.com/explore is a JS shell with no dates in its bundles. The organiser's blog post blogs.vmware.com/explore/save-the-date-2027/ reads 'Join us at VMware Explore Las Vegas, Nevada | Resorts World May 10 – 13, 2027'. It was revised on October 20, 2026 'to reflect the updated Explore 2027 event dates' and lists 'Official Registration Live: January 12, 2027'. Matches next_date 2027-05-10 to 05-13 at Resorts World."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "ServiceNow Knowledge",
+      "city": "Las Vegas"
+    },
+    "reason": "servicenow.com returns an Akamai 403 to every request from here, including the community blog. The Wayback capture of the organiser's servicenow.com/events/knowledge.html taken 2026-12-04 (web.archive.org/web/20261204220153/...) reads 'Knowledge 2027 ... May 4-6, 2027 | Las Vegas ... The countdown is on. Registration opens soon.' A web search of servicenow.com/events.html returns the same. Matches next_date 2027-05-04 to 05-06."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackKU",
+      "city": "Lawrence"
+    },
+    "reason": "hackku.org serves a Vercel security checkpoint (429) to scripts and to WebFetch. The site's source repo github.com/the-hackku/hackku27_website (GitHub homepage field: https://hackku.org, 'The official website for HackKU 2027!', last pushed 2026-12-21; last date commit 'fixed dates' 2026-11-22) has constants.ts with hackathonName 'HackKU 2027', dates 'April 2nd - 4th, 2027', location 'The University of Kansas School of Engineering', startDate 2027-04-02, endDate 2027-04-04. Matches the record."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Kansas Digital Government Summit",
+      "city": "Lawrence"
+    },
+    "reason": "The held url events.govtech.com/Kansas-Digital-Government-Summit.html now 302-redirects to the generic events.govtech.com listing. The JSON-LD 2027-02-10 that tripped the flag belongs to a different event on that listing. The listing's own entry for this event reads 'Kansas Digital Government Summit 2027 — Aug — TBA — Dates to be announced', so there is no date yet. The organiser's edition page events.govtech.com/Kansas-Digital-Government-Summit-2026 (200) reads 'This Event is now Complete. Join us next year!' with JSON-LD startDate 2026-08-26 at the University of Kansas Conference Center, 815 Fambrough Drive, Lawrence. That matches last_date and venue. url and source move to the edition page, as was done for the Kentucky summit (dec13-c5).",
+    "set": {
+      "url": "https://events.govtech.com/Kansas-Digital-Government-Summit-2026",
+      "source": "https://events.govtech.com/Kansas-Digital-Government-Summit-2026"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackGwinnett",
+      "city": "Lawrenceville"
+    },
+    "reason": "hackgwinnett.github.io is a JS app. Its event data chunk (assets/events-B8Jt6hfg.js) defines hackathon 'Hackathon 6.0' as 'A free, one-day hackathon for middle and high school students' at 'Gwinnett School of Mathematics, Science, and Technology', '970 McElvaney Ln, Lawrenceville, GA 30044', on 2026-10-31 from 09:00 to 17:00, with registration closed. No next edition is defined. last_date 2026-10-31, venue and recurring-tbd hold."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "GTM Hackathon",
+      "city": "Lehi"
+    },
+    "reason": "luma.com/jy72ywkl is still the '2026 GTM Hackathon by Mobly' page: 'Past Event', JSON-LD startDate 2026-02-02, at 2600 W Executive Pkwy, Lehi, hosted by Mobly and Utah Tech Week. The Utah Tech Week Luma calendars (luma.com/utah-tech-week, luma.com/utahtechweek) are archived, with no 2027 events. A web search for a 2027 Mobly GTM Hackathon found nothing. last_date 2026-02-02 and recurring-tbd hold."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Awesome Fellowship Demo Day",
+      "city": "Lexington"
+    },
+    "reason": "The held Eventbrite page is the Fall 2026 edition: JSON-LD 2026-10-15T11:30, 'Awesome Inc, 348 East Main Street, Lexington, KY', organiser Awesome Inc. Awesome Inc's Eventbrite profile (eventbrite.com/o/awesome-inc-202032396) shows 'Nothing planned right now' and awesomeinc.org/events shows 'No upcoming events'. No spring 2027 demo day posted yet; last_date 2026-10-15 and recurring-tbd hold."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Lincoln AI",
+      "city": "Lincoln"
+    },
+    "reason": "lincolnai.org (the group's meet.space page) loads fine (200): 'Lincoln AI ... Lincoln, Nebraska, US · 27 members', 'Events 1': '10 Nov · Tue November Show & Tell 6:00 PM · Don't Panic Labs, 28 going', /events/november-show-tell. No later meeting is posted, so last_date 2026-11-10 and recurring-tbd hold. The description still said '400+ members', which was the old Meetup membership (attendance was already corrected to 30 in dec03-c6); reworded.",
+    "set": {
+      "description": "Lincoln's AI and machine learning meetup, hosted at Don't Panic Labs, with talks and show-and-tell evenings on how AI works in practice, from LLM internals to applied use cases."
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "dev2next",
+      "city": "Lone Tree"
+    },
+    "reason": "dev2next.com is a JS shell; its main.js holds 'October 18-21, 2027' as the next edition, with nextEditionLocation 'Lone Tree, CO' and venue 'Denver Marriott South at Park Meadows, 10345 Park Meadows Drive, Lone Tree, CO 80124'. It also gives 'October 12 - 15, 2026' for the edition just held. Matches the record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "LA Tech Week",
+      "city": "Los Angeles"
+    },
+    "reason": "tech-week.com serves a Vercel checkpoint (429). The organiser's host portal hosts.tech-week.com (200) lists 'Los Angeles SEPTEMBER 13–19, 2027 Upcoming ... Submission deadline: July 27, 5 PM PT' among the four 2027 Tech Weeks (BOS Apr 26–May 2, NY Jun 7–13, LA Sep 13–19, SF Oct 4–10). Matches next_date 2027-09-13 to 09-19."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "LA Hacks AI Hackathon",
+      "city": "Los Angeles"
+    },
+    "reason": "ai.lahacks.com is a JS app. Its bundle (static/js/main.3e500a09.js) heading reads 'AI Hackathon 2026' and 'October 17-18, 2026 | James West Alumni Center (JWAC), UCLA'. That matches last_date 2026-10-17; no 2027 edition is announced, so recurring-tbd holds. Venue narrowed from 'UCLA' to the building the page names.",
+    "set": {
+      "venue": "James West Alumni Center (JWAC), UCLA"
+    }
+  }
+]

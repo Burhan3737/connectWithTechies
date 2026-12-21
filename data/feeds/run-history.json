@@ -876,5 +876,28 @@
   },
   "failed": 4,
   "written": 28069
+ },
+ {
+  "run_on": "2026-12-20",
+  "discover": true,
+  "bySource": {
+   "mlh": 49,
+   "devpost": 45,
+   "confstech": 145,
+   "devevents": 130,
+   "hackclub": 7,
+   "guild": 13,
+   "localist": 14,
+   "awsbuilder": 25,
+   "microsoft": 14,
+   "bevy": 153,
+   "luma": 5114,
+   "meetup": 8428,
+   "eventbrite": 5613,
+   "tribe": 65,
+   "ical": 36
+  },
+  "failed": 5,
+  "written": 30221
  }
 ]

@@ -1,0 +1,208 @@
+[
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Splunk .conf",
+      "city": "Chicago"
+    },
+    "reason": "conf.splunk.com (HTTP 200 via fetch-page; earlier read failure was transient) reads \".conf27 is going to Chicago! ... Join us at the McCormick Place Convention Center October 4–7, 2027\" — matches record dates, city and venue; in person."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TECHSPO Chicago",
+      "city": "Chicago"
+    },
+    "reason": "techspo.co \"UPCOMING EVENT CALENDAR\" table row reads \"May 18, 2027 / Chicago, IL\" — matches next_date; the other dates step 1 saw (e.g. April 27, 2027) are other cities' rows in the same table (Toronto etc.), and the nav menu still lists last year's \"TECHSPO Chicago (May 19 - 20, 2026)\" = last_date. The calendar gives start dates only; the 2027-05-19 end date is not printed on techspo.co and techspochicago.com currently returns a WordPress database error, so the end day rests on the series' fixed two-day format (2026 ran May 19-20) and is the one field not re-read on an organiser page this pass. Venue Soldier Field per techspo.co JSON-LD for its Chicago expo."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Uncommon Hacks",
+      "city": "Chicago"
+    },
+    "reason": "uncommonhacks.com now reads (HTTP 200): \"Hack 24-hour college hackathon May 16 - 17, 2026 University of Chicago\" — matches last_date; no 2027 edition announced on the page, and Uncommon Hacks is not yet on MLH's 2027 season list, so recurring-tbd stands."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Capture Ohio: OCRI Statewide CTF",
+      "city": "Cincinnati"
+    },
+    "reason": "Next edition announced by the organiser: ohiocyberrangeinstitute.org/events, \"Upcoming 2027 Events ... SAVE THE DATE Saturday, April 3, 2027 Capture Ohio | Capture the Flag Event Virtual and in-person options UC's Digital Futures Building, University of Cincinnati Registration will be available soon!\" (homepage repeats \"annual state-wide Capture the Flag event on April 3, 2027\"). Old url was a UC news article about the 2026 edition (April 11, 2026 = last_date, unchanged); url/source moved to the organiser's events page. Venue updated from 2026's Clifton Court Hall to the 2027 site the organiser names.",
+    "set": {
+      "next_date": "2027-04-03",
+      "next_date_end": "2027-04-03",
+      "status": "upcoming",
+      "venue": "Digital Futures Building, University of Cincinnati",
+      "url": "https://www.ohiocyberrangeinstitute.org/events",
+      "source": "https://www.ohiocyberrangeinstitute.org/events"
+    }
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "CUhackit",
+      "city": "Clemson"
+    },
+    "reason": "cuhack.it is a React shell (title \"CUhackit 2027\"); its JS bundle /assets/index-zbuwORxB.js renders \"date -> february 20th and 21st\", \"location -> clemson university\", with the MLH 2027 trust badge. Organiser names the month (February) and place; exact year/days from MLH 2027 season list: \"CUhackit | Feb 20 – 21, 2027 | Clemson, SC | In Person\". Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Symposium at Clemson",
+      "city": "Clemson"
+    },
+    "reason": "clemson.edu/ccit/research/learn/ai-symposium.html: \"Thank you to everyone who participated in Clemson's 2026 AI Research Symposium! ... make plans to join us for the 2027 AI Research Symposium!\" plus the 2026 copy \"Friday, April 17, 2026, at the Watt Family Innovation Center\" = last_date. 2027 edition announced without a date, so recurring-tbd is correct."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Roots Weekend",
+      "city": "Columbia"
+    },
+    "reason": "rootsweekend.com: \"Location Columbia, MO Date April 23-25, 2027\", and hotel FAQ \"discounted rooms in Columbia for the event weekend, April 23-25\" — matches record. No other April 2027 date appears in the served page text; the extra date step 1 counted is not part of the event copy. In person (Friday pitches, weekend build, afterparty)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Midwest Tech Conference",
+      "city": "Columbia"
+    },
+    "reason": "mwtc.io now reads (HTTP 200): \"A tech conference for the people October 7th, 2026 8am to 5pm Stoney Creek Inn, Columbia, MO\" — matches last_date and venue; no 2027 date published yet, recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "TigerHacks",
+      "city": "Columbia"
+    },
+    "reason": "tigerhacks.dev is a React shell titled \"TigerHacks 2026\"; its bundle static/js/main.352120b3.js counts down to new Date(\"2026-09-25T00:00:00\") = last_date. MLH 2027 season lists \"TigerHacks | Sep 25 – 27, 2026 | Columbia, Missouri | In Person\" (the edition just held). No next edition announced; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "HackOHI/O",
+      "city": "Columbus"
+    },
+    "reason": "hack.osu.edu/2026: \"This event has passed ... The Premier Hackathon at Ohio State October 24-25, 2026 Ohio Union & Online\" = last_date. hack.osu.edu home lists no 2027 HackOHI/O yet. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Central Ohio InfoSec Summit",
+      "city": "Columbus"
+    },
+    "reason": "infosecsummit.com redirects to the organiser's archived Cvent page \"Archived Event - 2026 Central Ohio InfoSec Summit, June 8, 2026 – June 10, 2026, Hilton Columbus Downtown\" = last_date and venue. No 2027 date published (web search for 2027 dates found none); recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack AI",
+      "city": "Columbus"
+    },
+    "reason": "hack.osu.edu/about-hack-ai: \"This event has passed\" (HackAI 2026, Fontana Labs); hack.osu.edu home event card \"Hack AI ... Date February 21-22nd 2026\" = last_date. No 2027 date posted; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Horizon AI Hackathon",
+      "city": "Coral Gables"
+    },
+    "reason": "coe.miami.edu page returns 403 to curl (Akamai) but WebFetch read it: title \"Horizon AI Hackathon 2027\", \"February 6-7, 2027\", \"Day 1 (Saturday, February 6th, 2027)\", \"Day 2 (Sunday, February 7th)\", venue \"Lakeside Expo Center\" at University of Miami, on-site check-in and meals (in person). Open to students at any university plus a community track. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SANS Miami",
+      "city": "Coral Gables"
+    },
+    "reason": "Record holds last edition 2026-10-26 (SANS brochure \"Event_Brochure_Miami_2026\": SANS Miami October 26-31, 2026, Coral Gables FL or Live Online). sans.org/cyber-security-training-events listing currently shows 2027 events (Boston, Las Vegas, Nashville, Rockville, Seattle, SANS 2027 Orlando...) but no Miami 2027, and /miami-2027 404s. No next edition published; recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Global Game Jam - OSU Game Creation Club",
+      "city": "Columbus"
+    },
+    "reason": "Record page globalgamejam.org/jam-sites/2026/osu-game-creation-club (200, read 2026-12-21): 331 Sullivant Hall, 1813 N High St, Columbus; Jam Site Type Hybrid; Event Start Time Friday, January 30, 2026 18:00, End Sunday, February 1, 2026 18:00; 18+, no fee. Matches last_date 2026-01-30 and venue. No 2027 site yet: all pages of globalgamejam.org/jam-sites/2027 (386 site links, read 2026-12-21) contain no OSU/Ohio/Columbus site, and the club site org.osu.edu/gamedev (latest post Sep 30, 2026) announces no GGJ 2027 jam. GGJ 2027 runs 25-31 January 2027. recurring-tbd holds."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Hack Cupertino",
+      "city": "Cupertino"
+    },
+    "reason": "cupertino.gov/hackcupertino returns 403 to curl (Akamai) but WebFetch read it verbatim: \"When: April 10 to 11, 2027\", \"April 10 to April 11 2027\", \"Congratulations to our 2026 winners\", venue Quinlan Community Center, 10185 North Stelling Road. Matches record; in person (overnight hackathon)."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "AI Tinkerers Dallas-Fort Worth",
+      "city": "Dallas"
+    },
+    "reason": "dallas-fort-worth.aitinkerers.org JSON-LD: most recent event \"AI Tinkerers X Walmart Dallas-Fort Worth: December Demo Night\" startDate 2026-12-02T18:30-06:00 = last_date; no upcoming event listed. In-person demo nights. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Techstars Startup Weekend Dayton",
+      "city": "Dayton"
+    },
+    "reason": "launchdayton.com/events/techstarsdyt (Cloudflare challenge to fetch-page; plain curl got 200): \"Mark your calendars for the next Techstars Startup Weekend, November 6–8, 2026!\" = last_date; no 2027 edition posted. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Launch Dayton Startup Week",
+      "city": "Dayton"
+    },
+    "reason": "launchdayton.com/events/startup-week: countdown \"09/15/2026 9:00 am\", \"September 15-17\" = last_date; no 2027 dates posted. recurring-tbd stands."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "SC Conference (Supercomputing)",
+      "city": "Denver"
+    },
+    "reason": "sc27.supercomputing.org/all-dates-deadlines (the record's source): \"Program Sunday–Friday 14–19 November 2027; Exhibits Tuesday–Thursday 16–18 November 2027\"; home page names Denver and the Colorado Convention Center. Matches record; the home page simply carries no date."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "OWASP SnowFROC",
+      "city": "Denver"
+    },
+    "reason": "snowfroc.com is a React shell (title \"SnowFROC 2027\"); bundle /assets/index-4ArzivnM.js renders \"March 24–25, 2027 / Two days in Denver\", <time dateTime=\"2027-03-24\">, \"Full-day training on Wednesday, March 24\", venue \"Stockyards Event Center, National Western Center, 5004 National Western Drive, Denver, CO 80216\". Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Tech Fuse Des Moines",
+      "city": "Des Moines"
+    },
+    "reason": "techfusedsm.com is a React shell; bundle /assets/index-DfRwjIx-.js renders \"Date: October 21–22, 2027\", \"Address: 833 5th Ave, Des Moines, IA 50309\", venue \"Community Choice Convention Center\"; past-events block \"Tech Fuse DSM 2026 ... October 15–16, 2026\" = last_date. Matches record."
+  },
+  {
+    "action": "resolve",
+    "match": {
+      "name": "Iowa Code Camp",
+      "city": "Des Moines"
+    },
+    "reason": "iowacodecamp.com now reads (HTTP 200): \"Iowa Code Camp November 7, 2026 Ankeny, IA\" = last_date; no spring 2027 date posted (web search found none either). recurring-tbd stands. Note: venue is in Ankeny (Des Moines metro), already stated in the venue field."
+  },
+  {
+    "action": "update",
+    "match": {
+      "name": "Humanoid Robots Summit North America",
+      "city": "Chicago"
+    },
+    "reason": "acgrobotus.com (record url) shows only \"Humanoid Robots Summit is under maintenance\". The organiser's main site acgrobot.com (ACG Events, same Humanoid Robots Summit brand; humanoidrobotssummit.com carries the same text) has a GLOBAL ROADMAP: \"Europe first. Expanding to North America ... After Berlin and Stuttgart, we head to Chicago in June 2027, then return to Stuttgart for our European edition in November. NOVEMBER 2025 BERLIN / SEPTEMBER 2026 STUTTGART / JUNE 2027 CHICAGO / NOVEMBER 2027 STUTTGART\", and \"two consecutive editions of HRS Europe\". So no North America edition has been held: the Nov 3, 2026 Chicago date in the record (which only aggregators such as eco-business carried) did not run as an edition, and the Chicago debut is now June 2027 with no days published. last_date cleared, month set to June, 2026 hotel venue cleared (no 2027 venue named). url kept on the US site, not acgrobot.com, because acgrobot.com headlines the Stuttgart Nov 3-5, 2027 dates and would mislead a date reader.",
+    "set": {
+      "last_date": "",
+      "month": "June",
+      "venue": "",
+      "source": "https://acgrobot.com/"
+    }
+  }
+]
