@@ -9,7 +9,7 @@
  *   node scripts/feeds/selftest.mjs
  */
 import { readApollo } from './adapters/meetup.mjs';
-import { toEvent as lumaEvent } from './adapters/luma.mjs';
+import { toEvent as lumaEvent, discover as lumaDiscover, sweepCategories, CATEGORIES, AREAS } from './adapters/luma.mjs';
 import { toEvent as eventbriteEvent } from './adapters/eventbrite.mjs';
 import { devpostRange, looksLikeVenue, devpostPageDone, devpostEvent, devEventWanted } from './adapters/datasets.mjs';
 import { toEvent as guildEvent } from './adapters/guild.mjs';
@@ -598,6 +598,66 @@ console.log('\nBevy');
   ok(!emptyReadVouches('luma-area:Toronto', 0, [{ feed_via: 'luma-area:Toronto' }]), 'an empty city search of a city that held events proves nothing either');
   // Review finding 4: a source whose held events have all passed (Databricks after its last tour stop) is not failing when it lists none.
   ok(emptyReadVouches('databricks', 0, [{ feed_via: 'databricks', next_date: '2026-01-02' }]), 'an empty read of a source holding only past events counts as read');
+}
+
+console.log('\nLuma category sweeps');
+{
+  // A listing entry as Luma sends it, and a stand-in for getJSON: pages keyed by category and area.
+  const entry = (id, extra = {}) => ({ event: { api_id: id, name: `Night ${id}`, url: id, start_at: '2027-01-10T18:00:00Z',
+    timezone: 'America/Regina', location_type: 'offline', geo_address_info: { city: 'Saskatoon', region: 'Saskatchewan', country: 'Canada' }, ...extra },
+  calendar: { api_id: `cal-${id}`, name: 'Prairie Devs' } });
+  const reader = (pages) => {
+    const calls = [];
+    const read = async (url) => {
+      const q = new URL(url).searchParams;
+      calls.push(q);
+      const area = AREAS.findIndex((a) => ['north', 'south', 'east', 'west'].every((k) => Number(q.get(k)) === a[k]));
+      const hit = pages[`${q.get('slug')}/${area}${q.get('pagination_cursor') ? `/${q.get('pagination_cursor')}` : ''}`];
+      if (typeof hit === 'number') return { ok: false, status: hit, data: null };
+      return { ok: true, status: 200, data: hit || { entries: [], has_more: false } };
+    };
+    return { calls, read };
+  };
+
+  const covered = (lat, lng) => AREAS.some((a) => lat <= a.north && lat >= a.south && lng <= a.east && lng >= a.west);
+  ok(covered(47.56, -52.71) && covered(21.31, -157.86) && covered(61.22, -149.9) && covered(25.76, -80.19) && covered(52.13, -106.67) && covered(43.46, -80.52),
+    'the areas cover St. John\'s, Honolulu, Anchorage, Miami, Saskatoon and Waterloo');
+
+  const all = reader({ 'tech/0': { entries: [entry('evt-a')], has_more: true, next_cursor: 'p2' }, 'tech/0/p2': { entries: [entry('evt-b')], has_more: false },
+    'ai/3': { entries: [entry('evt-c')], has_more: false } });
+  const swept = await sweepCategories(new Set(), all.read);
+  ok(all.calls.length === CATEGORIES.length * AREAS.length + 1, 'every category is read over every area, to the last page', `${all.calls.length}`);
+  ok(swept.events.map((e) => e.feed_id).join() === 'luma:evt-a,luma:evt-b,luma:evt-c', 'its events are returned', swept.events.map((e) => e.feed_id).join());
+  ok(swept.events[0]?.place?.city === 'Saskatoon' && swept.events[0].organiser.name === 'Prairie Devs', 'shaped like a city search\'s events');
+  ok(!swept.failures.length, 'a clean sweep reports no failure');
+
+  // The areas overlap, categories share events, and the city search has read some already.
+  const twice = reader({ 'tech/0': { entries: [entry('evt-city'), entry('evt-x')] }, 'tech/1': { entries: [entry('evt-x')] }, 'ai/0': { entries: [entry('evt-x'), entry('evt-y')] } });
+  const once = await sweepCategories(new Set(['luma:evt-city']), twice.read);
+  ok(once.events.map((e) => e.feed_id).join() === 'luma:evt-x,luma:evt-y', 'an event the city search already read, or in two areas or categories, comes once',
+    once.events.map((e) => e.feed_id).join());
+  ok(JSON.stringify(once.counts) === JSON.stringify({ tech: { read: 2, added: 1 }, ai: { read: 2, added: 1 }, crypto: { read: 0, added: 0 } }),
+    'counts: events read in each category, and how many were new', JSON.stringify(once.counts));
+
+  const online = await sweepCategories(new Set(), reader({ 'tech/0': { entries: [entry('evt-o', { location_type: 'online' })] } }).read);
+  ok(!online.events.length, 'online events are left out, as in the city search');
+
+  const broken = await sweepCategories(new Set(), reader({ 'tech/0': 429, 'tech/1': { entries: [entry('evt-ok')] },
+    'ai/2': { entries: [entry('evt-p1')], has_more: true, next_cursor: 'p2' }, 'ai/2/p2': 503 }).read);
+  ok(broken.events.map((e) => e.feed_id).join() === 'luma:evt-ok,luma:evt-p1', 'one area failing does not lose the others, nor the pages already read');
+  ok(broken.failures.length === 2 && /tech.*429/.test(broken.failures[0]) && /ai.*503/.test(broken.failures[1]), 'and each failure is reported', broken.failures.join(' | '));
+  ok(broken.failures.every((f) => f.split(':')[0] === 'luma'), 'named so the report step counts it against Luma (scripts/report.mjs)');
+
+  // An answer that is not JSON has status 200 but was not read: a failed city, never an empty one.
+  const garbled = async () => ({ ok: false, status: 200, data: null });
+  const city = { city: 'Regina', lat: 50.45, lng: -104.6 };
+  ok(await lumaDiscover(city, garbled).then(() => false, () => true), 'a city whose first page cannot be read fails, whatever its status');
+  const garbledSweep = await sweepCategories(new Set(), garbled);
+  ok(garbledSweep.failures.length === CATEGORIES.length * AREAS.length && !garbledSweep.failures.some((f) => /ceiling/.test(f)),
+    'an unreadable area is reported as unreadable, not as cut short', garbledSweep.failures[0]);
+  const half = await lumaDiscover(city, async (url) => (/cursor/.test(url) ? { ok: false, status: 503, data: null }
+    : { ok: true, status: 200, data: { entries: [entry('evt-r')], has_more: true, next_cursor: 'p2' } }));
+  ok(half.events.length === 1 && half.complete === false, 'a city whose later page fails keeps what it read, and does not vouch for it');
 }
 
 console.log('\nCompany event feeds (AWS Builder Center, Databricks, Microsoft)');

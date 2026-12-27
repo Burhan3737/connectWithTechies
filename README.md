@@ -239,7 +239,7 @@ API key.
 
 | source | how it is read | what it gives |
 |---|---|---|
-| **Luma** | the listing Luma's map uses, and calendar pages | every public event around each city, on every run, with places and time zones |
+| **Luma** | the listing Luma's map uses, and calendar pages | every public event around each city, plus its tech, ai and crypto categories across the US and Canada, on every run, with places and time zones |
 | **Meetup** | the structured data embedded in search and group pages | weekly topic searches per city; followed groups read in full every run |
 | **Eventbrite** | server data on city listings and organiser pages | weekly: every Science & Tech page per city + hackathon/startup/networking searches; followed organisers every run |
 | **MLH** | the season pages | every in-person student hackathon |

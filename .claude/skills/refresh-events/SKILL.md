@@ -63,8 +63,10 @@ It does two things and writes `data/events.json`, `data/feeds/organisers.json`,
 
 - **Collects script-collected events**: the tech boards (MLH, Devpost, confs.tech,
   developers.events, Hack Club — kept with no check), Guild.host, Localist, Luma's city
-  search around every city in `data/feeds/cities.json`, and every followed calendar (an
-  organiser marked `tech: true` in `data/feeds/organisers.json`). Each event passes the
+  search around every city in `data/feeds/cities.json`, every followed calendar (an
+  organiser marked `tech: true` in `data/feeds/organisers.json`), and Luma's tech, ai and
+  crypto categories across the US and Canada for events those miss (`lumaCategories` in
+  `last-run.json`: read, and not found elsewhere). Each event passes the
   basic checks (US/Canada, in person, valid upcoming date, a link) and the tech check
   (`scripts/feeds/lib/relevance.mjs`, the three word lists in
   `data/feeds/word-lists.json`); anything with no list word anywhere is kept as
@@ -83,8 +85,8 @@ It does two things and writes `data/events.json`, `data/feeds/organisers.json`,
   `step1-refresh-<date>`.
 
 Flags: `--dry-run` (writes nothing), `--city=Toronto[,Ottawa]` (only those cities'
-searches and the followed calendars whose home is one of them; for re-reading part of
-the map), `--no-details` (skip the Luma description fetches), `--handchecked-limit=N`
+searches and the followed calendars whose home is one of them, without Luma's
+categories; for re-reading part of the map), `--no-details` (skip the Luma description fetches), `--handchecked-limit=N`
 (refresh only the first N hand-checked events; 0 = none).
 
 **If it exits 1 with "REFUSED TO SAVE"**, a hand-checked event changed or went missing

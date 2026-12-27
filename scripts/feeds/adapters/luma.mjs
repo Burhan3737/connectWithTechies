@@ -11,6 +11,10 @@
  * city, region and time zone. Luma's iCal subscription does not: it withholds
  * the address until you register, so a calendar that runs events in Dublin,
  * Taipei and San Francisco looks the same in iCal for all three.
+ *
+ * A city search misses events: those in cities we do not search, and some in
+ * cities we do. So Luma's own tech, ai and crypto categories are also read,
+ * across the whole of the US and Canada (sweepCategories).
  */
 import { getJSON } from '../lib/http.mjs';
 import { fromParts, fromText, knownCities, localDate, sameOffset, zoneCountry } from '../lib/geo.mjs';
@@ -99,51 +103,109 @@ export function toEvent(x, cal) {
   };
 }
 
-export async function discover(city) {
+/**
+ * One listing of Luma's, read page by page: around a point, or a category
+ * within a map area. `query` is its URL parameters.
+ *   -> { entries, complete, pages, stopped }  pages: how many were read;
+ *      stopped: why it ended early, '' when complete
+ */
+async function readListing(query, read) {
+  const entries = [];
+  let cursor = '';
+  for (let page = 0; page < PAGES; page++) {
+    const url = `https://api.lu.ma/discover/get-paginated-events?${query}&pagination_limit=50` +
+      (cursor ? `&pagination_cursor=${encodeURIComponent(cursor)}` : '');
+    const res = await read(url);
+    if (!res.ok || !res.data) return { entries, complete: false, pages: page, stopped: res.status === 200 ? 'unreadable answer' : `HTTP ${res.status}` };
+    entries.push(...(res.data.entries || []).filter((x) => x.event?.location_type !== 'online'));
+    // complete: the listing was read to its end, so an event missing from it
+    // has been taken down. A listing cut short by the page ceiling proves nothing.
+    if (!res.data.has_more || !res.data.next_cursor) return { entries, complete: true, pages: page + 1, stopped: '' };
+    cursor = res.data.next_cursor;
+  }
+  return { entries, complete: false, pages: PAGES, stopped: 'page ceiling' };
+}
+
+export async function discover(city, read = getJSON) {
   if (city.lat == null || city.lng == null) return { events: [], organisers: [] };
   const events = [];
   const organisers = new Map();
-  let cursor = '';
-  let complete = false;
-  for (let page = 0; page < PAGES; page++) {
-    const url = `https://api.lu.ma/discover/get-paginated-events?latitude=${city.lat}&longitude=${city.lng}` +
-      '&pagination_limit=50' +
-      (cursor ? `&pagination_cursor=${encodeURIComponent(cursor)}` : '');
-    const { ok, status, data } = await getJSON(url);
-    if (!ok || !data) {
-      if (page === 0) throw new Error(`HTTP ${status}`);
-      break;
+  const { entries, complete, pages, stopped } = await readListing(`latitude=${city.lat}&longitude=${city.lng}`, read);
+  if (!pages) throw new Error(stopped);
+  for (const x of entries) {
+    const cal = x.calendar || {};
+    const e = toEvent(x, cal);
+    events.push(e);
+    const place = e.place;
+
+    // Personal calendars are one person's events, not an organiser worth following.
+    if (cal.api_id && !cal.is_personal && !organisers.has(cal.api_id)) {
+      organisers.set(cal.api_id, {
+        id: `luma-cal:${cal.api_id}`,
+        kind: 'luma-calendar',
+        platform: 'luma',
+        url: `https://api.lu.ma/ics/get?entity=calendar&id=${cal.api_id}`,
+        name: cal.name || '',
+        description: cal.description_short || '',
+        website: cal.website || '',
+        home: place ? { city: place.city, region: place.region, country: place.country } : null,
+        page: cal.slug ? `https://luma.com/${cal.slug}` : '',
+      });
     }
+  }
+  return { events, organisers: [...organisers.values()], complete };
+}
 
-    for (const x of data.entries || []) {
-      const ev = x.event || {};
-      const cal = x.calendar || {};
-      if (ev.location_type === 'online') continue;
-      const e = toEvent(x, cal);
-      events.push(e);
-      const place = e.place;
+/** The Luma categories worth reading; the others are arts, fitness, food and the like. */
+export const CATEGORIES = ['tech', 'ai', 'crypto'];
 
-      // Personal calendars are one person's events, not an organiser worth following.
-      if (cal.api_id && !cal.is_personal && !organisers.has(cal.api_id)) {
-        organisers.set(cal.api_id, {
-          id: `luma-cal:${cal.api_id}`,
-          kind: 'luma-calendar',
-          platform: 'luma',
-          url: `https://api.lu.ma/ics/get?entity=calendar&id=${cal.api_id}`,
-          name: cal.name || '',
-          description: cal.description_short || '',
-          website: cal.website || '',
-          home: place ? { city: place.city, region: place.region, country: place.country } : null,
-          page: cal.slug ? `https://luma.com/${cal.slug}` : '',
-        });
+/**
+ * The US and Canada in four map areas. One area over all of it drops its far
+ * corners (Miami, measured 2026-12-26: 39 of 891 tech events). These four lose
+ * nothing: halves, quarters and single metro areas all returned the same events.
+ */
+export const AREAS = [
+  { north: 72, south: 40, east: -100, west: -170 },
+  { north: 40, south: 18, east: -100, west: -170 },
+  { north: 72, south: 40, east: -52, west: -100 },
+  { north: 40, south: 18, east: -52, west: -100 },
+];
+
+/**
+ * Every in-person event Luma files under CATEGORIES in AREAS, each once: Luma's
+ * answers spill over an area's edges, and an event can be in two categories.
+ * `have` holds the feed_ids already read this run, which are skipped, so an
+ * event the city search found keeps that copy. An area that fails is reported
+ * and costs only its own events. A category is Luma's label, not a vetting:
+ * these events go through the tech check like any city search's.
+ *   -> { events, counts: { <category>: { read, added } }, failures: string[] }
+ */
+export async function sweepCategories(have, read = getJSON) {
+  const seen = new Set(have);
+  const events = [];
+  const counts = {};
+  const failures = [];
+  for (const slug of CATEGORIES) {
+    const found = new Set();
+    let added = 0;
+    for (const a of AREAS) {
+      const { entries, complete, stopped } = await readListing(
+        `slug=${slug}&north=${a.north}&south=${a.south}&east=${a.east}&west=${a.west}`, read);
+      if (!complete) {
+        failures.push(`luma:category ${slug}, area ${a.south}..${a.north}N ${a.west}..${a.east}E: ${stopped} after ${entries.length} event(s)`);
+      }
+      for (const x of entries) {
+        const e = toEvent(x, x.calendar || {});
+        found.add(e.feed_id);
+        if (seen.has(e.feed_id)) continue;
+        seen.add(e.feed_id);
+        events.push(e);
+        added++;
       }
     }
-    if (!data.has_more || !data.next_cursor) { complete = true; break; }
-    cursor = data.next_cursor;
+    counts[slug] = { read: found.size, added };
   }
-  // complete: the listing was read to its end, so an event missing from it
-  // has been taken down. A listing cut short by the page ceiling proves nothing.
-  return { events, organisers: [...organisers.values()], complete };
+  return { events, counts, failures };
 }
 
 /**

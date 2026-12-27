@@ -2,7 +2,7 @@
 /**
  * Step 1 of a refresh cycle: the script check.
  *
- *   node scripts/feeds/run.mjs              followed calendars + datasets + Luma city search
+ *   node scripts/feeds/run.mjs              followed calendars + datasets + Luma (cities, categories)
  *   node scripts/feeds/run.mjs --discover   also search Meetup and Eventbrite city by city,
  *                                           and read Bevy's chapter sites (weekly)
  *   node scripts/feeds/run.mjs --dry-run    report, write nothing
@@ -12,7 +12,8 @@
  *                                           followed calendars whose home is one of them
  *
  * Collects script-collected events from every source: the tech-only datasets
- * (MLH, Devpost, confs.tech...), Luma's city search on every run, Meetup's and
+ * (MLH, Devpost, confs.tech...), Luma's city search and its tech, ai and crypto
+ * categories across the US and Canada on every run, Meetup's and
  * Eventbrite's weekly, and every followed calendar — an organiser marked
  * `tech: true` in data/feeds/organisers.json. Each event passes the basic
  * checks (in person, in the US or Canada, a valid upcoming date, a link) and
@@ -85,7 +86,7 @@ const report = { run_on: TODAY, discover: DISCOVER, bySource: {}, dropped: {}, s
   // decided_sure is not a gate bucket: the events step 1 itself decided tech this
   // run on a sure title term (lib/merge.mjs), which skip the AI tech pass.
   counts: { board: 0, organiser: 0, title_sure: 0, title_hint: 0, title_mixed: 0, context: 0, context_mixed: 0, undecided: 0, dropped_title: 0, dropped_context: 0, decided_sure: 0 },
-  newOrganisers: [], warnings: [], failedSources: [], marked: [], unplaced: [] };
+  lumaCategories: {}, newOrganisers: [], warnings: [], failedSources: [], marked: [], unplaced: [] };
 const bump = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 
 /* ---- 1. collect -------------------------------------------------------- */
@@ -287,6 +288,22 @@ for (const src of toRead) {
   }
 }
 log(`  read ${feedOk} feed(s), ${feedEvents} event(s)`);
+
+/* ---- 3b. Luma's categories, for what the city search does not reach ------ */
+
+// After the city search and the calendars, so an event they also have keeps
+// their copy: it names the source that vouches for it, which is what lets a
+// cancelled event be taken down. A category hit names none (lib/history.mjs).
+// Not with --city: a sweep covers the whole of the US and Canada.
+if (!onlyCities.size) {
+  log(`\nLuma categories across the US and Canada: ${luma.CATEGORIES.join(', ')}`);
+  const { events, counts, failures } = await luma.sweepCategories(candidates.map((e) => e.feed_id));
+  take(events, {});
+  report.lumaCategories = counts;
+  report.failedSources.push(...failures);
+  for (const [slug, c] of Object.entries(counts)) log(`  ${slug.padEnd(16)} ${c.read} read, ${c.added} not found elsewhere`);
+  failures.forEach((f) => log(`  FAILED ${f}`));
+}
 
 /* ---- 4. the gate ------------------------------------------------------- */
 

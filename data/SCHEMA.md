@@ -134,7 +134,7 @@ Written by step 1 (`scripts/feeds/run.mjs`) on every run, never by hand or by an
   "feed_last_seen": "2026-11-30",
   "feed_dates": ["2026-12-02", "2026-12-09"], // a series only: its next sessions (up to 12)
 
-  // Luma city-search events only:
+  // Luma city-search and category events only:
   "feed_hosts": ["Jane Doe", "Acme AI"],      // host and featured-guest names
   "feed_calendar_description": "AI infrastructure that developers love",
   "feed_guest_count": 120

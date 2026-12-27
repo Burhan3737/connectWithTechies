@@ -64,7 +64,7 @@ Full list, access details and candidates under review: [SOURCES.md](SOURCES.md).
 
 | Source | How it is read | Role |
 |---|---|---|
-| **Luma** | the listing Luma's map uses: every public event around each city, all pages | every run; plus every followed Luma calendar |
+| **Luma** | the listing Luma's map uses: every public event around each city, all pages; and its tech, ai and crypto categories across the US and Canada | every run; plus every followed Luma calendar |
 | **Meetup** | structured data embedded in search and group pages | weekly city searches find events; followed groups read every run |
 | **Eventbrite** | server data on city listings (every Science & Tech page + hackathon/startup/networking searches) and organiser pages | weekly city searches find events; followed organisers read every run |
 | **MLH** | season pages | every in-person student hackathon |
@@ -91,8 +91,9 @@ time, with pauses and a 6-hour cache (`scripts/feeds/lib/http.mjs`).
   ─────────────                               ───────────────────────────────────────
   Luma every run; Meetup, Eventbrite          every organiser marked tech in
   and Bevy weekly (--discover), in the        data/feeds/organisers.json, + MLH, Devpost,
-  47 cities of data/feeds/cities.json         confs.tech, developers.events, Hack Club,
-                                              Guild.host, Localist
+  47 cities of data/feeds/cities.json;        confs.tech, developers.events, Hack Club,
+  Luma's tech, ai and crypto categories       Guild.host, Localist
+  across the US and Canada, every run
         │                                              │
         └──────────────────────┬───────────────────────┘
                                ▼
