@@ -515,6 +515,33 @@
     "no longer listed": 125
    },
    "relisted": 69
+  },
+  {
+   "base": "b5d3760",
+   "built_on": "2026-12-27",
+   "before": 21571,
+   "after": 21819,
+   "added": {
+    "total": 1555,
+    "curated": 0,
+    "feed": 1555
+   },
+   "removed": {
+    "total": 1307,
+    "curated": 0,
+    "feed": 1307
+   },
+   "redated": {
+    "total": 133,
+    "curated": 0,
+    "feed": 133
+   },
+   "removed_by_reason": {
+    "aged out": 1273,
+    "no longer listed": 33,
+    "now a hand-checked record": 1
+   },
+   "relisted": 60
   }
  ]
 }
