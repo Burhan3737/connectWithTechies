@@ -14,13 +14,21 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stampOf, assertUnchanged } from '../../lib/events-file.mjs';
 
 const FEEDS = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'feeds');
 export const ORGANISERS_PATH = join(FEEDS, 'organisers.json');
 export const CITIES_PATH = join(FEEDS, 'cities.json');
 
+/** { organisers, stamp }: the list, and the write guard's stamp of the bytes it came from. */
+export function readOrganisersStamped(path = ORGANISERS_PATH) {
+  if (!existsSync(path)) return { organisers: [], stamp: '' };
+  const bytes = readFileSync(path);
+  return { organisers: JSON.parse(bytes.toString('utf8')).organisers || [], stamp: stampOf(bytes) };
+}
+
 export function readOrganisers(path = ORGANISERS_PATH) {
-  return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).organisers || [] : [];
+  return readOrganisersStamped(path).organisers;
 }
 
 /**
@@ -33,8 +41,13 @@ export function readSourcesRead(path = ORGANISERS_PATH) {
   return existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).sources_read || [] : [];
 }
 
-/** Writes the list, keeping the file's other keys; `extra` replaces any of them. */
-export function writeOrganisers(list, path = ORGANISERS_PATH, extra = {}) {
+/**
+ * Writes the list, keeping the file's other keys; `extra` replaces any of them.
+ * With the `stamp` readOrganisersStamped gave, writes nothing if the file has
+ * changed since.
+ */
+export function writeOrganisers(list, path = ORGANISERS_PATH, extra = {}, { stamp } = {}) {
+  assertUnchanged(path, stamp);
   const { organisers, ...rest } = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
   writeFileSync(path, JSON.stringify({ ...rest, ...extra, organisers: list }, null, 2) + '\n', 'utf8');
 }

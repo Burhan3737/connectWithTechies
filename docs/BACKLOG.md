@@ -19,7 +19,7 @@ there are, and whether to remove their marks from `data/feeds/organisers.json`.
 ### Review the city list (where new events are searched for)
 *Added 2026-11-30*
 
-The 47 cities in `data/feeds/registry.json` (moving to `data/feeds/cities.json`) decide
+The 62 cities in `data/feeds/cities.json` decide
 where Luma, Meetup, Eventbrite and Guild.host are searched for new events; about 3 in 4
 script-collected events arrive that way. To decide: which cities belong on the list and
 the rule for adding one, who adds a city and when, and whether every city needs every

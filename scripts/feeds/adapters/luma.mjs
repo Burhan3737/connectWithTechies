@@ -67,14 +67,30 @@ export function titlePlace(title, tz, instant) {
   return null;
 }
 
-/** A Luma entry as a feed event; place is null when Luma gives no US/Canada city. */
-export function toEvent(x, cal) {
+/**
+ * A Luma entry as a feed event; place is null when no US/Canada city is known.
+ * `searchCity` is the city whose search returned the entry, if a city search did.
+ */
+export function toEvent(x, cal, { searchCity } = {}) {
   const ev = x.event || {};
   const g = ev.geo_address_info || {};
-  const place = fromParts({ city: g.city, region: g.region, country: g.country })
+  const hidden = !g.city && ev.location_type === 'offline';
+  let place = fromParts({ city: g.city, region: g.region, country: g.country })
     // A hidden address names no city at all; the title often does.
-    || (!g.city && ev.location_type === 'offline' ? titlePlace(ev.name, ev.timezone, ev.start_at) : null)
-    || null;
+    || (hidden ? titlePlace(ev.name, ev.timezone, ev.start_at) : null);
+  // Failing that, the search itself says roughly where: it covers a radius round
+  // its city, so an event on that city's clock is very likely in its metro. The
+  // radius crosses the border (Detroit's reaches Windsor) and the clock does not
+  // tell countries apart, so the event's zone must be in the city's country.
+  // Accepted limits: where several searches return one event, the runner keeps
+  // the first city in cities.json, not the nearest; and a followed calendar's
+  // copy, read with no city, is still listed under "unplaced" in last-run.json.
+  let placedBy = '';
+  const searched = !place && hidden && searchCity ? fromParts(searchCity) : null;
+  if (searched && zoneCountry(ev.timezone) === searched.country && sameOffset(searched.tz, ev.timezone, ev.start_at)) {
+    place = searched;
+    placedBy = 'search city';
+  }
   const tz = ev.timezone || place?.tz;
   return {
     feed: 'luma',
@@ -89,6 +105,7 @@ export function toEvent(x, cal) {
     start_date: localDate(ev.start_at, tz),
     end_date: ev.end_at ? localDate(ev.end_at, tz) : '',
     place,
+    ...(placedBy ? { placedBy } : {}),
     venue: g.address || '',
     // Luma names the video service for a call: 'zoom' and 'meet' are online too.
     online: /^(online|zoom|meet|google_meet|microsoft_teams|teams)$/.test(ev.location_type || ''),
@@ -134,9 +151,12 @@ export async function discover(city, read = getJSON) {
   if (!pages) throw new Error(stopped);
   for (const x of entries) {
     const cal = x.calendar || {};
-    const e = toEvent(x, cal);
+    const e = toEvent(x, cal, { searchCity: city });
     events.push(e);
-    const place = e.place;
+    // Discovery learns a calendar's home from addresses and titles, not from which
+    // search found it. This covers discovery only: the tech pass (tech-pass/lib.mjs)
+    // may still home a calendar from a search-placed event.
+    const place = e.placedBy ? null : e.place;
 
     // Personal calendars are one person's events, not an organiser worth following.
     if (cal.api_id && !cal.is_personal && !organisers.has(cal.api_id)) {
@@ -187,6 +207,7 @@ export async function sweepCategories(have, read = getJSON) {
   const failures = [];
   for (const slug of CATEGORIES) {
     const found = new Set();
+    const failedBefore = failures.length;
     let added = 0;
     for (const a of AREAS) {
       const { entries, complete, stopped } = await readListing(
@@ -202,6 +223,11 @@ export async function sweepCategories(have, read = getJSON) {
         events.push(e);
         added++;
       }
+    }
+    // Never true of a live category: Luma has probably renamed it, and its count
+    // is too small a part of Luma's for the health check to notice.
+    if (!found.size && failures.length === failedBefore) {
+      failures.push(`luma:category ${slug}: returned no events in any area; has Luma renamed it?`);
     }
     counts[slug] = { read: found.size, added };
   }

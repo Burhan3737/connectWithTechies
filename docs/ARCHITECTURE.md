@@ -28,10 +28,10 @@ build step merging other files into it. The site shows an event only when its
 |---|---|---|
 | What | recurring fixtures worth researching once | everything in between: tonight's mixer, next month's hackathon |
 | Written by | the patch step (`scripts/apply-patches.mjs`), from curators' fix files; step 1's refresh through the same code | step 1 (`scripts/feeds/run.mjs`), never by hand |
-| Checked by | step 1 visits its page every run; a curator when step 1 cannot settle it | re-reading its source on every run |
-| Removed when | only a curator removes it, with a written reason | its source was read in full and no longer lists it; or 60 days after it was held |
+| Checked by | step 1 visits its page every run; a curator, when the maintainer asks, for what step 1 cannot settle | re-reading its source on every run |
+| Removed when | only a curator removes it, with a written reason | 60 days after it was held. Nothing else removes one the site shows (below) |
 | Shown when | always decided tech when it is added | its source is a tech board or a marked organiser, or the AI tech pass judged it tech |
-| Duplicate of the other kind | always wins | the script's copy is dropped |
+| Duplicate of the other kind | stays; the copy can give it a date or flag it (below) | the script's copy is dropped |
 
 **The one rule behind both:** agents are for *discovery and judgement*; scripts are for
 *maintenance*. Anything found once is kept current by a script, not by searching again.
@@ -39,24 +39,33 @@ build step merging other files into it. The site shows an event only when its
 ## The cycle
 
 ```
-1. step 1, script check          npm run refresh   (weekly: npm run feeds:discover)
+1. step 1, script check          npm run refresh   (every source, every run)
      a. collect script-collected events, basic checks, tech check, de-duplicate,
         merge into data/events.json, keep the list current
      b. refresh every hand-checked event: rollover, date moves, needs_curator
         │
-2. curators (AI)                 hand-checked events with needs_curator, plus discovery
-        │                        → data/review/<pass>-fixes.json, sources-<pass>.json
-3. patch step                    npm run apply   checks, applies, logs in APPLIED.md
-        │
-4. AI tech pass                  npm run tech:prepare → one tech-judge per batch →
+2. AI tech pass                  npm run tech:prepare → one tech-judge per batch →
         │                        npm run tech:apply   locks decisions, marks organisers
-5. report                        npm run report   CHANGES.md, refresh-history.json,
+3. report                        npm run report   CHANGES.md, refresh-history.json,
         │                                         safety check
-6. publish                       only when the maintainer asks
+4. publish                       only when the maintainer asks
+
+outside the cycle, only when the maintainer asks
+   /curate-events                curators (AI) on hand-checked events with needs_curator
+   /discover-events              curators (AI) look for events no source carries
+        │                        → data/review/<pass>-fixes.json, sources-<pass>.json
+   patch step                    npm run apply   checks, applies, logs in APPLIED.md
 ```
 
-The orchestrator's procedure is the `refresh-events` skill
-(`.claude/skills/refresh-events/SKILL.md`).
+The orchestrator's procedures are the skills `refresh-events`, `curate-events` and
+`discover-events` (`.claude/skills/`). Curators left the cycle because they were its
+expensive part and most of what they read was unchanged; the report says how many events
+are flagged and how long ago discovery ran, so neither is forgotten.
+
+Sources are read side by side (`scripts/feeds/lib/parallel.mjs`), one request per host at
+a time. Every script that writes `data/events.json` or `data/feeds/organisers.json`
+refuses to save if the file changed since it read it, so two writers cannot silently undo
+each other: run one at a time, and run a refused step again.
 
 ## Where the script-collected events come from
 
@@ -65,8 +74,8 @@ Full list, access details and candidates under review: [SOURCES.md](SOURCES.md).
 | Source | How it is read | Role |
 |---|---|---|
 | **Luma** | the listing Luma's map uses: every public event around each city, all pages; and its tech, ai and crypto categories across the US and Canada | every run; plus every followed Luma calendar |
-| **Meetup** | structured data embedded in search and group pages | weekly city searches find events; followed groups read every run |
-| **Eventbrite** | server data on city listings (every Science & Tech page + hackathon/startup/networking searches) and organiser pages | weekly city searches find events; followed organisers read every run |
+| **Meetup** | structured data embedded in search and group pages | every run: city searches and followed groups |
+| **Eventbrite** | server data on city listings (every Science & Tech page + hackathon/startup/networking searches) and organiser pages | every run: city searches and followed organisers |
 | **MLH** | season pages | every in-person student hackathon |
 | **Devpost** | public hackathon listing | in-person hackathons |
 | **confs.tech** | open conference dataset on GitHub | US/Canada tech conferences |
@@ -74,7 +83,7 @@ Full list, access details and candidates under review: [SOURCES.md](SOURCES.md).
 | **Hack Club** | public hackathon directory API | high-school hackathons |
 | **Guild.host** | keyless JSON of upcoming community-group events | civic tech, maker nights, dev meetups |
 | **Localist** | keyless JSON of university event calendars | campus hackathons, entrepreneurship talks |
-| **Bevy** | event sitemaps → each event page's JSON-LD | weekly: GDG, Salesforce/Atlassian user groups, Startup Grind, CNCF |
+| **Bevy** | event sitemaps → each event page's JSON-LD | every run: GDG, Salesforce/Atlassian user groups, Startup Grind, CNCF |
 | **AWS Builder Center, Databricks, Microsoft** | each company's own event listing (JSON) | every run: Builder Loft and Skills Center events, Data + AI World Tour and DevConnect stops, Microsoft's own in-person events |
 | **BSides & other WordPress event sites** | The Events Calendar REST API | security cons, community calendars |
 | **GeekWire and any public .ics** | the calendar file | city tech calendars, small groups |
@@ -89,11 +98,10 @@ time, with pauses and a 6-hour cache (`scripts/feeds/lib/http.mjs`).
 ```
   city searches                               followed calendars + boards (every run)
   ─────────────                               ───────────────────────────────────────
-  Luma every run; Meetup, Eventbrite          every organiser marked tech in
-  and Bevy weekly (--discover), in the        data/feeds/organisers.json, + MLH, Devpost,
-  47 cities of data/feeds/cities.json;        confs.tech, developers.events, Hack Club,
-  Luma's tech, ai and crypto categories       Guild.host, Localist
-  across the US and Canada, every run
+  Luma, Meetup and Eventbrite in the          every organiser marked tech in
+  62 cities of data/feeds/cities.json;        data/feeds/organisers.json, + MLH, Devpost,
+  Luma's tech, ai and crypto categories       confs.tech, developers.events, Hack Club,
+  across the US and Canada                    Guild.host, Localist, Bevy
         │                                              │
         └──────────────────────┬───────────────────────┘
                                ▼
@@ -110,7 +118,7 @@ time, with pauses and a 6-hour cache (`scripts/feeds/lib/http.mjs`).
                       DE-DUPLICATE
             same event on two platforms → keep one
             a weekly group's 50 sessions → one series record
-            already a hand-checked event → dropped (hand-checked wins)
+            already a hand-checked event → not listed again (it may date or flag it)
                                ▼
                       DESCRIPTIONS  each new kept Luma event's description, fetched once
                                     (an undecided one is judged again on it)
@@ -127,15 +135,22 @@ time, with pauses and a 6-hour cache (`scripts/feeds/lib/http.mjs`).
 - **Undecided is not shown.** An event kept with no list word anywhere waits, hidden,
   for the AI tech pass.
 - **Decisions are carried forward** by `feed_id` along with `feed_first_seen` and
-  `details_done`, so an event is judged once. **A title change removes the lock**: the
-  event is undecided again and goes to the next AI tech pass (a series is compared without
+  `details_done`, so an event is judged once. **A title change re-opens a "not tech"**: the
+  event is undecided again and goes to the next AI tech pass; a shown event stays shown under its new title (a series is compared without
   its dates and session numbers, so "#41" becoming "#42" keeps it). Events from tech
   boards and marked organisers are decided tech here.
 - **New events appear on their own**: once an organiser is followed, everything it
   announces is picked up on the next run.
-- **Cancelled events disappear**: an event missing from a source that was read in full is
-  taken down. If the read failed or the source was not read this run, the event is kept,
-  because a flaky request doesn't prove a cancellation.
+- **A shown event stays** until 60 days after it is held (maintainer, 2026-12-27), even
+  when its source stops listing it, a later read would turn it away, or its title changes:
+  MLH delisted three hackathons that were still going ahead. The cost is that a cancelled,
+  private or sold-out event stays listed until then. It goes early only when it is still
+  shown as another copy, or when the maintainer drops it by hand
+  (`data/feeds/place-overrides.json`). Each run counts what it let go, by reason
+  (`removedShown` in `data/feeds/last-run.json`).
+- **An event the site does not show** is let go when a source that was read in full stops
+  listing it. An Eventbrite city search counts as read in full only when it served at least
+  as many events as Eventbrite counts, and its keyword hits never vouch for anything.
 - **Held events** stay under *Past* for 60 days, then drop off.
 - **Every kept event records why** in `feed_relevance`. `data/feeds/last-run.json`
   counts how each event was kept or dropped, samples what was dropped and why, and is
@@ -157,8 +172,16 @@ fingerprint):
 | page changed, an Event JSON-LD gives a new date | date updated |
 | page changed any other way | `needs_curator: "page changed: …"` |
 
+A feed can also move a hand-checked record (`scripts/feeds/lib/curated.mjs`). Without
+curators in every cycle, the feed's copy is often the first news of the next edition:
+
+| The feed's copy | Result |
+|---|---|
+| strict match (same page, or same name without years in the same city), new date, record holds no upcoming date | the record takes the feed's date (`updated_from_feed`) |
+| a date that conflicts with the record's, a loose match, a company feed matching on name only, or a one-off that is over or a discontinued event | `needs_curator: "a feed lists a possible new date: <start> at <url>"` (`feed_leads`) |
+
 A first visit only records the page. Step 1 never edits a hand-checked event directly:
-its rollovers and date moves are ordinary patch ops, applied through the patch step's code
+its rollovers and date moves (a feed's included) are ordinary patch ops, applied through the patch step's code
 and logged in `data/review/APPLIED.md` as `step1-refresh-<date>`. And it **refuses to
 save** (exit 1, naming the event) if any hand-checked event changed or went missing other
 than through an op applied that run.
@@ -172,7 +195,7 @@ not read. There is no "not tech" mark, and the list only grows: nothing removes 
 
 Marks come from two places:
 
-1. **The AI tech pass.** After the patch step, `npm run tech:prepare` writes every
+1. **The AI tech pass.** After step 1, `npm run tech:prepare` writes every
    script-collected, undecided event whose organiser is not marked tech into shuffled
    batches of at most 150; one `tech-judge` agent (Sonnet,
    `.claude/agents/tech-judge.md`) judges each batch in parallel, each event on its own
@@ -222,10 +245,11 @@ The 1,474 marks made before the 2026-11-30 move were kept as they are.
 | When | Run |
 |---|---|
 | Routine refresh | ask Claude to "refresh the events" (runs the `refresh-events` skill), or `npm run refresh` for step 1 alone |
-| Weekly, find new events on Meetup, Eventbrite and Bevy | `npm run feeds:discover` instead of `npm run refresh` (Luma is searched on every run) |
+| Settle flagged hand-checked events | `/curate-events` |
+| Look for events no source carries | `/discover-events` |
 | Re-read part of the map | `npm run refresh -- --city=Toronto,Ottawa` |
-| Every cycle, pick the cities curators search for events we lack | `npm run discover:plan` → `data/review/DISCOVER.tsv`; after applying, `node agent/tools/discovery-plan.mjs --record` |
-| Weekly, list last year's events that have not come back | `npm run returning` → `data/review/RETURNING.tsv` for curators (slow on purpose: Devpost's ended listing is paged politely) |
+| In a discovery run, pick the cities curators search for events we lack | `npm run discover:plan` → `data/review/DISCOVER.tsv`; after applying, `node agent/tools/discovery-plan.mjs --record` |
+| In a discovery run, list last year's events that have not come back | `npm run returning` → `data/review/RETURNING.tsv` for curators (slow on purpose: Devpost's ended listing is paged politely) |
 | Follow a new organiser | add `{ "url": "https://luma.com/<cal>", "reason": "..." }` to `data/review/sources-<name>.json`; step 1 marks it tech on its next run |
 | Apply curators' fixes | `npm run apply -- --dry-run`, then `npm run apply` |
 | AI tech pass | `npm run tech:prepare` → one tech-judge per batch → `npm run tech:apply` |
@@ -255,5 +279,6 @@ scripts/migrate/             the one-time move to this layout (run 2026-11-30)
 agent/tools/                 what agents call: fetch-page, check-links, check-data,
                              check-places, discovery-plan, probe-extractors
 .claude/agents/              curator and tech-judge definitions
-.claude/skills/refresh-events/  the orchestrator's procedure
+.claude/skills/              the orchestrator's procedures: refresh-events, curate-events,
+                             discover-events
 ```

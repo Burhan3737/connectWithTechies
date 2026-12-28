@@ -140,11 +140,14 @@ npm run refresh       step 1: re-collect the script-collected events and run the
                       visit every hand-checked event's page (roll a held edition into
                       last_date, apply a new machine-readable date, and flag needs_curator
                       only when a script cannot read the change)
-      ↓ curators      work only the flagged events, plus discovery of new ones
-npm run apply         the patch step: validate and apply their fixes
+      ↓
 npm run tech:prepare  the AI tech pass: tech-judge agents decide the undecided events
 npm run tech:apply
 npm run report        CHANGES.md, refresh-history.json, the safety check
+
+and, only when the maintainer wants them:
+/curate-events        curators settle the flagged events, then npm run apply (the patch step)
+/discover-events      curators look for events no source carries, then npm run apply
 ```
 
 ```
@@ -164,7 +167,8 @@ checks what it writes.
 - **Step 1** (`npm run refresh`) checks every script-collected event as it comes in (in
   person, in the US or Canada, a valid upcoming date, a link, and the tech check) and
   de-duplicates it: across platforms, a weekly group's sessions into one series, and
-  against the hand-checked events, which always win. Place names go through
+  against the hand-checked events: a copy of one is never listed twice, though it can give
+  an undated record its date or flag a conflicting one. Place names go through
   `scripts/lib/places.mjs`, so "New York City" and "New York" do not become two entries
   in the picker.
 - **The patch step** (`npm run apply`) validates every curator's change against
@@ -179,7 +183,8 @@ checks what it writes.
 
 Agents are for **discovery and judgement**; scripts are for **maintenance**. An event is
 researched by an agent once and maintained by script thereafter. It should only reach an
-agent again if the script genuinely cannot settle it.
+agent again if the script genuinely cannot settle it, and even then only when the
+maintainer asks: curators cost far more than the rest of a cycle.
 
 <details>
 <summary><b>Every command</b></summary>
@@ -188,12 +193,11 @@ agent again if the script genuinely cannot settle it.
 |---|---|
 | `npm run refresh` | **step 1 of a cycle**: collect and check script-collected events, refresh every hand-checked event, write `data/events.json` |
 | `npm run feeds` | the same as `npm run refresh` |
-| `npm run feeds:discover` | step 1 plus Meetup and Eventbrite city searches and the Bevy chapter sites (weekly; Luma is searched every run) |
 | `npm run apply` | the patch step: apply curators' fix files from `data/review/` (`-- --dry-run` to report only) |
 | `npm run tech:prepare` | AI tech pass: write the batches of undecided script-collected events for the tech-judge agents |
 | `npm run tech:apply` | AI tech pass: apply the agents' decisions, update organiser tallies and marks |
 | `npm run report` | write `data/review/CHANGES.md` and `refresh-history.json`; fail on a broken shipped record |
-| `npm run returning` | last year's events that have not come back → `data/review/RETURNING.tsv` (weekly) |
+| `npm run returning` | last year's events that have not come back → `data/review/RETURNING.tsv` |
 | `npm run discover:plan` | the cities curators search for events we lack → `data/review/DISCOVER.tsv` |
 | `npm run check:data` | data check: coverage, near-duplicates, field gaps, date sanity |
 | `npm run check:places` | events in cities with no map position (fails above 3%) |
@@ -240,8 +244,8 @@ API key.
 | source | how it is read | what it gives |
 |---|---|---|
 | **Luma** | the listing Luma's map uses, and calendar pages | every public event around each city, plus its tech, ai and crypto categories across the US and Canada, on every run, with places and time zones |
-| **Meetup** | the structured data embedded in search and group pages | weekly topic searches per city; followed groups read in full every run |
-| **Eventbrite** | server data on city listings and organiser pages | weekly: every Science & Tech page per city + hackathon/startup/networking searches; followed organisers every run |
+| **Meetup** | the structured data embedded in search and group pages | topic searches per city and followed groups read in full, every run |
+| **Eventbrite** | server data on city listings and organiser pages | every run: every Science & Tech page per city + hackathon/startup/networking searches, and followed organisers |
 | **MLH** | the season pages | every in-person student hackathon |
 | **Devpost** | its public hackathon listing | in-person hackathons |
 | **confs.tech** | the open conference dataset on GitHub | US and Canadian tech conferences |
@@ -249,7 +253,7 @@ API key.
 | **Hack Club** | public hackathon directory API | high-school hackathons |
 | **Guild.host** | keyless JSON of upcoming community-group events | civic tech, maker nights, dev meetups |
 | **Localist** | keyless JSON of university event calendars | campus hackathons, entrepreneurship talks |
-| **Bevy** | event sitemaps and each event page's structured data, weekly | Google Developer Groups, Salesforce and Atlassian user groups, Startup Grind, CNCF |
+| **Bevy** | event sitemaps and each event page's structured data, every run | Google Developer Groups, Salesforce and Atlassian user groups, Startup Grind, CNCF |
 | **BSides & other WordPress event sites** | The Events Calendar REST API | security cons, community calendars |
 | **GeekWire and any public .ics** | the calendar file | city tech calendars, small groups |
 
@@ -264,8 +268,8 @@ and can change without notice.
 **Follow once, maintain by script.** An organiser marked tech in
 `data/feeds/organisers.json` is followed (1,474 today: 153 Luma calendars, 1,147 Meetup
 groups, 171 Eventbrite organisers, BSides and GeekWire): every run re-reads its calendar in
-full, so a new event from it appears without anyone searching for it, and one it cancels
-disappears. An organiser earns the mark when the AI tech pass has judged three of its events
+full, so a new event from it appears without anyone searching for it. Once shown, an
+event stays until 60 days after it is held, even if its source stops listing it. An organiser earns the mark when the AI tech pass has judged three of its events
 tech, or when a curator who finds it lists its URL in `data/review/sources-<pass>.json`.
 There is no other mark, and nothing removes one.
 
@@ -286,13 +290,15 @@ kept as undecided. Every kept event records why in `feed_relevance`, and
 term are decided tech by step 1 and never reach it. Every other event step 1 kept (a hint
 term, or no list word at all) is hidden until it is decided. Once per cycle, `tech-judge` agents (Sonnet) judge each such event on
 its own fields (title, organiser, hosts, description) in shuffled batches, and a script
-locks each decision (`tech_decision`) so it is not judged again unless its title changes.
+locks each decision (`tech_decision`) so it is not judged again, unless it was "not tech" and its title changes.
 "Not tech" events stay in the file, locked and never shown.
 
 **De-duplication.** One event on several platforms is kept once (MLH and confs.tech first,
 then Luma, Meetup, Devpost, Eventbrite). A weekly group's fifty upcoming sessions become one
-series record carrying the next date. And a hand-checked event always wins: step 1 never
-repeats one, and a script-collected record can never replace it.
+series record carrying the next date. A hand-checked event is never repeated or replaced by
+a script-collected record. A feed's copy of it can still be news: it fills in the date of a
+record that holds none, and a date that conflicts with the record's flags it for a curator
+(`scripts/feeds/lib/curated.mjs`).
 
 ---
 
@@ -300,7 +306,8 @@ repeats one, and a script-collected record can never replace it.
 
 A verification is a snapshot, not a subscription. Left alone this dataset rots fast: in the
 ten days after one build, **42 events passed their date**. So every refresh cycle re-checks
-every hand-checked event, rather than relying on someone remembering.
+every hand-checked event, rather than relying on someone remembering. What the script cannot
+settle stays flagged, and the report says how many are waiting.
 
 Step 1 keeps a fingerprint of each hand-checked page (`page_seen`), so an unchanged page
 costs nothing, and a page that still shows the known date is confirmed by script. A curator
@@ -312,9 +319,9 @@ each other, and `data/review/APPLIED.md` records every correction with the reaso
 made.
 
 The full procedure, including everything learned the hard way about reading these sites,
-lives in the `refresh-events` skill at `.claude/skills/refresh-events/SKILL.md` and the
-curator brief at `.claude/agents/curator.md`, so a pass does not depend on anyone
-reconstructing it from memory. How the pieces fit: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+lives in the skills under `.claude/skills/` (`refresh-events`, `curate-events`,
+`discover-events`) and the curator brief at `.claude/agents/curator.md`, so a pass does not
+depend on anyone reconstructing it from memory. How the pieces fit: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 <details>
 <summary><b>How the hand-checked dataset was built: four review cycles</b></summary>

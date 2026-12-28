@@ -517,6 +517,171 @@
       "lat": 42.2808,
       "lng": -83.743,
       "coords_from": "manual (added 2026-10-11)"
+    },
+    {
+      "city": "Riverside",
+      "region": "California",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "ca--riverside",
+      "meetup": "us--ca--Riverside",
+      "lat": 33.9806,
+      "lng": -117.3755,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Baltimore",
+      "region": "Maryland",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "md--baltimore",
+      "meetup": "us--md--Baltimore",
+      "lat": 39.2904,
+      "lng": -76.6122,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "San Antonio",
+      "region": "Texas",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "tx--san-antonio",
+      "meetup": "us--tx--San Antonio",
+      "lat": 29.4241,
+      "lng": -98.4936,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Cleveland",
+      "region": "Ohio",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "oh--cleveland",
+      "meetup": "us--oh--Cleveland",
+      "lat": 41.4993,
+      "lng": -81.6944,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "San Jose",
+      "region": "California",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "ca--san-jose",
+      "meetup": "us--ca--San Jose",
+      "lat": 37.3382,
+      "lng": -121.8863,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Virginia Beach",
+      "region": "Virginia",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "va--virginia-beach",
+      "meetup": "us--va--Virginia Beach",
+      "lat": 36.8529,
+      "lng": -75.978,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Jacksonville",
+      "region": "Florida",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "fl--jacksonville",
+      "meetup": "us--fl--Jacksonville",
+      "lat": 30.3322,
+      "lng": -81.6557,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Providence",
+      "region": "Rhode Island",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "ri--providence",
+      "meetup": "us--ri--Providence",
+      "lat": 41.824,
+      "lng": -71.4128,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Milwaukee",
+      "region": "Wisconsin",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "wi--milwaukee",
+      "meetup": "us--wi--Milwaukee",
+      "lat": 43.0389,
+      "lng": -87.9065,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Oklahoma City",
+      "region": "Oklahoma",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "ok--oklahoma-city",
+      "meetup": "us--ok--Oklahoma City",
+      "lat": 35.4676,
+      "lng": -97.5164,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Louisville",
+      "region": "Kentucky",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "ky--louisville",
+      "meetup": "us--ky--Louisville",
+      "lat": 38.2527,
+      "lng": -85.7585,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Richmond",
+      "region": "Virginia",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "va--richmond",
+      "meetup": "us--va--Richmond",
+      "lat": 37.5407,
+      "lng": -77.436,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Memphis",
+      "region": "Tennessee",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "tn--memphis",
+      "meetup": "us--tn--Memphis",
+      "lat": 35.1495,
+      "lng": -90.049,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Birmingham",
+      "region": "Alabama",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "al--birmingham",
+      "meetup": "us--al--Birmingham",
+      "lat": 33.5186,
+      "lng": -86.8104,
+      "coords_from": "manual (added 2026-12-26)"
+    },
+    {
+      "city": "Fresno",
+      "region": "California",
+      "country": "United States",
+      "luma_place": "",
+      "eventbrite": "ca--fresno",
+      "meetup": "us--ca--Fresno",
+      "lat": 36.7378,
+      "lng": -119.7871,
+      "coords_from": "manual (added 2026-12-26)"
     }
   ]
 }

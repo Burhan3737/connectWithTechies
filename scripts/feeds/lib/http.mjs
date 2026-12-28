@@ -14,7 +14,7 @@
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,8 +41,39 @@ export const stats = { requests: 0, cached: 0, failed: 0, throttled: 0 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function cachePath(url) {
-  return join(CACHE, createHash('sha1').update(url).digest('hex') + '.txt');
+export function cachePath(url, dir = CACHE) {
+  return join(dir, createHash('sha1').update(url).digest('hex') + '.txt');
+}
+
+/**
+ * Where a fetch ended up after redirects, kept beside its cache entry as
+ * "<sha1>.url" only when that is not the url asked for. The entry itself is
+ * unchanged, so every reader of the cache reads it as before; an entry cached
+ * before this was kept has no such file, and reads as not redirected.
+ */
+const finalUrlPath = (url, dir) => cachePath(url, dir).replace(/\.txt$/, '.url');
+
+export function rememberFinalUrl(url, final, dir = CACHE) {
+  const p = finalUrlPath(url, dir);
+  // get() never throws, and the page itself was read: losing this note only
+  // makes a redirected page read as not redirected.
+  try {
+    if (final && final !== url) writeFileSync(p, final, 'utf8');
+    else if (existsSync(p)) rmSync(p, { force: true });
+  } catch { /* kept without the note */ }
+}
+
+/** The url a cached entry's fetch ended at: the url itself when it was not redirected (or not known to be). */
+export function cachedFinalUrl(url, dir = CACHE) {
+  try { return readFileSync(finalUrlPath(url, dir), 'utf8').trim() || url; } catch { return url; }
+}
+
+/** curl's output with its -w trailer, "\n@@STATUS:<code> <final url>" (an older trailer had no url). */
+export function readCurl(stdout) {
+  const i = stdout.lastIndexOf('\n@@STATUS:');
+  if (i < 0) return { status: 0, body: stdout, url: '' };
+  const [code, ...rest] = stdout.slice(i + 10).trim().split(' ');
+  return { status: Number(code) || 0, body: stdout.slice(0, i), url: rest.join(' ').trim() };
 }
 
 async function rawGet(url, gapMs) {
@@ -64,11 +95,10 @@ async function rawGetOnce(url, gapMs) {
   stats.requests++;
   try {
     const { stdout } = await run('curl',
-      ['-sSL', '--max-time', '30', '-A', UA, '-w', '\n@@STATUS:%{http_code}', url],
+      ['-sSL', '--max-time', '30', '-A', UA, '-w', '\n@@STATUS:%{http_code} %{url_effective}', url],
       { maxBuffer: 48 * 1024 * 1024 });
-    const i = stdout.lastIndexOf('\n@@STATUS:');
-    const status = Number(stdout.slice(i + 10)) || 0;
-    return { status, body: i < 0 ? stdout : stdout.slice(0, i) };
+    const { status, body, url: final } = readCurl(stdout);
+    return { status, body, url: final || url };
   } catch (err) {
     stats.failed++;
     return { status: 0, body: '', error: String(err.message || err).slice(0, 160) };
@@ -76,7 +106,8 @@ async function rawGetOnce(url, gapMs) {
 }
 
 /**
- * GET with cache. Returns { status, body, fromCache }. Never throws.
+ * GET with cache. Returns { status, body, fromCache, url }. Never throws. url is
+ * where the fetch ended after redirects; a cached read keeps it (rememberFinalUrl).
  *
  *   gapMs  at least this pause between requests to this host, for a site that asks for more
  *          than the default (Bevy's robots.txt says Crawl-delay: 2)
@@ -89,14 +120,17 @@ export function get(url, { ttlMs = TTL_MS, gapMs = 0, trim = null } = {}) {
   const p = cachePath(url);
   if (existsSync(p) && Date.now() - statSync(p).mtimeMs < ttlMs) {
     stats.cached++;
-    return Promise.resolve({ status: 200, body: readFileSync(p, 'utf8'), fromCache: true });
+    return Promise.resolve({ status: 200, body: readFileSync(p, 'utf8'), fromCache: true, url: cachedFinalUrl(url) });
   }
   const host = new URL(url).hostname;
   const chain = (hostQueue.get(host) || Promise.resolve()).then(async () => {
     const res = await rawGet(url, gapMs);
     const body = trim && res.body ? trim(res.body) : res.body;
-    if (res.status >= 200 && res.status < 300 && body) writeFileSync(p, body, 'utf8');
-    return { ...res, body, fromCache: false };
+    if (res.status >= 200 && res.status < 300 && body) {
+      writeFileSync(p, body, 'utf8');
+      rememberFinalUrl(url, res.url);
+    }
+    return { url, ...res, body, fromCache: false };
   });
   hostQueue.set(host, chain.catch(() => {}));
   return chain;

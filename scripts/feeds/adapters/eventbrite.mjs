@@ -75,44 +75,65 @@ function fromJsonLd(body) {
   return out;
 }
 
-async function readListing(url) {
-  const res = await get(url);
-  if (res.status !== 200) return { status: res.status, events: null, more: false };
+// `paged` says the page told us where the listing ends. Without that (the
+// schema.org fallback) "no more pages" is a guess, and must not take events down.
+// `total` is how many results Eventbrite counts and `ids` those this page
+// served, counted before toEvent drops any.
+export async function readListing(url, fetch = get) {
+  const res = await fetch(url);
+  if (res.status !== 200) return { status: res.status, events: null, more: false, paged: false };
   const data = assignedJson(res.body, 'window.__SERVER_DATA__');
   const block = data?.search_data?.events;
-  if (!block) return { status: 200, events: fromJsonLd(res.body), more: false };
+  if (!block) return { status: 200, events: fromJsonLd(res.body), more: false, paged: false };
   const p = block.pagination || {};
-  return { status: 200, events: (block.results || []).map(toEvent).filter(Boolean),
-    more: Number(p.page_number) < Number(p.page_count) };
+  const number = Number(p.page_number), count = Number(p.page_count);
+  const results = block.results || [];
+  return { status: 200, events: results.map(toEvent).filter(Boolean),
+    more: number < count,
+    // At least 1: a missing number reads as 0, not as NaN.
+    paged: Number.isFinite(number) && number >= 1 && Number.isFinite(count) && count >= 1,
+    total: p.object_count == null ? null : Number(p.object_count),
+    ids: results.map((e) => String(e.eventbrite_event_id || e.id || '')).filter(Boolean) };
 }
 
-export async function discover(city) {
-  if (!city.eventbrite) return { events: [], organisers: [] };
-  const events = [];
+/**
+ * A city's events. `events` is the category listing, which vouches for itself
+ * when `complete`: every page of it read, to the last, and as many distinct
+ * events served as Eventbrite counts (its pages can serve fewer). `unvouched`
+ * is the keyword searches, whose results prove nothing by leaving an event out.
+ */
+export async function discover(city, read = readListing) {
+  if (!city.eventbrite) return { events: [], unvouched: [], organisers: [], complete: false };
+  const events = [], unvouched = [];
   const base = `https://www.eventbrite.com/d/${city.eventbrite}`;
   const urls = [];
   for (let page = 1; page <= PAGES; page++) urls.push([`${base}/science-and-tech--events/?page=${page}`, page]);
   for (const k of KEYWORDS) urls.push([`${base}/${k}/`, 1]);
 
-  let failures = 0, stopCategory = false;
+  let stopCategory = false, allPaged = true, ended = false, counted = 0;
+  const served = new Set();
   for (const [url, page] of urls) {
     const isCategory = url.includes('science-and-tech');
     if (isCategory && stopCategory) continue;
-    const r = await readListing(url);
+    const r = await read(url);
     if (!r.events) {
-      failures++;
       // A failed first category page is a failure to report, not an empty city.
       if (isCategory && page === 1) throw new Error(`HTTP ${r.status}`);
       if (isCategory) stopCategory = true;
       continue;
     }
-    events.push(...r.events);
-    if (isCategory && !r.more) stopCategory = true;
+    (isCategory ? events : unvouched).push(...r.events);
+    if (!isCategory) continue;
+    if (!r.paged) allPaged = false;
+    // The largest count any page gave; a page without one leaves it unmeetable.
+    counted = Math.max(counted, r.total > 0 ? r.total : Infinity);
+    for (const id of r.ids || []) served.add(id);
+    if (!r.more) { stopCategory = true; ended = true; }
   }
 
   // Organisers worth a look: those behind at least one "High Tech" event.
   const organisers = new Map();
-  for (const e of events) {
+  for (const e of [...events, ...unvouched]) {
     if (!e.platformTech || !e.organiser.id || organisers.has(e.organiser.id)) continue;
     organisers.set(e.organiser.id, {
       id: e.organiser.id, kind: 'eventbrite-organizer', platform: 'eventbrite',
@@ -122,7 +143,8 @@ export async function discover(city) {
       needsProfile: true,
     });
   }
-  return { events, organisers: [...organisers.values()] };
+  // A failed page or the PAGES ceiling leaves `ended` false.
+  return { events, unvouched, organisers: [...organisers.values()], complete: ended && allPaged && served.size >= counted };
 }
 
 /** An organiser page: who they are, and their upcoming events. */

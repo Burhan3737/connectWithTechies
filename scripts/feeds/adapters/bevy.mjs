@@ -22,10 +22,9 @@
  *      with a PostalAddress. Online events are dropped; hybrid (Mixed) ones are
  *      kept, as for Localist: there is a room to go to.
  *
- * Read only with --discover (weekly), like Meetup and Eventbrite: a run is a
- * few hundred page reads at the two seconds apart robots.txt asks for
- * (Crawl-delay: 2). On a daily run Bevy is not read at all, so its events are
- * carried forward untouched (lib/history.mjs).
+ * Read on every run: a few hundred page reads at the two seconds apart
+ * robots.txt asks for (Crawl-delay: 2). If any site cannot be read the whole
+ * source fails, and its events are carried forward untouched (lib/history.mjs).
  */
 import { get, jsonLd, findAll } from '../lib/http.mjs';
 import { fromParts, fromText, isKnownPlace } from '../lib/geo.mjs';

@@ -2,12 +2,12 @@
 /**
  * Which cities to go looking in for events we do not have.
  *
- *   node agent/tools/discovery-plan.mjs [--limit N]   (npm run discover:plan — every cycle)
+ *   node agent/tools/discovery-plan.mjs [--limit N]   (npm run discover:plan — each discovery run)
  *   node agent/tools/discovery-plan.mjs --record      (after applying a discovery pass)
  *
  * The curated pipeline only re-checks records it already holds, and the feed only
  * reads what a registered source lists. Nothing went looking for the event nobody
- * had heard of: Hack Canada 2027 was in neither. So each cycle a few cities get a
+ * had heard of: Hack Canada 2027 was in neither. So each discovery run gives a few cities a
  * curator with a search brief, and this picks them: never-searched
  * the cities in data/feeds/cities.json (the places the feed already treats as tech hubs) first, then
  * other never-searched cities, then searched ones. Tiers 1 and 2 go fewest curated
@@ -22,7 +22,7 @@
  * --record reads the curators' discovery logs (data/review/discover-*.json, the
  * format returning.mjs documents) and stamps every city they cover in
  * data/review/discovery-log.json, keeping the later date. Without it a city would
- * be offered again next cycle however thoroughly it was searched. Idempotent.
+ * be offered again next time however thoroughly it was searched. Idempotent.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';

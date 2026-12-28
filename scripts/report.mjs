@@ -8,7 +8,8 @@
  * data/review/CHANGES.md — added, removed (by reason, every one listed),
  * re-dated, hand-checked and script-collected apart, plus a "This cycle"
  * section: step 1's tech-check counts and source health, the hand-checked
- * refresh, the patch step's fixes, and the AI tech pass — and upserts a row
+ * refresh, what is left for the optional curator skills, the patch step's
+ * fixes, and the AI tech pass — and upserts a row
  * in data/review/refresh-history.json.
  *
  * Then the safety check: it exits 1, listing them, if any shipped record
@@ -21,7 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { today as todayInDirectory } from './lib/today.mjs';
 import { readEvents } from './lib/events-file.mjs';
-import { diffEvents, changesMarkdown, historyRow, upsertHistory, delistings, safetyProblems } from './lib/changes.mjs';
+import { diffEvents, changesMarkdown, historyRow, upsertHistory, delistings, safetyProblems, lastCuratorDiscovery } from './lib/changes.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const REVIEW = join(ROOT, 'data', 'review');
@@ -58,7 +59,7 @@ const cycle = [];
 const run = readJson(join(ROOT, 'data', 'feeds', 'last-run.json'), {});
 if (run.run_on) {
   const c = run.counts || {};
-  cycle.push(`**Step 1** (${run.run_on}${run.discover ? ', with --discover' : ''}): ${run.totals?.candidates ?? '?'} collected, ` +
+  cycle.push(`**Step 1** (${run.run_on}): ${run.totals?.candidates ?? '?'} collected, ` +
     `kept by sure terms ${c.title_sure ?? 0}, by hint terms ${c.title_hint ?? 0}, by hint + non-tech terms ${(c.title_mixed ?? 0) + (c.context_mixed ?? 0)}, by context ${c.context ?? 0}, ` +
     `from tech boards ${c.board ?? 0}, from marked organisers ${c.organiser ?? 0}, kept as undecided ${c.undecided ?? 0}; ` +
     `dropped by title ${c.dropped_title ?? 0}, by context ${c.dropped_context ?? 0}. ` +
@@ -68,13 +69,18 @@ if (run.run_on) {
   const h = run.handchecked;
   if (h) {
     cycle.push('', `**Hand-checked refresh:** ${h.visited} visited — ${h.unchanged} unchanged, ${h.confirmed} confirmed, ` +
-      `${h.updated} updated by script, ${h.rolled_over} rolled over, ${h.to_curator} sent to curators, ${h.unreadable} unreadable, ${h.refused} fixes refused.`);
+      `${h.updated} updated by script, ${h.rolled_over} rolled over, ${h.updated_from_feed ?? 0} updated from a feed, ${h.to_curator} flagged for a curator, ` +
+      `${h.feed_leads ?? 0} flagged with a feed's possible date, ${h.unreadable} unreadable, ${h.refused} fixes refused.`);
   }
   const health = [...(run.health || []), ...(run.failedSources || []).length ? [`${run.failedSources.length} source(s) failed (data/feeds/last-run.json)`] : []];
   if (health.length) cycle.push('', '**Source health:**', '', ...health.map((w) => `- ${w}`));
 }
 const needs = events.filter((e) => e.hand_checked === true && e.needs_curator);
-cycle.push('', `**Waiting for a curator:** ${needs.length} hand-checked event(s) with needs_curator set.`);
+// Curators are not part of the cycle, so the report is what reminds the maintainer of them.
+const searched = lastCuratorDiscovery(REVIEW);
+const ago = searched && Math.round((Date.parse(today) - Date.parse(searched)) / 86400000);
+cycle.push('', `**Curators (optional):** ${needs.length} hand-checked event(s) flagged${needs.length ? ' — run /curate-events to settle them' : ''}. ` +
+  `Curator discovery ${searched ? `last ran ${searched} (${ago} days ago)` : 'has not run yet'} — run /discover-events to look for new events.`);
 
 // The patch step's log since the last publish: curators' fixes and step 1's own.
 const applied = existsSync(join(REVIEW, 'APPLIED.md')) ? readFileSync(join(REVIEW, 'APPLIED.md'), 'utf8') : '';

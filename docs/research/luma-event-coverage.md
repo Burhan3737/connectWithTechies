@@ -133,3 +133,20 @@ Not recommended:
   work, since some are edits rather than new events.
 - If it is built: skip the catch-up (record today's URLs as seen, open only new ones), and
   first compare two snapshots a few days apart to count the truly new URLs.
+
+**Sitemap, later the same day: a better design, but a low yield.**
+- The event part of the file is in order of event date, soonest first. Events we already
+  know act as date markers: an unknown URL's date was estimated exactly 93% of the time,
+  within a day 98%. So a check can open only the next 14 days, with no saved snapshots.
+- 13,573 event URLs were in nothing we read that day: 2,322 within 7 days and 4,319 within
+  14. Once caught up, about 300 a day would need opening.
+- Test: 100 random unseen URLs from the next 14 days, one every 3 s. No refusals, in 5
+  minutes. Longer runs at that pace are untested.
+- What the 100 were: 67 abroad or without a place, 23 online, 10 in person in the US or
+  Canada. Of those 10, the tech check kept 1 (a health and AI talk), left 7 undecided (none
+  looked tech from its title) and dropped 2.
+- So roughly 1 tech event per 100 lookups. It is one small sample, for the weeks around New
+  Year; repeat it in mid-January before deciding to build.
+- If built: a block in step 1 after the category sweeps, soonest first, with a cap per run,
+  a stop on HTTP 429, and a record of the URLs already opened. A separate daily job gains
+  nothing while events only go live with a refresh.

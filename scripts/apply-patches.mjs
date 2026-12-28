@@ -11,7 +11,8 @@
  * refused), data/review/APPLIED.md names it on a "FILE" line and later runs
  * skip it; a correction goes in a new file. Replaying old files every run, as
  * the patch step once did, would now undo step 1's rollovers, since there is
- * one file and the rollover is written into it.
+ * one file and the rollover is written into it. A skipped file holding an op
+ * APPLIED.md does not log (a pass name used twice) is warned about.
  *
  * Not patch files, never applied: confirm-*, sources-* (organisers, read by
  * step 1), discover-* (discovery logs) and tech-* (the AI tech pass's
@@ -62,11 +63,29 @@ if (!existsSync(REVIEW_DIR)) mkdirSync(REVIEW_DIR, { recursive: true });
 const log = existsSync(APPLIED_LOG) ? readFileSync(APPLIED_LOG, 'utf8') : '';
 const done = new Set([...log.matchAll(/^- (\S+): FILE /gm)].map((m) => m[1]));
 const NOT_PATCHES = new Set(['verified.json', 'AUDIT.json', 'PROPOSED-moves.json', 'discovery-log.json', 'refresh-history.json']);
-const patchFiles = orderPatchFiles(readdirSync(REVIEW_DIR).filter((f) => f.endsWith('.json')
-  && !/^(confirm|sources|discover|tech)-/.test(f) && !NOT_PATCHES.has(f) && !done.has(f)), TODAY);
+const fixFiles = readdirSync(REVIEW_DIR).filter((f) => f.endsWith('.json')
+  && !/^(confirm|sources|discover|tech)-/.test(f) && !NOT_PATCHES.has(f));
+
+// An applied file is skipped by name. A later pass that reused the name would
+// lose its fixes without a word, so say so when the file holds an op the log
+// does not: neither its reason nor a refusal of it.
+const entries = log.split(/\r?\n(?=- |## )/);
+for (const f of fixFiles.filter((x) => done.has(x))) {
+  const logged = entries.filter((l) => l.startsWith(`- ${f}: `)).join('\n');
+  let ops;
+  try { ops = JSON.parse(readFileSync(join(REVIEW_DIR, f), 'utf8')); } catch { ops = null; /* unreadable: warned below */ }
+  if (ops && !Array.isArray(ops)) continue;   // a log or a report, never a patch
+  const known = (op) => (op?.reason && logged.includes(String(op.reason).trim()))
+    || logged.includes(`REFUSED ${op?.action || '?'} ${op?.match?.name ?? op?.record?.name ?? '?'} (${op?.match?.city ?? op?.record?.city ?? '?'})`);
+  if (ops?.every(known)) continue;
+  console.log(`WARNING: ${f} was skipped — a file of that name is already in data/review/APPLIED.md, but its contents differ from what was applied. `
+    + 'If it is a newer pass, save it under an unused name and apply again.');
+}
+
+const patchFiles = orderPatchFiles(fixFiles.filter((f) => !done.has(f)), TODAY);
 if (!patchFiles.length) { console.log('No new fix files in data/review/ — nothing to do.'); process.exit(0); }
 
-let { events } = readEvents(EVENTS);
+let { events, stamp } = readEvents(EVENTS);
 const lines = [];
 const totals = { add: 0, update: 0, remove: 0, resolve: 0, refused: 0 };
 
@@ -93,6 +112,6 @@ for (const pf of patchFiles) {
 console.log(`\nAdded ${totals.add} · updated ${totals.update} · removed ${totals.remove} · resolved ${totals.resolve} · refused ${totals.refused}`);
 if (dryRun) { console.log('\n--dry-run: nothing written.'); process.exit(0); }
 
-writeEvents(events, EVENTS);
+writeEvents(events, EVENTS, { stamp });
 appendApplied(APPLIED_LOG, lines, TODAY);
 console.log(`wrote data/events.json (${events.length} events); appended ${lines.length} lines to data/review/APPLIED.md`);

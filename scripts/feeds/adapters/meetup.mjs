@@ -29,7 +29,8 @@ export function readApollo(body) {
   const out = [];
   for (const node of Object.values(apollo)) {
     if (!node || node.__typename !== 'Event' || !node.dateTime || !node.eventUrl) continue;
-    if (node.eventType && node.eventType !== 'PHYSICAL') continue;
+    // A hybrid event counts: it has a room you can walk into.
+    if (node.eventType && node.eventType !== 'PHYSICAL' && node.eventType !== 'HYBRID') continue;
     const venue = deref(node.venue) || {};
     const group = deref(node.group) || {};
     const place = fromParts({ city: venue.city, region: venue.state, country: venue.country === 'us' ? 'United States' : venue.country === 'ca' ? 'Canada' : venue.country });
@@ -90,11 +91,22 @@ export async function discover(city) {
 /** Maintenance: a registered group's upcoming in-person events. */
 export async function readGroup(source) {
   const res = await get(`${source.page}events/?type=upcoming`);
-  const found = res.status === 200 ? readApollo(res.body) : null;
-  if (!found) return { events: [], ok: false, status: res.status };
-  // The page also suggests other groups' events; only this group's are its own.
-  const own = source.id.replace(/^meetup:/, '');
-  const events = found.filter(([, g]) => g.urlname === own).map(([e]) => ({ ...e,
-    organiser: { id: source.id, name: source.name, description: source.description, website: source.website } }));
+  const events = res.status === 200 ? readGroupPage(res.body, source) : null;
+  if (!events) return { events: [], ok: false, status: res.status };
   return { events, ok: true, status: 200 };
+}
+
+/** The group's own events on its events page, or null when the page cannot be read. */
+export function readGroupPage(body, source) {
+  const found = readApollo(body);
+  if (!found) return null;
+  // The page also suggests other groups' events; only this group's are its own.
+  // Which group that is comes from the page's answer to its own lookup, because
+  // Meetup serves a renamed group at the old address, and a followed id may
+  // differ from the urlname in case.
+  const apollo = pageData(body).props.pageProps.__APOLLO_STATE__;
+  const [, asked] = Object.entries(apollo.ROOT_QUERY || {}).find(([k]) => k.startsWith('groupByUrlname:')) || [];
+  const own = (apollo[asked?.__ref]?.urlname || source.id.replace(/^meetup:/, '')).toLowerCase();
+  return found.filter(([, g]) => g.urlname?.toLowerCase() === own).map(([e]) => ({ ...e,
+    organiser: { id: source.id, name: source.name, description: source.description, website: source.website } }));
 }

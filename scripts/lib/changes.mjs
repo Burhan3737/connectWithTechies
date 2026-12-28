@@ -18,6 +18,9 @@
  * name (a city correction must not read as one removal and one addition).
  */
 
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
 /** Script-collected events stay under Past this long after they are held (scripts/feeds/lib/merge.mjs). */
 const KEEP_PAST_DAYS = 60;
 
@@ -180,6 +183,25 @@ export function safetyProblems(events) {
     if (!['United States', 'Canada'].includes(e.country)) out.push(`${who}: country ${JSON.stringify(e.country ?? '')} is not the United States or Canada`);
   }
   return out;
+}
+
+/**
+ * When a curator last searched for new events: the latest `date` across the
+ * discovery logs (data/review/discover-*.json), '' when there is none.
+ * Discovery runs only when the maintainer asks for it, so the report says how
+ * long ago that was. The date inside counts, not the file's name or age.
+ */
+export function lastCuratorDiscovery(reviewDir) {
+  let files = [];
+  try { files = readdirSync(reviewDir); } catch { /* no review folder */ }
+  let last = '';
+  for (const f of files) {
+    if (!/^discover-.*\.json$/.test(f)) continue;
+    let date;
+    try { date = JSON.parse(readFileSync(join(reviewDir, f), 'utf8')).date; } catch { continue; }
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date) && date > last) last = date;
+  }
+  return last;
 }
 
 /**

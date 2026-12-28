@@ -13,10 +13,15 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { validateRecord } from './lib/record.mjs';
 import { applyOps } from './lib/patch.mjs';
-import { readEvents, writeEvents, isHandChecked, isDecided, shownOnSite, keyOf } from './lib/events-file.mjs';
+import { readEvents, writeEvents, fileStamp, isHandChecked, isDecided, shownOnSite, keyOf } from './lib/events-file.mjs';
+import { readOrganisersStamped, writeOrganisers } from './feeds/lib/organisers.mjs';
 import { orderPatchFiles } from './lib/patch-order.mjs';
-import { renderings, jsonLdEvents, judgePage } from './lib/date-match.mjs';
-import { diffEvents, changesMarkdown, historyRow, upsertHistory, delistings, safetyProblems } from './lib/changes.mjs';
+import * as dateMatch from './lib/date-match.mjs';
+const { renderings, jsonLdEvents, judgePage, textDates, nearName, stripHtml } = dateMatch;
+// Task 18 helpers, read off the module so their absence fails a check rather than the import.
+const missing = (n) => () => { throw new Error(`date-match.mjs has no ${n}`); };
+const [placeFinder, nearCity, cityIn, tentativeAt] = ['placeFinder', 'nearCity', 'cityIn', 'tentativeAt'].map((n) => dateMatch[n] || missing(n));
+import { diffEvents, changesMarkdown, historyRow, upsertHistory, delistings, safetyProblems, lastCuratorDiscovery } from './lib/changes.mjs';
 import { canonPlace } from './lib/places.mjs';
 import { migrateEvents, migrateOrganisers } from './migrate/2026-11-new-flow.mjs';
 import { pending, batches, applyDecisions } from './tech-pass/lib.mjs';
@@ -171,6 +176,51 @@ console.log('\nevents file');
   } finally { rmSync(dir, { recursive: true, force: true }); }
 }
 
+console.log('\nWrite guard');
+{
+  const dir = mkdtempSync(join(tmpdir(), 'write-guard-'));
+  const caught = (fn) => { try { fn(); return null; } catch (err) { return err; } };
+  const refusal = (path) => `${path} changed since it was read; nothing was written. Run this step again.`;
+  try {
+    const f = join(dir, 'bytes.txt');
+    ok(fileStamp(f) === '', 'a missing file stamps as an empty string');
+    writeFileSync(f, 'one');
+    const s1 = fileStamp(f);
+    writeFileSync(f, 'two');
+    ok(/^[0-9a-f]{40}$/.test(s1) && fileStamp(f) !== s1, 'fileStamp changes when the bytes change', s1);
+
+    const rec = { name: 'A', city: 'Toronto', region: 'Ontario', next_date: '2027-01-01', last_date: '' };
+    const more = { ...rec, name: 'B' };
+    const ep = join(dir, 'events.json');
+    writeEvents([rec], ep);
+    let { stamp } = readEvents(ep);
+    ok(stamp === fileStamp(ep), 'readEvents returns the stamp of what it read');
+    writeEvents([rec, more], ep, { stamp });
+    ok(readEvents(ep).events.length === 2, 'writeEvents with a matching stamp writes');
+    let before = readFileSync(ep, 'utf8');
+    let err = caught(() => writeEvents([rec], ep, { stamp }));
+    ok(err?.code === 'FILE_CHANGED' && err.message === refusal(ep), 'writeEvents with a stale stamp throws FILE_CHANGED', err?.message);
+    ok(readFileSync(ep, 'utf8') === before, 'and leaves the events file as it was');
+    writeEvents([rec], ep);
+    ok(readEvents(ep).events.length === 1, 'writeEvents with no stamp still writes');
+
+    const op = join(dir, 'organisers.json');
+    const missing = readOrganisersStamped(op);
+    ok(missing.stamp === '' && missing.organisers.length === 0, 'a missing organiser list reads as empty, with an empty stamp');
+    writeOrganisers([{ id: 'meetup:a' }], op, {}, { stamp: missing.stamp });
+    ({ stamp } = readOrganisersStamped(op));
+    ok(stamp === fileStamp(op), 'readOrganisersStamped returns the stamp of what it read');
+    writeOrganisers([{ id: 'meetup:a' }, { id: 'meetup:b' }], op, {}, { stamp });
+    ok(readOrganisersStamped(op).organisers.length === 2, 'writeOrganisers with a matching stamp writes');
+    before = readFileSync(op, 'utf8');
+    err = caught(() => writeOrganisers([], op, {}, { stamp }));
+    ok(err?.code === 'FILE_CHANGED' && err.message === refusal(op), 'writeOrganisers with a stale stamp throws FILE_CHANGED', err?.message);
+    ok(readFileSync(op, 'utf8') === before, 'and leaves the organiser list as it was');
+    writeOrganisers([], op);
+    ok(readOrganisersStamped(op).organisers.length === 0, 'writeOrganisers with no stamp still writes');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
 /**
  * apply-patches.mjs end to end, on a copy of itself in a throwaway directory
  * with its own data/ — never this checkout's.
@@ -197,6 +247,7 @@ console.log('\napply-patches (sandboxed copy)');
       put: (f, json) => writeFileSync(join(dir, 'data', 'review', f), JSON.stringify(json)),
       run: (...a) => execFileSync(process.execPath, [join(dir, 'scripts', 'apply-patches.mjs'), ...a],
         { env: { ...process.env, TODAY: NOW }, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }),
+      logPath: join(dir, 'data', 'review', 'APPLIED.md'),
       found: () => JSON.parse(readFileSync(join(dir, 'data', 'events.json'), 'utf8')).events.filter((e) => e.name === rec.name),
       log: () => (existsSync(join(dir, 'data', 'review', 'APPLIED.md')) ? readFileSync(join(dir, 'data', 'review', 'APPLIED.md'), 'utf8') : ''),
       done: () => rmSync(dir, { recursive: true, force: true }),
@@ -217,6 +268,22 @@ console.log('\napply-patches (sandboxed copy)');
       const again = s.run();
       ok(!/oct21-x-fixes\.json — /.test(again) && s.found().length === 1 && s.found()[0].venue === 'MTCC',
         'an applied file is not replayed; a new file applies', again.split('\n').filter((l) => /fixes/.test(l)).join(' | '));
+    }
+    {
+      // A later pass that reuses an applied name: its fixes are skipped, and said so.
+      const s = sandbox(); sb.push(s);
+      s.put('oct21-x-fixes.json', [{ action: 'add', reason: 'found on its own site', record: rec }]);
+      s.run();
+      ok(!/WARNING/.test(s.run()), 'an applied file left as it was: skipped with no warning');
+      s.put('oct21-x-fixes.json', [{ match: { name: rec.name, city: rec.city }, action: 'update', reason: 'venue', set: { venue: 'MTCC' } }]);
+      const reused = s.run();
+      ok(/WARNING: oct21-x-fixes\.json was skipped/.test(reused) && s.found()[0].venue === '',
+        'a reused pass name: the skipped file is warned about by name', reused.trim().split('\n')[0]);
+      s.put('oct22-x-fixes.json', [{ action: 'resolve', match: { name: rec.name, city: rec.city }, reason: 'checked' }]);
+      ok(/WARNING: oct21-x-fixes\.json was skipped/.test(s.run()), 'warned alongside a new file too');
+      s.put('audit-log.json', { runs: [] });
+      writeFileSync(s.logPath, `${s.log()}- audit-log.json: FILE applied before the new workflow\n`);
+      ok(!/audit-log/.test(s.run()), 'a logged file that is not an array of ops: no warning');
     }
     {
       const s = sandbox(); sb.push(s);
@@ -397,6 +464,23 @@ console.log('\nrefresh history and delistings');
   ok(!delistings(diffEvents(many, many.slice(100), { today: T }), many).length, 'delistings: 100 of 5000 (2%) is not flagged');
 }
 
+console.log('\nlast curator discovery');
+{
+  const dir = mkdtempSync(join(tmpdir(), 'discovery-date-'));
+  try {
+    ok(lastCuratorDiscovery(dir) === '' && lastCuratorDiscovery(join(dir, 'none')) === '',
+      'no discovery log, or no review folder: empty string');
+    const log = (f, date) => writeFileSync(join(dir, f), JSON.stringify({ date }));
+    log('discover-dec20-d1.json', '2026-12-03');
+    log('discover-dec03-d1.json', '2026-12-20');
+    log('discovery-log.json', '2026-12-25');   // the city log, not a curator's
+    writeFileSync(join(dir, 'discover-broken.json'), '{');
+    ok(lastCuratorDiscovery(dir) === '2026-12-20', 'the latest date across discover-*.json, whatever the file names', lastCuratorDiscovery(dir));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 console.log('\nreport safety check');
 {
   const good = { name: 'AI Night', city: 'Toronto', country: 'Canada', url: 'https://luma.com/x', tech_decision: true };
@@ -441,6 +525,14 @@ console.log('\nreport (sandboxed copy)');
     const md = readFileSync(join(dir, 'data', 'review', 'CHANGES.md'), 'utf8');
     ok(ok1.code === 0 && /\| Added \| 1 \|/.test(md) && /Goes/.test(md) && !/undefined/.test(md + ok1.out) && md.includes(root.slice(0, 7)),
       '--since takes a tree: the report compares against it and names it', ok1.out.split('\n')[0]);
+    ok(/\*\*Curators \(optional\):\*\* 0 hand-checked event\(s\) flagged\. Curator discovery has not run yet — run \/discover-events/.test(md),
+      'with nothing flagged and no discovery log, the report says so', (md.match(/\*\*Curators.*$/m) || [''])[0]);
+    writeFileSync(join(dir, 'data', 'review', 'discover-x.json'), JSON.stringify({ date: '2026-01-01' }));
+    write([ev('Stays'), ev('New', { hand_checked: true, needs_curator: 'page could not be read' })]);
+    report('--since', root);
+    const md1 = readFileSync(join(dir, 'data', 'review', 'CHANGES.md'), 'utf8');
+    ok(/1 hand-checked event\(s\) flagged — run \/curate-events to settle them\. Curator discovery last ran 2026-01-01 \(\d+ days ago\) — run \/discover-events to look for new events\./.test(md1),
+      'the report points at the two curator skills', (md1.match(/\*\*Curators.*$/m) || [''])[0]);
     write([ev('Stays'), ev('Hack CDMX', { city: 'Mexico City', country: 'Mexico' })]);
     const bad = report('--since', root);
     ok(bad.code === 1 && /Hack CDMX/.test(bad.out) && existsSync(join(dir, 'data', 'review', 'CHANGES.md')),
@@ -518,6 +610,96 @@ console.log('\npage date matching (step 1 hand-checked refresh)');
     'jsonLdEvents keeps upcoming Event-typed objects only, soonest first', JSON.stringify(typed));
   ok(jsonLdEvents('<script type="application/ld+json">{not json</script>', NOW).length === 0,
     'unparseable JSON-LD is skipped, not fatal');
+}
+
+console.log('dates in page text (date-match)');
+{
+  const NOW = '2026-12-26';
+  const read = (s, today = NOW) => textDates(`<p>${s}</p>`, today).map((d) => `${d.start}..${d.end}`).join();
+  const cases = [
+    ['April 21st, 2027', '2027-04-21..2027-04-21'],
+    ['June 10 - 11, 2027', '2027-06-10..2027-06-11'],
+    ['June 10th-11th, 2027', '2027-06-10..2027-06-11'],
+    ['Mar 3\u20135 2027', '2027-03-03..2027-03-05'],
+    ['2027-09-13', '2027-09-13..2027-09-13'],
+    ['21 April 2027', '2027-04-21..2027-04-21'],
+    ['10&ndash;11 June 2027', '2027-06-10..2027-06-11'],
+    ['June 30 - July 2, 2027', '2027-06-30..2027-07-02'],
+    ['Sept. 13, 2027 - Sept. 15, 2027', '2027-09-13..2027-09-15'],
+  ];
+  for (const [text, want] of cases) ok(read(text) === want, `reads "${text}"`, read(text));
+  ok(read('June 10, 2026 and February 30, 2027 and June 12') === '', 'past, impossible and yearless dates are ignored');
+  ok(read('Early bird ends Sep 10, 2026', '2026-08-01') === '' && read('Register by March 1, 2027') === ''
+    && read('Call for speakers closes: March 1, 2027') === '', 'a deadline or ticket-sales date is not an event date');
+  ok(read('Dec 30 - Jan 2, 2027') === '2026-12-30..2027-01-02', 'a range over New Year printing one year starts the year before', read('Dec 30 - Jan 2, 2027'));
+  ok(read('May 4 and June 9, 2027') === '2027-05-04..2027-05-04,2027-06-09..2027-06-09', '"and" joins two dates, not a range', read('May 4 and June 9, 2027'));
+  ok(read('Jan 5 & 19, 2027') === '2027-01-05..2027-01-05,2027-01-19..2027-01-19', '"&" joins two days, not a range', read('Jan 5 & 19, 2027'));
+  ok(read('5 and 19 January 2027') === '2027-01-05..2027-01-05,2027-01-19..2027-01-19', 'the same with the day first', read('5 and 19 January 2027'));
+  ok(read('Register by May 4 and June 9, 2027') === '', 'a deadline cue covers both of the joined dates');
+  const two = textDates('<p>May 4 and June 9, 2027</p>', NOW);
+  ok(two.length === 2 && stripHtml('<p>May 4 and June 9, 2027</p>').slice(two[1].at).startsWith('june 9'), '`at` of the second date points at it');
+  const [a, b] = ['<p>Hack Canada June 10, 2027</p>', '<p>Other Summit June 10, 2027</p>'];
+  ok(nearName(a, 'Hack Canada', 1) && !nearName(b, 'Hack Canada', 1) && nearName(b, 'Other Summit', 1) && nearName(a, 'Hack Canada', 1),
+    'what is remembered of one page is not used for another');
+  const page = `<p>Hack Canada returns June 10-11, 2027.</p><p>${'x '.repeat(300)}Early bird ends Sep 10, 2026</p>`;
+  const found = textDates(page, '2026-08-01');
+  ok(found.length === 1 && found[0].start === '2027-06-10' && stripHtml(page).slice(found[0].at).startsWith('june 10'),
+    'the event date is read and `at` points at it in the readable text', JSON.stringify(found));
+  ok(nearName(page, 'Hack Canada 2027', found[0].at) && !nearName(page, 'Hack Canada', found[0].at + 600),
+    'near the name, its year aside; not far from it');
+  const after = '<h2>June 10, 2027</h2><h1>The 10th Hack&nbsp;Canada (HC)</h1>';
+  ok(nearName(after, '10th Hack Canada (HC)', textDates(after, NOW)[0].at), 'a name after the date, edition number and brackets aside');
+  ok(!nearName('<p>Shack Canadas June 10, 2027</p>', 'Hack Canada', 14), 'the name is matched as whole words');
+
+  // Task 18, fix 2: deadlines on either side, page "today" headers and article datelines are no event dates.
+  ok(read('Feb 28, 2027 CFP closes') === '' && read('March 1, 2027 is the submission deadline') === ''
+    && read('January 9, 2027 registration closes') === '', 'a deadline word just after the date drops it too');
+  ok(read('open from November 1, 2026 through January 5, 2027', '2026-12-20') === '' && read('submissions thru January 5, 2027') === '',
+    'the end of a period ("through", like "until") is no event date');
+  ok(read('CFP: March 1, 2027') === '' && read('Call for papers March 1, 2027') === '' && read('Registration: January 5, 2027') === '',
+    'CFP, call for papers and registration before the date drop it');
+  ok(read('Posted on December 16, 2026', '2026-12-10') === '' && read('Published December 30, 2026') === ''
+    && read('Last updated: January 2, 2027') === '', 'an article dateline is no event date');
+  ok(read('Today is Sunday, December 27, 2026') === '' && read('Today: Dec 27, 2026') === '', 'a page header "today" date is no event date');
+  ok(read('Hack Canada returns June 10, 2027 in Toronto. Register today.') === '2027-06-10..2027-06-10'
+    && read('Join us today! June 10, 2027') === '2027-06-10..2027-06-10', 'the event date itself is still read');
+
+  // Task 18, fix 1: the date must sit near the event's city, with no other place nearer.
+  const places = placeFinder(['San Francisco', 'Pune', 'Washington', 'Seattle', 'Boston', 'Cambridge', 'Union']);
+  const where = (city, extra = {}) => ({ city, region: '', country: '', name: '', venue: '', places, ...extra });
+  const listing = '<p>SREday Pune: January 16, 2027</p><p>SREday San Francisco: April 16, 2027</p>';
+  const [jan, apr] = textDates(listing, NOW);
+  ok(!nearCity(listing, where('San Francisco'), jan.at) && nearCity(listing, where('San Francisco'), apr.at),
+    'a listing: the date nearer another city is that city\'s', JSON.stringify([jan, apr]));
+  ok(!nearCity('<p>Hack Canada June 10, 2027</p>', where('Toronto'), 12), 'the city not printed near the date: no');
+  ok(nearCity(`<p>Toronto</p><p>${'x '.repeat(10)}</p><p>June 10, 2027</p>`, where('Toronto'), 30)
+    && !nearCity(`<p>Toronto</p><p>${'x '.repeat(200)}</p><p>June 10, 2027</p>`, where('Toronto'), 410), 'near is within 300 characters');
+  const sea = '<p>Seattle, Washington, June 10, 2027</p>';
+  ok(nearCity(sea, where('Seattle', { region: 'Washington' }), stripHtml(sea).indexOf('june')) && !nearCity(sea, where('Seattle'), stripHtml(sea).indexOf('june')),
+    'the record\'s own region or country is no other place');
+  const state = '<p>INTERFACE Montana | July 28th, 2027</p>';
+  ok(nearCity(state, where('Bozeman', { region: 'Montana', name: 'INTERFACE Montana' }), 22)
+    && !nearCity(state, where('Bozeman', { region: 'Montana', name: 'Hack Canada' }), 22), 'an event named for its region: the region near the date is its place');
+  const jam = '<p>Boston TechJam, June 10, 2027, Cambridge</p>';
+  ok(nearCity(jam, where('Cambridge', { name: 'Boston TechJam' }), stripHtml(jam).indexOf('june')), 'a place inside the event\'s name is no other place');
+  ok(nearCity('<p>Montréal, June 10, 2027</p>', where('Montreal'), 10) && nearCity('<p>Saint Louis, June 10, 2027</p>', where('St. Louis'), 13)
+    && nearCity('<p>NYC: June 10, 2027</p>', where('New York'), 5), 'accents, Saint for St. and a few common short names');
+  ok(nearCity('<p>Seattle June 10, 2027, union station</p>', where('Seattle'), 8), 'a place that is also a common word is not counted');
+  ok(!nearCity('<p>Online, June 10, 2027</p>', where('Multiple cities'), 8) && !nearCity('<p>June 10, 2027</p>', where(''), 1),
+    'no real city on the record: never near');
+  ok(cityIn('the hall, 1 main st, seattle, washington, us', where('Seattle')) && !cityIn('pune, maharashtra', where('San Francisco'))
+    && !cityIn('', where('Seattle')), 'cityIn: a JSON-LD place names the city or not');
+  ok(placeFinder(['Toronto']).keys.has('toronto') && placeFinder(['Pune']).keys.has('london'), 'the finder also knows the world\'s big tech cities');
+
+  // Task 18, fix 4: a tentative date.
+  const tent = '<p>Tentative dates: May 4-6, 2027</p>';
+  ok(tentativeAt(tent, textDates(tent, NOW)[0].at) && tentativeAt('<p>June 10, 2027 (TBA)</p>', 1) && tentativeAt('<p>June 10, 2027, venue to be announced</p>', 1)
+    && !tentativeAt('<p>Hack Canada June 10, 2027 in Toronto</p>', 12), 'tentative, TBA or to be announced near the date');
+
+  // JSON-LD places, for fix 1 on structured dates.
+  const placed = jsonLdEvents('<script type="application/ld+json">{"@type":"Event","name":"X","startDate":"2027-02-01",'
+    + '"location":{"@type":"Place","name":"Just The Tap","address":{"@type":"PostalAddress","addressLocality":"Seattle","addressRegion":"Washington"}}}</script>', NOW);
+  ok(/just the tap/.test(placed[0]?.place) && /seattle/.test(placed[0]?.place) && /washington/.test(placed[0]?.place), 'jsonLdEvents gives the place\'s name and address', JSON.stringify(placed));
 }
 
 console.log('canonPlace');

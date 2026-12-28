@@ -20,7 +20,7 @@ data/review/CHUNK-*.tsv
 data/review/SHARED-PAGES.tsv
 data/.cache/
 
-# Feed run report: rewritten every run, read locally after discovery
+# Feed run report: rewritten every run, read locally after it
 data/feeds/last-run.json
 
 # Playwright output
@@ -31,3 +31,5 @@ dist/
 
 # agent scratch space, never committed
 .agentTempWork/
+# local experiments and their data, kept off the public repo
+ml-research/

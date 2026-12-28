@@ -1,6 +1,6 @@
 ---
 name: refresh-events
-description: Run the event-data refresh cycle as orchestrator — step 1's script check (`npm run refresh`), curators on the hand-checked events it flagged plus discovery of new events, the patch step (`npm run apply`), the AI tech pass (`npm run tech:prepare`, one tech-judge agent per batch, `npm run tech:apply`), then the report (`npm run report`), and stop. Use when the user asks to refresh, re-verify or update the event data.
+description: Run the event-data refresh cycle as orchestrator — step 1's script check (`npm run refresh`, every source), the AI tech pass (`npm run tech:prepare`, one tech-judge agent per batch, `npm run tech:apply`), then the report (`npm run report`), and stop. It dispatches no curators; settling flagged hand-checked events is /curate-events and looking for new ones is /discover-events. Use when the user asks to refresh, re-verify or update the event data.
 ---
 
 # Refreshing the event data
@@ -9,25 +9,24 @@ You are the **orchestrator**. You run the scripts, dispatch agents, read what co
 and report. You do **not** do the research yourself, and you do not edit
 `data/events.json`: every change reaches it through a script.
 
-Three roles:
+Two roles:
 
 | role | what it does | where it lives |
 |---|---|---|
-| **orchestrator** (you) | runs the cycle, dispatches agents, applies their work through the scripts, reports | this skill |
-| **curator** | settles the hand-checked events step 1 flagged; finds new events and organisers | `.claude/agents/curator.md` |
+| **orchestrator** (you) | runs the cycle, dispatches the tech-judges, applies their work through the scripts, reports | this skill |
 | **tech-judge** | judges one batch of script-collected events: would you meet tech people here? | `.claude/agents/tech-judge.md` |
+
+Curators are not part of the cycle. They are the expensive part, and most of what they
+looked at was unchanged, so the maintainer runs them when they are wanted: `/curate-events`
+settles the hand-checked events step 1 flagged, `/discover-events` looks for events and
+organisers no source carries.
 
 ## The cycle
 
 ```
-npm run refresh              step 1, script check: collect, tech check, refresh every
-  ↓                          hand-checked event; writes data/events.json
-  ↓                          (npm run feeds:discover instead, when discovery is due)
+npm run refresh              step 1, script check: collect from every source, tech check,
+  ↓                          refresh every hand-checked event; writes data/events.json
 read the run's health        failures, drops, what the tech check kept out
-  ↓
-dispatch curators            hand-checked events with needs_curator, plus discovery
-  ↓                          briefs; they write fix files, never the events file
-npm run apply                patch step: checks, applies and logs every new fix file
   ↓
 npm run tech:prepare         AI tech pass: batches of undecided script-collected events
   ↓
@@ -40,34 +39,43 @@ npm run report               CHANGES.md + refresh-history.json, then the safety 
 stop                         report; publish only when the maintainer asks
 ```
 
+**Never run two writers at once.** `npm run refresh`, `npm run apply` and
+`npm run tech:apply` each rewrite whole files, so each refuses to save
+(`… changed since it was read; nothing was written`, and step 1 exits 3) if
+`data/events.json` or `data/feeds/organisers.json` changed after it read them. When that
+happens, wait for the other writer to finish and run the refused step again. This includes
+a `/curate-events` or `/discover-events` run applying its fixes in another session.
+
 There is no audit stage: it was removed on 2026-11-30. What protects the data now is
-built into the scripts: the patch step refuses invalid fixes and duplicates and requires
-a reason; step 1 refuses to save if a hand-checked event changed without a logged fix;
-the report's safety check fails on a broken shipped record. What nothing catches is a
-curator misreading a page, so read removals and date changes yourself before applying.
+built into the scripts: step 1 refuses to save if a hand-checked event changed without a
+logged fix, and the report's safety check fails on a broken shipped record.
 
 ---
 
 ## Step 1 — the script check
 
-**Do not dispatch anyone before this.** Step 1 settles most of the work with no agent,
-and paying one to read a page and conclude "nothing changed" is the most expensive way
-to learn nothing.
+If whoever started you says step 1 has already run, do not run it again: start at its
+health, below.
 
 ```bash
 npm run refresh              # node scripts/feeds/run.mjs
 ```
 
+Every run reads every source, including the Meetup and Eventbrite city searches and the
+Bevy chapter sites (GDG, Startup Grind, CNCF…). Sources are read side by side, but it is
+still a long run (Eventbrite's enforced pace alone is about 45 minutes), so run it in the
+background and wait for it to finish.
+
 It does two things and writes `data/events.json`, `data/feeds/organisers.json`,
 `data/feeds/last-run.json` and `data/feeds/run-history.json`:
 
 - **Collects script-collected events**: the tech boards (MLH, Devpost, confs.tech,
-  developers.events, Hack Club — kept with no check), Guild.host, Localist, Luma's city
-  search around every city in `data/feeds/cities.json`, every followed calendar (an
-  organiser marked `tech: true` in `data/feeds/organisers.json`), and Luma's tech, ai and
-  crypto categories across the US and Canada for events those miss (`lumaCategories` in
-  `last-run.json`: read, and not found elsewhere). Each event passes the
-  basic checks (US/Canada, in person, valid upcoming date, a link) and the tech check
+  developers.events, Hack Club — kept with no check), Guild.host, Localist, Bevy, the Luma,
+  Meetup and Eventbrite city searches around every city in `data/feeds/cities.json`, every
+  followed calendar (an organiser marked `tech: true` in `data/feeds/organisers.json`), and
+  Luma's tech, ai and crypto categories across the US and Canada for events those miss
+  (`lumaCategories` in `last-run.json`: read, and not found elsewhere). Each event passes
+  the basic checks (US/Canada, in person, valid upcoming date, a link) and the tech check
   (`scripts/feeds/lib/relevance.mjs`, the three word lists in
   `data/feeds/word-lists.json`); anything with no list word anywhere is kept as
   *undecided*, hidden until the AI tech pass decides it. A new kept Luma event's
@@ -77,12 +85,27 @@ It does two things and writes `data/events.json`, `data/feeds/organisers.json`,
   like an AI tech judgement, so it can earn the mark (maintainer, 2026-12-01; test 3 of
   `docs/superpowers/reports/2026-11-30-accuracy-test.md`: on 100 sure-word events the AI
   pass fixed as many as it broke). A sure term found only in the description or other
-  context does not count. A title change on a decided event removes its decision.
+  context does not count. A title change on a "not tech" event removes its decision; a shown event keeps it.
 - **Refreshes every hand-checked event**: visits its page; a held date rolls over; a
   changed page with a new Event JSON-LD date is updated; a page that changed any other
   way, or could not be read, gets `needs_curator` set with the reason. Its fixes go
   through the patch step's code and are logged in `data/review/APPLIED.md` as
   `step1-refresh-<date>`.
+
+**A feed's copy of a hand-checked event** is never listed twice, but it can still move the
+record (`scripts/feeds/lib/curated.mjs`). A strict match (the same page, or the same name
+without its years in the same city) on a record that holds **no upcoming date** fills the
+record with the feed's date, logged like step 1's other fixes. A date that conflicts with
+one the record holds, a loose match, a name-only match from a company feed, or a one-off
+that is over or a discontinued event changes nothing and flags the record
+`a feed lists a possible new date: <start> at <url>` for a curator.
+
+An event the site shows stays until 60 days after it is held, whatever its source lists; it
+goes early only as a copy of one still shown, or dropped by hand in
+`data/feeds/place-overrides.json`. The run prints `Shown events let go` with the reasons: any
+reason but those three is a bug to report. An event **not** shown is let go when a source
+that vouches for it was read in full without it. An Eventbrite city search vouches only when it served at least as many events as
+Eventbrite counts, and its keyword hits never vouch.
 
 Flags: `--dry-run` (writes nothing), `--city=Toronto[,Ottawa]` (only those cities'
 searches and the followed calendars whose home is one of them, without Luma's
@@ -93,19 +116,13 @@ categories; for re-reading part of the map), `--no-details` (skip the Luma descr
 other than through a fix applied that run. Nothing was written. That is a bug to report
 to the maintainer, not something to work around.
 
-**Discovery is weekly, and the run tells you when it is due.** `npm run feeds:discover`
-is step 1 plus Meetup and Eventbrite city searches and the Bevy chapter sites (GDG,
-Startup Grind, CNCF…): ~45 minutes more, mostly Eventbrite's enforced pace, plus ~10–15
-minutes for Bevy, whose robots.txt asks for 2 s between pages. When the health section
-says discovery is overdue, run it **instead of** `npm run refresh`, not after it.
-
 **Read the run's health before using its output.** The run ends with a `Health` section,
-judged against `data/feeds/run-history.json` (tracked; every full run appends to it):
-discovery overdue, a source down more than 30% on the last comparable run, and how many
-sources failed. A drop with failures behind it is a partial read: re-run those cities
-with `--city=` before publishing, never publish over it. A drop with nothing failed is
-usually real (fewer events listed); say so in the report. `data/feeds/last-run.json`
-lists `failedSources` and `warnings`.
+judged against `data/feeds/run-history.json` (tracked; every full run appends to it): a
+source down more than 30% on the last comparable run, and how many sources failed. A drop
+with failures behind it is a partial read: re-run those cities with `--city=` before
+publishing, never publish over it. A drop with nothing failed is usually real (fewer
+events listed); say so in the report. `data/feeds/last-run.json` lists `failedSources`
+and `warnings`.
 
 **Then look at what the tech check did**, from `data/feeds/last-run.json`:
 
@@ -119,10 +136,10 @@ lists `failedSources` and `warnings`.
   Their organiser can be followed with a `data/review/sources-<pass>.json` entry; a word
   that is on the wrong list is the maintainer's call (`data/feeds/word-lists.json`,
   reviewed in `docs/relevance/word-lists-review.md`), so list it in your report.
-- `unlocked` — decided events whose title changed; they are undecided again and go to
+- `unlocked` — "not tech" events whose title changed; they are undecided again and go to
   this cycle's AI tech pass.
-- `handchecked` — the refresh counts: confirmed, updated, rolled over, sent to a
-  curator, unreadable, refused.
+- `handchecked` — the refresh counts: confirmed, updated, rolled over,
+  `updated_from_feed`, flagged for a curator, `feed_leads`, unreadable, refused.
 
 Organisers are only ever **marked tech** (followed, their events skip every check).
 There is no other mark: an organiser whose events are not tech simply never earns one.
@@ -130,88 +147,7 @@ A mark comes from the tally (3 events judged tech, by the AI tech pass or by ste
 sure title term) or from a curator's `sources-*.json` entry; it takes effect on the next
 step 1 run.
 
-## Step 2 — curators
-
-### Hand-checked events step 1 flagged
-
-They are the hand-checked events with a non-empty `needs_curator`. Write them to chunk
-files of ~25 rows (git-ignored), for example:
-
-```bash
-node -e "
-const fs=require('fs');
-const ev=JSON.parse(fs.readFileSync('data/events.json','utf8')).events.filter(e=>e.hand_checked===true&&e.needs_curator);
-const cols=['name','city','region','url','next_date','next_date_end','last_date','status','needs_curator'];
-const pass=process.argv[1], size=25;
-for(let i=0;i*size<ev.length;i++){
-  const rows=ev.slice(i*size,(i+1)*size).map(e=>cols.map(c=>String(e[c]??'').replace(/[\t\n]/g,' ')).join('\t'));
-  fs.writeFileSync('data/review/CHUNK-'+pass+'-c'+(i+1)+'.tsv',[cols.join('\t'),...rows].join('\n')+'\n');
-}
-console.log(ev.length+' flagged');" dec04
-```
-
-Dispatch one `curator` per chunk, in parallel. Tell each its chunk path and a distinct
-pass name. The curator definition carries everything else: do not rewrite its brief
-from memory, that is how hard-won detail gets lost.
-
-### Discovery: what we do not have
-
-Step 1 only finds what its sources list. Nothing in it finds an event no source carries:
-Hack Canada 2027 was on no feed and in no record. Curators go looking with a
-**discovery brief** instead of a chunk of flagged events.
-
-```bash
-npm run returning        # weekly: last year's events not yet back -> data/review/RETURNING.tsv
-npm run discover:plan    # every cycle: the cities to search -> data/review/DISCOVER.tsv
-```
-
-`npm run returning` reads four history datasets over the network (about 5 minutes —
-most of it Devpost's ended listing paged politely); run it once a week, not every cycle.
-`discover:plan` is local and instant: it picks ~10 cities (never-searched cities from
-`data/feeds/cities.json` first, then other never-searched ones, then those searched
-longest ago) and lists the event types we hold no hand-checked event of there.
-
-**Events and organisers people report** go in `data/review/REPORTED.tsv` (reported_on,
-what, url, note, status, outcome) — whenever someone says "you missed this", add a row
-then, not at the next cycle. Every cycle, hand the `open` rows to one curator as a
-discovery brief. When its `discover-<pass>.json` comes back, set each row's `status` to
-its verdict and `outcome` to the reason. A reason that names a gap in step 1 (a platform
-we do not read, titles the tech check rejects) is worth reporting, not just closing.
-
-Chunk `RETURNING.tsv` at ~25 rows and `DISCOVER.tsv` at ~5 cities, and dispatch one
-`curator` per chunk in parallel with the others, each with its own distinct pass name.
-Say plainly that it is a **discovery brief** and give the chunk path. Every row must come
-back in `data/review/discover-<pass>.json`.
-
-### Pass names
-
-**Never give a pass a name starting with `confirm-`, `sources-`, `discover-` or
-`tech-`.** Those prefixes already mean something in `data/review/`: the patch step skips
-them by name, so a pass called `sources-x` would have its `sources-x-fixes.json`
-silently never applied; `returning.mjs` and `discovery-plan.mjs` read every
-`discover-*.json` as a discovery log; and `tech-*` files belong to the AI tech pass.
-
-## Step 3 — the patch step
-
-```bash
-npm run apply -- --dry-run   # read the reasons before trusting them
-npm run apply                # node scripts/apply-patches.mjs
-node agent/tools/discovery-plan.mjs --record    # stamp the searched cities (tracked log)
-```
-
-It applies every fix file in `data/review/` **not yet applied** to `data/events.json`.
-Each file is applied once and then named on a `- <file>: FILE …` line in
-`data/review/APPLIED.md`; a correction goes in a new file, never an edit to an applied
-one. Every op and every refusal is logged there with its reason. Ops act on hand-checked
-events only: `add`, `update` (refused whole if the result would be invalid), `remove`
-(needs a reason) and `resolve` (the curator looked and nothing needs changing). Any
-applied `update`, `remove` or `resolve` clears the event's `needs_curator`.
-
-Read removals and date changes yourself before applying. Curators have been right about
-squatted domains and dead conferences, but a removal is the one operation that loses
-data, and a misread date is the one mistake no script catches.
-
-## Step 4 — the AI tech pass
+## Step 2 — the AI tech pass
 
 Every script-collected event that is still undecided and whose organiser is not marked
 tech is judged once, by Sonnet, on its own fields. Events with a sure term in the title
@@ -255,7 +191,7 @@ again changes nothing), and an event is never decided twice. A "not tech" event 
 in the file, locked `false`, and is never shown. The site ships an event only when
 `tech_decision` is `true`, so a pass that fails halfway publishes nothing undecided.
 
-## Step 5 — the report
+## Step 3 — the report
 
 ```bash
 npm run report               # node scripts/report.mjs [--since <git ref>]   (default HEAD)
@@ -265,24 +201,29 @@ npm test                     # feed parsers, patch step, tech pass, app unit tes
 The report compares `data/events.json` with the last published version and writes
 `data/review/CHANGES.md` (shown events added, removed by reason with every removed event
 listed, re-dated, hand-checked and script-collected apart, held-back counts, and a "This
-cycle" section with step 1's counts and source health, the hand-checked refresh, the
-patch step and the AI tech pass) and upserts the row in
+cycle" section with step 1's counts and source health, the hand-checked refresh, what is
+left for the curator skills, the patch step and the AI tech pass) and upserts the row in
 `data/review/refresh-history.json`. Then the **safety check**: it exits 1, listing them,
 if any shipped record has no name, no http(s) link, no city, or a country other than the
 United States or Canada. A hand-checked one is fixed through a curator's fix file and the
-patch step; a script-collected one needs a step 1 fix or a `data/feeds/place-overrides.json`
-entry (keyed by `feed_id`), which is the maintainer's call, so report it. Then run the
-report again.
+patch step (`/curate-events`); a script-collected one needs a step 1 fix or a
+`data/feeds/place-overrides.json` entry (keyed by `feed_id`), which is the maintainer's
+call, so report it. Then run the report again.
 
 Then report to the person, plainly: step 1's health warnings and what you did about
-each; what the curators changed, resolved and could not settle (the hand-checked events
-still flagged); patch-step refusals; the AI tech pass's counts and the organisers it
-marked; organisers marked by `sources-*.json`; dropped titles that look like real tech
-events, and word-list changes you think are needed; and the before/after counts from the
-top of `data/review/CHANGES.md`. `CHANGES.md` is the record; your summary only points at
-what needs a person.
+each; what step 1 changed on hand-checked events, including dates taken from a feed; the
+AI tech pass's counts and the organisers it marked; organisers marked by
+`sources-*.json`; dropped titles that look like real tech events, and word-list changes
+you think are needed; and the before/after counts from the top of
+`data/review/CHANGES.md`. `CHANGES.md` is the record; your summary only points at what
+needs a person.
 
-## Step 6 — publish, when asked
+**End with the curator reminder.** Repeat the report's `Curators (optional)` line. If it
+shows flagged events, say `/curate-events` settles them; and say how long ago discovery
+last ran, with `/discover-events` to look for new events. Do not start either yourself:
+they cost far more than the cycle and are the maintainer's call.
+
+## Step 4 — publish, when asked
 
 **A push to `main` is a deploy.** `.github/workflows/deploy.yml` runs the tests and
 publishes `data/events.json` to GitHub Pages on every push, so committing the data and

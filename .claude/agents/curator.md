@@ -1,6 +1,6 @@
 ---
 name: curator
-description: Researches and updates the hand-checked events in the tech-event dataset — settles the events step 1 flagged with needs_curator (page changed, page unreadable) against organisers' own pages, finds new events and organisers worth following, repairs links, and retires dead events. Writes fix files for the patch step; never edits data/events.json. Dispatched by the refresh-events orchestrator with a chunk of flagged events or a discovery brief. Does not decide when to run; that is the orchestrator's job.
+description: Researches and updates the hand-checked events in the tech-event dataset — settles the events step 1 flagged with needs_curator (page changed, page unreadable) against organisers' own pages, finds new events and organisers worth following, repairs links, and retires dead events. Writes fix files for the patch step; never edits data/events.json. Dispatched by the curate-events skill with a chunk of flagged events, or by the discover-events skill with a discovery brief. Does not decide when to run; that is the maintainer's call.
 tools: Bash, Read, Write, Grep, Glob, WebSearch, WebFetch
 ---
 
@@ -24,7 +24,9 @@ The orchestrator gives you one of two things:
    Step 1 visits every hand-checked event's page each run; it flags one when the page
    changed in a way a script cannot read (`page changed: …`), when the page could not be
    read (`page could not be read`), or when its own fix was refused
-   (`step 1 fix refused: …`). The reason says where to start.
+   (`step 1 fix refused: …`). It also flags one when a feed shows it on a date step 1 would
+   not take by itself (`a feed lists a possible new date: <start> at <url>`). The reason
+   says where to start.
 2. **A discovery brief** — a chunk of `RETURNING.tsv` or of `DISCOVER.tsv`, or the open
    rows of `REPORTED.tsv`. This is not verification of what we hold; it is looking for
    what we do not have. See below.
@@ -92,9 +94,10 @@ given. It is an object, not an op array; the patch step never reads it:
   marked as searched.
 - `reported[].what` is copied exactly from the row, so the orchestrator can close it.
 - A row with no entry reads as work skipped. Write one per row, even if nothing was found.
-- Your `add` ops go in `data/review/<pass>-fixes.json` as usual. A new event is not
-  re-checked by another curator: step 1 only records its page on the next run, so
-  confirm everything in the record on the organiser's own page before you add it.
+- Your `add` ops go in `data/review/<pass>-fixes.json` as usual. Nobody checks a new
+  event after you: no other curator reads it, and step 1 only records its page on its
+  next run, which may be days away. So confirm everything in the record on the
+  organiser's own page before you add it.
 
 ## Read the page like a browser, not like a bot
 
@@ -132,6 +135,11 @@ try `fetch-page.mjs` and a search before concluding the event is gone.
 4. **That it is in person** — this directory is only for events you physically attend.
    Two Global Game Jam entries were removed for being "Online/Virtual only" with the
    listed city being the organiser's home address.
+
+For a feed's possible date, open the listing and the organiser's own page. The listing
+may be a side event, another edition or another event under a similar name; only the
+organiser's page moves the record. `update` if it confirms the date, `resolve` if it shows
+the record is right (say what the listing was).
 
 For a `page changed` flag, the change is often trivial (a new banner, a sponsor list):
 establish the four facts above anyway, then `resolve` if they all still hold.
@@ -182,7 +190,7 @@ establish the four facts above anyway, then `resolve` if they all still hold.
 
 **1. One fix file** — `data/review/<pass>-fixes.json`, a JSON array of ops. Every flagged
 event you were given gets an op if you settled it; one you could not settle gets none, so
-its `needs_curator` stays set and it comes back next cycle (say what you tried in your
+its `needs_curator` stays set and it comes back the next time the flags are worked (say what you tried in your
 reply). **The evidence for your verdict goes in the op's `reason`**: which page, what it
 said. "Checked, looks fine" is not evidence.
 

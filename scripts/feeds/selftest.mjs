@@ -8,9 +8,9 @@
  *
  *   node scripts/feeds/selftest.mjs
  */
-import { readApollo } from './adapters/meetup.mjs';
+import { readApollo, readGroupPage } from './adapters/meetup.mjs';
 import { toEvent as lumaEvent, discover as lumaDiscover, sweepCategories, CATEGORIES, AREAS } from './adapters/luma.mjs';
-import { toEvent as eventbriteEvent } from './adapters/eventbrite.mjs';
+import { toEvent as eventbriteEvent, discover as eventbriteDiscover, readListing as eventbriteListing } from './adapters/eventbrite.mjs';
 import { devpostRange, looksLikeVenue, devpostPageDone, devpostEvent, devEventWanted } from './adapters/datasets.mjs';
 import { toEvent as guildEvent } from './adapters/guild.mjs';
 import { toEvent as localistEvent, merge as localistMerge, localistPageDone } from './adapters/localist.mjs';
@@ -29,9 +29,25 @@ import { runEntry, health } from './lib/health.mjs';
 import { loadLists, classifyText } from './lib/terms.mjs';
 import { needsDetails, parseDescription, lockNotTech } from './lib/details.mjs';
 import { parseRunArgs } from './lib/args.mjs';
+import { mapInOrder } from './lib/parallel.mjs';
 import { mergeRun, checkHandChecked } from './lib/merge.mjs';
-import { refreshOne, fingerprint, trimPage } from './lib/handchecked.mjs';
-import { jsonLdEvents } from '../lib/date-match.mjs';
+import { refreshOne, fingerprint, trimPage, RULES, RULES_ON, nextEditionUrls, nextEditionCandidates,
+  ticketLinks, ticketCandidates } from './lib/handchecked.mjs';
+import { matchCurated, nests, words } from './lib/curated.mjs';
+import { answerSheet, cachedPage, linkedPage, evaluate, sinceFrom } from './handchecked-eval.mjs';
+import * as handcheckedLib from './lib/handchecked.mjs';
+import * as evalLib from './handchecked-eval.mjs';
+import * as httpLib from './lib/http.mjs';
+// Task 18 helpers, read off the modules so a missing one fails its checks, not the import.
+const need = (mod, n) => mod[n] || (() => { throw new Error(`no export ${n}`); });
+const tryOk = (fn, label) => { try { fn(); } catch (err) { ok(false, label, err.message); } };
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { applyOps } from '../lib/patch.mjs';
+import { keyOf } from '../lib/events-file.mjs';
+import { jsonLdEvents, judgePage } from '../lib/date-match.mjs';
 import { followed, calendarUrlFor, organiserFromId, proposeOrganiser, feedOrganiserId } from './lib/organisers.mjs';
 
 let failed = 0, passed = 0;
@@ -62,6 +78,22 @@ console.log('Meetup');
   ok(e.start_date === '2026-10-14', 'date is the local calendar date from the offset timestamp');
   ok(e.place?.city === 'Seattle' && e.place?.region === 'Washington', 'place from venue', JSON.stringify(e.place));
   ok(g.urlname === 'seapy', 'group dereferenced');
+
+  const page = (state) => `<script id="__NEXT_DATA__" type="application/json">${JSON.stringify({ props: { pageProps: { __APOLLO_STATE__: state } } })}</script>`;
+  const hybrid = { ...apollo, 'Event:2': { ...apollo['Event:2'], eventType: 'HYBRID', venue: { __ref: 'Venue:9' } } };
+  ok(readApollo(page(hybrid)).length === 2, 'keeps a hybrid event: it has a room to walk into');
+
+  // A followed id keeps the spelling it was added under; the page answers with the group's current one.
+  const src = (urlname) => ({ id: `meetup:${urlname}`, name: 'Followed' });
+  ok(readGroupPage(html, src('SeaPy')).length === 1, 'own group: urlname case does not matter');
+
+  const renamed = { ...apollo,
+    ROOT_QUERY: { 'groupByUrlname:{"urlname":"old-seapy"}': { __ref: 'Group:seapy' } },
+    'Event:3': { ...apollo['Event:1'], id: '3', group: { __ref: 'Group:other' } },
+    'Group:other': { urlname: 'other', name: 'Suggested' } };
+  const mine = readGroupPage(page(renamed), src('old-seapy'));
+  ok(mine.length === 1 && mine[0].feed_id === 'meetup:1', 'own group: a renamed group is still the one the page was asked for, suggestions are not', `${mine.length}`);
+  ok(mine[0]?.organiser.id === 'meetup:old-seapy', 'events stay under the followed id');
 }
 
 console.log('\nLuma');
@@ -130,6 +162,34 @@ console.log('\nLuma');
   ok(ctx.calendarDescription === 'AI infrastructure that developers love' && ctx.guestCount === 140, 'calendar description and number going kept');
   ok(e.hosts.length === 0 && e.calendarDescription === '' && e.guestCount === null, 'an entry without them (a calendar read) gets empty context');
 
+  // A hidden address whose title names no city: the city search that returned it
+  // covers a radius, so on that city's clock it is very likely in its metro.
+  const toronto = { city: 'Toronto', region: 'Ontario', country: 'Canada', lat: 43.65, lng: -79.38 };
+  const unnamed = (extra = {}) => ({ event: { api_id: 'evt-s', name: 'Claude Coffee', url: 's', start_at: '2027-01-10T18:00:00Z',
+    timezone: 'America/Toronto', location_type: 'offline', geo_address_info: { mode: 'obfuscated' }, ...extra } });
+  const near = lumaEvent(unnamed(), {}, { searchCity: toronto });
+  ok(at(near.place) === 'Toronto, Ontario' && near.place.country === 'Canada' && near.placedBy === 'search city',
+    'hidden address, the searched city\'s clock: placed in that city, and marked', JSON.stringify([near.place, near.placedBy]));
+  const far = lumaEvent(unnamed({ timezone: 'America/Vancouver' }), {}, { searchCity: toronto });
+  ok(far.place === null && !far.placedBy, 'hidden address on another clock than the searched city stays unplaced');
+  // Detroit's search reaches Windsor, which keeps Detroit's clock across the border.
+  const detroit = { city: 'Detroit', region: 'Michigan', country: 'United States', lat: 42.33, lng: -83.05 };
+  const across = lumaEvent(unnamed(), {}, { searchCity: detroit });
+  ok(across.place === null && !across.placedBy, 'hidden address in the other country\'s zone stays unplaced, though the clock matches',
+    JSON.stringify(across.place));
+  const call = lumaEvent(unnamed({ location_type: 'zoom' }), {}, { searchCity: toronto });
+  ok(call.online === true && call.place === null, 'an online event from a city search stays online and unplaced');
+  const followed = lumaEvent(unnamed(), {});
+  ok(followed.place === null && !followed.placedBy, 'a calendar read (no searched city) stays unplaced');
+  const titled = lumaEvent(unnamed({ name: 'Workshop - Washington, DC', timezone: 'America/New_York' }), {}, { searchCity: toronto });
+  ok(at(titled.place) === 'Washington, District of Columbia' && !titled.placedBy, 'the title\'s city comes before the searched one');
+  const searched = await lumaDiscover(toronto, async () => ({ ok: true, status: 200, data: { entries: [unnamed()], has_more: false } }));
+  ok(at(searched.events[0]?.place) === 'Toronto, Ontario' && searched.events[0].placedBy === 'search city',
+    'a city search places its hidden-address events in the city it searched');
+  const followable = await lumaDiscover(toronto, async () => ({ ok: true, status: 200,
+    data: { entries: [{ ...unnamed(), calendar: { api_id: 'cal-h', name: 'Coffee Club' } }], has_more: false } }));
+  ok(followable.organisers[0]?.home === null, 'a searched-city placement does not become the calendar\'s home');
+
   ok(feedOrganiserId({ feed: 'luma', organiser: { id: 'cal-9' } }, 'Runtime') === 'luma-cal:cal-9', 'a Luma event: its calendar ID');
   ok(feedOrganiserId({ feed: 'meetup', organiser: { id: 'sf-python' } }, 'x') === 'meetup:sf-python', 'a Meetup event: its group');
   ok(feedOrganiserId({ feed: 'luma', registryId: 'luma-cal:cal-1', organiser: { id: 'cal-1' } }, 'x') === 'luma-cal:cal-1', 'a followed calendar: its ID');
@@ -159,6 +219,58 @@ console.log('\nEventbrite');
   ok(e.platformTech === 'eventbrite' && e.organiser.id === 'eventbrite:42', 'High Tech tag and organiser id kept');
   ok(e.place?.region === 'Texas', 'region code resolved', e.place?.region);
   ok(eventbriteEvent({ is_online_event: true, start_date: '2026-11-05' }) === null, 'online events dropped');
+
+  // A category listing read to its end vouches for its events; nothing less does.
+  const city = { city: 'Austin', eventbrite: 'tx--austin' };
+  const hit = (id) => ({ feed_id: id, organiser: { id: '' } });
+  const page = (id, more, paged = true, total = 2, served = [id]) => ({ status: 200, events: [hit(id)], more, paged, total, ids: served });
+  const fake = (second, first = page('one', true)) => async (url) => (!url.includes('science-and-tech') ? page('keyword', false)
+    : url.endsWith('page=1') ? first : second);
+  const ids = (list) => list.map((x) => x.feed_id).join();
+  const full = await eventbriteDiscover(city, fake(page('two', false)));
+  ok(full.complete === true && ids(full.events) === 'one,two', 'every category page paged, the last with no more: complete', ids(full.events));
+  ok(ids(full.unvouched) === 'keyword,keyword,keyword', 'keyword hits are unvouched, never in events', ids(full.unvouched));
+  const fallback = await eventbriteDiscover(city, fake(page('two', false, false)));
+  ok(fallback.complete === false && ids(fallback.events) === 'one,two', 'a JSON-LD fallback page: events kept, not complete');
+  ok((await eventbriteDiscover(city, fake(page('two', false), page('one', true, false)))).complete === false,
+    'an unpaged page before a paged last one: not complete');
+  const failed = await eventbriteDiscover(city, fake({ status: 503, events: null, more: false, paged: false }));
+  ok(failed.complete === false && ids(failed.events) === 'one', 'a failed later page: not complete');
+  ok((await eventbriteDiscover(city, fake(page('more', true)))).complete === false, 'stopped at the page ceiling: not complete');
+  ok((await eventbriteDiscover({ city: 'Nowhere' }, fake(page('two', false)))).complete === false, 'a city Eventbrite has no page for vouches for nothing');
+
+  // Eventbrite counts more results than its pages serve: the rest were not read.
+  const run = (first, second) => eventbriteDiscover(city, fake(second, first));
+  const range = (from, to) => Array.from({ length: to - from }, (_, i) => String(from + i));
+  ok((await run(page('one', true, true, 136, range(0, 56)), page('two', false, true, 136, range(56, 112)))).complete === false,
+    '136 counted, 112 served: not complete');
+  ok((await run(page('one', true, true, 3, ['a', 'b']), page('two', false, true, 3, ['b', 'c']))).complete === true,
+    'as many distinct ids as counted: complete');
+  ok((await run(page('one', true, true, 3, ['a', 'b']), page('two', false, true, 3, ['b', 'a']))).complete === false,
+    'an id served on two pages counts once');
+  for (const total of [null, 0, NaN]) {
+    ok((await run(page('one', true, true, total), page('two', false, true, total))).complete === false, `a count of ${total}: not complete`);
+  }
+  ok((await run(page('one', true, true, null), page('two', false))).complete === false, 'one page without a count: not complete');
+  ok((await run(page('one', false, false), page('two', false))).complete === false, 'page 1 is the JSON-LD fallback: not complete');
+  const noKeyword = await eventbriteDiscover(city, async (url) => (!url.includes('science-and-tech')
+    ? { status: 503, events: null, more: false, paged: false } : page('one', false, true, 1)));
+  ok(noKeyword.complete === true && noKeyword.unvouched.length === 0, 'a failed keyword page leaves the category read complete');
+
+  const served = (body) => async () => ({ status: 200, body });
+  const serverData = (events) => served(`window.__SERVER_DATA__ = ${JSON.stringify({ search_data: { events } })};`);
+  const paged = await eventbriteListing('u', serverData({ results: [], pagination: { page_number: 1, page_count: 2 } }));
+  ok(paged.paged === true && paged.more === true, 'server data with pagination: paged');
+  ok((await eventbriteListing('u', serverData({ results: [] }))).paged === false, 'server data without pagination: not paged');
+  for (const [page_number, page_count] of [[null, 2], ['', 2], [1, 0], [1, null], [1, '']]) {
+    const r = await eventbriteListing('u', serverData({ results: [], pagination: { page_number, page_count } }));
+    ok(r.paged === false, `page ${JSON.stringify(page_number)} of ${JSON.stringify(page_count)}: not paged`);
+  }
+  const raw = await eventbriteListing('u', serverData({ results: [{ eventbrite_event_id: '7', is_online_event: true }, { id: '8', is_cancelled: true }],
+    pagination: { page_number: 1, page_count: 1, object_count: 2 } }));
+  ok(raw.total === 2 && raw.ids.join() === '7,8' && raw.events.length === 0, 'the count, and every served id, dropped events too', raw.ids?.join());
+  ok((await eventbriteListing('u', serverData({ results: [], pagination: { page_number: 1, page_count: 1 } }))).total === null, 'no object_count: no total');
+  ok((await eventbriteListing('u', served('<html></html>'))).paged === false, 'the JSON-LD fallback: not paged');
 }
 
 console.log('\nDevpost dates');
@@ -584,12 +696,11 @@ console.log('\nBevy');
   const hfx2 = bevyEvent(page(ev('2026-09-15T18:00:00-03:00', addr({ addressLocality: 'Halifax', addressRegion: 'NS' }))), cncf, site);
   ok(hfx2?.place?.city === 'Halifax', 'Halifax with "US"-default country and no hint: a known city, placed');
 
-  // Not read on a daily run: the runner never calls bevy without --discover,
-  // so 'bevy' is not in seenSources and its events are carried, not taken down.
+  // Bevy is read on every run, so it is in seenSources and can take an event down.
   const rec = { feed_id: 'bevy:gdg.community.dev:x', feed_via: 'bevy', next_date: '2026-11-07' };
-  const daily = new Set(['mlh', 'devpost', 'confstech', 'devevents', 'hackclub', 'guild', 'localist', 'luma:Seattle']);
-  ok(!takenDown(rec, daily), 'daily run: bevy not read, its upcoming events kept');
-  ok(takenDown(rec, new Set([...daily, 'bevy'])), 'weekly run read bevy in full: an event missing from it was taken down');
+  const seen = new Set(['mlh', 'devpost', 'confstech', 'devevents', 'hackclub', 'guild', 'localist', 'bevy', 'luma:Seattle']);
+  ok(takenDown(rec, seen), 'bevy read in full: an event missing from it was taken down');
+  ok(!takenDown(rec, new Set([...seen].filter((s) => s !== 'bevy'))), 'bevy read failed: its upcoming events kept');
   ok(!takenDown({ ...rec, feed_via: '' }, new Set(['bevy'])), 'no feed_via (a discovery hit): never taken down');
   // MLH, Devpost and confs.tech return an empty list when their request fails.
   const held = [{ feed_via: 'mlh', next_date: '2027-01-01' }, { feed_via: 'mlh', next_date: '2027-02-01' }];
@@ -624,10 +735,10 @@ console.log('\nLuma category sweeps');
     'the areas cover St. John\'s, Honolulu, Anchorage, Miami, Saskatoon and Waterloo');
 
   const all = reader({ 'tech/0': { entries: [entry('evt-a')], has_more: true, next_cursor: 'p2' }, 'tech/0/p2': { entries: [entry('evt-b')], has_more: false },
-    'ai/3': { entries: [entry('evt-c')], has_more: false } });
+    'ai/3': { entries: [entry('evt-c')], has_more: false }, 'crypto/1': { entries: [entry('evt-d')], has_more: false } });
   const swept = await sweepCategories(new Set(), all.read);
   ok(all.calls.length === CATEGORIES.length * AREAS.length + 1, 'every category is read over every area, to the last page', `${all.calls.length}`);
-  ok(swept.events.map((e) => e.feed_id).join() === 'luma:evt-a,luma:evt-b,luma:evt-c', 'its events are returned', swept.events.map((e) => e.feed_id).join());
+  ok(swept.events.map((e) => e.feed_id).join() === 'luma:evt-a,luma:evt-b,luma:evt-c,luma:evt-d', 'its events are returned', swept.events.map((e) => e.feed_id).join());
   ok(swept.events[0]?.place?.city === 'Saskatoon' && swept.events[0].organiser.name === 'Prairie Devs', 'shaped like a city search\'s events');
   ok(!swept.failures.length, 'a clean sweep reports no failure');
 
@@ -643,10 +754,15 @@ console.log('\nLuma category sweeps');
   ok(!online.events.length, 'online events are left out, as in the city search');
 
   const broken = await sweepCategories(new Set(), reader({ 'tech/0': 429, 'tech/1': { entries: [entry('evt-ok')] },
-    'ai/2': { entries: [entry('evt-p1')], has_more: true, next_cursor: 'p2' }, 'ai/2/p2': 503 }).read);
-  ok(broken.events.map((e) => e.feed_id).join() === 'luma:evt-ok,luma:evt-p1', 'one area failing does not lose the others, nor the pages already read');
+    'ai/2': { entries: [entry('evt-p1')], has_more: true, next_cursor: 'p2' }, 'ai/2/p2': 503, 'crypto/0': { entries: [entry('evt-k')] } }).read);
+  ok(broken.events.map((e) => e.feed_id).join() === 'luma:evt-ok,luma:evt-p1,luma:evt-k', 'one area failing does not lose the others, nor the pages already read');
   ok(broken.failures.length === 2 && /tech.*429/.test(broken.failures[0]) && /ai.*503/.test(broken.failures[1]), 'and each failure is reported', broken.failures.join(' | '));
   ok(broken.failures.every((f) => f.split(':')[0] === 'luma'), 'named so the report step counts it against Luma (scripts/report.mjs)');
+
+  // Luma renaming a category would answer 200 with nothing, which no other check would notice.
+  const renamed = await sweepCategories(new Set(), reader({ 'tech/0': { entries: [entry('evt-t')] }, 'ai/0': { entries: [entry('evt-t')] } }).read);
+  ok(renamed.failures.length === 1 && /^luma:category crypto: .*no events/.test(renamed.failures[0]),
+    'a category that comes back empty is reported; one whose events were all read already is not', renamed.failures.join(' | '));
 
   // An answer that is not JSON has status 200 but was not read: a failed city, never an empty one.
   const garbled = async () => ({ ok: false, status: 200, data: null });
@@ -741,19 +857,21 @@ console.log('\nRun health');
   const daily = entry('2026-10-15', false, { luma: 8400, meetup: 3300, eventbrite: 400 });
   ok(runEntry({ run_on: '2026-10-25', discover: false, bySource: { luma: 1 }, failedSources: ['x', 'y'], totals: { written: 9 } }).failed === 2,
     'a run is recorded with its failure count, not the list');
-  const w = health([weekly, daily], entry('2026-10-25', false, { luma: 8300, meetup: 3200, eventbrite: 390 }));
-  ok(w.some((x) => /discovery last ran 2026-10-08, 17 days ago/.test(x)), 'a daily run says when discovery is overdue', w.join(' | '));
-  ok(!health([weekly], entry('2026-10-12', false, { luma: 8000 })).some((x) => /discovery/.test(x)), 'discovery four days old: no warning');
-  ok(health([], entry('2026-10-25', false, { luma: 1 })).some((x) => /no discovery run recorded/.test(x)), 'no discovery on record: says so');
-  ok(!health([daily], entry('2026-10-25', true, { luma: 8300, meetup: 9100, eventbrite: 6100 })).some((x) => /fell/.test(x)),
-    'a weekly run is compared with the last weekly run, not with a daily one');
-  const drop = health([weekly, daily], entry('2026-10-25', false, { luma: 5000, meetup: 3200, eventbrite: 400 }));
-  ok(drop.some((x) => /luma fell from 8400 to 5000/.test(x)), 'a source falling by over 30% is named', drop.join(' | '));
-  ok(health([daily], entry('2026-10-25', false, { luma: 8300, meetup: 3300 })).some((x) => /eventbrite fell from 400 to 0/.test(x)),
+  ok(runEntry({ run_on: '2026-10-25', bySource: {}, failedSources: [] }).discover === true, 'runEntry records discover true: every run reads every source');
+  const next = (bySource) => runEntry({ run_on: '2026-10-25', bySource });
+  const full = { luma: 8300, meetup: 9100, eventbrite: 6100 };
+  ok([[], [daily], [weekly], [weekly, daily]].every((h) => !health(h, runEntry({ run_on: '2026-12-25', bySource: full })).some((x) => /discovery/.test(x))),
+    'no overdue warning, whatever the history');
+  ok(!health([weekly, daily], next({ luma: 8300, meetup: 8900, eventbrite: 6000 })).some((x) => /fell/.test(x)),
+    'a new run is compared with the last weekly run, not with a later daily one');
+  ok(!health([daily], next({ luma: 1 })).some((x) => /fell/.test(x)), 'an old daily entry is never compared with');
+  const drop = health([weekly, daily], next({ luma: 5000, meetup: 9000, eventbrite: 6000 }));
+  ok(drop.some((x) => /luma fell from 8000 to 5000/.test(x)), 'a source falling by over 30% is named', drop.join(' | '));
+  ok(health([weekly], next({ luma: 8300, meetup: 9100 })).some((x) => /eventbrite fell from 6000 to 0/.test(x)),
     'a source gone entirely is named');
-  ok(!health([entry('2026-10-15', false, { hackclub: 11 })], entry('2026-10-25', false, { hackclub: 5 })).some((x) => /fell/.test(x)),
+  ok(!health([entry('2026-10-15', true, { hackclub: 11 })], next({ hackclub: 5 })).some((x) => /fell/.test(x)),
     'a small source wobbling is not a warning');
-  ok(health([daily], entry('2026-10-25', false, daily.bySource, 3)).some((x) => /3 source\(s\) failed/.test(x)), 'failed sources are counted');
+  ok(health([weekly], entry('2026-10-25', true, weekly.bySource, 3)).some((x) => /3 source\(s\) failed/.test(x)), 'failed sources are counted');
 }
 
 console.log('\nOrganisers');
@@ -853,7 +971,35 @@ console.log('\nStep 1 writes data/events.json (mergeRun)');
   const kept = byId(failed.events)['luma:evt-9'];
   ok(kept && kept.tech_decision === true && kept.decided_title === 'Rust Meetup', 'failed source keeps its events and locks');
   const read = merge([hand, calEvent], run, { seenSources: new Set(['luma-area:Toronto', 'luma-cal:cal-7']) });
-  ok(!byId(read.events)['luma:evt-9'], 'a source read in full without the event: taken down');
+  ok(!!byId(read.events)['luma:evt-9'], 'a source read in full without a shown event: the event stays (maintainer, 2026-12-27)');
+  const { tech_decision: _d, ...undecidedCal } = calEvent;
+  ok(!byId(merge([hand, undecidedCal], run, { seenSources: new Set(['luma-cal:cal-7']) }).events)['luma:evt-9'],
+    'an event never shown is still let go when its source, read in full, stops listing it');
+
+  // Once shown, an event leaves only 60 days after it is held (maintainer, 2026-12-27).
+  const away = (o = {}, opts = {}, runs = []) => merge([hand, locked({ name: 'Rust Meetup', feed_id: 'luma:evt-9', next_date: '2026-12-20', ...o })], runs,
+    { turnedAway: new Set(['luma:evt-9']), ...opts });
+  ok(!!byId(away().events)['luma:evt-9'], 'a shown event this run turned away (online now, unplaced, off-topic) stays');
+  ok(byId(away({ next_date: '2026-11-29' }).events)['luma:evt-9']?.status === 'past', 'a shown event its source still lists after it was held stays under Past');
+  ok(!!byId(away({ city: 'Nowhereville', region: 'Atlantis' }).events)['luma:evt-9'], 'a shown event whose place no longer passes the check stays');
+  ok(!byId(away({}, { dropIds: new Set(['luma:evt-9']) }).events)['luma:evt-9'], 'one the maintainer dropped by hand (place-overrides.json) still goes');
+  const winner = rec({ name: 'Rust Meetup Toronto', feed_id: 'meetup:5', feed_source: 'meetup', feed_organiser: 'Rust TO', next_date: '2026-12-20' });
+  const copied = away({}, { copies: new Map([['luma:evt-9', 'meetup:5']]) }, [winner]);
+  ok(!byId(copied.events)['luma:evt-9'] && byId(copied.events)['meetup:5']?.tech_decision === true,
+    'a shown event listed again as another copy is listed once, and the copy takes its decision', JSON.stringify(byId(copied.events)['meetup:5']));
+  const no = { ...winner, tech_decision: false, decided_title: winner.name, decided_on: '2026-11-30', decision_reason: 'AI tech pass: no' };
+  const hiddenCopy = merge([hand, locked({ name: 'Rust Meetup', feed_id: 'luma:evt-9', next_date: '2026-12-20' }), no], [winner],
+    { turnedAway: new Set(['luma:evt-9', 'meetup:5']), copies: new Map([['luma:evt-9', 'meetup:5']]) });
+  ok(!!byId(hiddenCopy.events)['luma:evt-9'], 'a shown event is not given up for a copy the site hides');
+  const asHand = (date) => byId(away({ next_date: date }, { copies: new Map([['luma:evt-9', 'hand']]) }).events)['luma:evt-9'];
+  ok(!asHand('2027-01-08') && !!asHand('2027-01-20'), 'a copy of a hand-checked event goes only when that record holds its date');
+  const relist = (o) => merge([hand, locked({ name: 'Quality Summit', feed_id: 'eventbrite:1', next_date: '2027-04-15' })],
+    [rec({ name: 'Quality Summit 2027', feed_id: 'eventbrite:2', next_date: '2027-04-15', feed_relevance: 'tech board', ...o })]);
+  ok(!byId(relist({}).events)['eventbrite:1'], 'a shown event its organiser re-listed under a new id (same city, date and name) is listed once');
+  ok(!!byId(relist({ next_date: '2027-04-16' }).events)['eventbrite:1'] && !!byId(relist({ name: 'Data Night' }).events)['eventbrite:1']
+    && !!byId(relist({ feed_relevance: 'title: hint ai' }).events)['eventbrite:1'], 'another date, another name or a hidden listing does not replace it');
+  ok(JSON.stringify(copied.removedShown.map((x) => x.why)) === '["listed as another copy"]' && !away().removedShown.length,
+    'every shown event a run lets go is named, with why', JSON.stringify(copied.removedShown));
 
   // A series keeps its ID across runs; its lock survives the next session moving on.
   const series = locked({ name: 'Code & Coffee #41', feed_id: 'series:abc', cadence: 'weekly', next_date: '2026-12-03', decision_reason: 'judged tech: devs' });
@@ -861,11 +1007,16 @@ console.log('\nStep 1 writes data/events.json (mergeRun)');
   const s2 = byId(moved.events)['series:abc'];
   ok(s2.tech_decision === true && s2.next_date === '2026-12-10' && !moved.unlocked.length, 'series keeps its lock when its next date moves', JSON.stringify(s2));
 
-  // F1: a different title removes the lock.
-  const renamed = merge(previous, [rec({ name: 'Wine Night', feed_id: 'luma:evt-1' })]);
+  // F1: a different title re-opens a "not tech"; a shown event stays shown (maintainer, 2026-12-27).
+  const renamed = merge(previous, [rec({ name: 'AI Evening', feed_id: 'luma:evt-1' })]);
   const w = byId(renamed.events)['luma:evt-1'];
-  ok(renamed.unlocked.includes('luma:evt-1') && !('tech_decision' in w) && !('decided_title' in w) && !('decision_reason' in w),
-    'title change: unlocked, and the record has no tech_decision', JSON.stringify(renamed.unlocked));
+  ok(!renamed.unlocked.length && w.name === 'AI Evening' && w.tech_decision === true && w.decided_title === 'AI Night',
+    'title change on a shown event: the new title, still shown', JSON.stringify(w));
+  const wasNo = { ...locked({ name: 'Wine Night', feed_id: 'luma:evt-1' }), tech_decision: false, tallied: 'not_tech' };
+  const reopened = merge([hand, wasNo], [rec({ name: 'AI Night', feed_id: 'luma:evt-1' })]);
+  const ro = byId(reopened.events)['luma:evt-1'];
+  ok(reopened.unlocked.includes('luma:evt-1') && !('tech_decision' in ro) && !('decided_title' in ro) && !('decision_reason' in ro) && ro.tallied === 'not_tech',
+    'title change on a "not tech" event: undecided again, still marked as counted', JSON.stringify(ro));
 
   // Boards and marked organisers are decided by step 1 itself.
   const org = merge([hand], [rec({ name: 'Founders Poker', feed_id: 'luma:evt-5', feed_relevance: 'organiser marked tech' }),
@@ -902,10 +1053,10 @@ console.log('\nStep 1 writes data/events.json (mergeRun)');
   ok(!checkHandChecked([ksHand], [{ ...ksHand, next_date: '' }], [{ action: 'update', name: ksHand.name, city: 'Manhattan', region: 'Kansas',
     match: { name: ksHand.name, city: 'Manhattan', region: 'Kansas' } }]).length, 'a Manhattan, Kansas change through an op is allowed');
 
-  // Review finding 4: the tally mark travels with the event, through an unlock.
+  // Review finding 4: the tally mark travels with the event, through a new title.
   const tallied = { ...locked({ name: 'AI Night', feed_id: 'luma:evt-1' }), tallied: 'tech' };
   const retitled = byId(merge([hand, tallied], [rec({ name: 'AI Night (sold out)', feed_id: 'luma:evt-1' })]).events)['luma:evt-1'];
-  ok(!('tech_decision' in retitled) && retitled.tallied === 'tech', 'an unlocked event keeps the record that it was already counted', JSON.stringify(retitled));
+  ok(retitled.tech_decision === true && retitled.tallied === 'tech', 'a renamed shown event keeps the record that it was already counted', JSON.stringify(retitled));
 
   // Review finding 6: one event moving between a single listing and a series keeps its lock, and is not listed twice.
   const single = locked({ name: 'Code & Coffee', feed_id: 'luma:evt-cc', feed_organiser: 'Devs TO', decision_reason: 'AI tech pass: devs' });
@@ -973,25 +1124,25 @@ console.log('\nStep 1 writes data/events.json (mergeRun)');
   ok(standRun.organisers[0].judged.tech === 3 && standRun.organisers[0].tech !== true && !standRun.marked.length,
     'a title: stand-in organiser at 3 is not marked', JSON.stringify(standRun.organisers[0]));
 
-  // F1: a title change re-opens a sure-term decision; the tally moves, it is not added to.
+  // A title change leaves a sure-term decision standing, and counts nothing twice.
   const sureLocked = { ...byId(tallied1.events)['luma:evt-s1'] };
-  const toHint = merge([hand, sureLocked], [rec({ name: 'AI Night', feed_id: 'luma:evt-s1' })], { organisers: tallied1.organisers });
-  const th = byId(toHint.events)['luma:evt-s1'];
-  ok(!('tech_decision' in th) && th.tallied === 'tech' && toHint.unlocked.includes('luma:evt-s1')
-    && toHint.organisers.find((o) => o.id === 'luma-cal:cal-1').judged.tech === 2,
-    'a sure-term decision re-opened by a title change goes to the AI pass, still marked tallied', JSON.stringify(th));
-  const toSure = merge([hand, sureLocked], [sureRec({ name: 'AI Agent Hackathon II', feed_id: 'luma:evt-s1', feed_relevance: 'title: sure hackathon' })],
-    { organisers: tallied1.organisers });
-  const ts = byId(toSure.events)['luma:evt-s1'];
-  const ots = toSure.organisers.find((o) => o.id === 'luma-cal:cal-1');
-  ok(ts.tech_decision === true && ts.decided_title === 'AI Agent Hackathon II' && ts.decision_reason === 'sure term: hackathon'
-    && ots.judged.tech === 2 && ots.titles_seen.at(-1) === 'AI Agent Hackathon II' && !toSure.unlocked.length && toSure.decidedSure.includes('luma:evt-s1'),
-    'a new title that still has a sure term is decided again at once; its count moves, not adds', JSON.stringify({ ts, judged: ots.judged }));
+  for (const next of [rec({ name: 'AI Night', feed_id: 'luma:evt-s1' }),
+    sureRec({ name: 'AI Agent Hackathon II', feed_id: 'luma:evt-s1', feed_relevance: 'title: sure hackathon' })]) {
+    const m = merge([hand, sureLocked], [next], { organisers: tallied1.organisers });
+    const e = byId(m.events)['luma:evt-s1'];
+    ok(e.name === next.name && e.tech_decision === true && e.decided_title === 'AI Agent Hackathon' && !m.unlocked.length && !m.decidedSure.length
+      && m.organisers.find((o) => o.id === 'luma-cal:cal-1').judged.tech === 2,
+      `a sure-term decision stands under a new title (${next.name}), counted once`, JSON.stringify(e));
+  }
   const fromAi = { ...locked({ name: 'Wine Night', feed_id: 'luma:evt-w1' }), tech_decision: false, decision_reason: 'AI tech pass: wine', tallied: 'not_tech' };
   const flip = merge([hand, fromAi], [sureRec({ name: 'Wine Night: AI Agent Hackathon', feed_id: 'luma:evt-w1' })],
     { organisers: [{ id: 'luma-cal:cal-1', judged: { tech: 0, not_tech: 1 }, titles_seen: [] }] });
   ok(flip.organisers[0].judged.tech === 1 && flip.organisers[0].judged.not_tech === 0 && byId(flip.events)['luma:evt-w1'].tallied === 'tech',
     'an AI "not tech" re-opened into a sure title moves its count from not_tech to tech', JSON.stringify(flip.organisers[0].judged));
+  // An unvouched event (no feed_via) is kept until its date passes: searches do
+  // not return every event every run, so absence proves nothing.
+  const unseen = { ...locked({ name: 'Unseen Night', feed_id: 'luma:evt-u30', feed_via: '', next_date: '2026-12-20' }), feed_last_seen: '2026-11-01' };
+  ok(!!byId(merge([hand, unseen], []).events)['luma:evt-u30'], 'an upcoming unvouched event not seen for 30 days is kept');
 }
 
 console.log('\nHand-checked refresh (refreshOne)');
@@ -1046,6 +1197,240 @@ console.log('\nHand-checked refresh (refreshOne)');
   const first = refreshOne({ ...hc, page_seen: '' }, noDate, TODAY);
   ok(first.op === null && !first.needs_curator && first.page_seen?.startsWith(TODAY), 'first visit: records the page, sends nothing to a curator', JSON.stringify(first));
 
+  // Dates in page text (the pageTextDate rule), switched on here whatever it ships as.
+  const on = { pageTextDate: true };
+  const text = page('<p>Hack Canada is back January 15 - 17, 2027 in Toronto.</p>');
+  const tbdHc = { ...hc, next_date: '', next_date_end: '', status: 'recurring-tbd', month: 'March', page_seen: '2026-11-01 0000' };
+  const dated = refreshOne(tbdHc, text, TODAY, on);
+  ok(dated.op?.action === 'update' && dated.op.set.next_date === '2027-01-15' && dated.op.set.next_date_end === '2027-01-17'
+    && dated.op.set.status === 'upcoming' && dated.op.set.month === 'January' && !dated.needs_curator && dated.page_seen?.startsWith(TODAY),
+    'TBD record, changed page: the date near the name is written', JSON.stringify(dated));
+  ok(/^step 1: .*page text.*near the event's name.*https:\/\/hackcanada\.org\//.test(dated.op?.reason || ''), 'the reason says where the date came from', dated.op?.reason);
+  ok(refreshOne(tbdHc, text, TODAY, {}).op === null && /no date held/.test(refreshOne(tbdHc, text, TODAY, {}).needs_curator || ''),
+    'rule off: the page goes to a curator as before');
+  ok(RULES.some((r) => r.name === 'pageTextDate') && typeof RULES_ON.pageTextDate === 'boolean', 'the rule is registered for the answer sheet, with its switch');
+  ok(refreshOne({ ...tbdHc, page_seen: '' }, text, TODAY, on).op === null
+    && refreshOne({ ...tbdHc, page_seen: seenAs(text) }, text, TODAY, on).op === null, 'first visit or unchanged page: the rule does not act');
+  const none = (patch, body = text) => refreshOne({ ...tbdHc, ...patch }, body, TODAY, on).op === null;
+  ok(none({ last_date: '2026-10-06' }) && none({ last_date: '2025-01-06' }) && none({ last_date: '' }),
+    'annual: refused under 6 months or over 18 after last_date, or with none to measure from');
+  ok(!none({ cadence: 'monthly', last_date: '2026-10-06' }), 'other cadences: any future date near the name');
+  ok(none({ status: 'discontinued' }) && none({ cadence: 'one-off', status: 'past' }), 'a discontinued event or a finished one-off is not revived');
+  ok(none({}, page(`<p>Our sister summit is January 15, 2027.</p>${filler}<p>Hack Canada</p>`)), 'a date far from the name is not taken');
+  ok(none({ last_date: '2026-07-01' }, page('<p>Hack Canada, Toronto: kickoff December 15, 2026, main event January 15, 2027</p>')),
+    'the earliest date near the name decides, even when a later one would pass the window');
+  const rolled = refreshOne({ ...hc, next_date: '2026-03-06', next_date_end: '', page_seen: '2026-11-01 0000' }, text, TODAY, on);
+  ok(rolled.op?.set.next_date === '2027-01-15' && rolled.op.set.last_date === '2026-03-06' && rolled.op.set.status === 'upcoming'
+    && /rollover/.test(rolled.op.reason) && /page text/.test(rolled.op.reason) && !rolled.needs_curator,
+    'rolled over on a changed page that names the next edition: one op does both', JSON.stringify(rolled));
+
+  // Task 18, fix 1: the date sits near the name and the city, no other city nearer.
+  ok(none({}, page('<p>Hack Canada is back January 15 - 17, 2027.</p>')), 'fix 1: the city not printed near the date: no date');
+  const sisters = page('<p>Hack Canada Pune: January 15, 2027</p><p>Hack Canada Toronto: March 15, 2027</p>');
+  ok(refreshOne(tbdHc, sisters, TODAY, on).op?.set.next_date === '2027-03-15', 'fix 1: a listing of sister events: the date nearest our city',
+    JSON.stringify(refreshOne(tbdHc, sisters, TODAY, on).op));
+  const ottawa = page('<p>Hack Canada Ottawa: January 15, 2027</p><p>Hack Canada Toronto: March 15, 2027</p>');
+  ok(refreshOne(tbdHc, ottawa, TODAY, on, { places: ['Ottawa', 'Toronto'] }).op?.set.next_date === '2027-03-15',
+    'fix 1: the cities the caller knows (ctx.places) count as other places', JSON.stringify(refreshOne(tbdHc, ottawa, TODAY, on, { places: ['Ottawa'] }).op));
+  ok(none({ city: 'Multiple cities' }), 'fix 1: no real city on the record: no date');
+  // Task 18, fix 2: a date on or before the day the page was read is its header or a dateline.
+  const header = page('<p>Sunday December 20, 2026. Hack Canada is back in Toronto, December 20, 2026.</p>');
+  ok(refreshOne(tbdHc, header, TODAY, on).op?.set.next_date === '2026-12-20'
+    && refreshOne(tbdHc, header, TODAY, on, { readOn: () => '2026-12-20' }).op === null,
+    'fix 2: a date not after the day the page was read (ctx.readOn) is not taken');
+  // Task 18, fix 4: a tentative date is a flag, not a date.
+  const tentative = page('<p>Hack Canada, Toronto. Tentative dates: January 15 - 17, 2027.</p>');
+  const tf = refreshOne(tbdHc, tentative, TODAY, on);
+  ok(tf.op === null && tf.needs_curator === 'page gives a tentative date: 2027-01-15..2027-01-17', 'fix 4: tentative near the date: a flag', JSON.stringify(tf));
+  const tr = refreshOne({ ...tbdHc, next_date: '2026-03-06', last_date: '2025-03-07' }, tentative, TODAY, on);
+  ok(tr.op?.set.status === 'recurring-tbd' && tr.op.set.next_date === '' && tr.needs_curator === 'page gives a tentative date: 2027-01-15..2027-01-17',
+    'fix 4: rolled over, and the tentative date flagged', JSON.stringify(tr));
+  const ptd = RULES.find((r) => r.name === 'pageTextDate');
+  ok(ptd(tbdHc, tentative, TODAY)?.flag === 'page gives a tentative date: 2027-01-15..2027-01-17' && !ptd(tbdHc, tentative, TODAY)?.op,
+    'fix 4: the rule itself answers with the flag, for the answer sheet');
+
+  // Next year's URL (the nextEditionUrl rules).
+  const one = (u, y = 2026) => nextEditionUrls(u, y).join(' ');
+  ok(one('https://f2fevents.com/event/anc26/') === 'https://f2fevents.com/event/anc27/', 'a two-digit year after letters moves on');
+  ok(one('https://x.org/2026/') === 'https://x.org/2027/', 'a year as a path segment moves on');
+  ok(one('https://x.org/devconf-2026-kansas-city') === 'https://x.org/devconf-2027-kansas-city', 'a year inside a slug moves on');
+  ok(one('https://x.org/conference') === '' && one('https://x.org/events/120261/') === '' && one('https://x.org/room-26/') === ''
+    && one('https://x.org/2026/', '') === '', 'no year of the last edition in the url: no candidates');
+
+  // Digits that are not the edition's year stay as they are.
+  for (const u of ['https://x.org/u/3f9a26-77', 'https://lu.ma/qzab26', 'https://x.org/room26/', 'https://x.org/talks#s26',
+    'https://x.org:2026/conf', 'https://devcon26.io/', 'https://2026.x.org/']) ok(one(u) === '', `not rewritten: ${u}`, one(u));
+  ok(one('https://x.org/2025-2026/') === 'https://x.org/2026-2027/' && one('https://x.org/2025-2026/', 2025) === 'https://x.org/2026-2027/'
+    && one('https://x.org/2026-2030/') === '', 'a span of years moves both on, or neither');
+  ok(one('https://x.org:2026/2026/?y=2026#2026') === 'https://x.org:2026/2027/?y=2027#2026', 'only the path and query are rewritten');
+  const nextUrl = 'https://hackcanada.org/2027/';
+  const yearly = { ...tbdHc, url: 'https://hackcanada.org/2026/', source: 'https://hackcanada.org/2026/', page_seen: '' };
+  const TORONTO = ',"location":{"@type":"Place","address":{"@type":"PostalAddress","addressLocality":"Toronto"}}';
+  const ldFor = (start, name = 'Hack Canada', where = TORONTO) => `<script type="application/ld+json">{"@type":"Event","name":"${name}","startDate":"${start}"${where}}</script>`;
+  const nextLd = page(`${ldFor('2027-03-05')}<p>Hack Canada returns. Submit by January 4, 2027.</p>`);
+  const nextText = page('<p>Hack Canada returns March 12, 2027 in Toronto.</p>');
+  const web = (body) => ({ fetchPage: (u) => (u === nextUrl ? body : null) });
+  const ldOn = { nextEditionUrl: true };
+  const found = refreshOne(yearly, noDate, TODAY, ldOn, web(nextLd));
+  ok(found.op?.set.next_date === '2027-03-05' && found.op.set.next_date_end === '' && found.op.set.url === nextUrl && found.op.set.source === nextUrl
+    && found.op.set.status === 'upcoming' && found.op.set.month === 'March' && !found.needs_curator && found.page_seen === fingerprint(nextLd, TODAY),
+    "next year's page gives a JSON-LD date: date, url and source move to it, and it is the page seen", JSON.stringify(found));
+  ok(found.op?.reason === `step 1: next edition page ${nextUrl} lists 2027-03-05`, 'the reason names the page and date', found.op?.reason);
+  const quiet = (patch, body = nextLd, rules = ldOn) => refreshOne({ ...yearly, ...patch }, noDate, TODAY, rules, web(body)).op === null;
+  ok(quiet({}, null), 'no next page: nothing');
+  ok(quiet({}, page(ldFor('2027-03-05')).replace(/Hack Canada/g, 'Page not found')), 'a page that does not name the event: nothing');
+  ok(quiet({}, nextText), 'the JSON-LD rule reads no prose date');
+  ok(quiet({ last_date: '2026-12-01' }), 'annual: a date outside 6 to 18 months after the last is refused');
+  ok(quiet({ status: 'discontinued' }) && quiet({}, nextLd, {}), 'a discontinued event, or the rule off: nothing');
+  const byText = refreshOne(yearly, noDate, TODAY, { nextEditionUrlText: true }, web(nextText));
+  ok(byText.op?.set.next_date === '2027-03-12' && byText.op.set.url === nextUrl, 'the text variant reads the date near the name', JSON.stringify(byText));
+  const rolledNext = refreshOne({ ...yearly, next_date: '2026-03-06', last_date: '2025-03-07' }, noDate, TODAY, ldOn, web(nextLd));
+  ok(rolledNext.op?.set.next_date === '2027-03-05' && rolledNext.op.set.last_date === '2026-03-06' && /rollover/.test(rolledNext.op.reason),
+    'just rolled over: one op does both', JSON.stringify(rolledNext));
+  ok(nextEditionCandidates(yearly, TODAY).join() === nextUrl && nextEditionCandidates({ ...yearly, next_date: '2027-01-08' }, TODAY).length === 0,
+    'candidates only for a record with no upcoming date');
+  ok(['nextEditionUrl', 'nextEditionUrlText'].every((n) => RULES.some((r) => r.name === n) && typeof RULES_ON[n] === 'boolean'),
+    'both variants are registered for the answer sheet, with their switches');
+
+  // Task 18, fix 1 on JSON-LD: the Event has the record's name and city.
+  ok(quiet({}, page(ldFor('2027-03-05', 'Other Summit'))), 'fix 1: a JSON-LD Event of another name is not taken');
+  ok(quiet({}, page(ldFor('2027-03-05', 'Hack Canada', ',"location":{"@type":"Place","address":{"addressLocality":"Pune"}}')))
+    && quiet({}, page(ldFor('2027-03-05', 'Hack Canada', ''))), 'fix 1: nor one in another city, or with no place');
+  ok(quiet({}, page('<p>Hack Canada Pune returns March 12, 2027.</p><p>Hack Canada Toronto: soon.</p>'), { nextEditionUrlText: true }),
+    'fix 1: the text variant too');
+  // Task 18, fix 3: the next edition's url has to stay itself after redirects.
+  const landed = (to) => ({ ...web(nextLd), finalUrl: (u) => (u === nextUrl ? to : undefined) });
+  ok(refreshOne(yearly, noDate, TODAY, ldOn, landed('https://hackcanada.org/')).op === null, 'fix 3: redirected to a page without the year: refused');
+  ok(refreshOne(yearly, noDate, TODAY, ldOn, landed('https://www.hackcanada.org/2027/index.html')).op?.set.next_date === '2027-03-05'
+    && refreshOne(yearly, noDate, TODAY, ldOn, landed(nextUrl)).op?.set.next_date === '2027-03-05', 'fix 3: one that keeps the year: taken');
+  tryOk(() => {
+    const keeps = need(handcheckedLib, 'keepsEdition');
+    ok(!keeps('https://f2fevents.com/event/anc26/', 'https://f2fevents.com/event/anc27/', 'https://f2fevents.com/')
+      && keeps('https://f2fevents.com/event/anc26/', 'https://f2fevents.com/event/anc27/', 'https://www.f2fevents.com/event/ANC27')
+      && !keeps('https://x.org/2025-2026/', 'https://x.org/2026-2027/', 'https://x.org/2026/') && keeps('https://x.org/2026/', 'https://x.org/2027/', ''),
+    'fix 3: keepsEdition: every moved token is in the final url; none known means no redirect');
+  }, 'fix 3: keepsEdition');
+  // Task 18, fix 4: a tentative date on the next edition's page.
+  const tentNext = page(`${ldFor('2027-03-05')}<p>Hack Canada, tentative date March 5, 2027.</p>`);
+  const tn = refreshOne({ ...yearly, page_seen: '2026-11-01 0000' }, noDate, TODAY, ldOn, web(tentNext));
+  ok(tn.op === null && tn.needs_curator === 'page gives a tentative date: 2027-03-05', 'fix 4: a JSON-LD date the page calls tentative: a flag', JSON.stringify(tn));
+  const tnFirst = refreshOne(yearly, noDate, TODAY, ldOn, web(tentNext));
+  ok(tnFirst.op === null && tnFirst.needs_curator === null, 'fix 4: on a first visit or unchanged page the flag is not raised (it would return every run)', JSON.stringify(tnFirst));
+
+  // Ticket links (the ticketPage rule): the ticket page's JSON-LD carries the date.
+  const links = page('<a href="https://ti.to/hackcanada/2027?source=site">Tickets</a> <a href="https://ti.to/hackcanada/2027">again</a>'
+    + '<a href="https://hackcanada.org/about">About</a><a href="https://www.eventbrite.com/o/org-1">Organiser</a><a href="https://luma.com/">Luma</a>'
+    + '<a href="https://www.meetup.com/hack/">Group</a><a href="https://www.eventbrite.ca/e/hack-canada-tickets-12?aff=x&amp;y=1">EB</a>'
+    + "<a href='https://lu.ma/hackcanada'>Luma</a><a href=\"https://www.meetup.com/hack/events/123/\">Meetup</a>");
+  const three = ['https://ti.to/hackcanada/2027', 'https://www.eventbrite.ca/e/hack-canada-tickets-12', 'https://lu.ma/hackcanada'];
+  ok(ticketLinks(links).join() === three.join(), 'ticketLinks: the ticket and event pages only, deduplicated, at most 3', ticketLinks(links).join());
+  ok(ticketLinks(page('<a href="https://www.meetup.com/hack/events/123/">M</a><a href="http://luma.com/abc">L</a>')).join()
+    === 'https://www.meetup.com/hack/events/123/,http://luma.com/abc' && ticketLinks(noDate).length === 0, 'meetup event and luma.com links; none on a page without them');
+  ok(ticketLinks(trimPage(links)).join() === three.join(), 'the trimmed page keeps its ticket links');
+  ok(fingerprint(trimPage(links), TODAY) === fingerprint(links, TODAY), 'and keeping them does not change the fingerprint');
+
+  // The cached link block is not page text: it does not lift a stub over the readability line.
+  const linkStub = trimPage('<p>Hack Canada</p>' + three.map((u) => `<a href="${u}?${'x'.repeat(9)}">T</a>`).join('') + `<p>${'soon '.repeat(70)}</p>`);
+  const bare = linkStub.slice(0, linkStub.indexOf('\n<script type="text/x-ticket-links">'));
+  ok(bare.length < 500 && linkStub.length >= 500, 'the stub is over 500 characters only with its link block', `${bare.length} / ${linkStub.length}`);
+  ok(refreshOne(tbdHc, linkStub, TODAY).needs_curator === 'page could not be read', 'so it still reads as unreadable');
+  ok(refreshOne({ ...tbdHc, needs_curator: 'page could not be read' }, linkStub, TODAY).needs_curator === 'page could not be read', 'and a standing unreadable flag stays');
+  ok(judgePage({ ...tbdHc, next_date: '2027-01-08' }, linkStub, TODAY).note === `${bare.length}-byte stub, likely a captcha`, 'judgePage measures it the same way');
+  const rolledStub = refreshOne({ ...tbdHc, next_date: '2026-03-06', page_seen: '2026-01-01 0000' }, linkStub, TODAY);
+  ok(rolledStub.page_seen === null && rolledStub.needs_curator === null, 'nor is it recorded as a page seen at rollover', JSON.stringify(rolledStub));
+
+  const tOn = { ticketPage: true };
+  const ticketUrl = 'https://ti.to/hackcanada/2027';
+  const linked = page(`<a href="${ticketUrl}">Tickets</a><p>Dates soon</p>`);
+  const event = (name, start, extra = TORONTO) => `<script type="application/ld+json">{"@type":"Event","name":"${name}","startDate":"${start}"${extra}}</script>`;
+  const at = ',"location":{"@type":"Place","name":"Myhal Centre","address":{"addressLocality":"Toronto"}}';
+  const ticketWeb = (body) => ({ fetchPage: (u) => (u === ticketUrl ? body : null) });
+  const run = (patch, ticket, rules = tOn, body = linked) => refreshOne({ ...tbdHc, ...patch }, body, TODAY, rules, ticketWeb(ticket));
+  const good = run({}, page(event('Hack Canada 2027', '2027-03-05', at)));
+  ok(good.op?.set.next_date === '2027-03-05' && good.op.set.status === 'upcoming' && good.op.set.venue === 'Myhal Centre' && !good.op.set.url
+    && !good.needs_curator && good.page_seen === fingerprint(linked, TODAY)
+    && good.op.reason === `step 1: ticket page ${ticketUrl} lists 2027-03-05`,
+    'TBD record: the ticket page Event of that name gives the date and the empty venue', JSON.stringify(good));
+  ok(run({ venue: 'Kept Hall' }, page(event('Hack Canada', '2027-03-05', at))).op?.set.venue === undefined, 'a venue already held stays');
+  ok(run({ page_seen: '' }, page(event('Hack Canada', '2027-03-05'))).op?.set.next_date === '2027-03-05', 'a TBD record is asked whether or not its page changed');
+  ok(run({}, page(event('Some Other Night', '2027-03-05'))).op === null, 'an Event of another name is not taken');
+  ok(run({}, page(event('', '2027-03-05'))).op === null, 'nor an Event with no name');
+  ok(run({}, page(event('Hack Canada', '2028-03-05'))).op === null, 'annual: outside 6 to 18 months after last_date is refused');
+  ok(run({}, page(event('Hack Canada', '2027-03-05')), {}).op === null && run({ status: 'discontinued' }, page(event('Hack Canada', '2027-03-05'))).op === null
+    && run({}, null).op === null, 'rule off, discontinued, or no ticket page: nothing');
+  const dated2 = { next_date: '2027-01-08', next_date_end: '2027-01-10', status: 'upcoming' };
+  const shifted = run(dated2, page(event('Hack Canada', '2027-01-22')));
+  ok(shifted.op?.set.next_date === '2027-01-22' && !shifted.needs_curator, 'dated record, changed page with no readable date: the ticket page moves it',
+    JSON.stringify(shifted));
+  ok(run(dated2, page(event('Hack Canada', '2027-01-08'))).op === null, 'a ticket page giving the held date changes nothing');
+  ok(run({ ...dated2, page_seen: seenAs(linked) }, page(event('Hack Canada', '2027-01-22'))).op === null, 'dated record, unchanged page: not asked');
+  const printed = page(`<a href="${ticketUrl}">Tickets</a><p>Hack Canada, January 8, 2027</p>`);
+  ok(run(dated2, page(event('Hack Canada', '2027-01-22')), tOn, printed).op === null, 'dated record whose page still prints the date: not asked');
+  const rolledT = run({ next_date: '2026-03-06', last_date: '2025-03-07' }, page(event('Hack Canada', '2027-03-05')));
+  ok(rolledT.op?.set.next_date === '2027-03-05' && rolledT.op.set.last_date === '2026-03-06' && /rollover/.test(rolledT.op.reason),
+    'rolled over and dated from the ticket page in one op', JSON.stringify(rolledT));
+  ok(ticketCandidates(tbdHc, linked, TODAY).join() === ticketUrl && ticketCandidates({ ...hc, ...dated2 }, printed, TODAY).length === 0,
+    'candidates only where the rule would read them');
+  ok(RULES.some((r) => r.name === 'ticketPage') && typeof RULES_ON.ticketPage === 'boolean', 'ticketPage is registered, with its switch');
+
+  // Task 18, fix 5: annual events only, event pages only, and a link confirming the held date wins.
+  ok(ticketCandidates({ ...tbdHc, cadence: 'monthly' }, linked, TODAY).length === 0 && ticketCandidates({ ...tbdHc, cadence: 'weekly' }, linked, TODAY).length === 0
+    && run({ cadence: 'monthly' }, page(event('Hack Canada', '2027-03-05'))).op === null, 'fix 5: a recurring group (not annual) is not asked');
+  ok(ticketLinks(page('<a href="https://ti.to/hackcanada">org</a><a href="https://www.meetup.com/hack/events/past/">past</a>'
+    + '<a href="https://www.meetup.com/hack/events/calendar/">cal</a>')).length === 0, 'fix 5: an organiser or listing link is no ticket link');
+  const list = `<script type="application/ld+json">{"@type":"ItemList","itemListElement":[{"@type":"ListItem","item":{"@type":"Event","name":"Hack Canada","startDate":"2027-03-05"${TORONTO}}}]}</script>`;
+  ok(run({}, page(list)).op === null, 'fix 5: a calendar or listing page (an ItemList of events) is not taken');
+  ok(run({}, page(event('Hack Canada', '2027-03-05') + event('Hack Canada', '2027-04-05'))).op === null, 'fix 5: nor a page with two Events');
+  const twoUrl = 'https://ti.to/hackcanada/2027-b';
+  const twoLinks = page(`<a href="${ticketUrl}">Tickets</a><a href="${twoUrl}">More</a><p>Dates soon</p>`);
+  const twoWeb = { fetchPage: (u) => (u === ticketUrl ? page(event('Hack Canada', '2027-01-22')) : u === twoUrl ? page(event('Hack Canada', '2027-01-08')) : null) };
+  ok(refreshOne({ ...tbdHc, ...dated2 }, twoLinks, TODAY, tOn, twoWeb).op === null, 'fix 5: a later link confirming the held date wins over an earlier one');
+  // Task 18, fix 1 on the ticket page: the Event is in the record's city.
+  ok(run({}, page(event('Hack Canada', '2027-03-05', ',"location":{"@type":"Place","address":{"addressLocality":"Pune"}}'))).op === null
+    && run({}, page(event('Hack Canada', '2027-03-05', ''))).op === null, 'fix 1: a ticket page Event in another city, or with no place, is not taken');
+  // Task 18, fix 4: the organiser's page calls that date tentative.
+  const tentOrg = page(`<a href="${ticketUrl}">Tickets</a><p>Hack Canada tentative dates: March 5, 2027</p>`);
+  const tt = run({}, page(event('Hack Canada', '2027-03-05')), tOn, tentOrg);
+  ok(tt.op === null && tt.needs_curator === 'page gives a tentative date: 2027-03-05', 'fix 4: a ticket date the organiser calls tentative: a flag', JSON.stringify(tt));
+
+  // Status words and a vanished name (the pagePostponed, onlineOnly and nameGone rules).
+  const status = { pagePostponed: true, onlineOnly: true, nameGone: true };
+  const up = { ...hc, month: 'January', page_seen: '2026-11-01 0000' };
+  const read = (body, patch = {}, rules = status) => refreshOne({ ...up, ...patch }, body, TODAY, rules);
+  const postponed = page('<p>Hack Canada has been postponed. It was set for January 8, 2027.</p>');
+  const off = read(postponed);
+  ok(off.op?.action === 'update' && off.op.set.next_date === '' && off.op.set.next_date_end === '' && off.op.set.status === 'recurring-tbd'
+    && off.op.reason === 'step 1: page says postponed' && !off.needs_curator && off.page_seen?.startsWith(TODAY),
+    'postponed near the name, upcoming record: the date is cleared to TBD', JSON.stringify(off));
+  ok(read(page('<p>Hack Canada 2027 is cancelled.</p>')).op?.reason === 'step 1: page says postponed'
+    && read(page('<p>Canceled: Hack Canada</p>')).op?.set.next_date === '', 'cancelled, in either spelling, does the same');
+  const noOp = (body, patch, rules) => read(body, patch, rules).op?.reason !== 'step 1: page says postponed';
+  ok(noOp(page(`<p>The yoga social is cancelled.</p>${filler}<p>Hack Canada, January 8, 2027</p>`)), 'cancelled far from the name: nothing');
+  ok(noOp(page('<p>Hack Canada: if the event is cancelled, tickets are refunded. January 8, 2027</p>')), 'a refund term is not a cancellation');
+  ok(noOp(postponed, { next_date: '', next_date_end: '', status: 'recurring-tbd' }), 'no upcoming date: nothing to clear');
+  ok(noOp(postponed, { page_seen: '' }) && noOp(postponed, { page_seen: seenAs(postponed) }), 'first visit or unchanged page: no op');
+  ok(noOp(postponed, {}, {}), 'rule off: no op');
+  for (const words of ['online only', 'Virtual-only']) {
+    const r = read(page(`<p>Hack Canada is ${words} this year, January 8, 2027.</p>`));
+    ok(r.op === null && r.needs_curator === 'page says online only', `"${words}" near the name: flagged`, JSON.stringify(r));
+  }
+  ok(read(page(`<p>Our webinar is online only.</p>${filler}<p>Hack Canada, January 8, 2027</p>`)).needs_curator !== 'page says online only',
+    'online only far from the name: not flagged');
+  const gone = page('<p>Maple Build Fest, January 8, 2027</p>').replace('<title>Hack Canada</title>', '<title>Maple</title>');
+  ok(read(gone).needs_curator === 'page no longer names the event', 'a changed page without the name: flagged', JSON.stringify(read(gone)));
+  ok(read(gone, { name: 'Maple Build Fest 2027' }).needs_curator !== 'page no longer names the event', 'the name is matched without its year');
+  ok(read(gone, { page_seen: '' }).needs_curator === null && read(gone, { page_seen: seenAs(gone) }).needs_curator === null,
+    'first visit or unchanged page: not flagged');
+  ok(read('<html>captcha</html>').needs_curator === 'page could not be read', 'a stub is unreadable, not a vanished name');
+  ok(read(gone, {}, {}).needs_curator !== 'page no longer names the event', 'rule off: not flagged');
+  ok(['pagePostponed', 'onlineOnly', 'nameGone'].every((n) => RULES.some((r) => r.name === n) && typeof RULES_ON[n] === 'boolean'),
+    'the three status rules are registered for the answer sheet, with their switches');
+  // Task 18, fix 6: nameGone does not count the ticket-link block as page.
+  const goneStub = trimPage('<p>Maple</p>' + three.map((u) => `<a href="${u}?${'x'.repeat(9)}">T</a>`).join('') + `<p>${'soon '.repeat(70)}</p>`);
+  const ng = RULES.find((r) => r.name === 'nameGone');
+  ok(goneStub.length >= 500 && ng(up, goneStub) === null && ng(up, gone)?.flag === 'page no longer names the event',
+    'fix 6: a stub over 500 characters only with its link block is no vanished name');
+
   const trimmed = trimPage(ld);
   ok(trimmed.length < ld.length && jsonLdEvents(trimmed, TODAY)[0]?.start === '2027-01-15' && fingerprint(trimmed, TODAY) === fingerprint(ld, TODAY),
     'a page is cached trimmed: its JSON-LD and readable text, same fingerprint');
@@ -1055,10 +1440,16 @@ console.log('\nStep 1 flags (review finding 5)');
 {
   const cities = ['Toronto', 'Ottawa', 'San Francisco'];
   const p = (...a) => parseRunArgs(a, cities);
-  const all = p('--discover', '--dry-run', '--no-details', '--city=Toronto,San Francisco', '--handchecked-limit=5');
-  ok(!all.error && all.discover && all.dryRun && all.noDetails && [...all.cities].join() === 'Toronto,San Francisco' && all.handcheckedLimit === 5,
+  const all = p('--dry-run', '--no-details', '--city=Toronto,San Francisco', '--handchecked-limit=5');
+  ok(!all.error && all.dryRun && all.noDetails && [...all.cities].join() === 'Toronto,San Francisco' && all.handcheckedLimit === 5,
     'every flag is read', JSON.stringify({ ...all, cities: [...all.cities] }));
   ok(!p().error && p().handcheckedLimit === Infinity && p().cities.size === 0, 'no flags: every city, every hand-checked event');
+  const old = p('--discover', '--dry-run');
+  ok(!old.error && old.dryRun && !('discover' in old) && old.notice === '--discover is no longer needed: every run reads every source',
+    '--discover is accepted with a notice', JSON.stringify(old.notice));
+  ok(!p().notice, 'no --discover: no notice');
+  const { scripts } = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+  ok(scripts['feeds:discover'] === 'node scripts/feeds/run.mjs --discover', 'feeds:discover stays as an alias for old callers', scripts['feeds:discover']);
   ok(p('--handchecked-limit=0').handcheckedLimit === 0, '--handchecked-limit=0 refreshes none');
   ok(/unknown/i.test(p('--dryrun').error || ''), 'a misspelt flag is an error, not a full run that writes', p('--dryrun').error);
   ok(/unknown/i.test(p('--city', 'Toronto').error || ''), '"--city Toronto" (no =) is an error');
@@ -1082,6 +1473,363 @@ console.log('\nTerm matcher');
   ok(c('Keychain Party').verdict === 'none', 'no term from any list: none');
   ok(c('Claude Code Meetup').verdict === 'sure' && c('Claude').verdict === 'hint', '"claude code" is sure, "claude" a hint');
   ok(!c('Said hello').hint.includes('ai'), 'matching is whole-word: "said" holds no "ai"');
+}
+
+console.log('\nParallel reads');
+{
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const finished = [];
+  const out = await mapInOrder([30, 1, 10], 3, async (ms, i) => { await wait(ms); finished.push(i); return `${i}:${ms}`; });
+  ok(finished.join() === '1,2,0' && out.join() === '0:30,1:1,2:10',
+    'results come back in input order even when later items finish first', `${finished.join()} -> ${out.join()}`);
+
+  let running = 0, peak = 0;
+  const all = await mapInOrder([5, 1, 3, 1, 4, 1, 2], 3, async (ms) => {
+    peak = Math.max(peak, ++running);
+    await wait(ms);
+    running--;
+    return ms;
+  });
+  ok(peak === 3 && all.join() === '5,1,3,1,4,1,2', 'at most `limit` run at once, and every item runs', `peak ${peak}`);
+
+  const boom = new Error('boom');
+  const mixed = await mapInOrder([1, 2, 3], 2, (n) => {
+    if (n === 2) throw boom;                 // thrown before any promise exists
+    return n === 3 ? Promise.reject(boom) : Promise.resolve(n);
+  });
+  ok(mixed[0] === 1 && mixed[1].error === boom && mixed[2].error === boom,
+    'a throwing item yields { error } in its slot and the others still resolve');
+  ok((await mapInOrder([], 4, async () => 1)).length === 0, 'no items: no results');
+}
+
+console.log('\nFeed copies of hand-checked events');
+{
+  const TODAY = '2026-12-01';
+  const base = { type: 'hackathon', topics: [], region: 'Ontario', country: 'Canada', venue: '', cadence: 'annual', month: 'March',
+    attendance: '', cost: 'free', audience: '', description: 'A student hackathon.', hand_checked: true, needs_curator: '', page_seen: '' };
+  const hand = (o) => ({ ...base, city: 'Toronto', status: 'upcoming', next_date_end: '', last_date: '', source: o.url, ...o });
+  const feed = (o) => ({ feed: 'luma', feed_id: `luma:${o.title}`, place: { city: 'Toronto', region: 'Ontario' }, end_date: '', ...o });
+  const match = (feedEvents, curated, opts = {}) => matchCurated(feedEvents, curated, { organiserById: new Map(), today: TODAY, ...opts });
+
+  const dated = hand({ name: 'DevFest Toronto', next_date: '2027-03-01', url: 'https://devfest.to/' });
+  const devfestTbd = { ...dated, next_date: '', status: 'recurring-tbd', last_date: '2026-03-01' };
+  const byUrl = feed({ title: 'DevFest 2027', start_date: '2027-04-10', end_date: '2027-04-11', url: 'http://www.devfest.to' });
+  const a = match([byUrl], [devfestTbd]);
+  ok(a.fresh.length === 0 && a.absorbed === 1, 'same URL: the feed copy is absorbed', JSON.stringify(a.fresh.map((e) => e.title)));
+  ok(a.ops.length === 1 && a.ops[0].action === 'update' && JSON.stringify(a.ops[0].match) === JSON.stringify({ name: 'DevFest Toronto', city: 'Toronto', region: 'Ontario' })
+    && JSON.stringify(a.ops[0].set) === JSON.stringify({ next_date: '2027-04-10', next_date_end: '2027-04-11', status: 'upcoming', month: 'April' }),
+  'same URL with a new future date on an undated record: an update op with the feed\'s dates and month', JSON.stringify(a.ops));
+  ok(a.ops[0]?.reason === 'step 1: luma lists this event on 2027-04-10 at http://www.devfest.to', 'the op says which feed listed which date where', a.ops[0]?.reason);
+
+  const tbd = hand({ name: 'Hack Canada', next_date: '', status: 'recurring-tbd', last_date: '2026-03-06', url: 'https://hackcanada.org/' });
+  const byName = feed({ title: 'Hack Canada 2028', start_date: '2028-03-03', url: 'https://luma.com/hc28' });
+  const b = match([byName], [tbd]);
+  ok(b.absorbed === 1 && b.ops.length === 1 && b.ops[0].set.next_date === '2028-03-03' && b.ops[0].set.next_date_end === '' && b.flags.size === 0,
+    'same name in the same city, year removed, on an undated record: an op, absorbed', JSON.stringify(b.ops));
+  ok(match([{ ...byName, place: { city: 'Ottawa', region: 'Ontario' } }], [tbd]).ops.length === 0, 'the same name in another city is not a strict match');
+
+  // Fix round, ruling 1: a record holding an upcoming date is not moved by a feed; the other date is a lead.
+  const lead = (d, u) => `a feed lists a possible new date: ${d} at ${u}`;
+  const ces = hand({ name: 'CES', city: 'Las Vegas', region: 'Nevada', country: 'United States', type: 'expo', month: 'January',
+    next_date: '2027-01-06', next_date_end: '2027-01-09', last_date: '2026-01-06', url: 'https://www.ces.tech/' });
+  const msCes = feed({ feed: 'microsoft', title: 'CES 2027', start_date: '2027-01-05', url: 'https://msevents.microsoft.com/event?id=1',
+    place: { city: 'Las Vegas', region: 'Nevada' } });
+  const g = match([msCes], [ces]);
+  ok(g.absorbed === 1 && g.fresh.length === 0 && g.ops.length === 0 && g.flags.get(keyOf(ces)) === lead('2027-01-05', msCes.url),
+    'CES: a held upcoming date is not moved by a same-name copy on another day; absorbed, a lead', JSON.stringify({ ops: g.ops, flags: [...g.flags] }));
+  const devnexus = hand({ name: 'Devnexus', city: 'Atlanta', region: 'Georgia', country: 'United States', type: 'conference', month: 'March',
+    next_date: '2027-03-29', next_date_end: '2027-03-31', last_date: '2026-03-10', url: 'https://devnexus.com/' });
+  const dnFeed = feed({ feed: 'devevents', title: 'Devnexus 2027', start_date: '2027-04-05', end_date: '2027-04-07', url: 'https://devnexus.com',
+    place: { city: 'Atlanta', region: 'Georgia' } });
+  const h2 = match([dnFeed], [devnexus]);
+  ok(h2.absorbed === 1 && h2.ops.length === 0 && h2.flags.get(keyOf(devnexus)) === lead('2027-04-05', dnFeed.url),
+    'Devnexus: same URL, a later date than the held upcoming one: no op, a lead', JSON.stringify({ ops: h2.ops, flags: [...h2.flags] }));
+  const running = match([feed({ title: 'Hack Canada 2027', start_date: '2027-03-05', url: 'https://luma.com/x' })],
+    [hand({ name: 'Hack Canada', next_date: '2026-11-28', next_date_end: '2026-12-02', url: 'https://hackcanada.org/' })]);
+  ok(running.ops.length === 0 && running.flags.size === 1, 'an edition still running today is held: a lead, not an op', JSON.stringify(running.ops));
+
+  // Ruling 3: a curator's discontinued, or a one-off that is over, is never revived by a script; a lead instead.
+  const ended = (o) => hand({ name: 'Hack Canada', next_date: '', last_date: '2026-03-06', url: 'https://hackcanada.org/', ...o });
+  const hcFeed = feed({ title: 'Hack Canada', start_date: '2027-03-05', url: 'https://luma.com/hc' });
+  for (const [o, label] of [[{ status: 'discontinued' }, 'discontinued'], [{ status: 'past', cadence: 'one-off' }, 'a one-off that is past']]) {
+    const m = match([hcFeed], [ended(o)]);
+    ok(m.absorbed === 1 && m.ops.length === 0 && m.flags.get(keyOf(ended(o))) === lead('2027-03-05', hcFeed.url), `${label}: no op, a lead`, JSON.stringify(m.ops));
+  }
+  ok(match([hcFeed], [ended({ status: 'past', cadence: 'annual' })]).ops.length === 1, 'an annual event marked past still takes the new date');
+  // Fix round 2, review 1: a one-off whose date has passed is still "upcoming" until this run rolls it to past.
+  const justEnded = hand({ name: 'AI Hackathon', cadence: 'one-off', next_date: '2026-11-20', url: 'https://aihack.ca/' });
+  const aiFeed = feed({ title: 'AI Hackathon 2027', start_date: '2027-02-10', url: 'https://luma.com/aih' });
+  const je = match([aiFeed], [justEnded]);
+  ok(je.absorbed === 1 && je.ops.length === 0 && je.flags.get(keyOf(justEnded)) === lead('2027-02-10', aiFeed.url),
+    'a one-off whose date passed, not yet rolled to past: a lead, not revived', JSON.stringify(je.ops));
+
+  // Review 2: one record's URL, copied in another city, is not that record's next date.
+  const awsTo = hand({ name: 'AWS Summit Toronto', type: 'summit', next_date: '', status: 'recurring-tbd', url: 'https://aws.amazon.com/events/summits/' });
+  const awsDc = feed({ feed: 'awsbuilder', title: 'AWS Summit Washington DC', start_date: '2027-06-10', url: 'https://aws.amazon.com/events/summits/',
+    place: { city: 'Washington', region: 'District of Columbia' } });
+  const dc = match([awsDc], [awsTo]);
+  ok(dc.absorbed === 1 && dc.fresh.length === 0 && dc.ops.length === 0 && dc.flags.size === 0,
+    'a single record\'s URL in another city: absorbed as before, no op, no lead', JSON.stringify({ ops: dc.ops, flags: [...dc.flags] }));
+  ok(match([{ ...awsDc, place: { city: 'Toronto', region: 'Ontario' } }], [awsTo]).ops.length === 1, 'the same URL in the record\'s city: an op');
+
+  // Review 3: a company feed's name-only match is a lead; vendors title their side events after the host conference.
+  const cesTbd = { ...ces, next_date: '', next_date_end: '', status: 'recurring-tbd' };
+  const ms28 = { ...msCes, title: 'CES 2028', start_date: '2028-01-04' };
+  const cn = match([ms28], [cesTbd]);
+  ok(cn.absorbed === 1 && cn.ops.length === 0 && cn.flags.get(keyOf(cesTbd)) === lead('2028-01-04', ms28.url),
+    'a company feed matching on the name alone: a lead, not an op', JSON.stringify({ ops: cn.ops, flags: [...cn.flags] }));
+  ok(match([{ ...ms28, url: 'https://www.ces.tech/' }], [cesTbd]).ops.length === 1, 'a company feed matching on the URL: an op');
+  ok(match([{ ...ms28, feed: 'devevents' }], [cesTbd]).ops.length === 1, 'a dataset feed matching on the name: an op');
+  ok(match([ms28, { ...ms28, feed: 'devevents', start_date: '2028-01-06', url: 'https://dev.events/ces' }], [cesTbd]).ops[0]?.set.next_date === '2028-01-06',
+    'a company name-only copy and a dataset copy: the dataset\'s date moves the record', JSON.stringify(match([ms28, { ...ms28, feed: 'devevents', start_date: '2028-01-06' }], [cesTbd]).ops));
+
+  // Ruling 2: month follows the new date when it names one month; a range, a list or "Varies" is left alone.
+  const monthOf = (month) => match([hcFeed], [ended({ status: 'recurring-tbd', month })]).ops[0]?.set;
+  ok(monthOf('January').month === 'March', 'a single month becomes the new date\'s month', JSON.stringify(monthOf('January')));
+  ok(!('month' in monthOf('February-March')) && !('month' in monthOf('Varies')) && !('month' in monthOf('May, November')),
+    'a month range, list or "Varies" is not rewritten', JSON.stringify(monthOf('Varies')));
+
+  const same = match([feed({ title: 'DevFest Toronto', start_date: '2027-03-01', url: 'https://luma.com/df' })], [dated]);
+  ok(same.absorbed === 1 && same.ops.length === 0 && same.fresh.length === 0, 'a strict match on the same date: absorbed, no op');
+
+  // A held date that has passed goes into last_date with the move, rolled over in this run or not.
+  const unrolled = hand({ name: 'Hack Canada', next_date: '2026-11-20', next_date_end: '2026-11-22', last_date: '2025-03-01', url: 'https://hackcanada.org/' });
+  const ur = match([hcFeed], [unrolled]).ops[0]?.set;
+  ok(ur?.last_date === '2026-11-20' && ur.next_date === '2027-03-05', 'a passed record not yet rolled over: the op keeps the held edition in last_date', JSON.stringify(ur));
+  ok(match([hcFeed], [{ ...unrolled, last_date: '2026-11-21' }]).ops[0]?.set.last_date === '2026-11-21', 'a later last_date already held stays');
+  ok(!('last_date' in match([hcFeed], [ended({ status: 'recurring-tbd' })]).ops[0].set), 'an undated record: last_date untouched');
+
+  // Review focus 2: a feed date that is past, or not after the last edition, never moves the record.
+  const held = hand({ name: 'Hack Canada', next_date: '', status: 'recurring-tbd', last_date: TODAY, url: 'https://hackcanada.org/' });
+  const past = match([feed({ title: 'Hack Canada', start_date: '2026-11-20', end_date: '2026-12-02', url: 'https://hackcanada.org' })], [tbd]);
+  const notAfter = match([feed({ title: 'Hack Canada', start_date: TODAY, url: 'https://luma.com/hc' })], [held]);
+  ok(past.ops.length === 0 && past.absorbed === 1, 'a feed date in the past: no op, absorbed', JSON.stringify(past.ops));
+  ok(notAfter.ops.length === 0 && notAfter.absorbed === 1, 'a feed date not after last_date: no op, absorbed', JSON.stringify(notAfter.ops));
+
+  const summit = hand({ name: 'AI Summit', type: 'summit', next_date: '', status: 'recurring-tbd', url: 'https://aisummit.ca/' });
+  const happy = feed({ title: 'AI Summit Happy Hour', start_date: '2027-02-12', url: 'https://luma.com/aish' });
+  const c = match([happy], [summit]);
+  ok(c.fresh.length === 1 && c.absorbed === 0 && c.ops.length === 0, 'a loose match on an undated record: the feed event stays', JSON.stringify(c));
+  ok(c.flags.get(keyOf(summit)) === 'a feed lists a possible new date: 2027-02-12 at https://luma.com/aish', 'and the record is flagged with the date and link',
+    JSON.stringify([...c.flags]));
+  const d = match([happy], [{ ...summit, next_date: '2027-02-12', status: 'upcoming' }]);
+  ok(d.absorbed === 1 && d.fresh.length === 0 && d.ops.length === 0 && d.flags.size === 0, 'a loose match on the same date: absorbed as before');
+  const e2 = match([happy], [{ ...summit, next_date: '2027-05-01', status: 'upcoming' }]);
+  ok(e2.fresh.length === 1 && e2.ops.length === 0 && e2.flags.size === 0, 'a loose match on a dated record with another date: kept, nothing flagged');
+
+  // Several records share one site (Tech Week's, NC TECH's): a URL alone does not say which, so nothing moves.
+  const la = hand({ name: 'LA Tech Week', city: 'Los Angeles', region: 'California', country: 'United States', next_date: '', status: 'recurring-tbd', url: 'https://tech-week.com/' });
+  const sf = hand({ name: 'Tech Week San Francisco', city: 'San Francisco', region: 'California', country: 'United States', next_date: '', status: 'recurring-tbd', url: 'https://tech-week.com/' });
+  const shared = feed({ title: 'Tech Week Austin', start_date: '2027-06-01', url: 'https://tech-week.com', place: { city: 'Austin', region: 'Texas' } });
+  const s = match([shared], [la, sf]);
+  ok(s.absorbed === 1 && s.ops.length === 0, 'a URL several records share: absorbed as before, no op', JSON.stringify(s.ops));
+  const sfCopy = match([{ ...shared, title: 'SF Tech Week', place: { city: 'San Francisco', region: 'California' } }], [la, sf]);
+  ok(sfCopy.ops.length === 1 && sfCopy.ops[0].match.name === 'Tech Week San Francisco', 'a shared URL narrowed by city to one record: its op', JSON.stringify(sfCopy.ops));
+
+  // A series' sessions arrive one by one (they fold into a series later): one op, the earliest date.
+  const series = hand({ name: 'Toronto Python', type: 'meetup-series', cadence: 'monthly', next_date: '2026-11-10', url: 'https://pytoronto.org/' });
+  const sessions = ['2027-01-12', '2026-12-08', '2027-02-09'].map((d2) => feed({ title: 'Toronto Python', start_date: d2, url: `https://luma.com/py-${d2}` }));
+  const f = match(sessions, [series]);
+  ok(f.absorbed === 3 && f.ops.length === 1 && f.ops[0].set.next_date === '2026-12-08', 'several sessions: one op, the earliest new date', JSON.stringify(f.ops));
+  ok(match(sessions, [{ ...series, next_date: '2027-01-12' }]).ops.length === 0,
+    'one session on the held date: the record already holds it, no op');
+
+  // The organiser-page rule is unchanged: a session of a curated series under another title.
+  const org = new Map([['mitobyte', { id: 'mitobyte', page: 'https://www.mitobyte.com/' }]]);
+  const coffee = hand({ name: 'Mitobyte November Code & Coffee', type: 'meetup-series', cadence: 'monthly', next_date: '2026-12-05', url: 'https://mitobyte.com' });
+  const tech = feed({ title: 'Milwaukee Tech Hub Code & Coffee', start_date: '2026-12-05', url: 'https://luma.com/cc', registryId: 'mitobyte' });
+  ok(match([tech], [coffee], { organiserById: org }).absorbed === 1, 'organiser page and the same day: absorbed as before');
+  ok(match([{ ...tech, start_date: '2026-12-19', title: 'Hackreation' }], [coffee], { organiserById: org }).fresh.length === 1,
+    'the same organiser\'s other events stay');
+
+  // Applied after this run's rollover of the same record: the rolled last_date survives.
+  const full = { ...hand({ name: 'Hack Canada', next_date: '2026-11-20', next_date_end: '2026-11-22', last_date: '2025-03-01', url: 'https://hackcanada.org/' }) };
+  const rollover = refreshOne(full, '', TODAY).op;
+  const fromFeed = match([feed({ title: 'Hack Canada 2027', start_date: '2027-03-05', end_date: '2027-03-07', url: 'https://luma.com/hc27' })], [full]).ops;
+  const r = applyOps([full], [rollover, ...fromFeed], { file: 'step1', today: TODAY });
+  const after = r.events[0];
+  ok(r.refused.length === 0 && after.next_date === '2027-03-05' && after.next_date_end === '2027-03-07' && after.last_date === '2026-11-20'
+    && after.status === 'upcoming', 'rollover then the feed op: the feed date, and the rolled last_date kept', JSON.stringify({ after, refused: r.refused }));
+  ok(checkHandChecked([full], r.events, r.applied).length === 0, 'the save guard allows the applied feed op');
+  const alone = applyOps([full], fromFeed, { file: 'step1', today: TODAY }).events[0];
+  ok(alone.next_date === '2027-03-05' && alone.last_date === '2026-11-20', 'without the rollover the patch step still carries the passed date into last_date');
+  ok(nests('BSidesAtlanta', 'BSides Atlanta') && words('A b') === ' a b ', 'words and nests are exported from curated.mjs');
+}
+
+console.log('Answer sheet');
+{
+  const md = [
+    '# Applied review patches', '',
+    '## 2026-12-16', '',
+    '- dec16-c1-fixes.json: RESOLVE Too Old (Boston) — before since', '',
+    '## 2026-12-20', '',
+    '- dec20-c1-fixes.json: RESOLVE Stays Put (Boston) — page reads the same — nothing to change',
+    '- dec20-c1-fixes.json: UPDATE Gets Date (Austin) — reads "June 1 -> 2" — see below — next_date: "" -> "2027-04-21"; status: "recurring-tbd" -> "upcoming"; url: "https://old.example/a; b — c" -> "https://new.example/"',
+    '- dec20-c1-fixes.json: UPDATE BayPIGgies (Python Group) (San Jose) — moved — next_date: "2027-01-05" -> "2027-01-12"',
+    '- dec20-c1-fixes.json: UPDATE Cancelled Date (Reno) — withdrawn — next_date: "2027-03-01" -> ""',
+    '- dec20-c1-fixes.json: UPDATE Venue Only (Reno) — venue found — venue: "" -> "Hall A"; topics: ["ai"] -> ["ai","data"]',
+    '- dec20-c1-fixes.json: REMOVE Dead Event (Reno) — defunct',
+    '- dec20-c1-fixes.json: ADD New One (Reno) — found searching',
+    '- dec20-c1-fixes.json: REFUSED update Nope (Reno) — invalid',
+    '- dec20-c1-fixes.json: FILE 6 applied, 1 refused',
+    '- step1-refresh-2026-12-20: UPDATE Stays Put (Boston) — step 1 rollover: held 2026-12-01 — next_date: "2026-12-01" -> ""',
+  ].join('\r\n');
+  const sheet = answerSheet(md, { since: '2026-12-20' });
+  ok(sheet.map((r) => r.verdict).join() === 'resolve,redate,move,clear,fix,remove',
+    'curator lines only, from since on: no step1, ADD, REFUSED or FILE lines', sheet.map((r) => r.verdict).join());
+  const [stays, gets, pig] = sheet;
+  ok(stays.name === 'Stays Put' && stays.city === 'Boston' && stays.pass === 'dec20-c1-fixes.json' && stays.date === '2026-12-20'
+    && stays.reason === 'page reads the same — nothing to change', 'name, city, pass, cycle date and a reason holding a dash', JSON.stringify(stays));
+  ok(gets.reason === 'reads "June 1 -> 2" — see below' && gets.set.next_date.from === '' && gets.set.next_date.to === '2027-04-21'
+    && gets.set.url.from === 'https://old.example/a; b — c' && gets.set.url.to === 'https://new.example/', 'field changes parsed, separators inside values kept', JSON.stringify(gets));
+  ok(pig.name === 'BayPIGgies (Python Group)' && pig.city === 'San Jose', 'a name with parentheses', JSON.stringify(pig));
+  ok(sheet[4].set.topics.to.join() === 'ai,data', 'list values');
+  ok(answerSheet(md).length === 7, 'no since: every curator decision');
+  const [old] = answerSheet('- oct10-c1-fixes.json: UPDATE Old Shape (Reno) — why — last_date: "" -> "2026-10-05" (carried from the replaced next_date); next_date: "2026-10-05" -> "2027-06-07"');
+  ok(old.verdict === 'move' && old.set.last_date.to === '2026-10-05' && old.reason === 'why', 'the older "(carried from …)" note after a value', JSON.stringify(old));
+
+  const dir = mkdtempSync(join(tmpdir(), 'sheet-'));
+  try {
+    writeFileSync(join(dir, createHash('sha1').update('https://old.example/a; b — c').digest('hex') + '.txt'), 'old page', 'utf8');
+    ok(cachedPage('https://old.example/a; b — c', dir) === 'old page', 'cachedPage reads the http cache entry for the url');
+    ok(cachedPage('https://nowhere.example/', dir) === null && cachedPage('', dir) === null, 'no entry, or no url: null');
+    // Pages cached before ticket links were kept get them from a second read of the page.
+    writeFileSync(join(dir, createHash('sha1').update('https://old.example/a; b — c#ticket-links').digest('hex') + '.txt'),
+      '<a href="https://ti.to/old/one"></a>', 'utf8');
+    const both = linkedPage('https://old.example/a; b — c', dir);
+    ok(both.startsWith('old page') && ticketLinks(both).join() === 'https://ti.to/old/one' && fingerprint(both, '') === fingerprint('old page', ''),
+      'linkedPage adds the links read later, without changing the page', both);
+    ok(linkedPage('https://nowhere.example/', dir) === null, 'no cached page: still null');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+
+  const rec = (name, city, extra) => ({ name, city, hand_checked: true, next_date: '', url: `https://${name.split(' ')[0].toLowerCase()}.example/`, ...extra });
+  const events = [
+    rec('Stays Put', 'Boston', { next_date: '2027-02-02' }),
+    rec('Gets Date', 'Austin', { next_date: '2027-04-21', status: 'upcoming', url: 'https://new.example/' }),
+    rec('BayPIGgies (Python Group)', 'San Jose', { next_date: '2027-01-12' }),
+    rec('Cancelled Date', 'Reno'),
+    rec('Venue Only', 'Reno', { venue: 'Hall A' }),
+  ];
+  const pages = new Map([['https://stays.example/', 'P'], ['https://old.example/a; b — c', 'OLD'],
+    ['https://baypiggies.example/', 'P'], ['https://cancelled.example/', 'P']]);
+  const seen = [];
+  const toy = (record, body, today) => {
+    seen.push({ record, body, today });
+    if (record.name === 'Stays Put') return { op: { action: 'resolve' } };
+    if (record.name === 'Gets Date') return { op: { action: 'update', set: { next_date: '2027-04-21' } } };
+    if (record.name.startsWith('BayPIGgies')) return { op: { action: 'update', set: { next_date: '2027-01-19' } } };
+    return null;
+  };
+  const res = evaluate([toy], sheet, events, pages);
+  const got = seen.find((s) => s.record.name === 'Gets Date');
+  ok(got.body === 'OLD' && got.record.url === 'https://old.example/a; b — c' && got.record.next_date === '' && got.record.status === 'recurring-tbd'
+    && got.today === '2026-12-20', 'the rule sees the record and page as they were before the decision', JSON.stringify(got));
+  const t = res.perRule.toy;
+  ok(t.acted === 3 && t.agreed === 2 && t.wrong === 1 && t.wrongDate === 1 && t.abstained === 1, 'acted, agreed, wrong date change, abstained', JSON.stringify(t));
+  ok(t.examples.length === 1 && t.examples[0].name === 'BayPIGgies (Python Group)', 'examples are the disagreements');
+  ok(res.coverage.rows === 6 && res.coverage.withRecord === 5 && res.coverage.withPage === 4 && res.coverage.byVerdict.fix.rows === 1
+    && res.coverage.byVerdict.fix.withPage === 0, 'coverage by verdict', JSON.stringify(res.coverage));
+
+  const flagAll = () => ({ flag: 'look at this' });
+  const f = evaluate([flagAll], sheet, events, pages).perRule.flagAll;
+  ok(f.acted === 4 && f.flagged === 4 && f.agreed === 3 && f.wrong === 1 && f.wrongDate === 0, 'a flag acts; agreed unless the curator only resolved', JSON.stringify(f));
+  const bad = (record) => ({ op: record.name === 'Stays Put' ? { action: 'remove' } : { action: 'resolve' } });
+  const b = evaluate([bad], sheet, events, pages).perRule.bad;
+  ok(b.agreed === 0 && b.wrong === 4 && b.wrongDate === 0, 'a wrong remove, or resolve where the date changed, is wrong but no date change', JSON.stringify(b));
+
+  const twice = answerSheet(['## 2026-12-20', '- a.json: UPDATE Gets Date (Austin) — first — next_date: "" -> "2027-04-01"',
+    '## 2026-12-23', '- b.json: UPDATE Gets Date (Austin) — second — next_date: "2027-04-01" -> "2027-04-21"'].join('\n'));
+  const dates = [];
+  evaluate([(record) => { dates.push(record.next_date); return null; }], twice, events, () => 'P');
+  ok(dates.join() === ',2027-04-01', 'two decisions on one event: each sees the record before it', dates.join());
+
+  const later = ['## 2026-12-13', '- a.json: UPDATE Gets Date (Austin) — curator — next_date: "" -> "2027-04-01"',
+    '## 2026-12-16', '- step1-refresh-2026-12-16: UPDATE Gets Date (Austin) — step 1 refresh — next_date: "2027-04-01" -> "2027-04-21"; status: "recurring-tbd" -> "upcoming"'].join('\n');
+  ok(answerSheet(later).length === 1, 'step 1 lines are not decisions');
+  const withStep1 = answerSheet(later, { step1: true });
+  const held = [];
+  const peek = (record, body, today, ctx) => {
+    held.push([record.next_date, record.status, ctx.events.find((e) => e.name === record.name).next_date, ctx.events.length]);
+    return { op: { action: 'update', set: { next_date: '2027-04-01' } } };
+  };
+  const l = evaluate([peek], withStep1, events, () => 'P');
+  ok(held.length === 1 && held[0][0] === '' && held[0][1] === 'recurring-tbd', 'a later step 1 change is undone too', JSON.stringify(held));
+  ok(held[0][2] === '' && held[0][3] === events.length && events[1].next_date === '2027-04-21',
+    'ctx.events holds the scored record as it was before, and the input is untouched', JSON.stringify(held));
+  ok(l.coverage.rows === 1 && l.perRule.peek.acted === 1 && l.perRule.peek.agreed === 1, 'step 1 rows are neither scored nor counted', JSON.stringify(l));
+
+  const renamed = answerSheet(['## 2026-12-20', '- a.json: UPDATE Old Summit (Orlando) — first — next_date: "" -> "2027-04-01"',
+    '## 2026-12-23', '- b.json: UPDATE New Summit (San Diego) — moved city — name: "Old Summit" -> "New Summit"; city: "Orlando" -> "San Diego"; next_date: "2027-04-01" -> "2027-05-01"'].join('\n'));
+  const names = [];
+  const n = evaluate([(record) => { names.push(`${record.name}/${record.city}/${record.next_date}`); return null; }], renamed,
+    [rec('New Summit', 'San Diego', { next_date: '2027-05-01' })], () => 'P');
+  ok(n.coverage.withRecord === 2 && names.join() === 'Old Summit/Orlando/,Old Summit/Orlando/2027-04-01', 'a rename: the earlier decision still finds its record', names.join());
+
+  ok(sinceFrom([]) === '2026-12-20' && sinceFrom(['--since=2026-12-10']) === '2026-12-10' && sinceFrom(['--since', '2026-12-10']) === '2026-12-10',
+    '--since in either form, with a default');
+  const refused = (args) => { try { sinceFrom(args); return false; } catch (err) { return /usage/i.test(err.message); } };
+  ok(refused(['2026-12-10']) && refused(['--sinse=2026-12-10']) && refused(['--since']) && refused(['--since=dec']), 'anything else is refused with the usage');
+
+  // Task 18: --until, and the locked held-out set.
+  tryOk(() => {
+    const argsFrom = need(evalLib, 'argsFrom');
+    const a = (x) => JSON.stringify(argsFrom(x));
+    ok(a([]) === JSON.stringify({ since: '2026-12-20', until: '', holdout: false })
+      && a(['--since=2026-12-10', '--until=2026-12-20']) === JSON.stringify({ since: '2026-12-10', until: '2026-12-20', holdout: false })
+      && a(['--until', '2026-12-10']) === JSON.stringify({ since: '', until: '2026-12-10', holdout: false })
+      && a(['--holdout']) === JSON.stringify({ since: '', until: '2026-12-10', holdout: true }), '--until (before that cycle) and --holdout', a(['--holdout']));
+    const no = (args) => { try { argsFrom(args); return false; } catch (err) { return /usage/i.test(err.message); } };
+    ok(no(['--holdout', '--since=2026-12-01']) && no(['--holdout', '--until=2026-12-20']) && no(['--until=dec']), 'the held-out set cannot be redrawn');
+  }, '--until and --holdout');
+  tryOk(() => {
+    const heldOut = need(evalLib, 'heldOut');
+    const row = (verdict, date, to) => ({ verdict, date, set: to === undefined ? {} : { next_date: { from: '', to } } });
+    ok(heldOut(row('resolve', '2026-11-01'), { next_date: '2027-03-01' }, '2026-12-26') && !heldOut(row('resolve', '2026-11-01'), { next_date: '2026-12-26' }, '2026-12-26')
+      && heldOut(row('redate', '2026-11-01', '2027-01-05'), { next_date: '' }, '2026-12-26') && !heldOut(row('redate', '2026-11-01', ''), { next_date: '2027-01-05' }, '2026-12-26')
+      && heldOut(row('fix', '2026-11-01'), { next_date: '2027-01-05' }, '2026-12-26') && !heldOut(row('resolve', '2026-12-10'), { next_date: '2027-03-01' }, '2026-12-26')
+      && !heldOut(row('remove', '2026-11-01'), { next_date: '2027-03-01' }, '2026-12-26'),
+    'heldOut: before 2026-12-10, and the date the curator left (a resolve: the one held) is after today');
+  }, 'heldOut');
+  const opts = { scored: (row) => row.name === 'Gets Date', readOn: () => '2026-12-21', finalUrl: () => 'https://final.example/' };
+  const ctxSeen = [];
+  const scoredOnly = evaluate([(record, body, today, ctx) => { ctxSeen.push([record.name, ctx.readOn?.('x'), ctx.finalUrl?.('x'), ctx.places?.includes('Austin')]);
+    return { op: { action: 'update', set: { next_date: '2027-04-21' } } }; }], sheet, events, pages, opts);
+  ok(scoredOnly.coverage.rows === 1 && scoredOnly.perRule[Object.keys(scoredOnly.perRule)[0]].acted === 1 && ctxSeen.length === 1
+    && JSON.stringify(ctxSeen[0]) === JSON.stringify(['Gets Date', '2026-12-21', 'https://final.example/', true]),
+  'evaluate: only scored rows count; ctx has readOn, finalUrl and the places', JSON.stringify([scoredOnly.coverage, ctxSeen]));
+  tryOk(() => {
+    const holdoutReport = need(evalLib, 'holdoutReport');
+    const out = holdoutReport(res.perRule, res.coverage).join('\n');
+    ok(/toy: acted 3 .*agreed 2, wrong 1 \(1 wrong date changes\)/.test(out) && /6 curator decisions/.test(out)
+      && !/BayPIGgies|baypiggies\.example|2027-01-19/.test(out), 'holdoutReport: totals and coverage, no names, urls or dates', out);
+  }, 'holdoutReport');
+}
+
+console.log('\nFinal url after redirects (http.mjs)');
+{
+  tryOk(() => {
+    const readCurl = need(httpLib, 'readCurl');
+    const r = readCurl('<p>hi</p>\n@@STATUS:200 https://x.org/final/');
+    ok(r.status === 200 && r.body === '<p>hi</p>' && r.url === 'https://x.org/final/', 'readCurl: status, body and the final url', JSON.stringify(r));
+    const old = readCurl('<p>hi</p>\n@@STATUS:404');
+    ok(old.status === 404 && old.body === '<p>hi</p>' && old.url === '', 'and without one', JSON.stringify(old));
+  }, 'readCurl');
+  tryOk(() => {
+    const remember = need(httpLib, 'rememberFinalUrl'), finalOf = need(httpLib, 'cachedFinalUrl');
+    const dir = mkdtempSync(join(tmpdir(), 'final-'));
+    try {
+      const u = 'https://x.org/2027/';
+      writeFileSync(httpLib.cachePath(u, dir), 'page', 'utf8');
+      ok(finalOf(u, dir) === u, 'an entry cached before (no final url kept): the url itself');
+      remember(u, 'https://x.org/', dir);
+      ok(finalOf(u, dir) === 'https://x.org/' && readFileSync(httpLib.cachePath(u, dir), 'utf8') === 'page', 'a redirect is kept beside the entry, the entry unchanged');
+      remember(u, u, dir);
+      ok(finalOf(u, dir) === u, 'a later read with no redirect drops it');
+      let threw = false;
+      try { remember(u, 'https://x.org/', join(dir, 'missing')); } catch { threw = true; }
+      ok(!threw, 'a final url that cannot be written does not fail the read');
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }, 'rememberFinalUrl');
 }
 
 console.log(failed ? `\n${failed} CHECK(S) FAILED` : `\nALL ${passed} FEED CHECKS PASSED`);

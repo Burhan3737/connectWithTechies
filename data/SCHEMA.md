@@ -75,7 +75,8 @@ Whether the site shows an event is decided once and locked:
   itself, so its description is never fetched again.
 - An event that moves between a single listing and a series row (same source, organiser,
   city and title without dates or numbers) keeps its decision and is listed once.
-- If a script-collected event's title changes, step 1 removes its decision (a series is
+- If the title of an event judged not tech changes, step 1 removes its decision (a shown
+  event keeps its decision under any title; a series is
   compared without its dates and session numbers), and the next AI tech pass judges it
   again, unless the new title has a sure term, in which case step 1 decides it again at
   once. `tallied` is not removed with the decision: it is set when the event is counted
@@ -100,7 +101,8 @@ the same code. Nobody edits them by hand. Extra fields:
 {
   "hand_checked": true,
   "needs_curator": "",                       // why a curator should look, set by step 1
-                                             // ("page could not be read", "page changed: …");
+                                             // ("page could not be read", "page changed: …",
+                                             // "a feed lists a possible new date: … at …");
                                              // "" when nothing is needed. Cleared by an applied
                                              // update, remove or resolve
   "page_seen": "2026-11-30 3f786850e387550fdab836ed7e6dc881de23001b"
@@ -142,8 +144,10 @@ Written by step 1 (`scripts/feeds/run.mjs`) on every run, never by hand or by an
 ```
 
 `feed_source` says where an event came from; it no longer means "not hand-checked" —
-tools tell the two kinds apart by `hand_checked`. A hand-checked event always wins: a
-script-collected event that duplicates one is dropped.
+tools tell the two kinds apart by `hand_checked`. A script-collected event that duplicates
+a hand-checked one is never listed beside it. Its date can still reach the hand-checked
+record (`scripts/feeds/lib/curated.mjs`): it fills one that holds no upcoming date, and
+otherwise, where it differs or the match is loose, flags it in `needs_curator`.
 
 ## Organisers and cities
 
@@ -160,7 +164,7 @@ Not events, but step 1 reads them on every run:
   optionally `tech: true` — the only mark: followed, its calendar read every run and its
   events skipping every tech check. `sources_read` names the `data/review/sources-*.json`
   files already read, so each is read once.
-- `data/feeds/cities.json` — `{ _about, cities: [...] }`: the 47 cities where Luma,
+- `data/feeds/cities.json` — `{ _about, cities: [...] }`: the 62 cities where Luma,
   Meetup, Eventbrite and Guild.host are searched.
 - `data/feeds/companies.json` — `{ _about, companies: [{ name, sources?, events? }] }`:
   who hosts an event, for the app's Company filter. A script-collected event is filed

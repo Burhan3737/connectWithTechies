@@ -31,6 +31,10 @@ The same rule runs one level up for organisers: step 1 reads every followed orga
 calendar (an organiser marked `tech: true` in `data/feeds/organisers.json`) and picks up
 each event it announces, with no agent involved.
 
+A feed's copy of a hand-checked event is news too: where the record holds no upcoming
+date, step 1 takes the feed's; where the two conflict or the match is loose, it flags the
+record for a curator (`scripts/feeds/lib/curated.mjs`).
+
 ## Tools
 
 | tool | what it does |
@@ -56,23 +60,25 @@ curators are for.
 ## Running a pass
 
 The full procedure lives in the `refresh-events` skill
-(`.claude/skills/refresh-events/SKILL.md`). Short version:
+(`.claude/skills/refresh-events/SKILL.md`). It uses no curators. Short version:
 
 ```bash
-npm run refresh        # step 1: collect, tech check, refresh every hand-checked event
-```
-
-Then dispatch curators on the hand-checked events with `needs_curator` set, plus
-discovery briefs, and apply what comes back:
-
-```bash
-npm run apply -- --dry-run   # read the reasons before trusting them
-npm run apply                # the patch step
+npm run refresh        # step 1: every source, tech check, refresh every hand-checked event
 npm run tech:prepare         # AI tech pass: batches of undecided script-collected events
                              # -> one tech-judge agent per batch, in parallel
 npm run tech:apply           # lock the decisions, update organiser tallies and marks
 npm run report               # CHANGES.md, refresh-history.json, safety check
 npm test
+```
+
+Curators run only when the maintainer asks: the `curate-events` skill (the hand-checked
+events with `needs_curator` set) and the `discover-events` skill (events no source
+carries). Both then apply what comes back:
+
+```bash
+npm run apply -- --dry-run   # read the reasons before trusting them
+npm run apply                # the patch step
+npm run report
 ```
 
 ## What an agent may write
@@ -82,7 +88,7 @@ npm test
 - `<pass>-fixes.json` — patch ops on hand-checked events: `add`, `update`, `remove`, and
   `resolve` (looked, nothing needs changing). The evidence for each verdict goes in the
   op's `reason`. An event the curator could not settle gets no op, so its
-  `needs_curator` stays set and it comes back next cycle.
+  `needs_curator` stays set for the next curator run.
 - `discover-<pass>.json` — the verdict on every row of a discovery brief.
 - `sources-<pass>.json` — optional: organisers worth following (a Luma calendar, a Meetup
   group, an Eventbrite organiser, or any public `.ics` feed).
@@ -105,10 +111,10 @@ Step 1 only finds what its sources list. Two lists point curators at what we do 
 have, each worked as a **discovery brief** (see the curator definition):
 
 - `npm run returning` -> `data/review/RETURNING.tsv`: last year's events that have not come
-  back into the data (weekly).
+  back into the data.
 - `npm run discover:plan` -> `data/review/DISCOVER.tsv`: the cities to search (never-searched
   cities from `data/feeds/cities.json` first, then the longest since searched), with the
-  event types we hold no hand-checked event of there (every cycle).
+  event types we hold no hand-checked event of there.
 
 Curators answer in `data/review/discover-<pass>.json` and emit `add` ops, which the patch
 step writes into `data/events.json` as hand-checked events. After applying,

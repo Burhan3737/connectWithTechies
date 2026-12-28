@@ -2,7 +2,7 @@
 /**
  * Last year's events that have not come back.
  *
- *   node scripts/feeds/returning.mjs        (npm run returning — weekly)
+ *   node scripts/feeds/returning.mjs        (npm run returning — for a discovery run)
  *
  * The feed reads only what is upcoming, and the curated pipeline only re-checks
  * what it already has. So an annual event that announces its next edition on

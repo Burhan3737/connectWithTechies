@@ -1,18 +1,26 @@
 /**
  * Step 1's write: this run's script-collected records merged into data/events.json.
  *
- *   mergeRun(previousEvents, runRecords, { seenSources, today, turnedAway, dropIds, organisers })
+ *   mergeRun(previousEvents, runRecords, { seenSources, today, turnedAway, copies, dropIds, organisers })
  *     -> { events, unlocked: feed_id[], protectionErrors: string[],
- *          decidedSure: feed_id[], organisers, marked: organiser id[] }
+ *          decidedSure: feed_id[], organisers, marked: organiser id[],
+ *          removedShown: { feed_id, name, city, why }[] }
  *
+ * - An event the site shows (tech_decision true) stays until 60 days after it is
+ *   held (maintainer, 2026-12-27). A source that stops listing it, a later read
+ *   that would turn it away and a new title do not remove or hide it: MLH
+ *   delisted three hackathons that were still going ahead. It goes early only
+ *   when the same event is shown as another copy (`copies`: its feed_id -> the
+ *   copy's, or 'hand' for a hand-checked record), or when the maintainer dropped
+ *   it by hand (`dropIds`). removedShown names each one that went, and why.
  * - Hand-checked events pass through untouched (they change only through the
  *   patch step; step 1's refresh applies its fixes before this).
  * - A run record replaces the previous record with its feed_id, carrying
  *   forward feed_first_seen, the AI tech pass's decision (tech_decision,
  *   decided_title, decided_on, decision_reason), details_done and a fetched
  *   description the read does not bring again.
- * - A different title removes the decision (spec F1): the event is undecided
- *   again, hidden, and judged by the next AI tech pass. A series (feed_id
+ * - A different title re-opens a "not tech" decision (spec F1): the event is
+ *   undecided again and judged by the next AI tech pass. A series (feed_id
  *   `series:…`) is compared without its dates and session numbers, so "#41"
  *   becoming "#42" as its next session moves on keeps the lock.
  * - A record from a tech board or a marked organiser is decided tech here.
@@ -27,9 +35,9 @@
  *   source, organiser, city and title without dates or numbers) keeps its lock
  *   and is listed once. `tallied` (the AI tech pass has counted it toward its
  *   organiser) survives an unlock, so a re-judged event is not counted twice.
- * - A previous script record not seen this run is kept if its source failed or
- *   was not read (lib/history.mjs), removed if taken down, and kept under Past
- *   for 60 days once held.
+ * - A previous script record the site does not show and this run did not see is
+ *   kept if its source failed or was not read (lib/history.mjs), and removed if
+ *   taken down. Shown or not, a held one is kept 60 days.
  * - A script record that duplicates a hand-checked event is dropped.
  *
  * checkHandChecked(before, after, applied) is the protection step 1 runs before
@@ -38,6 +46,7 @@
  */
 import { fromParts } from './geo.mjs';
 import { takenDown } from './history.mjs';
+import { nests } from './curated.mjs';
 import { isHandChecked, isDecided, keyOf } from '../../lib/events-file.mjs';
 import { tallyDecisions } from '../../tech-pass/lib.mjs';
 
@@ -50,6 +59,8 @@ const SERIES_PREFIX = /^Meets [^.]*\. /;
 const isStandIn = (d = '', title = '') => !d || /^Listed on .+\.$/.test(String(d).replace(SERIES_PREFIX, '')) ||
   (!!title && String(d).trim().toLowerCase() === String(title).trim().toLowerCase());
 const titleKey = (name, city) => `${String(name).toLowerCase()}|${city}`;
+const isShown = (r) => r?.tech_decision === true;
+const pageWithQuery = (u) => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/#.*$/, '').replace(/\/+$/, '');
 const pageOf = (u) => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
 
 const MONTHS = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\b/gi;
@@ -61,7 +72,7 @@ const STEP1_DECIDED = { 'tech board': 'tech board', 'organiser marked tech': 'or
 // The sure terms of a title judged by step 1 (lib/relevance.mjs: "title: sure a, b").
 const SURE_TITLE = /^title: sure (.+)$/;
 
-export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), today, turnedAway = new Set(), dropIds = new Set(), organisers = [] } = {}) {
+export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), today, turnedAway = new Set(), copies = new Map(), dropIds = new Set(), organisers = [] } = {}) {
   const daysAgo = (iso) => (Date.parse(today) - Date.parse(iso)) / 86400000;
   const hand = previousEvents.filter(isHandChecked);
   const handKeys = new Set(hand.map(keyOf));
@@ -83,13 +94,25 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
   }
   const runSeriesKeys = new Map(runRecords.map((r) => [seriesKey(r), r]));
 
+  // Where a feed event ended up: copies can chain (folded into a series, itself a copy).
+  const listedAs = (id) => {
+    const met = new Set();
+    while (copies.has(id) && !met.has(id)) { met.add(id); id = copies.get(id); }
+    return id;
+  };
+  // A copy takes the decision of the shown event it replaces: it is the same event.
+  const shownCopy = new Map();
+  for (const p of prevScript) if (isShown(p) && copies.has(p.feed_id)) shownCopy.set(listedAs(p.feed_id), p);
+
   const unlocked = [];
   const decidedSure = [];
   const counted = [];   // sure-term decisions, for the organiser tally
   const out = [];
   const ids = new Set();
+  const listed = new Set(['hand']);   // what this run lists where the site shows it
   for (const run of runRecords) {
-    if (ids.has(run.feed_id) || twinOfHand(run)) continue;
+    if (ids.has(run.feed_id)) continue;
+    if (twinOfHand(run)) { listed.add(run.feed_id); continue; }
     ids.add(run.feed_id);
     const r = { ...run };
     let was = prevById.get(r.feed_id);
@@ -110,8 +133,10 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
     if (isStandIn(r.description, r.name) && held) {
       r.description = (String(r.description || '').match(SERIES_PREFIX)?.[0] || '') + String(held).replace(SERIES_PREFIX, '');
     }
-    // F1: decided on another title -> undecided again.
-    if (isDecided(r) && !sameTitle(r.decided_title, r.name, seriesLink)) {
+    const copyOf = !isDecided(r) && shownCopy.get(r.feed_id);
+    if (copyOf) for (const k of [...DECISION, 'tallied']) if (k in copyOf) r[k] = copyOf[k];
+    // F1: judged not tech on another title -> undecided again. A shown event stays shown.
+    if (isDecided(r) && !isShown(r) && !sameTitle(r.decided_title, r.name, seriesLink)) {
       for (const k of DECISION) delete r[k];
       unlocked.push(r.feed_id);
     }
@@ -132,31 +157,53 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
       const u = unlocked.indexOf(r.feed_id);
       if (u >= 0) unlocked.splice(u, 1);
     }
+    if (isShown(r)) listed.add(r.feed_id);
     out.push(r);
   }
 
+  // An organiser can re-list an event under a new id ("Quality Summit 2027"):
+  // the same city, date and name, by the rule run.mjs folds copies with.
+  const shownOn = new Map();
+  for (const r of out) if (isShown(r)) for (const d of new Set([r.next_date, ...(r.feed_dates || [])])) {
+    const k = `${r.city}|${d}`;
+    shownOn.set(k, [...(shownOn.get(k) || []), r]);
+  }
+  const relistedAs = (e) => (shownOn.get(`${e.city}|${e.next_date}`) || [])
+    .some((r) => pageWithQuery(r.url) === pageWithQuery(e.url) || nests(r.name, e.name));
+  const removedShown = [];
+  const letGo = (prev, why) => { if (isShown(prev)) removedShown.push({ feed_id: prev.feed_id, name: prev.name, city: prev.city, why }); };
+  // A copy of a hand-checked event is that event only on the date the record
+  // holds, or at its page: a name alone also matches a side event.
+  const handHolds = (e) => hand.some((h) => h.city === e.city && (h.next_date === e.next_date || pageWithQuery(h.url) === pageWithQuery(e.url)));
   for (const prev of prevScript) {
     if (ids.has(prev.feed_id)) continue;
+    if (dropIds.has(prev.feed_id)) { letGo(prev, 'dropped by hand'); continue; }
+    if (twinOfHand(prev)) { letGo(prev, 'listed as another copy'); continue; }
+    const as = listedAs(prev.feed_id);
+    if (isShown(prev)) {
+      if (relistedAs(prev)) { letGo(prev, 'listed as another copy'); continue; }
+      if (as !== prev.feed_id && listed.has(as) && (as !== 'hand' || handHolds(prev))) { letGo(prev, 'listed as another copy'); continue; }
     // Seen this run and turned away (judged off-topic, a duplicate, folded into a series): not brought back.
-    if (turnedAway.has(prev.feed_id) || dropIds.has(prev.feed_id) || twinOfHand(prev)) continue;
+    } else if (turnedAway.has(prev.feed_id)) continue;
     // Re-listed this run as a single session or as a series row: the same event, listed once.
     const relisted = runSeriesKeys.get(seriesKey(prev));
-    if (relisted && (isSeries(prev) || isSeries(relisted)) && !(prev.next_date && prev.next_date <= today)) continue;
-    // History keeps an event between reads, not past the rules: a place today's
-    // checks would reject is not carried forward, and today's spelling is taken.
+    if (relisted && (isSeries(prev) || isSeries(relisted)) && !(prev.next_date && prev.next_date <= today)
+      && (!isShown(prev) || listed.has(relisted.feed_id))) { letGo(prev, 'listed as another copy'); continue; }
+    // Today's spelling of the city is taken. A place today's checks would
+    // reject is not carried forward, unless the site already shows it.
     const place = fromParts({ city: prev.city, region: prev.region, country: prev.country });
-    if (!place) continue;
-    const r = place.city === prev.city ? prev : { ...prev, city: place.city };
+    if (!place && !isShown(prev)) continue;
+    const r = !place || place.city === prev.city ? prev : { ...prev, city: place.city };
     // Held once it has started (feeds stop listing an event the moment it begins):
     // kept under Past for a while, then let go.
     if (r.next_date && r.next_date <= today) {
-      if (daysAgo(r.next_date_end || r.next_date) > KEEP_PAST_DAYS) continue;
+      if (daysAgo(r.next_date_end || r.next_date) > KEEP_PAST_DAYS) { letGo(prev, 'held over 60 days ago'); continue; }
       ids.add(r.feed_id);
       out.push((r.next_date_end || r.next_date) < today && r.status !== 'past' ? { ...r, status: 'past' } : r);
       continue;
     }
-    // Upcoming but not seen: taken down if its source was read in full, else kept.
-    if (takenDown(r, seenSources)) continue;
+    // Upcoming, not shown and not seen: taken down if its source was read in full, else kept.
+    if (!isShown(r) && takenDown(r, seenSources)) continue;
     ids.add(r.feed_id);
     out.push(r);
   }
@@ -164,7 +211,7 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
   const events = [...hand, ...out];
   const tally = tallyDecisions(organisers, counted, { today });
   return { events, unlocked, protectionErrors: checkHandChecked(previousEvents, events, []),
-    decidedSure, organisers: tally.organisers, marked: tally.marked };
+    decidedSure, organisers: tally.organisers, marked: tally.marked, removedShown };
 }
 
 /** Hand-checked records changed, removed or added outside the ops applied this run. */

@@ -3,11 +3,10 @@
  * know is an error, never a silent full run: "--dryrun" once would have written
  * everything, and "--city Toronto" (no "=") read all 47 cities and ~1,500 calendars.
  *
- *   parseRunArgs(argv, cityNames) -> { discover, dryRun, noDetails, cities: Set, handcheckedLimit, help, error? }
+ *   parseRunArgs(argv, cityNames) -> { dryRun, noDetails, cities: Set, handcheckedLimit, help, notice?, error? }
  */
-export const RUN_USAGE = `usage: node scripts/feeds/run.mjs [--discover] [--dry-run] [--no-details] [--city=A[,B]] [--handchecked-limit=N]
+export const RUN_USAGE = `usage: node scripts/feeds/run.mjs [--dry-run] [--no-details] [--city=A[,B]] [--handchecked-limit=N]
 
-  --discover              also search Meetup and Eventbrite city by city, and read Bevy (weekly)
   --dry-run               report, write nothing
   --no-details            do not fetch new Luma events' descriptions this run
   --city=Toronto[,Ottawa] only these cities (names as in data/feeds/cities.json): their city
@@ -15,10 +14,11 @@ export const RUN_USAGE = `usage: node scripts/feeds/run.mjs [--discover] [--dry-
   --handchecked-limit=N   refresh only the first N hand-checked events (0: none; default: all)`;
 
 export function parseRunArgs(argv, cityNames = []) {
-  const out = { discover: false, dryRun: false, noDetails: false, cities: new Set(), handcheckedLimit: Infinity, help: false };
+  const out = { dryRun: false, noDetails: false, cities: new Set(), handcheckedLimit: Infinity, help: false };
   const known = new Set(cityNames);
   for (const a of argv) {
-    if (a === '--discover') out.discover = true;
+    // Accepted, not refused, so an old caller is told rather than failing.
+    if (a === '--discover') out.notice = '--discover is no longer needed: every run reads every source';
     else if (a === '--dry-run') out.dryRun = true;
     else if (a === '--no-details') out.noDetails = true;
     else if (a === '--help' || a === '-h') out.help = true;

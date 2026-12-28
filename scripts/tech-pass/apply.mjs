@@ -22,8 +22,8 @@ import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { today } from '../lib/today.mjs';
-import { readEvents, writeEvents } from '../lib/events-file.mjs';
-import { readOrganisers, writeOrganisers } from '../feeds/lib/organisers.mjs';
+import { EVENTS_PATH, readEvents, writeEvents, assertUnchanged } from '../lib/events-file.mjs';
+import { ORGANISERS_PATH, readOrganisersStamped, writeOrganisers } from '../feeds/lib/organisers.mjs';
 import { applyDecisions, roundTag, roundsOf } from './lib.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -49,8 +49,8 @@ if (!todo.length) {
   process.exit(0);
 }
 
-let { events } = readEvents();
-let organisers = readOrganisers();
+let { events, stamp: eventsStamp } = readEvents();
+let { organisers, stamp: organisersStamp } = readOrganisersStamped();
 const read = (f) => { try { return JSON.parse(readFileSync(join(REVIEW, f), 'utf8')); } catch (err) { return { error: err.message }; } };
 const written = [];
 
@@ -89,7 +89,10 @@ for (const round of todo) {
 }
 
 if (DRY) { console.log('\n--dry-run: nothing written.'); process.exit(0); }
-writeEvents(events);
-writeOrganisers(organisers);
+// Both files are checked before either is written, so a refusal leaves both as they were.
+assertUnchanged(EVENTS_PATH, eventsStamp);
+assertUnchanged(ORGANISERS_PATH, organisersStamp);
+writeEvents(events, EVENTS_PATH, { stamp: eventsStamp });
+writeOrganisers(organisers, ORGANISERS_PATH, {}, { stamp: organisersStamp });
 for (const [f, summary] of written) writeFileSync(join(REVIEW, f), JSON.stringify(summary, null, 2) + '\n', 'utf8');
 console.log(`Wrote data/events.json, data/feeds/organisers.json, ${written.map(([f]) => `data/review/${f}`).join(', ')}`);
