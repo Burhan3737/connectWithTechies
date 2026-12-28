@@ -60,6 +60,8 @@ const isStandIn = (d = '', title = '') => !d || /^Listed on .+\.$/.test(String(d
   (!!title && String(d).trim().toLowerCase() === String(title).trim().toLowerCase());
 const titleKey = (name, city) => `${String(name).toLowerCase()}|${city}`;
 const isShown = (r) => r?.tech_decision === true;
+// A series row carries its next 12 dates (run.mjs), so a full one may hold later ones too.
+const holdsDate = (r, d) => r.next_date === d || (r.feed_dates || []).includes(d) || (r.feed_dates?.length >= 12 && d > r.feed_dates.at(-1));
 const pageWithQuery = (u) => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/#.*$/, '').replace(/\/+$/, '');
 const pageOf = (u) => String(u || '').toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[?#].*$/, '').replace(/\/+$/, '');
 
@@ -92,7 +94,8 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
     const k = seriesKey(r);
     if (!prevBySeriesKey.has(k) || (isDecided(r) && !isDecided(prevBySeriesKey.get(k)))) prevBySeriesKey.set(k, r);
   }
-  const runSeriesKeys = new Map(runRecords.map((r) => [seriesKey(r), r]));
+  const runSeriesKeys = new Map();
+  for (const r of runRecords) runSeriesKeys.set(seriesKey(r), [...(runSeriesKeys.get(seriesKey(r)) || []), r]);
 
   // Where a feed event ended up: copies can chain (folded into a series, itself a copy).
   const listedAs = (id) => {
@@ -186,14 +189,21 @@ export function mergeRun(previousEvents, runRecords, { seenSources = new Set(), 
     // Seen this run and turned away (judged off-topic, a duplicate, folded into a series): not brought back.
     } else if (turnedAway.has(prev.feed_id)) continue;
     // Re-listed this run as a single session or as a series row: the same event, listed once.
-    const relisted = runSeriesKeys.get(seriesKey(prev));
-    if (relisted && (isSeries(prev) || isSeries(relisted)) && !(prev.next_date && prev.next_date <= today)
-      && (!isShown(prev) || listed.has(relisted.feed_id))) { letGo(prev, 'listed as another copy'); continue; }
+    // A shown one goes only for the dates the new listing holds: a session it left
+    // out is not in it, and a series row stays with the dates it alone still has.
+    let kept = prev;
+    const relisted = (runSeriesKeys.get(seriesKey(prev)) || []).filter((x) => !isShown(prev) || listed.has(x.feed_id));
+    if (relisted.length && (isSeries(prev) || relisted.some(isSeries)) && !(prev.next_date && prev.next_date <= today)) {
+      const left = !isShown(prev) ? [] : (prev.feed_dates?.length ? prev.feed_dates : [prev.next_date])
+        .filter((d) => !relisted.some((x) => holdsDate(x, d)));
+      if (!left.length) { letGo(prev, 'listed as another copy'); continue; }
+      if (prev.feed_dates?.length) kept = { ...prev, next_date: left[0], next_date_end: left[0] === prev.next_date ? prev.next_date_end : '', feed_dates: left };
+    }
     // Today's spelling of the city is taken. A place today's checks would
     // reject is not carried forward, unless the site already shows it.
     const place = fromParts({ city: prev.city, region: prev.region, country: prev.country });
     if (!place && !isShown(prev)) continue;
-    const r = !place || place.city === prev.city ? prev : { ...prev, city: place.city };
+    const r = !place || place.city === prev.city ? kept : { ...kept, city: place.city };
     // Held once it has started (feeds stop listing an event the moment it begins):
     // kept under Past for a while, then let go.
     if (r.next_date && r.next_date <= today) {

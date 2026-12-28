@@ -1065,10 +1065,21 @@ console.log('\nStep 1 writes data/events.json (mergeRun)');
   ok(byId(toSeries.events)['series:cc']?.tech_decision === true && !byId(toSeries.events)['luma:evt-cc'],
     'a single that becomes a series keeps its lock', JSON.stringify(byId(toSeries.events)['series:cc']));
   const ser = locked({ name: 'Code & Coffee #5', feed_id: 'series:cc', cadence: 'weekly', feed_organiser: 'Devs TO', feed_via: '', next_date: '2026-12-08' });
-  const toSingle = merge([hand, ser], [rec({ name: 'Code & Coffee #6', feed_id: 'luma:evt-c6', feed_organiser: 'Devs TO', next_date: '2026-12-15' })],
+  const toSingle = merge([hand, ser], [rec({ name: 'Code & Coffee #6', feed_id: 'luma:evt-c6', feed_organiser: 'Devs TO', next_date: '2026-12-08' })],
     { seenSources: new Set() });
   ok(byId(toSingle.events)['luma:evt-c6']?.tech_decision === true && !byId(toSingle.events)['series:cc'],
     'a series listed as one session keeps its lock, and the carried series row is dropped', toSingle.events.map((e) => e.feed_id).join());
+  // A series row or session replaces a shown one only for the dates it holds (2026-12-27: a January
+  // session was lost to a series that met in February and October).
+  const jan = locked({ name: 'Code & Coffee', feed_id: 'luma:evt-j', feed_organiser: 'Devs TO', next_date: '2027-01-26' });
+  const row = (dates) => rec({ name: 'Code & Coffee', feed_id: 'series:cc', cadence: 'monthly', feed_organiser: 'Devs TO', next_date: dates[0], feed_dates: dates });
+  const lostDate = byId(merge([hand, jan], [row(['2027-02-16', '2027-10-19'])]).events);
+  ok(!!lostDate['luma:evt-j'] && !!lostDate['series:cc'], 'a shown session stays beside a series that does not hold its date');
+  ok(!byId(merge([hand, jan], [row(['2027-01-26', '2027-02-16'])]).events)['luma:evt-j'], 'a shown session goes once the series holds its date');
+  const twoDates = { ...ser, next_date: '2026-12-08', feed_dates: ['2026-12-08', '2026-12-22'] };
+  const narrowed = byId(merge([hand, twoDates], [rec({ name: 'Code & Coffee', feed_id: 'luma:evt-c7', feed_organiser: 'Devs TO', next_date: '2026-12-22' })]).events);
+  ok(narrowed['series:cc']?.next_date === '2026-12-08' && !(narrowed['series:cc'].feed_dates || []).includes('2026-12-22') && !!narrowed['luma:evt-c7'],
+    'a shown series listed as one of its sessions keeps only its other dates', JSON.stringify(narrowed['series:cc']));
   const other = merge([hand, locked({ name: 'Code & Coffee', feed_id: 'luma:evt-x', feed_organiser: 'Someone else' })],
     [rec({ name: 'Code & Coffee', feed_id: 'luma:evt-y', feed_organiser: 'Devs TO' })]);
   ok(!('tech_decision' in byId(other.events)['luma:evt-y']), 'another organiser\'s same title does not lend its lock');
