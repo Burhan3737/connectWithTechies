@@ -31,5 +31,7 @@ dist/
 
 # agent scratch space, never committed
 .agentTempWork/
+# the refresh scheduler's schedules, history and logs
+scheduler/state/
 # local experiments and their data, kept off the public repo
 ml-research/

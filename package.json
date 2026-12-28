@@ -19,6 +19,8 @@
     "tech:prepare": "node scripts/tech-pass/prepare.mjs",
     "tech:apply": "node scripts/tech-pass/apply.mjs",
     "report": "node scripts/report.mjs",
+    "schedules": "node scheduler/server.mjs",
+    "test:schedules": "node --test scheduler/tests/*.test.mjs",
     "check:data": "node agent/tools/check-data.mjs",
     "check:places": "node agent/tools/check-places.mjs",
     "check:links": "node agent/tools/check-links.mjs",

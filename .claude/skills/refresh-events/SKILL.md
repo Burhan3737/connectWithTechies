@@ -39,6 +39,10 @@ npm run report               CHANGES.md + refresh-history.json, then the safety 
 stop                         report; publish only when the maintainer asks
 ```
 
+A scheduled run (`npm run schedules`) does step 1 itself, starts this skill after it, then runs
+the report and tests again and handles publishing. If you rename a command or this skill, or add
+a data file that must be published, update `scheduler/config.mjs` too.
+
 **Never run two writers at once.** `npm run refresh`, `npm run apply` and
 `npm run tech:apply` each rewrite whole files, so each refuses to save
 (`… changed since it was read; nothing was written`, and step 1 exits 3) if
