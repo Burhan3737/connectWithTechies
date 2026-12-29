@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-29",
+  "round": 1,
+  "applied": 816,
+  "tech": 173,
+  "not_tech": 643,
+  "refused": [],
+  "marked": [
+    "luma-cal:cal-9YgVWvCBY3bBngt",
+    "luma-cal:cal-CvuDnsONPxinxqk",
+    "eventbrite:89024115953",
+    "eventbrite:91913923993",
+    "meetup:tampabaydesigners",
+    "meetup:sacmadestudio",
+    "luma-cal:cal-Xg6DCPCeuovhx6S",
+    "luma-cal:cal-6hm37NGWEwaXF90",
+    "luma-cal:cal-HEtHxKN1bj7nXTU",
+    "eventbrite:110996215501",
+    "luma-cal:cal-RN8Wpmpm0khNnsb",
+    "luma-cal:cal-5qW0oBT3GDFi9E6",
+    "eventbrite:121991850908",
+    "luma-cal:cal-jTAWUkheClzkPgH",
+    "luma-cal:cal-WpfHleX8gcVUjq4",
+    "luma-cal:cal-iq8v9PqW64SwJIt",
+    "luma-cal:cal-litPat0MOrAnHtW",
+    "luma-cal:cal-RDXPD9BlDnjAWbH"
+  ],
+  "missing": [],
+  "unbatched": []
+}
