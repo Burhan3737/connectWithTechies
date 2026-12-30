@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-30",
+  "round": 1,
+  "applied": 717,
+  "tech": 143,
+  "not_tech": 574,
+  "refused": [],
+  "marked": [
+    "luma-cal:cal-dCDyIHG5WcXJ4xr",
+    "meetup:gumbo-collective",
+    "eventbrite:121168633443",
+    "luma-cal:cal-G5qDYRTO06rtvbs",
+    "meetup:denver-controlai-action-group",
+    "meetup:LVL1Hackerspace",
+    "meetup:san-francisco-cognitive-science-meetup-group",
+    "luma-cal:cal-QZYk9eW96brLv7s",
+    "meetup:bitcoin-only-sactown",
+    "luma-cal:cal-570HGfxEK2aDqbS",
+    "eventbrite:3782270853",
+    "luma-cal:cal-EHXJ77eHKP74JDA",
+    "luma-cal:cal-hatag5AeBwmLEJ4",
+    "eventbrite:121658262018",
+    "luma-cal:cal-87ulD3rGaiwgmgE",
+    "meetup:secularhub"
+  ],
+  "missing": [],
+  "unbatched": []
+}
