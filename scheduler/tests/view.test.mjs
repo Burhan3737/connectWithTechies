@@ -23,8 +23,19 @@ test('running shows the step, time left when known, and Stop', () => {
   assert.deepEqual([v(run).title, v(run).text, labels(v(run))], ['Running', 'Step 2 of 3: agents checking events.', ['Stop']]);
   const history = [{ took: { script: 90 * 60e3, agents: 20 * 60e3, checks: 2 * 60e3 } }];
   assert.equal(v(run, { history }).text, 'Step 2 of 3: agents checking events. About 17 min left.');
-  const p = v({ status: 'running', phase: 'deploy' });
+  const p = v({ status: 'running', phase: 'publish' });
   assert.deepEqual([p.title, labels(p)], ['Publishing', []]);
+});
+
+test('a deploy is shown when nothing about the run itself needs saying', () => {
+  const waiting = { state: 'waiting' }, failed = { state: 'failed', message: 'The deploy failed on GitHub.' };
+  const w = v({ status: 'done' }, { deploy: waiting });
+  assert.deepEqual([w.title, w.warn, labels(w)], ['Waiting for GitHub', false, ['Run now']]);
+  assert.equal(w.text, 'The new events are pushed. The site updates when GitHub is done. Next run: tonight, 10 pm');
+  const f = v({ status: 'stopped' }, { deploy: failed });
+  assert.deepEqual([f.title, f.warn, labels(f), f.text], ['Site did not update', true, ['Try again', 'Run now'], 'The deploy failed on GitHub. GitHub Pages still shows the old events.']);
+  assert.equal(v({ status: 'running', phase: 'script', phaseStartedAt: now.toISOString() }, { deploy: failed }).title, 'Running');
+  assert.equal(v({ status: 'failed', message: 'x' }, { deploy: failed }).title, 'Run failed');
 });
 
 test('every case that needs the maintainer has its headline and buttons', () => {
@@ -39,7 +50,7 @@ test('every case that needs the maintainer has its headline and buttons', () => 
     [{ status: 'cutoff' }, 'Run was cut off', ['Continue'], 'The scheduler or the PC stopped partway through.'],
     [{ status: 'signedout' }, 'Claude is signed out', ['Continue'], 'Sign in to Claude Code, then continue.'],
     [{ status: 'limit', message: 'Resets 3am.' }, 'Claude limit reached', ['Continue'], 'Resets 3am.'],
-    [{ status: 'deployfailed', message: 'The deploy failed on GitHub.' }, 'Site did not update', ['Try again'], 'The deploy failed on GitHub. The old version is still live.'],
+    [{ status: 'deployfailed', message: 'The push to GitHub failed.' }, 'Site did not update', ['Try again'], 'The push to GitHub failed. The old version is still live.'],
   ];
   for (const [run, title, buttons, text] of cases) {
     const x = v(run);

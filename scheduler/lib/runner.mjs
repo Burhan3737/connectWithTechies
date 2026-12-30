@@ -1,13 +1,14 @@
 /**
  * One refresh run at a time: script part, agentic pass, checks, publish. The run's state is
- * saved at every step, so a restart knows where the last one stopped.
+ * saved at every step, so a restart knows where the last one stopped. A run ends with the push:
+ * the deploy is looked at once a minute on its own, so a slow GitHub never holds up a run.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { coveredBy, dueSchedules, latestTime, localDate, upToDate } from './schedule.mjs';
 import { handChanges, leftovers, lookReasons, undoOps } from './checks.mjs';
-import { blockReasons, commitData, commitMessage, ghIn, lastPublished, publishedJson, push, strayFiles, strayState, watchDeploy } from './publish.mjs';
+import { blockReasons, commitData, commitMessage, ghIn, lastPublished, publishedJson, push, strayFiles, strayState, latestDeploy } from './publish.mjs';
 import { killLeftover, startCommand } from './proc.mjs';
 import { addMissed } from './missed.mjs';
 import { createRunList } from './runs.mjs';
@@ -21,10 +22,15 @@ const shorten = (s, n = 200) => { const t = String(s || '').replace(/\s+/g, ' ')
 /** Ends a run early with what the page should say. */
 class Halt extends Error { constructor(status, message = '') { super(message); this.status = status; } }
 
-export function createRunner({ root, config, store, now = () => new Date(), notify = () => {}, gh = ghIn(root), deployEveryMs }) {
+export function createRunner({ root, config, store, now = () => new Date(), notify = () => {}, gh = ghIn(root) }) {
   const state = store.data, review = join(root, 'data', 'review');
   state.schedules = state.schedules.map(upToDate);
-  let child = null, stopping = false, closing = false, work = Promise.resolve();
+  // Saved when a run still waited for its deploy, and gave up after 40 minutes.
+  if (state.run?.phase === 'deploy' && ['running', 'deployfailed'].includes(state.run.status)) {
+    state.deploy = { commit: state.run.commit, since: now().toISOString(), state: 'waiting' };
+    Object.assign(state.run, { status: 'done', message: '' });
+  }
+  let child = null, stopping = false, closing = false, work = Promise.resolve(), looking = null;
   const running = () => state.run?.status === 'running';
   const save = () => { if (!closing) store.save(); };
   const view = () => viewOf(state, now());
@@ -178,20 +184,49 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
     try { await push({ root }); } catch { throw new Halt('deployfailed', 'The push to GitHub failed.'); }
     state.ownCommits = [];
     state.unpublished = null;
+    state.deploy = { commit: run.commit, since: now().toISOString(), state: 'waiting' };
     save();
   }
 
-  async function deployPart(run) {
-    if (!run.commit) return;
-    if (run.deployId) {
-      try { await gh(['run', 'rerun', String(run.deployId), '--failed']); } catch { /* it may have been rerun by hand: just watch */ }
-    }
-    const d = await watchDeploy({ commit: run.commit, gh, limitMs: config.limits.deploy, everyMs: deployEveryMs });
-    if (closing) throw new Halt('stopped');
-    if (!d.ok) { run.deployId = d.id; throw new Halt('deployfailed', d.id ? 'The deploy failed on GitHub.' : 'GitHub did not report a deploy.'); }
+  /** Looks once at the deploy of the last push. After a failure too: it may be fixed on GitHub. */
+  async function lookAtDeploy() {
+    const d = state.deploy;
+    let r = null;
+    try { r = await latestDeploy({ commit: d.commit, gh }); } catch { /* offline: ask again in a minute */ }
+    if (closing || state.deploy !== d) return;                   // a newer push took its place
+    if (r) d.seen = { id: r.databaseId, attempt: r.attempt, status: r.status, conclusion: r.conclusion };
+    const fail = (message) => {
+      if (d.state === 'failed') return;
+      Object.assign(d, { state: 'failed', message });
+      notify('Site did not update', message);
+    };
+    const old = r && d.retried?.id === r.databaseId && r.attempt <= d.retried.attempt;    // GitHub has not caught up with Try again
+    if (r?.status === 'completed' && r.conclusion === 'success') {
+      state.deploy = null;
+      await refreshPublished();
+      notify('Published', 'The live site has the new events.');
+    } else if (r?.status === 'completed' && !old) fail(r.conclusion === 'cancelled' ? 'The deploy was cancelled on GitHub.' : 'The deploy failed on GitHub.');
+    else if (now() - new Date(d.since) > config.limits.deploy) fail(r ? 'GitHub has not finished the deploy.' : 'GitHub never started a deploy.');
+    save();
+  }
+  function followDeploy() {
+    if (state.deploy && !looking) looking = lookAtDeploy().catch((err) => console.error(err)).finally(() => { looking = null; });
   }
 
-  const PARTS = { script: scriptPart, agents: agentPart, checks: checkPart, publish: publishPart, deploy: deployPart };
+  async function retryDeploy() {
+    const d = state.deploy, { seen } = d;
+    try {
+      if (!seen) await gh(['workflow', 'run', 'deploy.yml', '--ref', 'main']);
+      else if (seen.status === 'completed') await gh(['run', 'rerun', String(seen.id), ...(seen.conclusion === 'failure' ? ['--failed'] : [])]);
+    } catch {
+      d.message = 'GitHub did not accept the retry.';
+      return no(d.message);
+    }
+    Object.assign(d, { state: 'waiting', message: '', since: now().toISOString(), retried: seen?.status === 'completed' ? { id: seen.id, attempt: seen.attempt } : null });
+    return yes();
+  }
+
+  const PARTS = { script: scriptPart, agents: agentPart, checks: checkPart, publish: publishPart };
 
   /** Works through the phases from `from` on. Publishing follows only when asked for, or switched on. */
   async function drive(run, from, { publish = false, again = false } = {}) {
@@ -210,12 +245,12 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
       if (err instanceof Halt) Object.assign(run, { status: err.status, message: err.message });
       else {
         console.error(err);
-        Object.assign(run, { status: ['publish', 'deploy'].includes(run.phase) && run.commit ? 'deployfailed' : 'failed', message: `Something unexpected went wrong: ${shorten(err.message)}` });
+        Object.assign(run, { status: run.phase === 'publish' && run.commit ? 'deployfailed' : 'failed', message: `Something unexpected went wrong: ${shorten(err.message)}` });
       }
     } finally { stopping = false; }
     markHandled(now());                                          // a time that passed during the run was this run's
     save();
-    if (run.status === 'done') { await refreshPublished(); notify('Published', 'The live site has the new events.'); }
+    if (run.status === 'done') { await refreshPublished(); if (!run.commit) notify('Run finished', 'There was nothing new to publish.'); }
     else if (run.status !== 'stopped') { const v = view(); notify(v.title, v.text); }
   }
 
@@ -244,6 +279,7 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
 
   function tick() {
     if (closing) return;
+    followDeploy();
     if (running()) { state.run.aliveAt = now().toISOString(); save(); return; }
     let due = false, onTime = false;
     for (const s of dueSchedules(state.schedules, now())) {
@@ -264,7 +300,6 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
     run.child = null;
     markHandled(new Date(run.aliveAt || run.startedAt));         // times it was still there for; later ones were missed
     if (run.phase === 'script' && !run.retried) { run.status = 'cutoff'; start({ retried: true }); }
-    else if (run.phase === 'deploy') begin(run, 'deploy', { publish: true });
     else if (run.phase === 'publish') Object.assign(run, run.commit ? { status: 'deployfailed', message: 'Publishing was cut off.' } : { status: 'ready' });
     else run.status = 'cutoff';
     save();
@@ -300,9 +335,10 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
     },
     publish: () => {
       if (!is('ready', 'deployfailed')) return no();
-      begin(state.run, state.run.deployId ? 'deploy' : 'publish', { publish: true });
+      begin(state.run, 'publish', { publish: true });
       return yes();
     },
+    retryDeploy: () => (state.deploy?.state === 'failed' ? retryDeploy() : no()),
     undo: ({ key }) => {
       const run = state.run;
       if (!is('ready') || !run.changes.some((c) => c.key === key)) return no();
@@ -333,7 +369,7 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
   return {
     store, state: () => state, view, tick, recover, runs: list.rows, added: list.added,
     act: async (action, body = {}) => (Object.hasOwn(actions, action) ? actions[action](body || {}) : no('Unknown action.')),
-    settled: () => work,
+    settled: () => Promise.all([work, looking]),
     shutdown() { closing = true; child?.stop(); },
   };
 }
@@ -341,5 +377,5 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
 /** A first start: Wednesday and Saturday at 10 pm, publishing only when asked. */
 createRunner.initial = (now = () => new Date()) => () => ({
   schedules: [{ id: randomUUID(), days: [3, 6], times: ['22:00'], on: true, handledAt: now().toISOString() }],
-  autoPublish: false, run: null, history: [], lastChecked: null, unpublished: null, ownCommits: [], lastPublished: '',
+  autoPublish: false, run: null, history: [], lastChecked: null, unpublished: null, ownCommits: [], deploy: null, lastPublished: '',
 });

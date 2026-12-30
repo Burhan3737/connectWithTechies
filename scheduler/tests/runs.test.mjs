@@ -111,7 +111,7 @@ it('the added events are there for a listed run only, and are worked out once', 
 });
 
 it('the runner keeps how each run ended when the next one starts', async (x) => {
-  const boot = () => createRunner({ root: x.p.root, config: x.p.config, store: openStore(x.dir, createRunner.initial()), now: () => new Date('2026-12-26T16:00:00'), deployEveryMs: 1, gh: async () => '[]' });
+  const boot = () => createRunner({ root: x.p.root, config: x.p.config, store: openStore(x.dir, createRunner.initial()), now: () => new Date('2026-12-26T16:00:00'), gh: async () => '[]' });
   const r = boot();
   x.p.scenario({ refresh: { exit: 1 } });
   await r.act('run'); await r.settled();

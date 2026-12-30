@@ -9,13 +9,23 @@ import { fakeProject, event } from './fake-project.mjs';
 
 const MOVED = [event('HackKU', { next_date: '2027-04-02', next_date_end: '2027-04-04' }), event('Steady')];
 
+const DONE = { status: 'completed', conclusion: 'success' }, FAILED = { status: 'completed', conclusion: 'failure' }, QUEUED = { status: 'queued', conclusion: '' };
+
 /** Each test gets its own project, clock and runner, so they can run side by side. */
 const it = (name, body) => test(name, async () => {
-  const x = { p: fakeProject(), clock: new Date('2026-12-26T16:00:00'), notes: [], deploys: [] };
+  const x = { p: fakeProject(), clock: new Date('2026-12-26T16:00:00'), notes: [], deploys: [], deploy: DONE };
   x.boot = (o = {}) => createRunner({ root: x.p.root, config: { ...x.p.config, ...o }, store: openStore(join(x.p.root, 'state'), createRunner.initial(() => x.clock)),
-    now: () => x.clock, notify: (t) => x.notes.push(t), deployEveryMs: 1,
-    gh: async (a) => { x.deploys.push(a[1]); if (a[1] === 'list' && a[a.indexOf('--commit') + 1] !== x.p.git('rev-parse', 'origin/main')) return '[]';
-      return a[1] === 'list' ? JSON.stringify([{ databaseId: 1, status: 'completed', conclusion: x.deploys.fail ? 'failure' : 'success' }]) : ''; } });
+    now: () => x.clock, notify: (t) => x.notes.push(t),
+    gh: async (a) => {
+      x.deploys.push(a.slice(0, 2).join(' '));
+      if (x.offline) throw new Error('offline');
+      if (a[1] === 'rerun') x.deploy = { ...x.deploy, status: 'queued', conclusion: '', attempt: (x.deploy.attempt || 1) + 1 };
+      if (a[1] !== 'list') return '';
+      return JSON.stringify(x.deploy ? [{ databaseId: 1, headSha: x.p.git('rev-parse', 'origin/main'), event: 'push', attempt: 1, ...x.deploy }] : []);
+    } });
+  /** One minute later: the scheduler looks at the deploy again. */
+  x.minute = async () => { x.r.tick(); await x.r.settled(); return x.r.view(); };
+  x.publish = async () => { x.p.scenario({ agents: { events: MOVED } }); await x.run(); await x.r.act('publish'); await x.r.settled(); return x.r.view(); };
   x.run = async () => { await x.r.act('run'); await x.r.settled(); return x.r.view(); };
   x.r = x.boot();
   try { await body(x); } finally { x.r.shutdown(); await x.r.settled(); x.p.remove(); }
@@ -32,7 +42,7 @@ it('a clean run is ready to publish, and publishing updates the live site', asyn
   assert.match(x.p.prompt(), /do not start curators/i);
   assert.equal(x.p.git('log', '--format=%s').split('\n').length, 1);          // nothing committed yet
   await x.r.act('publish'); await x.r.settled();
-  assert.equal(x.r.view().title, 'All good');
+  assert.equal((await x.minute()).title, 'All good');
   assert.equal(x.p.git('log', '-1', '--format=%s|%an', 'origin/main'), 'Refresh event data, Dec 26 cycle|Tester');
   assert.deepEqual(x.notes, ['Ready to publish', 'Published']);
 });
@@ -43,7 +53,7 @@ it('an undone change is put back before publishing', async (x) => {
   await x.r.act('undo', { key: v.changes[0].key });
   assert.equal(x.r.view().changes[0].undone, true);
   await x.r.act('publish'); await x.r.settled();
-  assert.equal(x.r.view().title, 'All good');
+  assert.equal((await x.minute()).title, 'All good');
   const live = JSON.parse(x.p.git('show', 'origin/main:data/events.json')).events.find((e) => e.name === 'HackKU');
   assert.equal(live.next_date, '2027-04-09');
 });
@@ -69,7 +79,7 @@ it('with automatic publishing on, a clean run publishes and a doubtful one waits
   await x.r.act('review');
   assert.equal(x.r.view().title, 'Ready to publish');
   x.p.scenario({ refresh: { bySource: { bevy: 230 } } });
-  v = await x.run();
+  await x.run(); v = await x.minute();
   assert.equal(v.title, 'All good');
   assert.equal(x.p.git('rev-parse', 'HEAD'), x.p.git('rev-parse', 'origin/main'));
   assert.equal(x.p.git('log', '--format=%s').split('\n').length, 2);
@@ -112,16 +122,96 @@ it('failed tests or safety check block publishing until they pass', async (x) =>
   assert.match(x.r.view().text, /safety check/);
 });
 
+it('a slow GitHub is not a failure, and clears by itself', async (x) => {
+  x.deploy = QUEUED;
+  const v = await x.publish();
+  assert.deepEqual([v.title, v.warn], ['Waiting for GitHub', false]);
+  x.clock = new Date('2026-12-26T21:00:00');                                  // five hours on, still queued
+  assert.equal((await x.minute()).title, 'Waiting for GitHub');
+  x.offline = true;
+  assert.equal((await x.minute()).title, 'Waiting for GitHub');
+  x.offline = false; x.deploy = DONE;
+  assert.equal((await x.minute()).title, 'All good');
+  assert.deepEqual(x.notes, ['Ready to publish', 'Published']);
+});
+
+it('waiting for GitHub never holds up or skips the next run', async (x) => {
+  x.deploy = QUEUED;
+  await x.publish();
+  x.clock = new Date('2026-12-27T22:01:00');
+  await x.r.act('addSchedule', { days: [0], times: ['22:05'] });
+  x.clock = new Date('2026-12-27T22:06:00');
+  const before = x.p.calls().filter((c) => c === 'refresh').length;
+  await x.minute();
+  assert.equal(x.p.calls().filter((c) => c === 'refresh').length, before + 1);
+});
+
 it('a failed deploy can be tried again without a second commit', async (x) => {
-  x.deploys.fail = true; x.p.scenario({ agents: { events: MOVED } });
-  await x.run(); await x.r.act('publish'); await x.r.settled();
-  assert.equal(x.r.view().title, 'Site did not update');
+  x.deploy = FAILED;
+  await x.publish();
+  const v = await x.minute();
+  assert.deepEqual([v.title, v.warn, v.buttons.map((b) => b.action)], ['Site did not update', true, ['retryDeploy', 'run']]);
+  await x.minute();
+  assert.deepEqual(x.notes, ['Ready to publish', 'Site did not update']);     // said once, not every minute
   const head = x.p.git('rev-parse', 'HEAD');
-  x.deploys.fail = false;
-  await x.r.act('publish'); await x.r.settled();
-  assert.equal(x.r.view().title, 'All good');
-  assert.ok(x.deploys.includes('rerun'));
+  assert.equal((await x.r.act('retryDeploy')).ok, true);
+  assert.equal((await x.minute()).title, 'Waiting for GitHub');
+  x.deploy = { ...DONE, attempt: 2 };
+  assert.equal((await x.minute()).title, 'All good');
+  assert.ok(x.deploys.includes('run rerun'));
   assert.equal(x.p.git('rev-parse', 'HEAD'), head);
+});
+
+it('right after Try again, the old failure is not read as a new one', async (x) => {
+  x.deploy = FAILED;
+  await x.publish(); await x.minute();
+  await x.r.act('retryDeploy');
+  x.deploy = FAILED;                                                          // GitHub has not caught up yet
+  assert.equal((await x.minute()).title, 'Waiting for GitHub');
+  x.deploy = { ...FAILED, attempt: 2 };
+  assert.equal((await x.minute()).title, 'Site did not update');
+});
+
+it('a retry GitHub does not accept says so and keeps the warning', async (x) => {
+  x.deploy = FAILED;
+  await x.publish(); await x.minute();
+  x.offline = true;
+  assert.equal((await x.r.act('retryDeploy')).ok, false);
+  assert.match(x.r.view().text, /did not accept/);
+  assert.equal(x.r.view().title, 'Site did not update');
+});
+
+it('a deploy fixed on GitHub clears the warning by itself', async (x) => {
+  x.deploy = FAILED;
+  await x.publish(); await x.minute();
+  x.deploy = { ...DONE, attempt: 2 };
+  assert.equal((await x.minute()).title, 'All good');
+});
+
+it('a deploy GitHub never starts is reported after a day, and can be started again', async (x) => {
+  x.r = x.boot({ limits: { ...x.p.config.limits, deploy: 60 * 60_000 } });
+  x.deploy = null;
+  await x.publish();
+  assert.equal((await x.minute()).title, 'Waiting for GitHub');
+  x.clock = new Date('2026-12-26T17:01:00');
+  assert.equal((await x.minute()).title, 'Site did not update');
+  await x.r.act('retryDeploy');
+  assert.ok(x.deploys.includes('workflow run'));
+  assert.equal(x.r.view().title, 'Waiting for GitHub');
+});
+
+it('a wait survives a restart, and the old "deploy failed" is looked at again', async (x) => {
+  x.deploy = QUEUED;
+  await x.publish();
+  x.r = x.boot(); x.r.recover(); await x.r.settled();
+  assert.equal(x.r.view().title, 'Waiting for GitHub');
+  // As saved by the version that gave up after 40 minutes.
+  const commit = x.p.git('rev-parse', 'HEAD');
+  Object.assign(x.r.store.data, { deploy: null, run: { ...x.r.store.data.run, status: 'deployfailed', phase: 'deploy', commit, deployId: 1, message: 'The deploy failed on GitHub.' } });
+  x.r.store.save(); x.r = x.boot(); x.r.recover(); await x.r.settled();
+  assert.equal(x.r.view().title, 'Waiting for GitHub');
+  x.deploy = DONE;
+  assert.equal((await x.minute()).title, 'All good');
 });
 
 it('a failed push is tried again with the same commit', async (x) => {
@@ -133,7 +223,7 @@ it('a failed push is tried again with the same commit', async (x) => {
   const head = x.p.git('rev-parse', 'HEAD');
   x.p.git('remote', 'set-url', '--push', 'origin', join(x.p.base, 'remote.git'));
   await x.r.act('publish'); await x.r.settled();
-  assert.equal(x.r.view().title, 'All good');
+  assert.equal((await x.minute()).title, 'All good');
   assert.equal(x.p.git('rev-parse', 'origin/main'), head);
 });
 
@@ -155,7 +245,7 @@ it('a step refused because the data changed under it runs again, once', async (x
   assert.deepEqual(x.p.calls().slice(0, 3), ['refresh', 'refresh', 'auth']);
   await x.r.act('undo', { key: x.r.view().changes[0].key });
   await x.r.act('publish'); await x.r.settled();
-  assert.equal(x.r.view().title, 'All good');
+  assert.equal((await x.minute()).title, 'All good');
   assert.equal(x.p.calls().filter((c) => c === 'apply').length, 2);
   x.p.scenario({ refresh: { guard: 'always' } });
   const before = x.p.calls().length;
@@ -212,7 +302,7 @@ it('two failed pushes in a row can still be pushed later', async (x) => {
   }
   x.p.git('remote', 'set-url', '--push', 'origin', join(x.p.base, 'remote.git'));
   await x.r.act('publish'); await x.r.settled();
-  assert.equal(x.r.view().title, 'All good');
+  assert.equal((await x.minute()).title, 'All good');
   assert.equal(x.p.git('rev-parse', 'HEAD'), x.p.git('rev-parse', 'origin/main'));
 });
 
@@ -263,8 +353,8 @@ it('after a cut-off: the script part reruns once by itself, later steps wait', a
   assert.equal(x.p.calls().filter((c) => c === 'refresh').length, 1);
   cut('publish');
   assert.equal(x.r.view().title, 'Ready to publish');
-  cut('deploy', { commit: x.p.git('rev-parse', 'HEAD') }); await x.r.settled();
-  assert.equal(x.r.view().title, 'All good');
+  cut('deploy', { commit: x.p.git('rev-parse', 'HEAD') });
+  assert.equal((await x.minute()).title, 'All good');
 });
 
 it('a renamed npm command or skill stops the run before it starts', async (x) => {

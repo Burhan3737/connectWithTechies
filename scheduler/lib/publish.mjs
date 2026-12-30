@@ -47,19 +47,14 @@ export async function commitData({ root, paths, message }) {
 
 export const push = ({ root }) => git(root, 'push', '-q', 'origin', 'main');
 
-/** Waits for the commit's deploy. ok is false when it failed or never showed up in time. */
-export async function watchDeploy({ commit, gh, limitMs, everyMs = 20_000 }) {
-  const end = Date.now() + limitMs;
-  let id = null;
-  do {
-    await new Promise((r) => setTimeout(r, everyMs));
-    try {
-      const [d] = JSON.parse(await gh(['run', 'list', '--workflow', 'deploy.yml', '--commit', commit, '--limit', '1', '--json', 'databaseId,status,conclusion']));
-      if (d) id = d.databaseId;
-      if (d?.status === 'completed') return { ok: d.conclusion === 'success', id };
-    } catch { /* a dropped connection: ask again */ }
-  } while (Date.now() < end);
-  return { ok: false, id };
+/**
+ * The deploy to follow for a pushed commit: the newest on main, once the commit's own is
+ * listed. A newer push cancels this one's deploy and carries its data. null: not listed yet.
+ */
+export async function latestDeploy({ commit, gh }) {
+  const runs = JSON.parse(await gh(['run', 'list', '--workflow', 'deploy.yml', '--branch', 'main', '--limit', '50', '--json', 'databaseId,headSha,event,status,conclusion,attempt']))
+    .filter((r) => r.event !== 'pull_request');
+  return runs.some((r) => r.headSha === commit) ? runs[0] : null;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];

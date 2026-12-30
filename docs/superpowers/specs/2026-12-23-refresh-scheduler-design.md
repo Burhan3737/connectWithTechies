@@ -97,7 +97,7 @@ Always one message and at most two buttons, in the same orange box.
 | Run failed | the script part or agentic pass failed or ran out of time | Try again |
 | Run was cut off | the PC or server stopped during the agentic pass or checks | Continue |
 | Claude is signed out / limit reached | the agentic pass could not run | Continue |
-| Site did not update | the push or the deploy failed; the old version is still live | Try again |
+| Site did not update | the push failed, or GitHub reported a failed deploy or did not finish one in a day | Try again (and Run now, for a deploy) |
 
 **Ready to publish** lists every hand-checked event that was removed, or whose coming date
 changed, with old and new date, the source link, and **Undo**. A misread date is the one
@@ -125,8 +125,13 @@ live site, when no look or block rule applies.
 
 It commits only the publish list (`data/events.json`, `data/feeds/organisers.json`,
 `data/feeds/run-history.json`, `data/review/`), with the existing git identity and the
-usual message ("Refresh event data, Dec 26 cycle"), no assistant attribution. It then
-follows the deploy to its end. Other uncommitted work is left alone.
+usual message ("Refresh event data, Dec 26 cycle"), no assistant attribution. Other
+uncommitted work is left alone.
+
+The run ends with the push. The deploy is then looked at once a minute, apart from any run,
+so a slow GitHub neither holds up nor skips the next one. Until it is done the page says
+**Waiting for GitHub**, which needs nothing from the maintainer. It follows the newest deploy
+on `main` that holds the commit, so a later push, or a fix made on GitHub, clears a warning.
 
 A run that is never published is not a dead end: the next run builds on it, and the
 checks always compare with the last published version.

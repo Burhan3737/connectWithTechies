@@ -44,12 +44,12 @@ function timeLeft(run, history, now) {
 
 const button = (label, action) => ({ label, action });
 
-export function viewOf({ schedules, run, history = [] }, now) {
+export function viewOf({ schedules, run, deploy = null, history = [] }, now) {
   const warn = (title, text, ...buttons) => ({ title, text, warn: true, buttons, changes: [] });
   switch (run?.status) {
     case 'running':
       if (!STEPS.includes(run.phase)) {
-        return { title: 'Publishing', text: run.phase === 'deploy' ? 'Waiting for the live site to update.' : 'Sending the new data to the live site.', warn: false, buttons: [], changes: [] };
+        return { title: 'Publishing', text: 'Sending the new data to the live site.', warn: false, buttons: [], changes: [] };
       }
       return { title: 'Running', text: `Step ${STEPS.indexOf(run.phase) + 1} of 3: ${STEP_TEXT[run.phase]}.${timeLeft(run, history, now)}`,
         warn: false, buttons: [button('Stop', 'stop')], changes: [] };
@@ -66,6 +66,9 @@ export function viewOf({ schedules, run, history = [] }, now) {
     case 'signedout': return warn('Claude is signed out', 'Sign in to Claude Code, then continue.', button('Continue', 'resume'));
     case 'limit': return warn('Claude limit reached', run.message, button('Continue', 'resume'));
     case 'deployfailed': return warn('Site did not update', `${run.message} The old version is still live.`, button('Try again', 'publish'));
-    default: return { title: 'All good', text: nextText(schedules, now), warn: false, buttons: [button('Run now', 'run')], changes: [] };
+    default:
+      if (deploy?.state === 'failed') return warn('Site did not update', `${deploy.message} GitHub Pages still shows the old events.`, button('Try again', 'retryDeploy'), button('Run now', 'run'));
+      if (deploy) return { title: 'Waiting for GitHub', text: `The new events are pushed. The site updates when GitHub is done. ${nextText(schedules, now)}`, warn: false, buttons: [button('Run now', 'run')], changes: [] };
+      return { title: 'All good', text: nextText(schedules, now), warn: false, buttons: [button('Run now', 'run')], changes: [] };
   }
 }

@@ -25,7 +25,7 @@ export const config = {
   // The only paths a publish ever commits.
   publishPaths: ['data/events.json', 'data/feeds/organisers.json', 'data/feeds/run-history.json', 'data/review'],
 
-  limits: { script: 5 * HOUR, agents: 90 * MINUTE, checks: 20 * MINUTE, deploy: 40 * MINUTE },
+  limits: { script: 5 * HOUR, agents: 90 * MINUTE, checks: 20 * MINUTE, deploy: 24 * HOUR },
 
   coverHours: 12,           // a scheduled time this soon after a run started by hand, or late, is skipped
   lateAfter: 1 * HOUR,      // a run starting later than this after its time counts as late

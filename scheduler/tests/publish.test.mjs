@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync, renameSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { blockReasons, commitData, push, watchDeploy, commitMessage, strayState, strayFiles, publishedJson, lastPublished } from '../lib/publish.mjs';
+import { blockReasons, commitData, push, latestDeploy, commitMessage, strayState, strayFiles, publishedJson, lastPublished } from '../lib/publish.mjs';
 
 const base = mkdtempSync(join(tmpdir(), 'scheduler-git-'));
 test.after(() => rmSync(base, { recursive: true, force: true, maxRetries: 5 }));
@@ -77,14 +77,16 @@ test('a data file outside the list that changes during the run is found', async 
   assert.deepEqual(strayFiles(before, await strayState({ root, paths })).sort(), ['data/new list.json', 'data/other.json']);
 });
 
-test('the deploy is followed to its end', async () => {
-  const answers = ['[]', '[{"databaseId":5,"status":"in_progress","conclusion":""}]', '[{"databaseId":5,"status":"completed","conclusion":"success"}]'];
-  const opts = { root, commit: 'abc', limitMs: 1000, everyMs: 1 };
-  assert.deepEqual(await watchDeploy({ ...opts, gh: async () => answers.shift() }), { ok: true, id: 5 });
-  assert.deepEqual(await watchDeploy({ ...opts, gh: async () => '[{"databaseId":6,"status":"completed","conclusion":"failure"}]' }), { ok: false, id: 6 });
-  let tries = 0;
-  assert.deepEqual(await watchDeploy({ ...opts, gh: async () => { if (tries++ < 2) throw new Error('offline'); return '[{"databaseId":7,"status":"completed","conclusion":"success"}]'; } }), { ok: true, id: 7 });
-  assert.deepEqual(await watchDeploy({ ...opts, limitMs: 20, gh: async () => '[]' }), { ok: false, id: null });
+test('the deploy to follow is the newest one that holds the commit', async () => {
+  const run = (databaseId, headSha, o = {}) => ({ databaseId, headSha, event: 'push', attempt: 1, status: 'completed', conclusion: 'success', ...o });
+  const at = (list) => latestDeploy({ commit: 'mine', gh: async () => JSON.stringify(list) });
+  assert.equal(await at([]), null);
+  assert.equal(await at([run(1, 'older')]), null);                            // an earlier success says nothing about this commit
+  assert.equal((await at([run(2, 'mine', { conclusion: 'failure' }), run(1, 'older')])).databaseId, 2);
+  // A newer push cancels this one's deploy and carries its data.
+  assert.equal((await at([run(3, 'newer', { status: 'queued' }), run(2, 'mine', { conclusion: 'cancelled' })])).databaseId, 3);
+  // A pull request from a branch that is also called main deploys nothing.
+  assert.equal((await at([run(4, 'fork', { event: 'pull_request' }), run(2, 'mine')])).databaseId, 2);
 });
 
 test('the commit message follows the usual style', () => {
