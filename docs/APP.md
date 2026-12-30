@@ -186,3 +186,7 @@ refresh, `npm run check:places` names any city the map has no position for.
 Push to `main`. The workflow type-checks, runs the unit tests and the end-to-end suite
 against a fresh build, and only then publishes `dist/`. A pull request runs the same checks
 without publishing. Nothing is deployed by hand.
+
+A push that changed only event data since the last push that passed skips the end-to-end
+suite (`scripts/data-only.mjs`): that suite checks the code, and new events could fail a test
+while the site was fine. The paths that count are `publishPaths` in `scheduler/config.mjs`.

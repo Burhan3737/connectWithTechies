@@ -26,6 +26,7 @@ import { canonPlace } from './lib/places.mjs';
 import { migrateEvents, migrateOrganisers } from './migrate/2026-11-new-flow.mjs';
 import { pending, batches, applyDecisions } from './tech-pass/lib.mjs';
 import { mergeRun } from './feeds/lib/merge.mjs';
+import { dataOnly, sinceTested } from './data-only.mjs';
 import { planCities, mergeSearched, candidateCities, TYPES } from '../agent/tools/discovery-plan.mjs';
 
 let failed = 0, passed = 0;
@@ -896,6 +897,30 @@ console.log('\none-time migration');
   ok(!('tech' in by['eventbrite:1']) && !('checked' in by['eventbrite:1']), 'an automatic "not tech" mark is dropped');
   ok(orgs.every((o) => o.judged?.tech === 0 && o.judged?.not_tech === 0 && Array.isArray(o.titles_seen) && !o.titles_seen.length),
     'every organiser starts with a tally of 0');
+}
+
+console.log('data-only (which pushes skip the browser tests)');
+{
+  const refresh = ['data/events.json', 'data/feeds/organisers.json', 'data/feeds/run-history.json', 'data/review/CHANGES.md', 'data/review/tech-2026-12-30-b1.json'];
+  ok(dataOnly(refresh), 'a refresh changes only event data');
+  ok(!dataOnly([...refresh, 'web/src/App.tsx']), 'a refresh pushed together with code is not data-only');
+  ok(!dataOnly(['data/feeds/companies.json']) && !dataOnly(['data/places.json']), 'data kept by hand, which the site is built from, is not event data');
+  ok(!dataOnly(['data/events.json.ts']) && !dataOnly(['data/reviewer/x.json']), 'a name that only starts like a listed path is not on the list');
+  ok(!dataOnly([]), 'no changed files is not a reason to skip');
+
+  const asked = [];
+  const tools = (o = {}) => ({
+    gh: (...a) => { asked.push(a.join(' ')); return 'base' in o ? o.base : 'a'.repeat(40); },
+    git: (...a) => { asked.push(a.join(' ')); if (o.gone?.includes(a[0])) throw new Error('gone'); return a[0] === 'diff' ? (o.files || refresh).join('\0') + '\0' : ''; },
+  });
+  ok(sinceTested(tools()) === true, 'only event data since the last push that passed: skip');
+  ok(asked.some((a) => a.includes('status=success')) && asked.some((a) => a.startsWith('diff') && a.includes('a'.repeat(40))),
+    'compared with the last push that passed, so code that failed its tests cannot ride in on a refresh', asked.join(' | '));
+  ok(asked.some((a) => a.startsWith('diff') && a.includes('--no-renames')), 'a code file moved into data/review still counts as changed code');
+  ok(!asked.some((a) => a.startsWith('fetch')), 'a commit already here is not fetched: that would make a full clone shallow');
+  ok(sinceTested(tools({ gone: ['cat-file'] })) === true && asked.some((a) => a.startsWith('fetch')), 'on GitHub, where it is missing, it is');
+  ok(sinceTested(tools({ files: ['web/src/App.tsx', 'data/events.json'] })) === false, 'code changed since then: test');
+  ok(sinceTested(tools({ base: '' })) === false && sinceTested(tools({ gone: ['cat-file', 'fetch'] })) === false, 'nothing to compare with: test');
 }
 
 console.log(failed ? `\n${failed} CHECK(S) FAILED` : `\nALL ${passed} SCRIPT CHECKS PASSED`);

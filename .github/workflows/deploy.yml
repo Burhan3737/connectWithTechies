@@ -2,7 +2,8 @@
 # A pull request runs the same checks without publishing.
 #
 # The site is built from whatever data/events.json the commit holds, so a data
-# refresh (npm run refresh, commit, push) deploys exactly like a code change.
+# refresh (npm run refresh, commit, push) deploys like a code change, except that it
+# skips the browser tests: they check the site's code, which a refresh does not touch.
 name: Test and deploy
 
 on:
@@ -13,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read # to find the last push that passed
 
 # One deployment at a time; a newer push supersedes a queued one.
 concurrency:
@@ -40,14 +42,27 @@ jobs:
       - name: Unit tests (feed parsers, model, view-model, components)
         run: npm test
 
+      - name: See whether only event data changed since the last push that passed
+        id: change
+        if: github.event_name == 'push'
+        run: node scripts/data-only.mjs >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Install the browser for end-to-end tests
+        if: steps.change.outputs.data_only != 'true'
         run: npx playwright install --with-deps chromium
 
       - name: End-to-end contract (builds, serves and tests the site)
+        if: steps.change.outputs.data_only != 'true'
         run: npm run test:e2e
         env:
           E2E_CHANNEL: chromium
           E2E_TRACE: '1'
+
+      - name: Build the site (when the end-to-end tests, which build it, are skipped)
+        if: steps.change.outputs.data_only == 'true'
+        run: npm run build
 
       # A failure here is in a browser on Linux, which a Windows machine may not
       # reproduce: keep the traces (npx playwright show-trace <zip>).

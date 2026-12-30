@@ -229,9 +229,10 @@ they cost far more than the cycle and are the maintainer's call.
 
 ## Step 4 — publish, when asked
 
-**A push to `main` is a deploy.** `.github/workflows/deploy.yml` runs the tests and
-publishes `data/events.json` to GitHub Pages on every push, so committing the data and
-pushing it is the whole release — there is no separate step, and no undo short of
+**A push to `main` is a deploy.** `.github/workflows/deploy.yml` runs the type check and
+the unit tests (the browser tests only when code changed too) and publishes
+`data/events.json` to GitHub Pages on every push, so committing the data and pushing it is
+the whole release — there is no separate step, and no undo short of
 another push. So:
 
 - Do not commit or push as the end of a cycle. Report, and wait for the person to ask.

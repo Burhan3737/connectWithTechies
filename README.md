@@ -126,7 +126,7 @@ The app reads `data/events.json` at run time; the build ships a copy trimmed to 
 the app uses, holding only the events decided tech (`tech_decision: true`). Deploying is
 automatic: every push to `main` runs the type check, the unit tests and the end-to-end
 suite, and only then publishes `dist/` to GitHub Pages (`.github/workflows/deploy.yml`). A
-data refresh deploys the same way: commit and push. The interactive workflow page is
+data refresh deploys the same way, commit and push, but skips the end-to-end suite. The interactive workflow page is
 `web/public/how-it-works.html`, published with the site.
 
 How the app is organised (Model, ViewModel, View) is in [docs/APP.md](docs/APP.md).
