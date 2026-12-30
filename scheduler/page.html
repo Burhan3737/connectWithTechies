@@ -35,8 +35,14 @@ ul{list-style:none;margin:0;padding:0}
 .chg li{padding:10px 0}
 .chg a{color:inherit;text-underline-offset:4px}
 .gone{text-decoration:line-through}
-select,input{font:inherit;min-height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
-form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;padding:8px 0}
+input{font:inherit;min-height:44px;border:2px solid var(--ink);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 10px}
+form{flex:1;min-width:0;padding:16px 0}
+fieldset{border:0;margin:0 0 16px;padding:0}legend{padding:0;margin-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days label{position:relative;cursor:pointer}.days input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.days span{display:grid;place-items:center;min-height:44px;border:2px solid var(--ink);border-radius:4px;font-size:15px}
+.days :checked+span{background:var(--btn);color:var(--btnink);font-weight:700}.days :focus-visible+span{outline:3px solid #3f7bff;outline-offset:3px}
+.time{display:flex;align-items:center;gap:10px;margin-bottom:8px}.err{margin-bottom:12px;font-weight:700}
 .miss{display:block;padding:0;margin-bottom:28px}.miss label{display:block;margin-bottom:8px}
 .miss div{display:flex;gap:10px}.miss input{flex:1;min-width:0}.miss p{margin-top:8px}
 .small{background:var(--btn);color:var(--btnink);border:0;border-radius:4px;padding:0 18px}
@@ -49,7 +55,8 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 .run>summary>span:first-child{flex:1}.in{padding-bottom:20px}.in>.sec{margin-top:12px}
 .all>summary{min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .all ul{max-height:320px;overflow:auto;border:solid var(--line);border-width:1px 0}.all li{padding:7px 0;overflow-wrap:anywhere}.all li span{display:block}.all a{color:inherit;text-underline-offset:4px}
-@media (max-width:420px){h1{font-size:46px}.rows li{padding:8px 0}}
+.rows li{padding:8px 0}.small+.plain{margin-left:14px}
+@media (max-width:420px){h1{font-size:46px}.days{gap:4px}.days span{font-size:14px}}
 </style>
 </head>
 <body>
@@ -65,8 +72,10 @@ details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
 const $=id=>document.getElementById(id);
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
+const daysText=d=>({'0,1,2,3,4,5,6':'Every day','1,2,3,4,5':'Weekdays','0,6':'Weekends'})[d.join()]||(d.length===1?DAYS[d[0]]:andList(d.map(n=>DAYS[n].slice(0,3))));
 const clock=t=>{const [h,m]=t.split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h<12?' am':' pm');};
-let data=null, editing=null, drawnTop='', drawnRows='';
+let data=null, draft=null, drawnTop='', drawnRows='';
 
 // Redraws only what changed, and puts the keyboard focus back where it was.
 function draw(el,html){
@@ -87,15 +96,33 @@ function show(){
   rows();
 }
 const sw=(act,id,v,l)=>`<button class="sw" role="switch" aria-checked="${v}" aria-label="${l}" data-do="${act}" data-id="${id}" data-focus="s${id}">${v?'On':'Off'}</button>`;
-function rows(){
-  const list=editing==='new'?[...data.schedules,{id:'new',day:1,time:'22:00',on:true}]:data.schedules;
-  const html=list.map(x=>{
-    const t=DAYS[x.day]+', '+clock(x.time);
-    return editing===x.id?`<li><form data-save="${x.id}"><select aria-label="Day" name="day" data-focus="day">${DAYS.map((d,n)=>`<option value="${n}"${n===x.day?' selected':''}>${d}</option>`).join('')}</select><input aria-label="Time" name="time" type="time" value="${x.time}" required data-focus="time"><button class="small">Save</button><button type="button" class="plain" data-del="${x.id}">${x.id==='new'?'Cancel':'Delete'}</button></form></li>`
-    :`<li><span>${t}</span><button class="plain" data-edit="${x.id}" data-focus="e${x.id}" aria-label="Change ${t}">Change</button>${sw('switch',x.id,x.on,t)}</li>`;
-  }).join('')+`<li><span>Publish without asking me</span>${sw('autoPublish','auto',data.autoPublish,'Publish without asking me')}</li>`;
-  if(html!==drawnRows){drawnRows=html;draw($('rows'),html);}
+function formHtml(){
+  const {id,days,times,error}=draft;
+  return `<li><form data-save="${id}" novalidate><fieldset><legend>Days</legend><div class="days">${DAYS.map((d,n)=>`<label><input type="checkbox" name="day" value="${n}" aria-label="${d}"${days.includes(n)?' checked':''} data-focus="d${n}"><span>${d.slice(0,3)}</span></label>`).join('')}</div></fieldset>`
+    +`<fieldset><legend>${times.length>1?'Times':'Time'}</legend>${times.map((t,i)=>`<div class="time"><input type="time" name="time" aria-label="Time${times.length>1?' '+(i+1):''}" value="${t}" data-focus="t${i}">${times.length>1?`<button type="button" class="plain" data-droptime="${i}" aria-label="Remove time ${i+1}">Remove</button>`:''}</div>`).join('')}<button type="button" class="plain" data-addtime data-focus="at">Add another time</button></fieldset>`
+    +`${error?`<p class="err" role="alert">${esc(error)}</p>`:''}<button class="small" data-focus="save">Save</button><button type="button" class="plain" data-cancel>Cancel</button>${id==='new'?'':`<button type="button" class="plain" data-del="${id}">Delete</button>`}</form></li>`;
 }
+function rowsHtml(){
+  const list=draft?.id==='new'?[...data.schedules,draft]:data.schedules;
+  return list.map(x=>{
+    if(draft?.id===x.id)return formHtml();
+    const t=daysText(x.days)+', '+andList(x.times.map(clock));
+    return `<li><span>${t}</span><button class="plain" data-edit="${x.id}" data-focus="e${x.id}" aria-label="Change ${t}">Change</button>${sw('switch',x.id,x.on,t)}</li>`;
+  }).join('')+`<li><span>Publish without asking me</span>${sw('autoPublish','auto',data.autoPublish,'Publish without asking me')}</li>`;
+}
+// What is ticked and typed lives in the form until something else redraws it.
+function readForm(){
+  const g=$('rows').querySelector('form');
+  if(!g||!draft||g.dataset.save!==draft.id)return;
+  draft.days=[...g.querySelectorAll('[name=day]:checked')].map(x=>+x.value);
+  draft.times=[...g.querySelectorAll('[name=time]')].map(x=>x.value);
+}
+function rows(){
+  if(rowsHtml()===drawnRows)return;
+  readForm();redraw();
+}
+function redraw(){drawnRows=rowsHtml();draw($('rows'),drawnRows);}
+function edit(s){draft=s&&{id:s.id,days:[...s.days],times:[...s.times]};redraw();$('rows').querySelector('[name=day]')?.focus();}
 // Past runs: fetched only while the list is open, and again when something changed.
 let runsFor='', runsOld=true, drawnRuns='', openRuns=new Set(), openAll=new Set(), addedIn={};
 const eventLine=e=>`<li>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.name)}</a>`:esc(e.name)}<span class="sec">${esc(e.place)}</span></li>`;
@@ -140,8 +167,11 @@ async function act(action,body={}){
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b||!data)return;const d=b.dataset;
-  if(d.edit){editing=d.edit;rows();document.querySelector('[name=day]').focus();}
-  else if(d.del){editing=null;if(d.del!=='new')await act('deleteSchedule',{id:d.del});rows();$('add').focus();}
+  if(d.edit)edit(data.schedules.find(x=>x.id===d.edit));
+  else if('addtime' in d){readForm();draft.times.push('');redraw();[...$('rows').querySelectorAll('[name=time]')].at(-1).focus();}
+  else if(d.droptime){readForm();draft.times.splice(+d.droptime,1);redraw();$('rows').querySelector('[data-addtime]').focus();}
+  else if('cancel' in d){edit(null);$('add').focus();}
+  else if(d.del){await act('deleteSchedule',{id:d.del});edit(null);$('add').focus();}
   else if(d.do==='autoPublish')act('autoPublish',{on:!data.autoPublish});
   else if(d.do==='switch'){const s=data.schedules.find(x=>x.id===d.id);act('changeSchedule',{...s,on:!s.on});}
   else if(d.do==='undo')act('undo',{key:d.key});
@@ -150,13 +180,14 @@ document.addEventListener('click',async e=>{
 document.addEventListener('submit',async e=>{
   e.preventDefault();const g=e.target;
   if(g.id==='miss'){const r=await act('missed',{url:$('link').value});$('missmsg').textContent=r.message;if(r.ok)$('link').value='';return;}
-  const id=g.dataset.save, body={day:+g.day.value,time:g.time.value};
-  const s=data.schedules.find(x=>x.id===id);
-  editing=null;
-  await act(s?'changeSchedule':'addSchedule',s?{id,on:s.on,...body}:body);
-  rows();$('add').focus();
+  readForm();
+  const {id,days}=draft, times=draft.times.filter(Boolean), s=data.schedules.find(x=>x.id===id);
+  const r=await act(s?'changeSchedule':'addSchedule',s?{id,on:s.on,days,times}:{days,times});
+  if(draft?.id!==id)return;
+  if(r.ok){edit(null);$('add').focus();}
+  else if(r.message){readForm();draft.error=r.message;redraw();}
 });
-$('add').onclick=()=>{if(!data)return;editing='new';rows();document.querySelector('[name=day]').focus();};
+$('add').onclick=()=>{if(data)edit({id:'new',days:[3,6],times:['22:00']});};
 load();
 setInterval(()=>{if(!document.hidden)load();},3000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});

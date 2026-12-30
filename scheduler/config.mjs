@@ -27,7 +27,8 @@ export const config = {
 
   limits: { script: 5 * HOUR, agents: 90 * MINUTE, checks: 20 * MINUTE, deploy: 40 * MINUTE },
 
-  coverHours: 12,           // a scheduled time this soon after a run is skipped
+  coverHours: 12,           // a scheduled time this soon after a run started by hand, or late, is skipped
+  lateAfter: 1 * HOUR,      // a run starting later than this after its time counts as late
 
   // Past these, a run is held for a look instead of being publishable straight away.
   rules: { removedHand: 5, shownDrop: 0.10 },

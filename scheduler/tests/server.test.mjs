@@ -6,7 +6,7 @@ import { createServer } from '../lib/http.mjs';
 const acts = [];
 const runner = {
   view: () => ({ title: 'All good', text: '', warn: false, buttons: [], changes: [] }),
-  state: () => ({ schedules: [{ id: 'a', day: 3, time: '22:00', on: true, handledAt: 'secret' }], autoPublish: false, lastPublished: '2026-12-23T23:41:00-05:00', run: { child: { pid: 1 } } }),
+  state: () => ({ schedules: [{ id: 'a', days: [3], times: ['22:00'], on: true, handledAt: 'secret' }], autoPublish: false, lastPublished: '2026-12-23T23:41:00-05:00', run: { child: { pid: 1 } } }),
   runs: async () => ({ pending: false, rows: [{ id: 'r', label: '1 added' }] }),
   added: async (c) => (c === 'a'.repeat(40) ? [{ name: 'New' }] : null),
   act: async (a, b) => { acts.push([a, b]); return { ok: true, message: '' }; },
@@ -31,7 +31,7 @@ test('the page, its fonts and the state are served', async () => {
   assert.match(page.body, /<title>/);
   for (const f of page.body.match(/\/fonts\/[\w-]+\.woff2/g)) assert.equal((await ask(f)).status, 200, f);
   const s = JSON.parse((await ask('/api/state')).body);
-  assert.deepEqual(s.schedules, [{ id: 'a', day: 3, time: '22:00', on: true }]);
+  assert.deepEqual(s.schedules, [{ id: 'a', days: [3], times: ['22:00'], on: true }]);
   assert.match(s.last, /^Last published \w+, Dec 2\d\.$/);
   assert.ok(!('run' in s));
   assert.equal((await ask('/../package.json')).status, 404);

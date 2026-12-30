@@ -28,7 +28,7 @@ export function createServer(runner) {
         if (req.url === '/api/state') {
           const s = runner.state();
           return send(200, { view: runner.view(), autoPublish: s.autoPublish, last: lastText(s.lastPublished),
-            schedules: s.schedules.map(({ id, day, time, on }) => ({ id, day, time, on })) });
+            schedules: s.schedules.map(({ id, days, times, on }) => ({ id, days, times, on })) });
         }
         if (req.url === '/api/runs') return send(200, await runner.runs());
         const added = req.url.startsWith('/api/runs/') ? await runner.added(req.url.slice(10)) : null;

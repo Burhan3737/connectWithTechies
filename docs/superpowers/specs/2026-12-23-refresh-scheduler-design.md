@@ -20,7 +20,9 @@ open the scheduler is on; closing it turns it off.
 The page is one narrow column:
 
 - **Status:** one headline, one line, one main button.
-- **Schedules:** day and time, each with Change and On/Off; Add a schedule.
+- **Schedules:** each has any number of days and times ("Mon, Wed and Fri, 9 am and 5 pm"),
+  with Change and On/Off; Add a schedule. Every chosen time applies to every chosen day; a
+  different time on some days is a second schedule.
 - **Publish without asking me:** On/Off, starts off.
 - **Missed an event? Paste its link:** adds an `open` row to `data/review/REPORTED.tsv`,
   which `/discover-events` works through when the maintainer runs it. The page says so.
@@ -61,8 +63,9 @@ One rule, checked at start and every minute, so it also covers a PC that was asl
 - A schedule is due when its latest scheduled time has passed and has not been handled.
 - However many are due, **one run** starts, straight away, and all of them are handled.
 - A new, edited or re-enabled schedule counts from that moment, never from the past.
-- One run at a time. A time that falls during a run, or within 12 hours after a run
-  finished its checks, counts as handled by that run.
+- One run at a time. A time that falls during a run counts as handled by that run. So does
+  one within 12 hours after a run finished its checks, if that run was started by hand or
+  more than an hour late. After a run that started on time, the next chosen time runs too.
 - There is one kind of run: every run reads every source.
 
 ## A run

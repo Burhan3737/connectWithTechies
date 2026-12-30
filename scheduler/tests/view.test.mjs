@@ -4,15 +4,15 @@ import assert from 'node:assert/strict';
 import { viewOf } from '../lib/view.mjs';
 
 const now = new Date('2026-12-26T16:00:00');
-const sch = [{ id: 'w', day: 3, time: '22:00', on: true }, { id: 's', day: 6, time: '22:00', on: true }];
+const sch = [{ id: 'w', days: [3], times: ['22:00'], on: true }, { id: 's', days: [6], times: ['22:00'], on: true }];
 const v = (run, o = {}) => viewOf({ schedules: sch, autoPublish: false, run, history: [], ...o }, now);
 const labels = (x) => x.buttons.map((b) => b.label);
 
 test('idle says when the next run is', () => {
   assert.deepEqual([v(null).title, v(null).text, labels(v(null))], ['All good', 'Next run: tonight, 10 pm', ['Run now']]);
   assert.equal(v(null, { schedules: [sch[0]] }).text, 'Next run: Wednesday, 10 pm');
-  assert.equal(v(null, { schedules: [{ id: 'm', day: 0, time: '09:30', on: true }] }).text, 'Next run: tomorrow, 9:30 am');
-  assert.equal(v(null, { schedules: [{ id: 'm', day: 6, time: '15:00', on: true }] }).text, 'Next run: next Saturday, 3 pm');
+  assert.equal(v(null, { schedules: [{ id: 'm', days: [0], times: ['09:30'], on: true }] }).text, 'Next run: tomorrow, 9:30 am');
+  assert.equal(v(null, { schedules: [{ id: 'm', days: [6], times: ['15:00'], on: true }] }).text, 'Next run: next Saturday, 3 pm');
   assert.equal(v(null, { schedules: [{ ...sch[0], on: false }] }).text, 'No schedule is on');
   assert.equal(v({ status: 'done' }).title, 'All good');
   assert.equal(v({ status: 'stopped' }).title, 'All good');

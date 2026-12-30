@@ -231,9 +231,24 @@ it('missed times become one catch-up run, and a time soon after it is skipped', 
   assert.deepEqual(x.p.calls().filter((c) => c === 'refresh'), ['refresh']);
   x.r.tick(); await x.r.settled();
   assert.equal(x.p.calls().filter((c) => c === 'refresh').length, 1);
-  await x.r.act('addSchedule', { day: 4, time: '12:00' });
+  await x.r.act('addSchedule', { days: [4], times: ['12:00'] });
   x.clock = new Date('2027-01-07T12:01:00'); x.r.tick(); await x.r.settled();
   assert.equal(x.p.calls().filter((c) => c === 'refresh').length, 1);
+});
+
+it('two times on one day both run when the first one started on time', async (x) => {
+  await x.r.act('changeSchedule', { id: x.r.state().schedules[0].id, days: [6], times: ['17:00', '22:00'], on: true });
+  x.clock = new Date('2026-12-26T17:00:30'); x.r.tick(); await x.r.settled();
+  assert.equal(x.p.calls().filter((c) => c === 'refresh').length, 1);
+  x.clock = new Date('2026-12-26T22:00:30'); x.r.tick(); await x.r.settled();
+  assert.equal(x.p.calls().filter((c) => c === 'refresh').length, 2);
+});
+
+it('a schedule saved before it could have several days is kept', async (x) => {
+  x.r.store.data.schedules = [{ id: 'old', day: 1, time: '09:00', on: true, handledAt: x.clock.toISOString() }];
+  x.r.store.save(); x.r = x.boot();
+  assert.equal(x.r.view().text, 'Next run: Monday, 9 am');
+  assert.deepEqual(x.r.state().schedules[0].days, [1]);
 });
 
 it('after a cut-off: the script part reruns once by itself, later steps wait', async (x) => {
@@ -262,10 +277,12 @@ it('a renamed npm command or skill stops the run before it starts', async (x) =>
 });
 
 it('schedules and missed events are checked before they are saved', async (x) => {
-  const bad = [['addSchedule', { day: 7, time: '10:00' }], ['addSchedule', { day: 1, time: '25:00' }], ['addSchedule', {}], ['changeSchedule', { id: 'no', day: 1, time: '10:00' }], ['missed', { url: 'nope' }], ['undo', { key: 'x' }], ['publish', {}], ['constructor', {}]];
+  const bad = [['addSchedule', { days: [7], times: ['10:00'] }], ['addSchedule', { days: [1], times: ['25:00'] }], ['addSchedule', { days: [], times: ['10:00'] }], ['addSchedule', { days: [1], times: [] }], ['addSchedule', { days: 1, times: '10:00' }], ['addSchedule', {}], ['changeSchedule', { id: 'no', days: [1], times: ['10:00'] }], ['missed', { url: 'nope' }], ['undo', { key: 'x' }], ['publish', {}], ['constructor', {}]];
   for (const [a, b] of bad) assert.equal((await x.r.act(a, b)).ok, false, a);
+  await x.r.act('addSchedule', { days: [6], times: ['22:00'] });
   const id = x.r.state().schedules[0].id;
-  await x.r.act('changeSchedule', { id, day: 0, time: '09:30', on: true });
+  await x.r.act('changeSchedule', { id, days: [5, 0, 5], times: ['22:00', '09:30', '09:30'], on: true });
+  assert.deepEqual([x.r.state().schedules[0].days, x.r.state().schedules[0].times], [[0, 5], ['09:30', '22:00']]);
   assert.match(x.r.view().text, /tonight/);
   await x.r.act('deleteSchedule', { id: x.r.state().schedules[1].id });
   assert.equal(x.r.view().text, 'Next run: tomorrow, 9:30 am');

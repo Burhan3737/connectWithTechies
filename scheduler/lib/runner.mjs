@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { coveredBy, dueSchedules, latestTime, localDate } from './schedule.mjs';
+import { coveredBy, dueSchedules, latestTime, localDate, upToDate } from './schedule.mjs';
 import { handChanges, leftovers, lookReasons, undoOps } from './checks.mjs';
 import { blockReasons, commitData, commitMessage, ghIn, lastPublished, publishedJson, push, strayFiles, strayState, watchDeploy } from './publish.mjs';
 import { killLeftover, startCommand } from './proc.mjs';
@@ -23,6 +23,7 @@ class Halt extends Error { constructor(status, message = '') { super(message); t
 
 export function createRunner({ root, config, store, now = () => new Date(), notify = () => {}, gh = ghIn(root), deployEveryMs }) {
   const state = store.data, review = join(root, 'data', 'review');
+  state.schedules = state.schedules.map(upToDate);
   let child = null, stopping = false, closing = false, work = Promise.resolve();
   const running = () => state.run?.status === 'running';
   const save = () => { if (!closing) store.save(); };
@@ -140,7 +141,7 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
 
     problems.push(...await blockReasons({ root, own: state.ownCommits }));
     run.checkedAt = now().toISOString();
-    state.lastChecked = { startedAt: run.startedAt, checkedAt: run.checkedAt };
+    state.lastChecked = { startedAt: run.startedAt, checkedAt: run.checkedAt, onTime: run.onTime === true };
     if (problems.length) throw new Halt('blocked', problems.join(' '));
     if (look.length) throw new Halt('look', look.join(' '));
   }
@@ -244,12 +245,13 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
   function tick() {
     if (closing) return;
     if (running()) { state.run.aliveAt = now().toISOString(); save(); return; }
-    let due = false;
+    let due = false, onTime = false;
     for (const s of dueSchedules(state.schedules, now())) {
-      if (coveredBy(state.lastChecked, latestTime(s, now()), config.coverHours)) s.handledAt = now().toISOString();
-      else due = true;
+      const time = latestTime(s, now());
+      if (coveredBy(state.lastChecked, time, config.coverHours)) s.handledAt = now().toISOString();
+      else { due = true; onTime ||= now() - time <= config.lateAfter; }
     }
-    if (due) start(); else save();
+    if (due) start({ onTime }); else save();
   }
 
   /** After a restart: a run that was going when the last one ended. */
@@ -270,7 +272,13 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
 
   const no = (message = '') => ({ ok: false, message });
   const yes = (message = '') => { save(); return { ok: true, message }; };
-  const validTime = (b) => Number.isInteger(b.day) && b.day >= 0 && b.day <= 6 && /^([01]\d|2[0-3]):[0-5]\d$/.test(b.time);
+  const PICK = 'Pick at least one day and a time.';
+  /** The days and times asked for, in order and without repeats; null when they make no schedule. */
+  function picked({ days, times }) {
+    const list = (v, ok) => (Array.isArray(v) && v.length && v.every(ok) ? [...new Set(v)].sort() : null);
+    const d = list(days, (n) => Number.isInteger(n) && n >= 0 && n <= 6), t = list(times, (x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x));
+    return d && t ? { days: d, times: t } : null;
+  }
   const find = (b) => state.schedules.find((s) => s.id === b.id);
   const is = (...statuses) => statuses.includes(state.run?.status);
 
@@ -303,14 +311,15 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
     },
     autoPublish: ({ on }) => { state.autoPublish = on === true; return yes(); },
     addSchedule: (b) => {
-      if (!validTime(b)) return no('Pick a day and a time.');
-      state.schedules.push({ id: randomUUID(), day: b.day, time: b.time, on: true, handledAt: now().toISOString() });
+      const when = picked(b);
+      if (!when) return no(PICK);
+      state.schedules.push({ id: randomUUID(), ...when, on: true, handledAt: now().toISOString() });
       return yes();
     },
     changeSchedule: (b) => {
-      const s = find(b);
-      if (!s || !validTime(b)) return no('Pick a day and a time.');
-      Object.assign(s, { day: b.day, time: b.time, on: b.on !== false, handledAt: now().toISOString() });
+      const s = find(b), when = picked(b);
+      if (!s || !when) return no(PICK);
+      Object.assign(s, { ...when, on: b.on !== false, handledAt: now().toISOString() });
       return yes();
     },
     deleteSchedule: (b) => { if (!find(b)) return no(); state.schedules = state.schedules.filter((s) => s.id !== b.id); return yes(); },
@@ -331,6 +340,6 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
 
 /** A first start: Wednesday and Saturday at 10 pm, publishing only when asked. */
 createRunner.initial = (now = () => new Date()) => () => ({
-  schedules: [3, 6].map((day) => ({ id: randomUUID(), day, time: '22:00', on: true, handledAt: now().toISOString() })),
+  schedules: [{ id: randomUUID(), days: [3, 6], times: ['22:00'], on: true, handledAt: now().toISOString() }],
   autoPublish: false, run: null, history: [], lastChecked: null, unpublished: null, ownCommits: [], lastPublished: '',
 });
