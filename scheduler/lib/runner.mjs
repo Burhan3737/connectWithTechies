@@ -10,6 +10,7 @@ import { handChanges, leftovers, lookReasons, undoOps } from './checks.mjs';
 import { blockReasons, commitData, commitMessage, ghIn, lastPublished, publishedJson, push, strayFiles, strayState, watchDeploy } from './publish.mjs';
 import { killLeftover, startCommand } from './proc.mjs';
 import { addMissed } from './missed.mjs';
+import { createRunList } from './runs.mjs';
 import { viewOf } from './view.mjs';
 import { shownOnSite } from '../../scripts/lib/events-file.mjs';
 import { health } from '../../scripts/feeds/lib/health.mjs';
@@ -26,6 +27,7 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
   const running = () => state.run?.status === 'running';
   const save = () => { if (!closing) store.save(); };
   const view = () => viewOf(state, now());
+  const list = createRunList({ root, dir: store.dir, state });
   const seen = (f, d) => readJson(join(root, 'data', f), d);
 
   function setPhase(run, phase) {
@@ -199,7 +201,6 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
         const t = Date.now();
         await PARTS[phase](run, again && phase === from);
         run.took[phase] = Date.now() - t;
-        if (phase === 'checks') state.history = [...state.history, { id: run.id, startedAt: run.startedAt, took: { ...run.took }, cost: run.cost || 0 }].slice(-50);
         if (stopping || closing) throw new Halt('stopped');
       }
       run.status = 'done';
@@ -223,7 +224,15 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
 
   const begin = (...a) => { work = drive(...a); };
 
+  /** Keeps how the last run ended, for the list of past runs and the time estimate. */
+  function keepLast() {
+    if (!state.run) return;
+    const { id, startedAt, took, cost = 0, status, phase, message = '', commit = null } = state.run;
+    state.history = [...state.history.filter((h) => h.id !== id), { id, startedAt, took, cost, status, phase, message, commit }].slice(-500);
+  }
+
   function start(extra = {}) {
+    keepLast();
     const run = { id: `${localDate(now())}-${Date.now()}`, startedAt: now().toISOString(), undone: [], changes: [], took: {}, ...extra };
     markHandled(now());
     state.run = run;
@@ -252,7 +261,7 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
     if (run.child) killLeftover(run.child);
     run.child = null;
     markHandled(new Date(run.aliveAt || run.startedAt));         // times it was still there for; later ones were missed
-    if (run.phase === 'script' && !run.retried) start({ retried: true });
+    if (run.phase === 'script' && !run.retried) { run.status = 'cutoff'; start({ retried: true }); }
     else if (run.phase === 'deploy') begin(run, 'deploy', { publish: true });
     else if (run.phase === 'publish') Object.assign(run, run.commit ? { status: 'deployfailed', message: 'Publishing was cut off.' } : { status: 'ready' });
     else run.status = 'cutoff';
@@ -313,7 +322,7 @@ export function createRunner({ root, config, store, now = () => new Date(), noti
   };
 
   return {
-    store, state: () => state, view, tick, recover,
+    store, state: () => state, view, tick, recover, runs: list.rows, added: list.added,
     act: async (action, body = {}) => (Object.hasOwn(actions, action) ? actions[action](body || {}) : no('Unknown action.')),
     settled: () => work,
     shutdown() { closing = true; child?.stop(); },

@@ -20,7 +20,7 @@ const openPage = () => {
 
 // The port is taken first: it is what stops two schedulers from running side by side.
 let runner = null;
-const server = createServer({ view: () => runner.view(), state: () => runner.state(), act: (...a) => runner.act(...a) });
+const server = createServer({ view: () => runner.view(), state: () => runner.state(), runs: () => runner.runs(), added: (c) => runner.added(c), act: (...a) => runner.act(...a) });
 server.on('error', (err) => {
   if (err.code !== 'EADDRINUSE') throw err;
   console.log(`Already on, or port ${config.port} is in use: ${url}`);

@@ -7,6 +7,8 @@ const acts = [];
 const runner = {
   view: () => ({ title: 'All good', text: '', warn: false, buttons: [], changes: [] }),
   state: () => ({ schedules: [{ id: 'a', day: 3, time: '22:00', on: true, handledAt: 'secret' }], autoPublish: false, lastPublished: '2026-12-23T23:41:00-05:00', run: { child: { pid: 1 } } }),
+  runs: async () => ({ pending: false, rows: [{ id: 'r', label: '1 added' }] }),
+  added: async (c) => (c === 'a'.repeat(40) ? [{ name: 'New' }] : null),
   act: async (a, b) => { acts.push([a, b]); return { ok: true, message: '' }; },
 };
 const server = createServer(runner);
@@ -49,4 +51,12 @@ test('only this page may act', async () => {
   assert.deepEqual(acts, []);
   assert.equal((await post({}, '{"action":"undo","key":"k"}')).status, 200);
   assert.deepEqual(acts, [['undo', { action: 'undo', key: 'k' }]]);
+});
+
+test('past runs are served, and the added events of one', async () => {
+  assert.equal(JSON.parse((await ask('/api/runs')).body).rows[0].label, '1 added');
+  assert.deepEqual(JSON.parse((await ask(`/api/runs/${'a'.repeat(40)}`)).body), [{ name: 'New' }]);
+  assert.equal((await ask(`/api/runs/${'b'.repeat(40)}`)).status, 404);
+  assert.equal((await ask('/api/runs/..%2fstate')).status, 404);
+  assert.equal((await ask('/api/runs', { headers: { host: 'evil.example' } })).status, 403);
 });

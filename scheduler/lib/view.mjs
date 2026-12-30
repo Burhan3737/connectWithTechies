@@ -1,10 +1,10 @@
 /** What the page says: one headline, one line, at most two buttons. */
 import { nextTime } from './schedule.mjs';
 
-const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+export const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+export const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const clock = (d) => `${d.getHours() % 12 || 12}${d.getMinutes() ? `:${String(d.getMinutes()).padStart(2, '0')}` : ''} ${d.getHours() < 12 ? 'am' : 'pm'}`;
+export const clock = (d) => `${d.getHours() % 12 || 12}${d.getMinutes() ? `:${String(d.getMinutes()).padStart(2, '0')}` : ''} ${d.getHours() < 12 ? 'am' : 'pm'}`;
 
 function nextText(schedules, now) {
   const next = schedules.filter((s) => s.on).map((s) => nextTime(s, now)).sort((a, b) => a - b)[0];
@@ -15,7 +15,7 @@ function nextText(schedules, now) {
 }
 
 /** ['2027-04-09', '2027-04-11'] -> 'Apr 9 to 11'; the year only where asked, or where the two differ. */
-function span([a, b], withYear) {
+export function span([a, b], withYear) {
   if (!a) return 'no date';
   const p = (s) => { const [y, m, d] = s.split('-').map(Number); return { y, m: MONTHS[m - 1], d }; };
   const s = p(a), e = b && b !== a ? p(b) : null;

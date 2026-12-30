@@ -13,7 +13,7 @@ const run = (file, args, cwd) => new Promise((resolve, reject) => {
     env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' } },
   (err, stdout, stderr) => (err ? reject(Object.assign(err, { stderr })) : resolve(stdout)));
 });
-const git = (root, ...args) => run('git', args, root);
+export const git = (root, ...args) => run('git', args, root);
 export const ghIn = (root) => (args) => run('gh', args, root);
 
 /** Why a push now would be wrong; none when it is fine. own: the scheduler's commits not pushed yet. */

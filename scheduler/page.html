@@ -41,6 +41,14 @@ form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;padding:8px 
 .miss div{display:flex;gap:10px}.miss input{flex:1;min-width:0}.miss p{margin-top:8px}
 .small{background:var(--btn);color:var(--btnink);border:0;border-radius:4px;padding:0 18px}
 .rows{margin-bottom:8px}.add{margin-bottom:36px}
+summary{cursor:pointer;display:flex;align-items:center;gap:12px;min-height:56px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px);margin:0 6px;flex:none}
+details[open]>summary::after{transform:rotate(225deg) translate(-2px,-2px)}
+#past{margin-top:12px}#past>summary,.run[open]>summary>span:first-child{font-weight:700}
+.run{border-top:1px solid var(--line)}.run:last-child{border-bottom:1px solid var(--line)}
+.run>summary>span:first-child{flex:1}.in{padding-bottom:20px}.in>.sec{margin-top:12px}
+.all>summary{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.all ul{max-height:320px;overflow:auto;border:solid var(--line);border-width:1px 0}.all li{padding:7px 0;overflow-wrap:anywhere}.all li span{display:block}.all a{color:inherit;text-underline-offset:4px}
 @media (max-width:420px){h1{font-size:46px}.rows li{padding:8px 0}}
 </style>
 </head>
@@ -51,6 +59,7 @@ form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1;padding:8px 
   <button class="plain add" id="add">Add a schedule</button>
   <form class="miss" id="miss" novalidate><label for="link">Missed an event? Paste its link</label><div><input id="link" type="url" placeholder="https://"><button class="small">Add</button></div><p id="missmsg" role="status"></p></form>
   <p class="sec" id="last"></p>
+  <details id="past"><summary>Past runs</summary><div id="runs"><p class="sec">Loading…</p></div></details>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -73,6 +82,8 @@ function show(){
     +v.buttons.map((b,i)=>`<button class="${i?'plain':'main'}" data-do="${b.action}" data-focus="b${i}">${esc(b.label)}</button>`).join(' ');
   if(top!==drawnTop){drawnTop=top;$('top').className='top'+(v.warn?' warn':'');draw($('top'),top);}
   $('last').textContent=data.last;
+  if(v.title!==runsFor){runsFor=v.title;runsOld=true;}
+  if(runsOld)pastRuns();
   rows();
 }
 const sw=(act,id,v,l)=>`<button class="sw" role="switch" aria-checked="${v}" aria-label="${l}" data-do="${act}" data-id="${id}" data-focus="s${id}">${v?'On':'Off'}</button>`;
@@ -85,6 +96,35 @@ function rows(){
   }).join('')+`<li><span>Publish without asking me</span>${sw('autoPublish','auto',data.autoPublish,'Publish without asking me')}</li>`;
   if(html!==drawnRows){drawnRows=html;draw($('rows'),html);}
 }
+// Past runs: fetched only while the list is open, and again when something changed.
+let runsFor='', runsOld=true, drawnRuns='', openRuns=new Set(), openAll=new Set(), addedIn={};
+const eventLine=e=>`<li>${e.url?`<a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.name)}</a>`:esc(e.name)}<span class="sec">${esc(e.place)}</span></li>`;
+function runHtml(r){
+  const all=r.count?`<details class="all" data-commit="${esc(r.commit)}"${openAll.has(r.commit)?' open':''}><summary data-focus="a${esc(r.id)}">Show ${r.count===1?'the event':`all ${r.count.toLocaleString('en-US')} events`}</summary><ul>${(addedIn[r.commit]||[]).map(eventLine).join('')}</ul></details>`:'';
+  return `<details class="run" data-run="${esc(r.id)}"${openRuns.has(r.id)?' open':''}><summary data-focus="r${esc(r.id)}"><span>${esc(r.title)}</span><span class="sec">${esc(r.label)}</span></summary><div class="in">${r.text?`<p>${esc(r.text)}</p>`:''}${all}${r.foot?`<p class="sec">${esc(r.foot)}</p>`:''}</div></details>`;
+}
+async function pastRuns(){
+  if(!$('past').open)return;
+  runsOld=false;
+  let html;
+  try{
+    const r=await fetch('/api/runs');
+    if(r.status===404)html='<p class="sec">Restart the scheduler to see its past runs.</p>';
+    else{if(!r.ok)throw 0;const j=await r.json();runsOld=j.pending;html=j.rows.map(runHtml).join('')||'<p class="sec">No runs yet.</p>';}
+  }catch{runsOld=true;return;}
+  if(html!==drawnRuns){drawnRuns=html;draw($('runs'),html);}
+}
+document.addEventListener('toggle',async e=>{
+  const d=e.target, keep=(set,k)=>d.open?set.add(k):set.delete(k);
+  if(d.id==='past')pastRuns();
+  else if(d.dataset.run)keep(openRuns,d.dataset.run);
+  else if(d.dataset.commit){
+    const c=d.dataset.commit;keep(openAll,c);
+    if(!d.open||addedIn[c])return;
+    try{const r=await fetch('/api/runs/'+c);if(!r.ok)throw 0;addedIn[c]=await r.json();d.querySelector('ul').innerHTML=addedIn[c].map(eventLine).join('');}
+    catch{d.querySelector('ul').innerHTML='<li>Could not load the events. Close and open this again.</li>';}
+  }
+},true);
 function offline(){
   $('top').className='top warn';drawnTop='';
   $('top').innerHTML='<h1>Scheduler is off</h1><p>Start it again to run the schedules.</p>';

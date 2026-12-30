@@ -25,6 +25,24 @@ The page is one narrow column:
 - **Missed an event? Paste its link:** adds an `open` row to `data/review/REPORTED.tsv`,
   which `/discover-events` works through when the maintainer runs it. The page says so.
 - **Last published:** one line.
+- **Past runs** (added 2026-12-29): one closed line. Open, it lists every run, newest first, with
+  how many events it added or how it ended. A run opens to a short summary and a link that
+  shows every added event.
+
+## Past runs
+
+No AI and no tokens: `scheduler/lib/runs.mjs` compares the event data in a cycle's commit with
+the commit before it. "Added" is a coming event the site did not show before. The file is
+large, so each commit is compared once, when the list is first opened, and kept in
+`scheduler/state/added/`. How a run ended is kept in `state.json` when the next run starts.
+
+Cycles published by hand are found by their commit message ("Refresh event data, Dec 26
+cycle"). Those from before December 2026 are listed without a count: the data was kept
+differently then.
+
+Approaches considered: numbers only; numbers with a few highlights, dropped because the event
+types are too loose to pick good ones; a full breakdown by kind and city, more than was asked
+for. The maintainer chose numbers with a link to the full list.
 
 ## Approaches considered
 
@@ -132,8 +150,7 @@ does not start if a command or the skill is missing.
 
 ## Not included
 
-Running with the PC off or the server closed; starting at login; a history page (logs are
-kept in `scheduler/state/`); changes to the refresh cycle itself.
+Running with the PC off or the server closed; starting at login; changes to the refresh cycle itself.
 
 ## How we know it works
 
