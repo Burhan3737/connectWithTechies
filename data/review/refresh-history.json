@@ -620,6 +620,32 @@
     "no longer listed": 9
    },
    "relisted": 32
+  },
+  {
+   "base": "d340ae2",
+   "built_on": "2026-12-31",
+   "before": 21433,
+   "after": 21548,
+   "added": {
+    "total": 222,
+    "curated": 0,
+    "feed": 222
+   },
+   "removed": {
+    "total": 106,
+    "curated": 0,
+    "feed": 106
+   },
+   "redated": {
+    "total": 22,
+    "curated": 0,
+    "feed": 22
+   },
+   "removed_by_reason": {
+    "aged out": 98,
+    "no longer listed": 8
+   },
+   "relisted": 43
   }
  ]
 }

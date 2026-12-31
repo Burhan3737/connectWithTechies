@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-31",
+  "round": 1,
+  "applied": 454,
+  "tech": 61,
+  "not_tech": 393,
+  "refused": [],
+  "marked": [
+    "eventbrite:15498224437",
+    "eventbrite:46370163803",
+    "luma-cal:cal-M0NHYeHPJEraYEF",
+    "luma-cal:cal-bF4xet2wAdIhXun",
+    "meetup:ms-ignite-localhost",
+    "luma-cal:cal-1CS0UUaxj3v3rUl",
+    "luma-cal:cal-KSRnymjmfrAwmbK",
+    "luma-cal:cal-DpQsoJARVKNYGAY",
+    "eventbrite:7923714438",
+    "eventbrite:6933008705",
+    "luma-cal:cal-zborrJUKDQ82nF3",
+    "meetup:louisvillemakesgames"
+  ],
+  "missing": [],
+  "unbatched": []
+}
