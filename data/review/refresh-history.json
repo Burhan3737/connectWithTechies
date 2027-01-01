@@ -646,6 +646,32 @@
     "no longer listed": 8
    },
    "relisted": 43
+  },
+  {
+   "base": "a4053ad",
+   "built_on": "2027-01-01",
+   "before": 21548,
+   "after": 21808,
+   "added": {
+    "total": 323,
+    "curated": 0,
+    "feed": 323
+   },
+   "removed": {
+    "total": 62,
+    "curated": 0,
+    "feed": 62
+   },
+   "redated": {
+    "total": 10,
+    "curated": 0,
+    "feed": 10
+   },
+   "removed_by_reason": {
+    "aged out": 55,
+    "no longer listed": 7
+   },
+   "relisted": 52
   }
  ]
 }

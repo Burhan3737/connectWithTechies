@@ -1,0 +1,24 @@
+{
+  "date": "2027-01-01",
+  "round": 1,
+  "applied": 590,
+  "tech": 93,
+  "not_tech": 497,
+  "refused": [],
+  "marked": [
+    "luma-cal:cal-u2BLeEbh5gFjVT7",
+    "luma-cal:cal-9TWPidRP7lzPyV8",
+    "eventbrite:13485399606",
+    "eventbrite:89959629023",
+    "luma-cal:cal-bC1rT0iHAcGU5FI",
+    "luma-cal:cal-LxSRAvoOnOWxF9M",
+    "eventbrite:1483760122",
+    "meetup:mn-bytes-and-brews",
+    "luma-cal:cal-ne0pxVdnKHxAG6w",
+    "luma-cal:cal-3FQS2i7UGOkrPzw",
+    "luma-cal:cal-aUwCWCJwhraSyI7",
+    "eventbrite:36031979563"
+  ],
+  "missing": [],
+  "unbatched": []
+}
