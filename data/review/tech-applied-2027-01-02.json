@@ -1,0 +1,16 @@
+{
+  "date": "2027-01-02",
+  "round": 1,
+  "applied": 337,
+  "tech": 50,
+  "not_tech": 287,
+  "refused": [],
+  "marked": [
+    "eventbrite:122082403369",
+    "eventbrite:112925315331",
+    "luma-cal:cal-ZzFJAqYgHg9brzF",
+    "eventbrite:17756482357"
+  ],
+  "missing": [],
+  "unbatched": []
+}

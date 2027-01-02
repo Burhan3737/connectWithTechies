@@ -1,162 +1,242 @@
 # Changes since the last publish
 
-Generated 2027-01-01 by `scripts/report.mjs`, against `data/events.json` at a4053ad (2026-12-31). Every run
+Generated 2027-01-02 by `scripts/report.mjs`, against `data/events.json` at cf25a87 (2027-01-01). Every run
 rewrites this file. Counts are of events the site shows (`tech_decision: true`).
 
 | | Total | Hand-checked | Script-collected |
 |---|---|---|---|
-| Events shown | 21548 → 21808 | | |
-| Added | 323 | 0 | 323 |
-| Removed | 62 | 0 | 62 |
-| Re-dated | 10 | 0 | 10 |
-| Re-listed under a new id | 52 | | 52 |
+| Events shown | 21808 → 21847 | | |
+| Added | 190 | 0 | 190 |
+| Removed | 148 | 0 | 148 |
+| Re-dated | 5 | 0 | 5 |
+| Re-listed under a new id | 56 | | 56 |
 | Held back: undecided | 18 | | |
-| Held back: judged not tech | 14414 | | |
+| Held back: judged not tech | 14656 | | |
 
 ## This cycle
 
-**Step 1** (2027-01-01): 28687 collected, kept by sure terms 1029, by hint terms 2513, by hint + non-tech terms 229, by context 1420, from tech boards 343, from marked organisers 13253, kept as undecided 6274; dropped by title 1818, by context 653. Re-judged after a title change: 8. Step 1 decided tech on a sure title term: 28 (skip the AI pass); organisers marked from these: 1.
+**Step 1** (2027-01-02): 28581 collected, kept by sure terms 1030, by hint terms 2564, by hint + non-tech terms 235, by context 1412, from tech boards 343, from marked organisers 13274, kept as undecided 6160; dropped by title 1775, by context 631. Re-judged after a title change: 9. Step 1 decided tech on a sure title term: 10 (skip the AI pass); organisers marked from these: 2.
 
-**Hand-checked refresh:** 1333 visited — 796 unchanged, 111 confirmed, 0 updated by script, 0 rolled over, 0 updated from a feed, 267 flagged for a curator, 8 flagged with a feed's possible date, 159 unreadable, 0 fixes refused.
+**Hand-checked refresh:** 1333 visited — 1024 unchanged, 32 confirmed, 0 updated by script, 0 rolled over, 0 updated from a feed, 62 flagged for a curator, 8 flagged with a feed's possible date, 215 unreadable, 0 fixes refused.
 
 **Source health:**
 
-- confstech fell from 145 to 25 since 2026-12-31 — a partial read? Check failed sources before publishing
-- 6 source(s) failed — listed in data/feeds/last-run.json
-- 6 source(s) failed (data/feeds/last-run.json)
+- 51 source(s) failed — listed in data/feeds/last-run.json
+- 51 source(s) failed (data/feeds/last-run.json)
 
-**Curators (optional):** 520 hand-checked event(s) flagged — run /curate-events to settle them. Curator discovery last ran 2026-12-20 (12 days ago) — run /discover-events to look for new events.
+**Curators (optional):** 560 hand-checked event(s) flagged — run /curate-events to settle them. Curator discovery last ran 2026-12-20 (13 days ago) — run /discover-events to look for new events.
 
-**Patch step** (APPLIED.md since 2026-12-31): curators' fixes add 0, update 0, remove 0, resolve 0, refused 0; step 1's own add 0, update 0, remove 0, resolve 0, refused 0.
+**Patch step** (APPLIED.md since 2027-01-01): curators' fixes add 0, update 0, remove 0, resolve 0, refused 0; step 1's own add 0, update 0, remove 0, resolve 0, refused 0.
 
-**AI tech pass** (2026-12-31, 2027-01-01): 1044 applied — 154 judged tech, 890 judged not tech; 0 refused; 0 left undecided; 24 organiser(s) marked tech.
+**AI tech pass** (2027-01-01, 2027-01-02): 927 applied — 143 judged tech, 784 judged not tech; 0 refused; 0 left undecided; 16 organiser(s) marked tech.
 
 ## Removed
 
 | Reason | Events |
 |---|---|
-| aged out | 55 |
-| no longer listed | 7 |
+| aged out | 144 |
+| no longer listed | 4 |
 
-**aged out** (55):
+**aged out** (144):
 
-- All Hands Active Open Hours — Ann Arbor, 2026-11-01 (meetup)
-- 🤖 The AI Implementation Club: Special Edition at Gevity (North Austin) — Austin, 2026-11-01 (luma)
-- AI Coffee Club — Austin, 2026-11-01 (luma)
-- 3D Printing 101 with Caleb C. — Bellingham, 2026-11-01 (eventbrite)
-- Recruit Holdings & Indeed present【Fireside Chat @Berkeley】Beyond "0 to 1": How to Scale AI & Tech Products to Hundreds of Millions — Berkeley, 2026-11-01 (luma)
-- Los Angeles - Silicon Valley AI Film Festival 2026 — Beverly Hills, 2026-11-01 (luma)
-- Visit and tour the makerspace — Boston, 2026-11-01 (eventbrite)
-- Laser Cutter : BUS (Basic Use and Safety) — Brooklyn, 2026-11-01 (eventbrite)
-- 3D Printer : BUS (Basic Use and Safety) — Brooklyn, 2026-11-01 (eventbrite)
-- Founder’s Table: Startup Social Meetup - Brentwood — Burnaby, 2026-11-01 (meetup)
-- ScienceClaw Hackathon — Cambridge, 2026-10-30 (luma)
-- 2026 Alberta Biomedical Engineering Conference — Canmore, 2026-10-30 (eventbrite)
-- Columbus Catholic Founders Meetup - All Saints' Day — Columbus, 2026-11-01 (luma)
-- Cocktails + Coworking — Detroit, 2026-11-01 (luma)
-- Glendale AI Builders — Meeting #1 — Glendale, 2026-11-01 (meetup)
-- TLS: THE NEXT ERA | Miami 2026 — Hallandale Beach, 2026-11-01 (eventbrite)
-- Cydeways — Huntington Beach, 2026-11-01 (eventbrite)
-- 2026 Engineering Expo: Innovation Cultivation — La Crescenta-Montrose, 2026-11-01 (eventbrite)
-- BASICS: Welding Fundamentals — Lacey, 2026-11-01 (eventbrite)
-- BASICS: CNC Water Jet — Lacey, 2026-11-01 (eventbrite)
-- Longevity Sunday: Coffee/Breakfast, Community, Guided Discussion, Q&A — Los Altos, 2026-11-01 (luma)
-- Phone Automation x Agentic AI — Madison, 2026-11-01 (luma)
-- Sunday Speaker: Human Purpose in the Age of AI - Anoop Grewal — Mesa, 2026-11-01 (meetup)
-- Drawing at the Museum — Montreal, 2026-11-01 (meetup)
-- Montreal AI ML Meetup — Montreal, 2026-11-01 (meetup)
-- CYP Founders Lunch — New York, 2026-11-01 (luma)
-- Informationbanker Fintech & AI networking walk — New York, 2026-11-01 (luma)
-- 21st x E0 Labs — New York, 2026-11-01 (luma)
-- NIPPA Fall Colloquium 2026: Simon Says, “You’re Still Here” — New York, 2026-11-01 (eventbrite)
-- Orange County AI: Office Hours — Newport Beach, 2026-11-01 (eventbrite)
-- Exquisite Circuit: a Hackaday Supercon workshop test-drive with Alessandra — Oakland, 2026-11-01 (luma)
-- Bandsaw, Drill Press, Panel Saw Basics & Certification @ Ace Makerspace — Oakland, 2026-11-01 (meetup)
-- ✨Crafts, Chats and Chicas: A Craft Corner Event🧶🎨🧵 — Oakland, 2026-11-01 (meetup)
-- VIBE, Sip and Learn Entrepreneurs Support Group — Orlando, 2026-11-01 (eventbrite)
-- HAPPY STARTUP™ – Connecting Startups, Investors & Universities | Orlando — Orlando, 2026-10-30 (eventbrite)
-- More Customers. Less Busywork. — Ottawa, 2026-11-01 (meetup)
-- Hive76 Open House — Philadelphia, 2026-11-01 (eventbrite)
-- MLn Club (ML Reading Group) #22: Neural Networks Are Already Clean — Pittsburgh, 2026-11-01 (luma)
-- Intro to Wood Lathes & Turning w/Erik — Pittsburgh, 2026-11-01 (meetup)
-- Core Coffee ☀️☕️ — San Diego, 2026-11-01 (luma)
-- Creative AI Video Growthathon w/ Higgsfield. Win 8K$ (Offline and Online) — San Francisco, 2026-11-01 (luma)
-- G.E.E. W.H.I.Z. — Sanford, 2026-11-01 (eventbrite)
-- Make Custom NVMe Enclosure: Explore Fusion-Claude MCP — St. Louis, 2026-11-01 (meetup)
-- Saint Louis Tech Social — St. Louis, 2026-11-01 (meetup)
-- Shut Up & Code - DOWNTOWN (Bay and Adelaide) — Toronto, 2026-11-01 (luma)
-- Pixels & Coffee: Toronto Digital Product Design Meetup — Toronto, 2026-11-01 (luma)
-- 🔥Toronto Founder Walk #12 - Meet the friends that will challenge you — Toronto, 2026-11-01 (luma)
-- LarpHacks — Toronto, 2026-11-01 (devpost)
-- OpenAI Student Collective × Little Pisces — Vancouver, 2026-11-01 (luma)
-- Making Sense of AI Risks: What’s Happening, and What Can We Do? — Vancouver, 2026-11-01 (luma)
-- Intro to 3D Design — Vaughan, 2026-11-01 (eventbrite)
-- AI, Souls, and What Makes Us Human: Human-AI Coexistence Salon — Washington, 2026-11-01 (meetup)
-- Off the Record: Getting Into YC — Waterloo, 2026-11-01 (luma)
-- Defcon Miami monthly meetup — West Palm Beach, 2026-11-01 (eventbrite)
-- Solid Core MIG Welding (GMAW) for Beginners w/ Alec — Wheat Ridge, 2026-11-01 (eventbrite)
+- Michigan Engineering North Campus Tour (Full - Waitlist Only) — Ann Arbor, 2026-11-02 (eventbrite)
+- Human Friendly Tech Mixer — Arlington, 2026-11-02 (luma)
+- SIM Detroit RISE: AI, Innovation & IT — Auburn Hills, 2026-11-02 (eventbrite)
+- Private Dinner with Ocrolus at Swift's Attic — Austin, 2026-11-02 (luma)
+- Hope, Fear, and the Psychology of AI — Austin, 2026-11-02 (meetup)
+- Build Your Human Advantage in the Age of AI — Austin, 2026-11-02 (luma)
+- AIMUG Monthly Mixer & Showcase — Austin, 2026-11-02 (luma)
+- Startups, Investors, Professionals: Pitch & Networking Event — Austin, 2026-11-02 (meetup)
+- Austin Startup Founders, Innovators & Investors Networking Night — Austin, 2026-11-02 (eventbrite)
+- StartUps, Founders, Investors, Talent Networking & Pitch Austin — Austin, 2026-11-02 (eventbrite)
+- Firefly Social: Bellevue Tech Professionals — Bellevue, 2026-11-02 (luma)
+- terminal_illness: Hack Nights — Berkeley, 2026-11-01 (luma)
+- NU AI Safety Kickoff — Boston, 2026-11-02 (luma)
+- Seth Hutchinson: Model-Based Methods in Today's Data-Driven Robotics Landscape | Priors #02 — Boston, 2026-11-02 (luma)
+- Let’s Build: Blockchain × Codex — Boulder, 2026-11-02 (luma)
+- Learn to Code with TechElevate — Bradford West Gwillimbury, 2026-11-02 (eventbrite)
+- Introduction to Woodworking - 12-week course — Brooklyn, 2026-11-02 (eventbrite)
+- Seeing the Whole: Systems Thinking for Social Innovation with Hunter Hub and MRU Institute for Community Prosperity — Calgary, 2026-11-02 (luma)
+- 6 Pathways to Commercialization — Calgary, 2026-11-02 (luma)
+- Step-by-Step Playbook: Fundraising 101 with Spring and Alberta Ecotrust — Calgary, 2026-11-02 (luma)
+- Built in Calgary: Amii's Startup Spotlight — Calgary, 2026-11-02 (luma)
+- Official Innovation Week Kickoff ft. Keynote Speaker Jay Kiew — Calgary, 2026-11-02 (luma)
+- Amii's Intro to ML Exploration — Calgary, 2026-11-02 (luma)
+- Build Your Quantum Roadmap: Now, Later, Never? — Calgary, 2026-11-02 (luma)
+- Know Where You Stand: Self-Assessment Using Innovation Readiness Levels — Calgary, 2026-11-02 (luma)
+- Launch Party Top 10 Showcase — Calgary, 2026-11-02 (luma)
+- AI Readiness Session: Are You Workplace Ready? — Calgary, 2026-11-02 (eventbrite)
+- Sandboxed Agents: Building Isolated, Governed and Scalable AI — Cambridge, 2026-11-02 (luma)
+- AI & Humans | The Conscious Future — Cambridge, 2026-11-02 (luma)
+- GameDev Coworking — Cary, 2026-11-02 (meetup)
+- AI (f)or Climate Good? You dig in. — Cary, 2026-11-02 (luma)
+- Startups, Investors and Professionals Pitch and Networking Event — Chicago, 2026-11-02 (meetup)
+- An Executive Dinner for Healthcare Leaders — Hosted By Innovaccer & Mastek — Chicago, 2026-11-02 (luma)
+- Chicago Startups, Investors, Professionals: Pitch & Networking Event — Chicago, 2026-11-02 (eventbrite)
+- Chicago Startup Founders, Innovators & Investors Networking Night — Chicago, 2026-11-02 (eventbrite)
+- StartUps, Founders, Investors, Talent Networking & Pitch Chicago — Chicago, 2026-11-02 (eventbrite)
+- FREE TECH CLASS - Tech Made Simple — Clermont, 2026-11-02 (eventbrite)
+- Coding Social — Culver City, 2026-11-02 (meetup)
+- CryptoMondays Dallas Kickoff — Dallas, 2026-11-02 (luma)
+- Arduino/Raspberry Pi User’s Group — Decatur, 2026-11-02 (meetup)
+- AI-Powered Product Management: From Idea to Launch — Denver, 2026-11-02 (meetup)
+- Happy Hour Chat and Mingle! — Denver, 2026-11-02 (luma)
+- November Meetup — Denver, 2026-11-02 (meetup)
+- Basic Computer Skills — Detroit, 2026-11-02 (eventbrite)
+- Sidestepping the Power Struggle with Dr. Allison Rees — Esquimalt, 2026-11-02 (luma)
+- Movie Night: The AI Doc — Fort Lauderdale, 2026-11-02 (luma)
+- AI Day at FGCU: Southwest Florida AI Expo Day Hosted by FGCU (w/ The AI Collective) — Fort Myers, 2026-11-02 (luma)
+- Go Karts with Engineers — Hillsboro, 2026-11-02 (meetup)
+- Exploring Space: A Conversation With Astronaut Ellen Ochoa — Houston, 2026-11-02 (meetup)
+- Startups, Investors and Professionals Pitch and Networking Event — Houston, 2026-11-02 (meetup)
+- Houston Startups, Investors, Professionals: Pitch & Networking Event — Houston, 2026-11-02 (eventbrite)
+- Houston Startup Founders, Innovators & Investors Networking Night — Houston, 2026-11-02 (eventbrite)
+- StartUps, Founders, Investors, Talent Networking & Pitch Houston — Houston, 2026-11-02 (eventbrite)
+- Next-level AI Concepts for Devs: Agents, Tools, and MCP — Jacksonville, 2026-11-02 (bevy)
+- Barn Sprint F26 — Two Weeks to Your YC Video — Kitchener, 2026-10-19 (luma)
+- Intro to CAD and 3D printing using Fusion 360 — Lansing, 2026-11-02 (eventbrite)
+- Las Vegas Tech Lunch — Las Vegas, 2026-11-02 (eventbrite)
+- Get Into GEAR — Give Your Agent Tools — Lawrence, 2026-11-02 (bevy)
+- Startups, Investors and Professionals Pitch and Networking Event — Los Angeles, 2026-11-02 (meetup)
+- LA Startups, Investors, Professionals: Pitch & Networking Event — Los Angeles, 2026-11-02 (eventbrite)
+- Lunch Club @ The KINN — Los Angeles, 2026-11-02 (luma)
+- Tech Fundamentals: Cloud, AI & Data Science – 1 Day Training, Los Angeles — Los Angeles, 2026-11-02 (eventbrite)
+- LA Startup Founders, Innovators & Investors Networking Night — Los Angeles, 2026-11-02 (eventbrite)
+- StartUps, Founders, Investors, Talent Networking & Pitch LA — Los Angeles, 2026-11-02 (eventbrite)
+- Jumbo Ventures: From Tufts to Y Combinator with Ben Skinner — Medford, 2026-11-02 (luma)
+- AgentCamp: An AI Agent Unconference — Menlo Park, 2026-11-02 (luma)
+- Startups, Investors and Professionals Pitch and Networking Event — Miami, 2026-11-02 (meetup)
+- AI Guild: Neural Networks & PyTorch — Miami, 2026-11-02 (luma)
+- One More Club: AI Regulations in Healthcare — Miami, 2026-11-02 (luma)
+- Miami Startups, Investors, Professionals: Pitch & Networking Event — Miami, 2026-11-02 (eventbrite)
+- Miami Startup Founders, Innovators & Investors Networking Night — Miami, 2026-11-02 (eventbrite)
+- StartUps, Founders, Investors, Talent Networking & Pitch Miami — Miami, 2026-11-02 (eventbrite)
+- AWS S3 Lab — Minneapolis, 2026-11-02 (meetup)
+- Événement Mondial sur l'Ingénierie IT et le Leadership 2026 — Montreal, 2026-11-02 (eventbrite)
+- 16Global Event On Leadership in a Digital Age: Balancing Tech and Human — Montreal, 2026-11-02 (eventbrite)
+- AI, Energy & the Environment — Morrisville, 2026-11-02 (eventbrite)
+- Between Visits: Around the Table Nashville — Nashville, 2026-11-02 (luma)
+- Breakfast with Basata — Nashville, 2026-11-02 (luma)
+- Rivia Health Innovators Dinner: Nashville — Nashville, 2026-11-02 (luma)
+- VDC AI Builders / Experimenters Coworking Meetup — New Westminster, 2026-11-02 (luma)
+- Open Source Higgsfield: ComfyUI Build Night — New York, 2026-11-02 (luma)
+- AI Startup Open Mic — New York, 2026-11-02 (luma)
+- Startups, Investors, Experts Networking & Pitch Event NYC — New York, 2026-11-02 (meetup)
+- Beyond Mapping: The Convergence of GIS and Asset Management — New York, 2026-11-02 (luma)
+- Nov 2nd CRYPTOMONDAYS Wall St + Inception Capital at Clarke & Moore in Chelsea 201 8th Ave (@ 20th St) 5:30 - 7:30 — New York, 2026-11-02 (luma)
+- Can your agents actually ship? — New York, 2026-11-02 (luma)
+- From a Data Swamp to a Data Agent You Can Trust — New York, 2026-11-02 (luma)
+- Monday Girl x Wayflyer: The Black Friday Edit 🛍️ at Maxwell Social — New York, 2026-11-02 (luma)
+- UGLY TALK: FAILURE IS KEY TO SUCCESS — New York, 2026-11-02 (luma)
+- Breaking Into Product Design: A Fireside Chat — New York, 2026-11-02 (luma)
+- run to l'industrie pizza! — New York, 2026-11-02 (luma)
+- Social Coworking Session @ Moxy Chelsea — New York, 2026-11-02 (meetup)
+- Monday🗽🍹NYC Connects Social Happy Hour: Professionals & New to NYC — New York, 2026-11-02 (meetup)
+- The Business Behind the Content: Careers in Advertising Technology — New York, 2026-11-02 (eventbrite)
+- Community Conversations with Cornell Tech: Eden Shaveet — New York, 2026-11-02 (eventbrite)
+- LMSS @ Cornell Tech: Abhishek Gupta (University of Washington) — New York, 2026-11-02 (eventbrite)
+- AI, Human Expertise, and the Future of the People’s Health — New York, 2026-11-02 (eventbrite)
+- NYC Startups, Investors and Professionals Pitch and Networking Event — New York, 2026-11-02 (eventbrite)
+- Plug and Play Taiwan x Silicon Valley Founders & Investors Happy Hour — Palo Alto, 2026-11-02 (luma)
+- Frenelle PBC Private Investor Briefing - Palo Alto — Palo Alto, 2026-11-02 (luma)
+- From Silicon Valley to Canada: Rethinking Corporate Venture — Palo Alto, 2026-11-02 (luma)
+- Fundraising Roundtable + Office Hours [In-person & Virtual] — Palo Alto, 2026-11-02 (luma)
+- AI Meetup Peachtree Corners (w/ The AI Collective) — Peachtree Corners, 2026-11-02 (luma)
+- Christopher Jimenez: The Letter A, as in AI — Philadelphia, 2026-11-02 (eventbrite)
+- AZ MEP Workshop: AI for Manufacturing and SMBs — Phoenix, 2026-11-02 (eventbrite)
+- Lab tour: FREEDM Systems Center at NC State — Raleigh, 2026-11-02 (luma)
+- Hard Things — Redwood City, 2026-11-02 (luma)
+- Startups, Investors and Professionals Pitch and Networking Event — Redwood City, 2026-11-02 (meetup)
+- ignITe Hub Fireside Chat Career Series - Fall 2026 — Rockville, 2026-11-02 (eventbrite)
+- Investor Dinner - B2B/Enterprise AI, Vertical AI & Infrastructure - Synexis Premium [By Approval Only] — San Carlos, 2026-11-02 (luma)
+- Telora <> SDxUCSD — San Diego, 2026-11-02 (luma)
+- Building AI Ventures: From Innovation to Investment Startup Pitch Night — San Diego, 2026-11-02 (eventbrite)
+- Fireworks: Deploy Buildathon with Microsoft & NVIDIA — San Francisco, 2026-11-02 (luma)
+- ClawCamp Campfire: Sovereign AI - Own Your Stack — San Francisco, 2026-11-02 (luma)
+- Navigating AI: Politics and Society in Germany and the United States — San Francisco, 2026-11-02 (luma)
+- Star Trek Trivia Night — San Francisco, 2026-11-02 (luma)
+- The Future Of Compilers And Programming Languages — San Francisco, 2026-11-02 (luma)
+- The AI Will See You Now: AI for Healthcare, Sports and Human Performance — San Francisco, 2026-11-02 (luma)
+- Archway Labs at the SF Lean Meetup — San Francisco, 2026-11-02 (luma)
+- STUDIO WORKS #6/7 | On distribution — San Francisco, 2026-11-02 (luma)
+- Startups, Investors and Professionals Pitch and Networking Event — San Francisco, 2026-11-02 (meetup)
+- OSA Con 2026 - The Anti-Hype Conference for Open Source Analytics and AI — San Francisco, 2026-11-02 (luma)
+- Lunch & Learn with Swiss Climate Tech — San Francisco, 2026-11-02 (luma)
+- Data Engineering + AI Leadership Summit 2026 — San Francisco, 2026-11-02 (luma)
+- MCP in Production: What’s Missing? — San Francisco, 2026-11-02 (luma)
+- Leading finance in the AI era — San Francisco, 2026-11-02 (luma)
+- Vibe Night in Sandy Springs (w/ The AI Collective) — Sandy Springs, 2026-11-02 (luma)
+- Foodservice Leaders Dinner — Scottsdale, 2026-11-02 (luma)
+- Founders' Build Night: Ship One AI Prototype — Seattle, 2026-11-02 (ical)
+- Founders’ Build Night: Ship One AI Prototype - Seattle — Seattle, 2026-11-02 (eventbrite)
+- Applied AI 2026 Fall Conference — St. Paul, 2026-11-02 (devevents)
+- Applied AI Conference - TICKETS ON EVENTBRITE — St. Paul, 2026-11-02 (meetup)
+- Applied AI Conference 2026 — St. Paul, 2026-11-02 (eventbrite)
+- Nikesh Arora (CEO, Palo Alto Networks) @ Stanford AI Club — Stanford, 2026-11-02 (luma)
+- Apache Iceberg™ Meetup Bay Area — Sunnyvale, 2026-11-02 (luma)
+- [KR] Korean Startup Community Meet & Eat — Sunnyvale, 2026-11-02 (luma)
+- OIDF Workshop pre-IIW - Mon 2nd Nov 2026 - 100 Mathilda Pl, Sunnyvale USA — Sunnyvale, 2026-11-02 (eventbrite)
+- Together Toronto & Ecosystem Showcase — Toronto, 2026-11-02 (luma)
+- UofT AI Workshop: Create an AI agent to manage your courses — Toronto, 2026-11-02 (luma)
+- Digital Literacy Drop-in Clinic (FREE) — Toronto, 2026-11-02 (eventbrite)
+- BIOS SPHERE — Featuring Kent C. Dodds — Vancouver, 2026-11-02 (luma)
+- Building Energy Infrastructure: The Role of Environmental Permitting in Pro — Washington, 2026-11-02 (eventbrite)
+- KWLUG Tech Meeting - LearnBot, Authentik — Waterloo, 2026-11-02 (luma)
+- Cofounder Matching: Meet Your Future Founding Team — Wellesley, 2026-11-02 (luma)
 
-**no longer listed** (7):
+**no longer listed** (4):
 
-- Shop Tool Basics — Atlanta, 2027-01-02 (meetup)
-- BonAppeTech: Charlotte Inner Circle Dinner — Charlotte, 2027-01-30 (luma)
-- Third Thursdays - by Noble Founder — Houston, 2027-01-21 (luma)
-- Startups & Networking in Los Angeles — Los Angeles, 2027-01-06 (eventbrite)
-- Tech Startups After Hours | Startup+ — New York, 2027-01-07 (eventbrite)
-- 006 Vibe Your SaaS Startup Pitch Competition @ Entrepreneurs First — San Francisco, 2027-02-23 (luma)
-- Present to HEALTH/Deeptech/AI CVC's/VC's/Angels @City College (Chinatown) — San Francisco, 2027-01-13 (luma)
+- IT Courses & Certifications - Miami - IN PERSON OR ONLINE! — Miami, 2027-01-13 (meetup)
+- 1 Million Cups - Orlando Weekly Meetup — Orlando, 2027-01-06 (meetup)
+- SF AI Demo Day in Jan — San Francisco, 2027-01-20 (luma)
+- AI as a Mirror. Get Past the Anxiety. Start with One Email. — St. Louis, 2027-02-09 (eventbrite)
 
 ## Added
 
-By source: luma 146 · eventbrite 138 · meetup 37 · bevy 2
+By source: eventbrite 120 · luma 43 · meetup 26 · bevy 1
 
-Top cities: San Francisco 42 · San Carlos 21 · Raleigh 16 · New York 13 · Boston 9 · Chicago 9 · Louisville 9 · Miami 9 · Washington 9 · Austin 8 · Los Angeles 8 · Toronto 8
+Top cities: New York 16 · Catonsville 14 · Raleigh 12 · San Francisco 10 · Phoenix 9 · Pittsburgh 9 · Seattle 9 · Toronto 9 · Miami 7 · Atlanta 6 · Austin 5 · Houston 5
 
-Script-collected (323; the first 30):
+Script-collected (190; the first 30):
 
-- World Information Architecture Day 2027 — Akron, 2027-03-05 (eventbrite)
-- Del Ray Tech: New Year, New Tech — Alexandria, 2027-01-06 (luma)
-- Pasadena Code and Coffee — Alhambra, 2027-01-02 (meetup)
-- Agents and More with .NET — Alpharetta, 2027-03-22 (meetup)
-- Live Build with an AI Agent: From Spec to Tests in .NET — Alpharetta, 2027-01-25 (meetup)
-- AI Unplugged — Alpharetta, 2027-01-08 (luma)
-- Free In-Person Robotics Demo Workshop in Andover, MN For Kids ( 7–14 Y) — Andover, 2027-01-05 (eventbrite)
-- MD state legislature AI safety day of action (1st of 3) — Annapolis, 2027-01-25 (luma)
-- 804 Hacks 2027 — Ashland, 2027-02-21 (luma)
-- Beginner Resin Printing — Atlanta, 2027-01-14 (meetup)
-- Sewing 201: Mending by Hand — Atlanta, 2027-01-07 (meetup)
-- "STARTUP-INVESTOR PITCH LUNCH" - FUNDRAISING PROGRAM IN SILICON VALLEY — Atlanta, 2027-01-01 (eventbrite)
-- Austin Startup and Business Networking | Speed Networking Event — Austin, 2027-03-03 (eventbrite)
-- Fridge Lab: Growth Through Stage Time (founders) — Austin, 2027-02-23 (luma)
-- Asymmetric Austin: Shape the future, don't fear it — Austin, 2027-02-04 (luma)
-- Put AI to Work: A Hands-On Coffee Talk with Dustin Haisler — Austin, 2027-01-26 (eventbrite)
-- Monthly Meeting: Token Productivity — Austin, 2027-01-20 (meetup)
-- Agentic Society ✦ AI Mastermind Mixer ✦ 30 Seats on Fri Jan 8 ✦ by Austin Distel — Austin, 2027-01-08 (luma)
-- AI as a Force for Good: What Austin Builds Next | Fireside Chat with Brett Hurt — Austin, 2027-01-06 (luma)
-- "STARTUP-INVESTOR PITCH LUNCH" - FUNDRAISING PROGRAM IN SILICON VALLEY — Austin, 2027-01-01 (eventbrite)
-- Science in the City — Baltimore, 2027-02-10 (luma)
-- Get More Customers with AI ( Baltimore Business Owner Edition) — Baltimore, 2027-01-21 (luma)
-- Law and Business Networking | Elevating Your Potential - Baltimore — Baltimore, 2027-01-20 (eventbrite)
-- Open Hack — our weekly Thursday meetup — Baltimore, 2027-01-07 (meetup)
-- Work Smarter, Not Harder- AI for Business — Beech Grove, 2027-04-08 (eventbrite)
-- OneSixOne Winter Soirée — Bellevue, 2027-01-21 (luma)
-- ODSC AI East 2027 Conference | AI Engineering Accelerator — Boston, 2027-05-10 (eventbrite)
-- Asymmetric Boston: AI Leaders and Experts — Boston, 2027-02-24 (luma)
-- AI x Health: Boston Builders Meetup — Boston, 2027-01-28 (luma)
-- Founder's Office Hours | Entrepreneur Networking & Expert Insights — Boston, 2027-01-27 (eventbrite)
+- Atlanta Health, Wellness, Fitness Industry Networking event — Atlanta, 2027-01-26 (eventbrite)
+- Tech and Business Networking | Elevating Your Potential - Atlanta — Atlanta, 2027-01-20 (eventbrite)
+- Acting,Production and Business Networking|Elevating Your Potential- Atlanta — Atlanta, 2027-01-20 (eventbrite)
+- Disguise Designer Essentials Workshop — Atlanta, 2027-01-19 (eventbrite)
+- Meet Atlanta Professionals | NetworkNite Speed Networking Night — Atlanta, 2027-01-07 (eventbrite)
+- Atlanta Speed Networking Event | Business Networking in Midtown — Atlanta, 2027-01-07 (eventbrite)
+- SXSW Lean Startup Meetup — Austin, 2027-03-18 (luma)
+- #OPENSHABBAT @ SXSW 2027 — Austin, 2027-03-13 (luma)
+- Austin Networking Event | Speed Networking for Professionals — Austin, 2027-01-06 (eventbrite)
+- Southwest Austin Networking Night | Austin Business Professionals — Austin, 2027-01-06 (eventbrite)
+- Bi-Weekly Meetup — Austin, 2027-01-05 (meetup)
+- Founder Coffee - February 2027 — Beaverton, 2027-02-03 (eventbrite)
+- Woodshop Safety Class with Desmond R. — Bellingham, 2027-01-07 (eventbrite)
+- Boston Biotech and Business Networking | Speed Networking Event — Boston, 2027-02-24 (eventbrite)
+- Meet Boston Professionals | NetworkNite Speed Networking Night — Boston, 2027-01-13 (eventbrite)
+- Tech and Business Networking | Elevating Your Potential - Brooklyn — Brooklyn, 2027-01-20 (eventbrite)
+- The Future of AI-Generated Images & Video: From Creation to Business — Brooklyn, 2027-01-08 (luma)
+- Hunter Hub Skills Clinic | Reframing Failure: Navigating Setbacks & Building Resilience with Shift Canada — Calgary, 2027-02-02 (luma)
+- 🎲✨ Game Night: Startups, Founders, & Investors w/ Andrew (Fin) & Sunny (Tech) — Cary, 2027-01-26 (luma)
+- Hospitality and Business Networking | Elevating Your Potential -Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Fashion and Business Networking | Elevating Your Potential - Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- General Business Networking | Elevating Your Potential - Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Finance and Business Networking | Elevating Your Potential - Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Real Estate and Business Networking | Elevating Your Potential -Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Acting, Production & Business Networking - Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Tech and Business Networking | Elevating Your Potential - Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Engineering and Business Networking | Elevating Your Potential -Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Non-Profits and Business Networking | Elevating Your Potential -Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Music and Business Networking | Elevating Your Potential - Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
+- Politics and Business Networking | Elevating Your Potential - Ellicott C. — Catonsville, 2027-02-10 (eventbrite)
 
 ## Re-dated
 
 Dates still to come that moved — postponements and corrections.
 
-- 1ST FRIDAYS South Bay San Diego Tech Coffee Meetup — Chula Vista: 2027-01-01 → 2027-03-05 (meetup)
-- Media and Business Networking | Elevating Your Potential - Cincinnati — Cincinnati: 2027-01-06 → 2027-02-17 (eventbrite)
-- Engineering and Business Networking | Elevating Your Potential - Hamilton — Hamilton: 2027-01-06 → 2027-02-17 (eventbrite)
-- Startups & Networking in Los Angeles — Los Angeles: 2027-03-03 → 2027-01-06 (eventbrite)
-- BurbSec Southeast - Sponsors Welcome — Mishawaka: 2027-01-14 → 2027-02-11 (meetup)
-- Crypto Mondays New Orleans — New Orleans: 2027-01-04 → 2027-01-11 (luma)
-- NYC Lean Meetup · TBA — New York: 2027-01-31 → 2027-02-07 (luma)
-- Pasadena Code and Coffee — Pasadena: 2027-01-02 → 2027-01-09 (meetup)
-- Fashion and Business Networking | Elevating Your Potential - Ontario — Rancho Cucamonga: 2027-01-06 → 2027-02-17 (eventbrite)
-- Non-Profits and Business Networking | Elevating Your Potential - Ontario — Rancho Cucamonga: 2027-01-06 → 2027-02-17 (eventbrite)
+- DMZ604 Monthly Meetup — Burnaby: 2027-01-30 → 2027-01-09 (luma)
+- Tech Link Up - After Hours — Irvine: 2027-02-10 → 2027-02-24 (meetup)
+- IT Courses & Certifications - Miami - IN PERSON OR ONLINE! — Miami: 2027-01-27 → 2027-01-13 (meetup)
+- NYC Hardware Dim Sum — New York: 2027-01-10 → 2027-01-17 (luma)
+- First Check Happy Hour — Sacramento: 2027-01-21 → 2027-03-18 (luma)
 
